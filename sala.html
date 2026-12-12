@@ -53,6 +53,37 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
 .kb button:hover{border-color:#2451c7}
 .kb.tpl button{font-size:14px}
 .prev{min-height:90px;border:1px dashed #c9d5ec;border-radius:8px;display:grid;place-items:center;padding:12px;overflow:auto;margin-top:8px;font-size:20px}
+.grlin{display:grid;grid-template-columns:auto auto 1fr auto;gap:8px;align-items:center;margin:6px 0}
+.grlin input{font:18px/1.3 Consolas,monospace;padding:8px 10px;border:2px solid #d5ddeb;border-radius:8px;color:#16213a;background:#fbfcff}
+.grlin input:focus{outline:none;border-color:#2451c7}
+.grlin button{min-height:38px;min-width:38px;border:1px solid #d5ddeb;border-radius:8px;background:#fff;cursor:pointer;font-size:16px}
+.grlin .grerr{grid-column:3/5;color:#c62828;font-size:13px;margin-top:-4px}.grlin .grerr:empty{display:none}
+.grbol{width:16px;height:16px;border-radius:50%}
+.grajuda{margin-top:8px}.grajuda details{border:1px solid #d5ddeb;border-radius:10px;padding:6px 12px;margin:6px 0;background:#fbfcff}
+.grajuda summary{font-weight:800;font-size:16px;cursor:pointer;padding:4px 0;color:#1e3c72}
+.grajuda li{margin:4px 0}.grajuda ul{margin:6px 0;padding-left:20px}
+.grtab{border-collapse:collapse;margin:6px 0}.grtab td,.grtab th{border:1px solid #d5ddeb;padding:4px 10px;text-align:left}.grtab th{background:#eef3fc}.grtab td:last-child{font-family:Consolas,monospace}
+.grex{margin:4px 4px 4px 0;min-height:32px;padding:0 10px;border:1px solid #2451c7;border-radius:8px;background:#eef3fc;color:#2451c7;font:600 13px system-ui;cursor:pointer}
+#mGr .mbox.ajuda>:not(.grtopo):not(#grAjuda):not(.acts){display:none!important}
+.grtopo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.grabas{display:flex;gap:4px}.grabas button{min-height:38px;padding:0 14px;border:2px solid #d5ddeb;border-radius:8px;background:#fff;font:700 14px system-ui;cursor:pointer}
+.grabas button[aria-pressed=true]{background:#16213a;color:#fff;border-color:#16213a}
+.gradv{background:#fff8e6;border:1px solid #f2d48a;border-radius:10px;padding:4px 12px;margin:8px 0}
+.grmsg{font-weight:700}.grmsg.bom{color:#0b7a37}.grmsg.ruim{color:#c62828}
+.grmais{min-height:34px;padding:0 12px;border:1px solid #d5ddeb;border-radius:8px;background:#f4f7fc;font:600 13px system-ui;cursor:pointer}
+.grpar{display:flex;flex-direction:column;gap:6px;margin:8px 0}.grpar:empty{display:none}
+.grprow{display:grid;grid-template-columns:auto 56px 1fr auto auto;gap:10px;align-items:center;background:#f4f7fc;border-radius:8px;padding:6px 10px;font-size:17px}
+.grprow input[type=range],.grtg input[type=range]{width:100%;accent-color:#2451c7}
+.grtg{display:grid;grid-template-columns:auto 1fr 60px auto}
+.grval{font:700 16px Consolas,monospace;color:#7b2cbf}
+.grlim{font-size:13px;display:flex;gap:4px;align-items:center}.grlim input{width:54px;font:14px Consolas,monospace;padding:4px;border:1px solid #d5ddeb;border-radius:6px;text-align:center}
+.grjan{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:8px 0;font-weight:600}
+.grjan input[type=text]{width:72px;font:16px Consolas,monospace;padding:6px;border:2px solid #d5ddeb;border-radius:8px;text-align:center}
+.grjan input:disabled{background:#eef1f6;color:#8590a6}
+.grjan label{display:flex;gap:5px;align-items:center;font-weight:600}
+.grjan select{min-height:36px;border:2px solid #d5ddeb;border-radius:8px;font:600 14px system-ui}
+.grjan .mini{min-height:34px;padding:0 10px;border:1px solid #d5ddeb;border-radius:8px;background:#f4f7fc;font:600 13px system-ui;cursor:pointer}
+.grprev{margin-top:8px;border:1px dashed #c9d5ec;border-radius:8px;padding:2px;display:grid;place-items:center}
 .acts{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:12px;flex-wrap:wrap}
 .acts button,.acts select{min-height:44px;padding:0 16px;border-radius:8px;border:2px solid #d5ddeb;background:#fff;color:#16213a;font:700 15px system-ui,sans-serif;cursor:pointer}
 .acts .pri{background:#d62828;border-color:#d62828;color:#fff}
@@ -101,11 +132,13 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
         <option value="">Inserir…</option>
         <option value="imagem">Imagem do computador…</option>
         <option value="equacao">Equação…</option>
+        <option value="grafico">Gráfico de função…</option>
         <optgroup label="Figuras planas"><option value="reta">Reta / segmento</option><option value="ret">Retângulo</option><option value="tri">Triângulo</option><option value="trir">Triângulo retângulo</option><option value="circ">Círculo / elipse</option><option value="los">Losango</option><option value="trap">Trapézio</option><option value="paral">Paralelogramo</option><option value="pent">Pentágono</option><option value="hex">Hexágono</option><option value="eixos">Eixos x e y</option></optgroup>
         <optgroup label="Figuras espaciais"><option value="cubo">Cubo</option><option value="para">Paralelepípedo</option><option value="pir">Pirâmide</option><option value="cil">Cilindro</option><option value="cone">Cone</option><option value="esf">Esfera</option></optgroup>
       </select>
       <input type="file" id="imgArq" accept="image/*" hidden>
       <button id="bEq" title="Inserir equação (Q de quadro + botão)">Equação</button>
+      <button id="bGraf" title="Gráfico de funções (K)">📈 Gráfico</button>
       <button id="bFill" aria-pressed="false" title="Preencher as figuras planas com cor clara">Preencher</button>
       <select id="girar" class="sosel" aria-label="Girar ou inverter a seleção"><option value="">Girar…</option><option value="d90">Girar 90° para a direita</option><option value="e90">Girar 90° para a esquerda</option><option value="180">Girar 180°</option><option value="iv">Inverter verticalmente</option><option value="ih">Inverter horizontalmente</option></select>
       <button id="bExcluir" title="Excluir o que está selecionado (Delete)">Excluir</button>
@@ -141,6 +174,103 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
   <p class="dica">Fração fica com o numerador sobre o denominador. <b>Tab</b> pula para a próxima caixinha vazia. <b>Ctrl+Enter</b> insere.</p>
   <div class="prev" id="eqPrev">Pré-visualização</div>
   <div class="acts"><button id="eqCanc">Cancelar</button><button id="eqOk" class="pri">Inserir no quadro</button></div>
+</div></div>
+
+<!-- JANELA: GRÁFICO DE FUNÇÕES -->
+<div class="modal" id="mGr" role="dialog" aria-modal="true" aria-labelledby="tGr"><div class="mbox" style="width:min(1000px,98vw)">
+  <div class="grtopo"><h2 id="tGr">📈 Gráfico de funções</h2>
+    <div class="grabas"><button type="button" id="grAbaP" aria-pressed="true">Plotar</button><button type="button" id="grAbaA" aria-pressed="false">🎯 Adivinhar</button><button type="button" id="grAbaH" aria-pressed="false">❓ Como usar</button></div></div>
+
+  <!-- AJUDA: como usar o plotador -->
+  <div id="grAjuda" class="grajuda" hidden>
+    <p class="dica">Guia rápido do plotador. Os botões <b>▶ experimentar</b> abrem o exemplo direto na aba Plotar.</p>
+    <details open><summary>1. Abrir e inserir no quadro</summary><ul>
+      <li>Abra pelo botão <b>📈 Gráfico</b>, pelo menu <b>Inserir… → Gráfico de função…</b> ou pela tecla <b>K</b> (com o Quadro aberto).</li>
+      <li>Digite a função: a prévia aparece na hora. Clique em <b>Inserir no quadro</b>.</li>
+      <li>No quadro o gráfico é como uma figura: arraste para mover, use o quadradinho azul para o tamanho, <b>Girar…</b> e <b>Excluir</b> funcionam, e dá para escrever por cima com a caneta.</li>
+      <li><b>Clique duplo</b> no gráfico (com o Mouse) reabre esta janela para editar.</li></ul></details>
+    <details><summary>2. Como digitar as funções</summary>
+      <table class="grtab"><tr><th>Quero</th><th>Digito</th></tr>
+      <tr><td>2x + 1</td><td>2x + 1</td></tr><tr><td>x²</td><td>x^2 (ou o botão x²)</td></tr><tr><td>xⁿ</td><td>x^n — ex.: x^3, 2^x, x^(1/2)</td></tr>
+      <tr><td>√x</td><td>√(x) ou raiz(x)</td></tr><tr><td>|x − 2|</td><td>|x − 2|</td></tr><tr><td>fração</td><td>(x + 1)/(x − 1) — use parênteses</td></tr>
+      <tr><td>sen, cos, tg</td><td>sen(x), cos(x), tg(x)</td></tr><tr><td>ln e log₁₀</td><td>ln(x), log(x)</td></tr><tr><td>eˣ, π</td><td>e^x, π (ou pi)</td></tr>
+      <tr><td>decimal</td><td>0,5x (vírgula vale)</td></tr><tr><td>multiplicação</td><td>pode omitir: 3sen(2x), 2(x+1)</td></tr></table>
+      <p>Até 4 funções (<b>+ Outra função</b>): f azul, g vermelha, h verde, p laranja. Se houver erro de digitação, aparece um aviso em vermelho embaixo da função.</p>
+      <button type="button" class="mini grex" data-ex="x^2 - 4x + 3">▶ experimentar: x^2 - 4x + 3</button></details>
+    <details><summary>3. Parâmetros animáveis (a, b, c…)</summary><ul>
+      <li>Use as letras <b>a, b, c, d, k, m, n</b> no lugar de números: <b>a x^2 + b x + c</b>.</li>
+      <li>Para cada letra aparece uma barrinha: arraste e veja o gráfico mudar. Ajuste o intervalo em “de … a …”.</li>
+      <li><b>▶ animar</b> faz o parâmetro ir e voltar sozinho; clique de novo para parar.</li>
+      <li>Os valores aparecem na legenda e vão junto para o quadro.</li></ul>
+      <button type="button" class="mini grex" data-ex="a x^2 + b x + c">▶ experimentar: a x^2 + b x + c</button> <button type="button" class="mini grex" data-ex="a sen(b x) + c" data-jan2="-6.283185307179586,6.283185307179586">▶ experimentar: a·sen(b·x) + c</button></details>
+    <details><summary>4. Funções por várias sentenças</summary><ul>
+      <li>Separe as sentenças por <b>;</b> e use <b>se</b> antes da condição.</li>
+      <li>Condições aceitas: x &lt; 1 · x ≤ 1 · x &gt; 2 · x ≥ 2 · 1 ≤ x &lt; 2 (os botões &lt; ≤ &gt; ≥ ; e se estão no teclado acima).</li>
+      <li>Bolinha <b>fechada</b> = ponto incluído (≤, ≥); bolinha <b>aberta</b> = excluído (&lt;, &gt;).</li></ul>
+      <button type="button" class="mini grex" data-ex="x^2 se x < 1; 1 se 1 ≤ x < 2; 2x - 3 se x ≥ 2" data-jan2="-5,5">▶ experimentar: x² se x &lt; 1; 1 se 1 ≤ x &lt; 2; 2x − 3 se x ≥ 2</button></details>
+    <details><summary>5. Janela (o pedaço do plano que aparece)</summary><ul>
+      <li><b>x de … a …</b>: intervalo do eixo x. As <b>janelas prontas</b> preenchem sozinhas.</li>
+      <li><b>y automático</b>: enquadra a parte interessante (raízes, vértice, interseções). Desmarque para digitar y.</li>
+      <li><b>mesma escala em x e y</b>: 1 unidade em x = 1 unidade em y (círculos e ângulos sem distorção).</li>
+      <li><b>eixo x em múltiplos de π</b>: marcas em π/2, π, 3π/2… (liga sozinho na janela trigonométrica).</li>
+      <li><b>Tamanho</b>: pequeno, médio ou grande no quadro.</li></ul></details>
+    <details><summary>6. Pontos notáveis</summary><ul>
+      <li>Marca e escreve as coordenadas das <b>raízes</b>, do <b>corte no eixo y</b>, dos <b>máximos e mínimos</b> e das <b>interseções</b> entre as funções.</li>
+      <li>Números no padrão brasileiro: (4,73; 6,46). Com mais de 12 pontos, aparecem só as bolinhas.</li></ul>
+      <button type="button" class="mini grex" data-ex="x^2 - 4x + 3">▶ experimentar: x^2 - 4x + 3</button></details>
+    <details><summary>7. Reta tangente (introdução à derivada)</summary><ul>
+      <li>Marque <b>reta tangente a f em x₀</b> e arraste a barrinha: a reta roxa acompanha a curva de f (a 1ª função).</li>
+      <li>A legenda mostra x₀, f(x₀), a inclinação <b>f′(x₀)</b> e a equação da tangente.</li>
+      <li><b>▶ percorrer</b> faz o ponto correr a curva sozinho.</li></ul>
+      <button type="button" class="mini grex" data-ex="sen(x)" data-jan2="-6.283185307179586,6.283185307179586">▶ experimentar: sen(x)</button></details>
+    <details><summary>8. 🎯 Adivinhar (jogo)</summary><ul>
+      <li>Clique na aba <b>🎯 Adivinhar</b>, escolha o <b>Nível</b> e <b>🎲 Novo desafio</b>.</li>
+      <li>O aluno digita o palpite em f(x) e clica em <b>✔ Conferir</b> (ou Enter). Errou: o palpite aparece azul tracejado sobre a curva preta. Acertou: “🎉 Perfeito!”.</li>
+      <li><b>👁 Mostrar resposta</b> revela a função. <b>Plotar</b> volta ao modo normal.</li></ul></details>
+    <details><summary>9. Atalhos</summary>
+      <table class="grtab"><tr><th>Tecla</th><th>Faz</th></tr><tr><td>K</td><td>abre o plotador (no Quadro)</td></tr><tr><td>Enter</td><td>no Adivinhar: confere</td></tr>
+      <tr><td>Ctrl + Enter</td><td>insere no quadro</td></tr><tr><td>Esc</td><td>fecha a janela</td></tr><tr><td>F</td><td>tela cheia (com a janela fechada)</td></tr></table></details>
+  </div>
+  <!-- desafio "Adivinhar" -->
+  <div id="grAdv" class="gradv" hidden>
+    <p class="dica">A lousa desenha um gráfico <b>preto</b>. Digite em f(x) a função que você acha que é e clique em <b>Conferir</b>. Se não for, o seu palpite aparece em azul por cima para comparar.</p>
+    <div class="grjan"><label>Nível <select id="grNivel"><option value="reta">Retas</option><option value="parab">Parábolas</option><option value="modu">Modulares</option><option value="expo">Exponenciais</option><option value="trig">Trigonométricas</option><option value="mist">Misturado</option></select></label>
+      <button type="button" class="mini" id="grNovo">🎲 Novo desafio</button><button type="button" class="mini" id="grConf">✔ Conferir</button><button type="button" class="mini" id="grRev">👁 Mostrar resposta</button><span id="grMsg" class="grmsg"></span></div>
+  </div>
+  <p class="dica" id="grDica">Digite como no caderno: <b>2x + 1</b>, <b>x^2 − 4x + 3</b>, <b>sen(x)</b>, <b>√(x)</b>, <b>|x − 2|</b>, <b>1/x</b>, <b>2^x</b>, <b>ln(x)</b>. Vírgula decimal vale (0,5x).<br>
+    <b>Parâmetros:</b> use as letras <b>a, b, c, d, k, m, n</b> (ex.: <b>a x^2 + b x + c</b>) e mexa nas barrinhas. <b>Várias sentenças:</b> separe por <b>;</b> e use <b>se</b> — ex.: <b>x^2 se x &lt; 1; 1 se 1 ≤ x &lt; 2; 2x − 3 se x ≥ 2</b>.</p>
+  <div class="kb" id="grKb"></div>
+  <div id="grFs"></div>
+  <button type="button" id="grMais" class="mini grmais">+ Outra função</button>
+  <div id="grPar" class="grpar"></div>
+  <div class="grjan">
+    <span>x de <input type="text" id="gr_x0"> a <input type="text" id="gr_x1"></span>
+    <span>y de <input type="text" id="gr_y0"> a <input type="text" id="gr_y1"></span>
+    <label><input type="checkbox" id="gr_autoY"> y automático</label>
+    <label><input type="checkbox" id="gr_igual"> mesma escala em x e y</label>
+    <label><input type="checkbox" id="gr_pi"> eixo x em múltiplos de π</label>
+  </div>
+  <div class="grjan">
+    <span>Janelas prontas:</span>
+    <button type="button" class="mini" data-jan="-10,10">−10 a 10</button>
+    <button type="button" class="mini" data-jan="-5,5">−5 a 5</button>
+    <button type="button" class="mini" data-jan="0,10">0 a 10</button>
+    <button type="button" class="mini" data-jan="-6.283185307179586,6.283185307179586" data-y="-2,2" data-pi="1">trigonométrica (−2π a 2π)</button>
+  </div>
+  <div class="grjan">
+    <label><input type="checkbox" id="gr_grade"> grade</label>
+    <label><input type="checkbox" id="gr_nums"> números nos eixos</label>
+    <label><input type="checkbox" id="gr_legenda"> mostrar f(x) = …</label>
+    <label><input type="checkbox" id="gr_notaveis"> pontos notáveis (raízes, corte em y, máx./mín., interseções)</label>
+    <label>Tamanho <select id="gr_tam"><option value="p">Pequeno</option><option value="m">Médio</option><option value="g">Grande</option></select></label>
+  </div>
+  <div class="grjan grtg">
+    <label><input type="checkbox" id="gr_tang"> reta tangente a f em x₀ =</label>
+    <input type="range" id="gr_tx" min="0" max="1000" value="500"><span id="gr_txv" class="grval"></span>
+    <button type="button" class="mini" id="gr_tplay" title="Percorrer a curva">▶ percorrer</button>
+  </div>
+  <div class="grprev"><canvas id="grCv"></canvas></div>
+  <div class="acts"><button id="grCanc">Cancelar</button><button id="grOk" class="pri">Inserir no quadro</button></div>
 </div></div>
 
 <!-- JANELA: TEXTO -->
@@ -501,6 +631,258 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
   cv.addEventListener("dblclick",e=>{if(S.modo!=="quadro")return;const p=ponto(e),o=[...camada().objs].reverse().find(o=>dentro(o,p));if(!o)return;
     if(o.k==="texto")abrirTexto(o,null);else if(o.eq)abrirEq(o)});
 
+
+  // ================= SETOR D3: plotador de gráficos =================
+  // Até 4 funções, com parâmetros animáveis (a, b, c…), funções por várias sentenças, eixo em múltiplos de π,
+  // reta tangente percorrendo a curva e o jogo "Adivinhar". Entra no quadro como imagem; clique duplo reabre para editar.
+  const GR_NOMES=["f","g","h","p"],GR_CORES=["#2451c7","#d62828","#0d7a6f","#b26a00"],GR_PARS="abcdkmn";
+  const GR_FUN={sin:Math.sin,cos:Math.cos,tan:Math.tan,asin:Math.asin,acos:Math.acos,atan:Math.atan,sqrt:Math.sqrt,abs:Math.abs,ln:Math.log,log:x=>Math.log10(x),exp:Math.exp,cbrt:Math.cbrt};
+  const GR_NOMESFUN=["asin","acos","atan","sqrt","cbrt","sin","cos","tan","abs","exp","ln","log"];
+  const GR_P={}; // valores atuais dos parâmetros
+  function grNormal(s){return s.toLowerCase().replace(/\s+/g," ").replace(/[·×]/g,"*").replace(/÷/g,"/").replace(/²/g,"^2").replace(/³/g,"^3").replace(/√/g,"sqrt").replace(/π/g,"pi").replace(/[−–]/g,"-")
+    .replace(/≤|=</g,"<=").replace(/≥|=>/g,">=").replace(/(\d),(\d)/g,"$1.$2").replace(/arcsen/g,"asin").replace(/arccos/g,"acos").replace(/arctg|arctan/g,"atan").replace(/sen/g,"sin").replace(/tg/g,"tan").replace(/raiz|rq/g,"sqrt")}
+  function grTokens(s,usados){const t=[];let i=0;
+    while(i<s.length){const ch=s[i];
+      if(ch===" "){i++;continue}
+      if(/[0-9.]/.test(ch)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;const v=parseFloat(s.slice(i,j));if(isNaN(v))throw "número inválido";t.push({k:"n",v});i=j;continue}
+      if(/[a-z]/.test(ch)){let j=i;while(j<s.length&&/[a-z]/.test(s[j]))j++;let w=s.slice(i,j);
+        while(w.length){const f=GR_NOMESFUN.find(n=>w.startsWith(n));
+          if(f){t.push({k:"f",v:f});w=w.slice(f.length);continue}
+          if(w.startsWith("pi")){t.push({k:"n",v:Math.PI});w=w.slice(2);continue}
+          if(w[0]==="x"){t.push({k:"x"});w=w.slice(1);continue}
+          if(w[0]==="e"){t.push({k:"n",v:Math.E});w=w.slice(1);continue}
+          if(GR_PARS.includes(w[0])){t.push({k:"p",v:w[0]});usados&&usados.add(w[0]);w=w.slice(1);continue}
+          throw "não entendi “"+w+"”"}
+        i=j;continue}
+      if("+-*/^()|".includes(ch)){t.push({k:ch});i++;continue}
+      throw "símbolo “"+ch+"” não permitido"}
+    return t}
+  function grExpr(s,usados){
+    const t=grTokens(s,usados);let p=0,abs=0;const ve=()=>t[p],come=k=>{if(!t[p]||t[p].k!==k)throw "esperava “"+k+"”";p++};
+    const iniciaFator=q=>q&&(q.k==="n"||q.k==="x"||q.k==="p"||q.k==="f"||q.k==="("||(q.k==="|"&&abs===0));
+    function expr(){let a=termo();while(ve()&&(ve().k==="+"||ve().k==="-")){const op=t[p++].k,b=termo(),A=a;a=op==="+"?x=>A(x)+b(x):x=>A(x)-b(x)}return a}
+    function termo(){let a=unario();
+      while(true){const q=ve();
+        if(q&&(q.k==="*"||q.k==="/")){p++;const b=unario(),A=a;a=q.k==="*"?x=>A(x)*b(x):x=>A(x)/b(x);continue}
+        if(iniciaFator(q)){const b=unario(),A=a;a=x=>A(x)*b(x);continue}
+        return a}}
+    function unario(){const q=ve();if(q&&q.k==="-"){p++;const a=unario();return x=>-a(x)}if(q&&q.k==="+"){p++;return unario()}return potencia()}
+    function potencia(){const b=primario();if(ve()&&ve().k==="^"){p++;const e=unario();return x=>Math.pow(b(x),e(x))}return b}
+    function primario(){const q=t[p++];if(!q)throw "a expressão terminou antes da hora";
+      if(q.k==="n"){const v=q.v;return ()=>v}
+      if(q.k==="x")return x=>x;
+      if(q.k==="p"){const n=q.v;return ()=>GR_P[n]}
+      if(q.k==="("){const a=expr();come(")");return a}
+      if(q.k==="|"){abs++;const a=expr();abs--;come("|");return x=>Math.abs(a(x))}
+      if(q.k==="f"){const F=GR_FUN[q.v];const a=potencia();return x=>F(a(x))}
+      throw "“"+q.k+"” fora do lugar"}
+    if(!t.length)throw "vazio";
+    const f=expr();if(p<t.length)throw "sobrou “"+t[p].k+"” no fim";return f}
+  // condição de uma sentença: "x < 1", "1 <= x < 2", "x >= 2" → intervalo
+  function grCond(s,usados){const pr=s.split(/(<=|>=|<|>)/).map(q=>q.trim());
+    const ehX=q=>q==="x";let lo=null,hi=null,loI=false,hiI=false;
+    const lim=(ladoX,op,v)=>{ // x op v
+      if(op==="<"||op==="<="){hi=v;hiI=op==="<="}else{lo=v;loI=op===">="}};
+    const inv={"<":">","<=":">=",">":"<",">=":"<="};
+    if(pr.length===3){if(ehX(pr[0]))lim(0,pr[1],grExpr(pr[2],usados));else if(ehX(pr[2]))lim(0,inv[pr[1]],grExpr(pr[0],usados));else throw "condição sem x"}
+    else if(pr.length===5&&ehX(pr[2])){lim(0,inv[pr[1]],grExpr(pr[0],usados));lim(0,pr[3],grExpr(pr[4],usados))}
+    else throw "condição “"+s+"” não entendida";
+    return {lo,hi,loI,hiI}}
+  function grCompilar(txt,usados){
+    let s=grNormal(txt);s=s.replace(/^[a-z]\s*\(\s*x\s*\)\s*=/,"").replace(/^y\s*=/,"");
+    if(!/\bse\b/.test(s)){const fn=grExpr(s,usados);return {fn}}
+    const pecas=s.split(";").map(q=>q.trim()).filter(Boolean).map(q=>{const m=q.split(/\bse\b/);if(m.length!==2)throw "use “expressão se condição” em cada sentença";
+      return Object.assign({fn:grExpr(m[0].trim(),usados),txt:m[0].trim(),cond:m[1].trim()},grCond(m[1].trim(),usados))});
+    const qual=x=>pecas.findIndex(P=>(P.lo===null||(P.loI?x>=P.lo(0):x>P.lo(0)))&&(P.hi===null||(P.hiI?x<=P.hi(0):x<P.hi(0))));
+    const fn=x=>{const i=qual(x);return i<0?NaN:pecas[i].fn(x)};
+    return {fn,pecas,qual}}
+  // números no padrão brasileiro
+  const grNum=(v,d)=>{if(Math.abs(v)<1e-10)v=0;let s=(+v.toFixed(d===undefined?2:d)).toString().replace(".",",");return s.replace("-","−")};
+  function grPasso(range,alvo){const bruto=range/alvo,m=Math.pow(10,Math.floor(Math.log10(bruto))),r=bruto/m;return (r<1.5?1:r<3.5?2:r<7.5?5:10)*m}
+  const GR_SUP={"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","-":"⁻","x":"ˣ","n":"ⁿ"};
+  function grBonito(s){s=s.replace(/\^(-?[0-9]+|x|n)/g,(m,e)=>[...e].map(ch=>GR_SUP[ch]).join(""));return s.replace(/(\d)\.(\d)/g,"$1,$2").replace(/\*/g,"·").replace(/sqrt/g,"√").replace(/pi/g,"π").replace(/<=/g,"≤").replace(/>=/g,"≥").replace(/-/g,"−")}
+  function grFuncoes(cfg){const usados=new Set();const fs=cfg.fs.map((f,i)=>{if(!f.txt.trim())return null;try{const c=grCompilar(f.txt,usados);return Object.assign({i,txt:f.txt.trim(),cor:GR_CORES[i],nome:GR_NOMES[i]},c)}catch(e){return {i,erro:e}}}).filter(Boolean);
+    fs.usados=[...usados].sort();return fs}
+  function grAplicarPar(cfg){Object.keys(cfg.par||{}).forEach(k=>GR_P[k]=cfg.par[k].v);GR_PARS.split("").forEach(k=>{if(GR_P[k]===undefined)GR_P[k]=1})}
+  function grNotaveis(fs,J){const pts=[],N=1600,dx=(J.x1-J.x0)/N,tolY=(J.y1-J.y0)*1e-3;
+    const bis=(g,a,b)=>{let ga=g(a);for(let k=0;k<60;k++){const m=(a+b)/2,gm=g(m);if(!isFinite(gm))return null;if((ga<0)===(gm<0)){a=m;ga=gm}else b=m}return (a+b)/2};
+    const raizes=(g,F)=>{const r=[];let xa=J.x0,ga=g(xa);for(let k=1;k<=N;k++){const xb=J.x0+k*dx,gb=g(xb);
+      if(isFinite(ga)&&isFinite(gb)&&!(F&&F.qual&&F.qual(xa)!==F.qual(xb))){if(ga===0)r.push(xa);else if((ga<0)!==(gb<0)&&gb!==0){const z=bis(g,xa,xb);if(z!==null&&Math.abs(g(z))<Math.max(1e-6,tolY))r.push(z)}}xa=xb;ga=gb}return r};
+    fs.forEach(F=>{if(!F.fn)return;const f=F.fn;
+      raizes(f,F).forEach(x=>pts.push({x,y:0,cor:F.cor}));
+      if(J.x0<=0&&J.x1>=0){const y=f(0);if(isFinite(y)&&Math.abs(y)>1e-12)pts.push({x:0,y,cor:F.cor})}
+      const ys=[];for(let k=0;k<=N;k++)ys.push(f(J.x0+k*dx));
+      for(let k=1;k<N;k++){const a=ys[k-1],b=ys[k],c=ys[k+1];if(![a,b,c].every(isFinite))continue;
+        if(F.qual&&(F.qual(J.x0+(k-1)*dx)!==F.qual(J.x0+(k+1)*dx)))continue;
+        if((b>a&&b>=c)||(b<a&&b<=c)){if(Math.abs(b-a)<1e-12&&Math.abs(b-c)<1e-12)continue;
+          let lo=J.x0+(k-1)*dx,hi=J.x0+(k+1)*dx;const max=b>a;for(let it=0;it<60;it++){const m1=lo+(hi-lo)/3,m2=hi-(hi-lo)/3;if((f(m1)<f(m2))===max)lo=m1;else hi=m2}
+          const x=(lo+hi)/2,y=f(x);if(isFinite(y)&&Math.abs(y-a)<(J.y1-J.y0))pts.push({x,y,cor:F.cor})}}});
+    for(let a=0;a<fs.length;a++)for(let b=a+1;b<fs.length;b++){const A=fs[a],B=fs[b];if(!A.fn||!B.fn)continue;
+      raizes(x=>A.fn(x)-B.fn(x)).forEach(x=>{const y=A.fn(x);if(isFinite(y))pts.push({x,y,cor:"#16213a"})})}
+    const uni=[];pts.forEach(q=>{if(q.y<J.y0||q.y>J.y1)return;if(!uni.some(u=>Math.abs(u.x-q.x)<dx*2&&Math.abs(u.y-q.y)<tolY*5))uni.push(q)});return uni.slice(0,24)}
+  function grAutoY(cfg,fs){const v=[];fs.forEach(F=>{if(!F.fn)return;for(let k=0;k<=400;k++){const x=cfg.x0+(cfg.x1-cfg.x0)*k/400,y=F.fn(x);if(isFinite(y))v.push(y)}});
+    if(!v.length)return [-5,5];v.sort((a,b)=>a-b);let lo=v[Math.floor(v.length*.03)],hi=v[Math.ceil(v.length*.97)-1];
+    const P=grNotaveis(fs,{x0:cfg.x0,x1:cfg.x1,y0:lo-1,y1:hi+1}).map(q=>q.y);
+    const minimo=(cfg.x1-cfg.x0)*.3;
+    fs.forEach(F=>{if(F.pecas)F.pecas.forEach(Pc=>[Pc.lo,Pc.hi].forEach(b=>{if(!b)return;const xb=b(0),yb=Pc.fn(xb);if(isFinite(yb)&&xb>=cfg.x0&&xb<=cfg.x1)P.push(yb)}))});
+    if(P.length){let a=Math.min(0,...P),b=Math.max(0,...P);if(b-a<minimo){const c=(a+b)/2;a=c-minimo/2;b=c+minimo/2}
+      const pad=(b-a)*.3;a-=pad;b+=pad;lo=Math.max(lo,a);hi=Math.min(hi,b);if(hi-lo<minimo*.5){lo=a;hi=b}}
+    if(hi-lo<1e-9){lo-=1;hi+=1}const pad=(hi-lo)*.08;lo-=pad;hi+=pad;if(lo>0&&lo<(hi-lo)*.4)lo=-(hi-lo)*.06;if(hi<0&&-hi<(hi-lo)*.4)hi=(hi-lo)*.06;return [lo,hi]}
+  function grJanela(cfg,fs,Wd,Hd){let y0=cfg.y0,y1=cfg.y1;if(cfg.autoY&&!cfg.travaY){[y0,y1]=grAutoY(cfg,fs)}
+    if(cfg.igual){const c=(y0+y1)/2,r=(cfg.x1-cfg.x0)*Hd/Wd;y0=c-r/2;y1=c+r/2}return {x0:cfg.x0,x1:cfg.x1,y0,y1}}
+  // rótulo em múltiplos de π, com fração empilhada (k·π/den)
+  function grRotPi(c,k,den,x,y){const g=(a,b)=>b?g(b,a%b):a;const d=g(Math.abs(k),den);k/=d;den/=d;
+    const num=(k<0?"−":"")+(Math.abs(k)===1?"":Math.abs(k))+"π";
+    if(den===1){c.textAlign="center";c.textBaseline="top";c.fillText(num,x,y);return}
+    c.save();c.textAlign="center";c.font="11px system-ui,sans-serif";c.textBaseline="top";const w=Math.max(c.measureText(num).width,c.measureText(String(den)).width);
+    c.fillText(num,x,y-1);c.fillRect(x-w/2,y+11,w,1.2);c.fillText(String(den),x,y+13);c.restore()}
+  // desenho (usado na prévia e na imagem final)
+  function grDesenhar(c,cfg,Wd,Hd,esc,extra){
+    grAplicarPar(cfg);const fs=grFuncoes(cfg);
+    const alvo=extra&&extra.alvo?(()=>{try{return Object.assign({cor:"#16213a",nome:"?"},grCompilar(extra.alvo))}catch(e){return null}})():null;
+    const todas=alvo?[alvo,...fs.filter(F=>F.fn)]:fs,J=grJanela(cfg,alvo?[alvo]:fs,Wd,Hd);
+    c.save();c.scale(esc,esc);c.fillStyle="#fff";c.fillRect(0,0,Wd,Hd);
+    const m={l:10,r:10,t:10,b:10},pw=Wd-m.l-m.r,ph=Hd-m.t-m.b;
+    const X=x=>m.l+(x-J.x0)/(J.x1-J.x0)*pw,Y=y=>m.t+(J.y1-y)/(J.y1-J.y0)*ph;
+    let sx=grPasso(J.x1-J.x0,Wd/70),piDen=0;
+    if(cfg.pi){const alvoP=(J.x1-J.x0)/(Wd/70);const ops=[[Math.PI/6,6],[Math.PI/4,4],[Math.PI/2,2],[Math.PI,1],[2*Math.PI,1]];let melhor=ops[0];ops.forEach(o=>{if(Math.abs(Math.log(o[0]/alvoP))<Math.abs(Math.log(melhor[0]/alvoP)))melhor=o});sx=melhor[0];piDen=melhor[1]}
+    const sy=cfg.igual&&!cfg.pi?sx:grPasso(J.y1-J.y0,Hd/60);
+    c.save();c.beginPath();c.rect(m.l,m.t,pw,ph);c.clip();
+    if(cfg.grade){c.strokeStyle="#e3e8f2";c.lineWidth=1;c.beginPath();
+      for(let x=Math.ceil(J.x0/sx)*sx;x<=J.x1;x+=sx){c.moveTo(X(x),m.t);c.lineTo(X(x),m.t+ph)}
+      for(let y=Math.ceil(J.y0/sy)*sy;y<=J.y1;y+=sy){c.moveTo(m.l,Y(y));c.lineTo(m.l+pw,Y(y))}c.stroke()}
+    const ax=Math.min(Math.max(Y(0),m.t),m.t+ph-24),ay=Math.min(Math.max(X(0),m.l),m.l+pw);
+    c.strokeStyle="#16213a";c.fillStyle="#16213a";c.lineWidth=1.6;seta(c,m.l,ax,m.l+pw,ax);seta(c,ay,m.t+ph,ay,m.t);
+    c.font="italic 17px Georgia,serif";c.fillText("x",m.l+pw-12,ax-8);c.fillText("y",ay+8,m.t+14);
+    if(cfg.nums){c.font="12px system-ui,sans-serif";c.lineWidth=1.2;const dec=v=>Math.max(0,-Math.floor(Math.log10(v)+1e-9));
+      const i0=Math.ceil(J.x0/sx-1e-9);for(let i=i0;i*sx<=J.x1+1e-9;i++){const x=i*sx;if(i===0)continue;const px=X(x);if(px<m.l+12||px>m.l+pw-18)continue;c.beginPath();c.moveTo(px,ax-4);c.lineTo(px,ax+4);c.stroke();
+        if(cfg.pi)grRotPi(c,i*(piDen===1?Math.round(sx/Math.PI):1),piDen,px,ax+6);else{c.textAlign="center";c.textBaseline="top";c.fillText(grNum(x,dec(sx)),px,ax+6)}}
+      c.textAlign="right";c.textBaseline="middle";for(let y=Math.ceil(J.y0/sy)*sy;y<=J.y1+1e-9;y+=sy){if(Math.abs(y)<sy/2)continue;const py=Y(y);if(py<m.t+18||py>m.t+ph-10)continue;c.beginPath();c.moveTo(ay-4,py);c.lineTo(ay+4,py);c.stroke();c.fillText(grNum(y,dec(sy)),ay-7,py)}
+      if(J.x0<0&&J.x1>0&&J.y0<0&&J.y1>0){c.textAlign="right";c.textBaseline="top";c.fillText("0",ay-5,ax+5)}c.textAlign="left";c.textBaseline="alphabetic"}
+    // curvas (quebra a linha nas descontinuidades e na troca de sentença)
+    const N=Math.max(700,Math.round(pw*2));
+    const curva=(F,larg,trac)=>{c.strokeStyle=F.cor;c.lineWidth=larg;c.lineJoin="round";c.setLineDash(trac?[10,7]:[]);c.beginPath();let on=false,py=null,pq=null;
+      for(let k=0;k<=N;k++){const x=J.x0+(J.x1-J.x0)*k/N,y=F.fn(x),q=F.qual?F.qual(x):0;if(!isFinite(y)||q!==pq){on=false;py=null}pq=q;if(!isFinite(y))continue;
+        const Py=Y(y);if(py!==null&&Math.abs(Py-py)>ph*1.5)on=false;
+        const Pc=Math.max(-5*ph,Math.min(6*ph,Py));if(on)c.lineTo(X(x),Pc);else{c.moveTo(X(x),Pc);on=true}py=Py}c.stroke();c.setLineDash([])};
+    if(alvo)curva(alvo,4.5,false);
+    fs.forEach(F=>{if(F.fn)curva(F,cfg.esp||2.6,!!alvo)});
+    // bolinhas abertas/fechadas nas emendas das sentenças
+    todas.forEach(F=>{if(!F.pecas)return;F.pecas.forEach(P=>{[[P.lo,P.loI],[P.hi,P.hiI]].forEach(([b,inc])=>{if(!b)return;const xb=b(0);if(!isFinite(xb)||xb<J.x0||xb>J.x1)return;const yb=P.fn(xb);if(!isFinite(yb))return;
+      c.beginPath();c.arc(X(xb),Y(yb),5,0,7);c.fillStyle=inc?F.cor:"#fff";c.fill();c.lineWidth=2;c.strokeStyle=F.cor;c.stroke()})})});
+    if(cfg.notaveis&&!alvo){const P=grNotaveis(fs,J);c.font="bold 12px system-ui,sans-serif";const rot=P.length<=12;
+      P.forEach(q=>{const px=X(q.x),py=Y(q.y);c.fillStyle="#fff";c.strokeStyle=q.cor;c.lineWidth=2;c.beginPath();c.arc(px,py,4.5,0,7);c.fill();c.stroke();if(!rot)return;
+        const t="("+grNum(q.x)+"; "+grNum(q.y)+")",w=c.measureText(t).width;let tx=px+7,ty=py-8;if(tx+w>m.l+pw)tx=px-7-w;if(ty<m.t+12)ty=py+16;
+        c.fillStyle="rgba(255,255,255,.85)";c.fillRect(tx-2,ty-11,w+4,14);c.fillStyle=q.cor;c.fillText(t,tx,ty)})}
+    // reta tangente a f em x0
+    let infoT=null;const F0=fs.find(F=>F.fn);
+    if(cfg.tang&&F0&&!alvo){const x0=J.x0+(J.x1-J.x0)*cfg.tx,h=(J.x1-J.x0)*1e-5,y0=F0.fn(x0),dy=(F0.fn(x0+h)-F0.fn(x0-h))/(2*h);
+      if(isFinite(y0)&&isFinite(dy)){const n=y0-dy*x0;c.strokeStyle="#7b2cbf";c.lineWidth=2.2;c.beginPath();c.moveTo(X(J.x0),Y(y0+dy*(J.x0-x0)));c.lineTo(X(J.x1),Y(y0+dy*(J.x1-x0)));c.stroke();
+        c.beginPath();c.arc(X(x0),Y(y0),5.5,0,7);c.fillStyle="#7b2cbf";c.fill();
+        infoT=[`x₀ = ${grNum(x0)}   f(x₀) = ${grNum(y0)}`,`f ′(x₀) = ${grNum(dy)}  (inclinação)`,`tangente: y = ${grNum(dy)}x ${n<0?"−":"+"} ${grNum(Math.abs(n))}`]}}
+    c.restore();
+    // legenda
+    if(cfg.legenda&&!alvo){c.font="bold 15px system-ui,sans-serif";const linhas=[];
+      fs.filter(F=>F.fn).forEach(F=>{if(F.pecas){linhas.push({t:F.nome+"(x) = {",cor:F.cor});F.pecas.forEach(P=>linhas.push({t:"    "+grBonito(P.txt)+", se "+grBonito(P.cond),cor:F.cor}))}else linhas.push({t:F.nome+"(x) = "+grBonito(F.txt),cor:F.cor})});
+      if(fs.usados&&fs.usados.length)linhas.push({t:fs.usados.map(k=>k+" = "+grNum(GR_P[k])).join(";  "),cor:"#16213a"});
+      if(infoT)infoT.forEach(t=>linhas.push({t,cor:"#7b2cbf"}));
+      if(linhas.length){const w=Math.max(...linhas.map(l=>c.measureText(l.t).width)),bx=m.l+pw-w-20,alt=linhas.length*21+8;c.fillStyle="rgba(255,255,255,.92)";c.strokeStyle="#d5ddeb";c.lineWidth=1;c.fillRect(bx-6,m.t+4,w+18,alt);c.strokeRect(bx-6,m.t+4,w+18,alt);
+        let y=m.t+20;linhas.forEach(l=>{c.fillStyle=l.cor;c.fillText(l.t,bx+2,y);y+=21})}}
+    c.strokeStyle="#c9d5ec";c.lineWidth=1;c.strokeRect(.5,.5,Wd-1,Hd-1);c.restore();return {fs,J}}
+  const GR_TAM={p:[440,330],m:[600,450],g:[800,600]};
+  let grAlvo=null,grCfg=null,grTimer,grFoco=null,grAnim=null,grAdv=null;
+  const grPadrao=()=>({fs:[{txt:""}],x0:-10,x1:10,y0:-10,y1:10,autoY:true,igual:false,grade:true,nums:true,legenda:true,notaveis:false,pi:false,tang:false,tx:.6,par:{},tam:"m",esp:2.6});
+  function grParam(){const usados=grFuncoes(grCfg).usados||[],box=$("grPar");grCfg.par=grCfg.par||{};
+    usados.forEach(k=>{if(!grCfg.par[k])grCfg.par[k]={v:1,min:-5,max:5}});
+    const atuais=[...box.querySelectorAll("[data-p]")].map(d=>d.dataset.p).join("");if(atuais===usados.join(""))return;
+    box.innerHTML="";usados.forEach(k=>{const P=grCfg.par[k],d=document.createElement("div");d.className="grprow";d.dataset.p=k;
+      d.innerHTML=`<b>${k} =</b><span class="grval"></span><input type="range" min="0" max="1000"><span class="grlim">de <input type="text" class="gmin"> a <input type="text" class="gmax"></span><button type="button" class="mini" title="Animar ${k}">▶ animar</button>`;
+      const sl=d.querySelector("input[type=range]"),val=d.querySelector(".grval"),mi=d.querySelector(".gmin"),ma=d.querySelector(".gmax"),bt=d.querySelector("button");
+      const mostra=()=>{sl.value=Math.round((P.v-P.min)/(P.max-P.min)*1000);val.textContent=grNum(P.v,2);mi.value=grNum(P.min,2);ma.value=grNum(P.max,2)};
+      sl.addEventListener("input",()=>{P.v=+(P.min+(P.max-P.min)*sl.value/1000).toFixed(2);val.textContent=grNum(P.v,2);grDesenhaJa()});
+      const lerLim=()=>{const a=parseFloat(mi.value.replace("−","-").replace(",",".")),b=parseFloat(ma.value.replace("−","-").replace(",","."));if(isFinite(a)&&isFinite(b)&&b>a){P.min=a;P.max=b;P.v=Math.min(b,Math.max(a,P.v));mostra();grDesenhaJa()}};
+      mi.addEventListener("change",lerLim);ma.addEventListener("change",lerLim);
+      bt.addEventListener("click",()=>grAnimar(()=>{let dir=P._d||1;P.v+=dir*(P.max-P.min)/240;if(P.v>P.max){P.v=P.max;P._d=-1}if(P.v<P.min){P.v=P.min;P._d=1}mostra()},bt));
+      P._mostra=mostra;mostra();box.appendChild(d)})}
+  function grAnimar(passo,bt){if(grAnim){cancelAnimationFrame(grAnim.id);grAnim.bt.textContent=grAnim.rot;const era=grAnim.bt;grAnim=null;if(era===bt)return}
+    grCfg.travaY=true;const rot=bt.textContent;bt.textContent="⏸ parar";grAnim={bt,rot};const f=()=>{passo();grDesenhaJa();grAnim.id=requestAnimationFrame(f)};grAnim.id=requestAnimationFrame(f)}
+  function grPararAnim(){if(grAnim){cancelAnimationFrame(grAnim.id);grAnim.bt.textContent=grAnim.rot;grAnim=null}if(grCfg)grCfg.travaY=false}
+  function grMontar(){const box=$("grFs");box.innerHTML="";
+    grCfg.fs.forEach((f,i)=>{const d=document.createElement("div");d.className="grlin";
+      d.innerHTML=`<span class="grbol" style="background:${GR_CORES[i]}"></span><b>${GR_NOMES[i]}(x) =</b><input type="text" spellcheck="false" autocomplete="off" value="${f.txt.replace(/"/g,"&quot;")}" placeholder="${["ex.: x^2 − 4x + 3   ou   a x^2 + b x + c","ex.: 2x + 1","ex.: sen(x)","ex.: √x"][i]}">${i?`<button title="Tirar esta função" aria-label="Tirar">✕</button>`:""}<span class="grerr"></span>`;
+      const inp=d.querySelector("input");inp.addEventListener("input",()=>{f.txt=inp.value;grPrevia()});inp.addEventListener("focus",()=>grFoco=inp);
+      inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();if(grAdv)$("grConf").click();else if(e.ctrlKey)$("grOk").click()}});
+      const bx=d.querySelector("button");if(bx)bx.addEventListener("click",()=>{grCfg.fs.splice(i,1);grMontar();grPrevia()});box.appendChild(d)});
+    $("grMais").disabled=grCfg.fs.length>=4||!!grAdv;
+    ["x0","x1","y0","y1"].forEach(k=>$("gr_"+k).value=grNum(grCfg[k],4));
+    ["autoY","igual","grade","nums","legenda","notaveis","pi","tang"].forEach(k=>$("gr_"+k).checked=!!grCfg[k]);$("gr_tam").value=grCfg.tam;$("gr_tx").value=Math.round(grCfg.tx*1000);
+    $("gr_y0").disabled=$("gr_y1").disabled=grCfg.autoY||grCfg.igual;grParam()}
+  function grLer(){const n=id=>parseFloat($(id).value.replace("−","-").replace(",","."));
+    const x0=n("gr_x0"),x1=n("gr_x1"),y0=n("gr_y0"),y1=n("gr_y1");if(isFinite(x0)&&isFinite(x1)&&x1>x0){grCfg.x0=x0;grCfg.x1=x1}if(isFinite(y0)&&isFinite(y1)&&y1>y0){grCfg.y0=y0;grCfg.y1=y1}
+    ["autoY","igual","grade","nums","legenda","notaveis","pi","tang"].forEach(k=>grCfg[k]=$("gr_"+k).checked);grCfg.tam=$("gr_tam").value;grCfg.tx=$("gr_tx").value/1000;
+    $("gr_y0").disabled=$("gr_y1").disabled=grCfg.autoY||grCfg.igual}
+  function grDesenhaJa(){grLer();const cv2=$("grCv"),[Wd,Hd]=GR_TAM[grCfg.tam],k=Math.min(1,(cv2.parentElement.clientWidth-6)/Wd);
+    cv2.style.width=Wd*k+"px";cv2.style.height=Hd*k+"px";const d=(window.devicePixelRatio||1)*k;if(cv2.width!==Math.round(Wd*d)){cv2.width=Wd*d;cv2.height=Hd*d}const c=cv2.getContext("2d");
+    const {fs,J}=grDesenhar(c,grCfg,Wd,Hd,d,grAdv?{alvo:grAdv.txt}:null);const errs=$("grFs").querySelectorAll(".grerr");
+    grCfg.fs.forEach((f,i)=>{if(errs[i])errs[i].textContent=""});fs.forEach(F=>{if(errs[F.i])errs[F.i].textContent=F.erro?"⚠ "+F.erro:""});
+    if(!grCfg.travaY&&(grCfg.autoY||grCfg.igual)){$("gr_y0").value=grNum(J.y0,2);$("gr_y1").value=grNum(J.y1,2)}
+    if(grCfg.tang){const x0=J.x0+(J.x1-J.x0)*grCfg.tx;$("gr_txv").textContent=grNum(x0,2)}else $("gr_txv").textContent=""}
+  function grPrevia(){clearTimeout(grTimer);grTimer=setTimeout(()=>{grParam();grDesenhaJa()},60)}
+  function abrirGraf(o){grAlvo=o;grAdv=null;grModoAdv(false);grCaixa().classList.remove("ajuda");$("grAjuda").hidden=true;$("grAbaH").setAttribute("aria-pressed",false);$("grOk").style.visibility="";modo("quadro");grCfg=o?JSON.parse(JSON.stringify(o.graf)):grPadrao();grMontar();$("grOk").textContent=o?"Salvar":"Inserir no quadro";$("mGr").classList.add("on");grPrevia();
+    setTimeout(()=>{const i=$("grFs").querySelector("input");if(i)i.focus()},40)}
+  function grImagem(cfg,extra){const [Wd,Hd]=GR_TAM[cfg.tam],oc=document.createElement("canvas");oc.width=Wd*2;oc.height=Hd*2;grDesenhar(oc.getContext("2d"),cfg,Wd,Hd,2,extra);
+    const img=new Image();return new Promise(ok=>{img.onload=()=>ok({img,Wd,Hd});img.src=oc.toDataURL("image/png")})}
+  // ---------- jogo "Adivinhar" ----------
+  const grR=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),grRnz=(a,b)=>{let v=0;while(!v)v=grR(a,b);return v};
+  const sg=v=>v<0?" − "+Math.abs(v):" + "+v,coef=(v,t)=>v===1?t:v===-1?"−"+t:v+t;
+  const GR_NIVEIS={
+    reta:()=>{const a=grRnz(-3,3),b=grR(-5,5);return {txt:coef(a,"x")+(b?sg(b):""),x0:-8,x1:8}},
+    parab:()=>{const a=[1,-1,2,-2,.5][grR(0,4)],h=grR(-3,3),k=grR(-4,4);return {txt:(a===1?"":a===-1?"−":String(a).replace(".",","))+(h?`(x${sg(-h)})^2`:"x^2")+(k?sg(k):""),x0:-8,x1:8}},
+    modu:()=>{const a=[1,-1,2][grR(0,2)],h=grR(-3,3),k=grR(-3,3);return {txt:(a===1?"":a===-1?"−":a)+(h?`|x${sg(-h)}|`:"|x|")+(k?sg(k):""),x0:-8,x1:8}},
+    expo:()=>{const b=[2,3,.5][grR(0,2)],k=grR(-3,2),h=grR(-2,2);return {txt:(String(b).replace(".",","))+"^"+(h?`(x${sg(-h)})`:"x")+(k?sg(k):""),x0:-6,x1:6}},
+    trig:()=>{const A=grR(1,3),B=grR(1,2),C=grR(-1,1),f=["sen","cos"][grR(0,1)];return {txt:(A===1?"":A)+f+"("+(B===1?"":B)+"x)"+(C?sg(C):""),x0:-2*Math.PI,x1:2*Math.PI,pi:true}}};
+  function grModoAdv(on){$("grAdv").hidden=!on;$("grAbaA").setAttribute("aria-pressed",on);$("grAbaP").setAttribute("aria-pressed",!on);
+    document.querySelectorAll("#mGr .grtg").forEach(e=>e.style.display=on?"none":"");$("grMais").style.display=on?"none":"";$("grMsg").textContent="";$("grMsg").className="grmsg"}
+  function grNovoDesafio(){grPararAnim();let n=$("grNivel").value;if(n==="mist"){const ks=Object.keys(GR_NIVEIS);n=ks[grR(0,ks.length-1)]}
+    const d=GR_NIVEIS[n]();grAdv={txt:d.txt,revelado:false};grCfg=Object.assign(grPadrao(),{x0:d.x0,x1:d.x1,pi:!!d.pi,legenda:false});grMontar();$("grMsg").textContent="";$("grMsg").className="grmsg";grPrevia();
+    setTimeout(()=>{const i=$("grFs").querySelector("input");if(i)i.focus()},30)}
+  const grCaixa=()=>$("mGr").querySelector(".mbox");
+  function grAjuda(on){grCaixa().classList.toggle("ajuda",on);$("grAjuda").hidden=!on;$("grAbaH").setAttribute("aria-pressed",on);if(on){grPararAnim();$("grAbaP").setAttribute("aria-pressed",false);$("grAbaA").setAttribute("aria-pressed",false);$("grOk").style.visibility="hidden"}else{$("grOk").style.visibility="";$("grAbaP").setAttribute("aria-pressed",!grAdv);$("grAbaA").setAttribute("aria-pressed",!!grAdv);grPrevia()}}
+  $("grAbaH").addEventListener("click",()=>grAjuda(true));
+  $("grAbaA").addEventListener("click",()=>{grAjuda(false);if(!grAdv){grModoAdv(true);grNovoDesafio()}});
+  $("grAbaP").addEventListener("click",()=>{grAjuda(false);if(grAdv){grAdv=null;grModoAdv(false);grCfg=grPadrao();grMontar();grPrevia()}});
+  document.querySelectorAll("#grAjuda .grex").forEach(b=>b.addEventListener("click",()=>{grAdv=null;grModoAdv(false);grCfg=grPadrao();grCfg.fs=[{txt:b.dataset.ex}];
+    if(b.dataset.jan2){const [a,z]=b.dataset.jan2.split(",").map(Number);grCfg.x0=a;grCfg.x1=z;grCfg.pi=Math.abs(z-6.2832)<.01}
+    if(/sen\(x\)$/.test(b.dataset.ex))grCfg.tang=true;if(b.dataset.ex==="x^2 - 4x + 3")grCfg.notaveis=true;grMontar();grAjuda(false)}));
+  $("grNovo").addEventListener("click",grNovoDesafio);
+  $("grConf").addEventListener("click",()=>{if(!grAdv)return;const msg=$("grMsg");let A,F;try{A=grCompilar(grAdv.txt).fn;F=grCompilar(grCfg.fs[0].txt||"").fn}catch(e){msg.textContent="⚠ Confira a digitação do seu palpite";msg.className="grmsg ruim";return}
+    grAplicarPar(grCfg);let ok=true,n=0;for(let k=0;k<=300;k++){const x=grCfg.x0+(grCfg.x1-grCfg.x0)*k/300,a=A(x),b=F(x);if(!isFinite(a))continue;n++;if(!isFinite(b)||Math.abs(a-b)>1e-6*Math.max(1,Math.abs(a))){ok=false;break}}
+    if(ok&&n){msg.textContent="🎉 Perfeito! É "+grBonito(grNormal(grAdv.txt)).replace(/sin/g,"sen");msg.className="grmsg bom"}else{msg.textContent="Ainda não — compare a sua curva (azul tracejada) com a preta.";msg.className="grmsg ruim"}grDesenhaJa()});
+  $("grRev").addEventListener("click",()=>{if(!grAdv)return;$("grMsg").textContent="Resposta: f(x) = "+grBonito(grNormal(grAdv.txt)).replace(/sin/g,"sen");$("grMsg").className="grmsg";grAdv.revelado=true});
+  // ---------- teclado, controles e botões ----------
+  [["x²","^2"],["xⁿ","^"],["√","√("],["| |","|"],["sen","sen("],["cos","cos("],["tg","tg("],["ln","ln("],["log","log("],["eˣ","e^"],["π","π"],["(","("],[")",")"],["a","a"],["b","b"],["c","c"],["se","se "],["<","<"],["≤","≤"],[">",">"],["≥","≥"],[";","; "]].forEach(([r,v])=>{const b=document.createElement("button");b.type="button";b.textContent=r;
+    b.addEventListener("pointerdown",e=>e.preventDefault());b.addEventListener("click",()=>{const inp=grFoco||$("grFs").querySelector("input");if(!inp)return;const a=inp.selectionStart,z=inp.selectionEnd;inp.value=inp.value.slice(0,a)+v+inp.value.slice(z);inp.setSelectionRange(a+v.length,a+v.length);inp.focus();inp.dispatchEvent(new Event("input"))});$("grKb").appendChild(b)});
+  $("grMais").addEventListener("click",()=>{if(grCfg.fs.length<4){grCfg.fs.push({txt:""});grMontar();grPrevia();const ins=$("grFs").querySelectorAll("input");ins[ins.length-1].focus()}});
+  ["gr_x0","gr_x1","gr_y0","gr_y1"].forEach(id=>$(id).addEventListener("input",grPrevia));
+  ["gr_autoY","gr_igual","gr_grade","gr_nums","gr_legenda","gr_notaveis","gr_tam","gr_pi","gr_tang"].forEach(id=>$(id).addEventListener("change",grPrevia));
+  $("gr_tx").addEventListener("input",()=>{if(!$("gr_tang").checked){$("gr_tang").checked=true}grDesenhaJa()});
+  $("gr_tplay").addEventListener("click",e=>{$("gr_tang").checked=true;grAnimar(()=>{let v=+$("gr_tx").value+3;if(v>1000)v=0;$("gr_tx").value=v},e.currentTarget)});
+  document.querySelectorAll("#mGr [data-jan]").forEach(b=>b.addEventListener("click",()=>{const [a,z]=b.dataset.jan.split(",").map(Number);grCfg.x0=a;grCfg.x1=z;grCfg.pi=!!b.dataset.pi;
+    if(b.dataset.y){const [p,q]=b.dataset.y.split(",").map(Number);grCfg.y0=p;grCfg.y1=q;grCfg.autoY=false}grMontar();grPrevia()}));
+  window.addEventListener("resize",()=>{if($("mGr").classList.contains("on"))grPrevia()});
+  $("grCanc").addEventListener("click",()=>{grPararAnim();fecharModais()});
+  $("grOk").addEventListener("click",async()=>{grPararAnim();grLer();const fs=grFuncoes(grCfg);
+    if(!grAdv&&!fs.some(F=>F.fn)){aviso(fs.length?"Confira a função: há um erro de digitação":"Digite pelo menos uma função");return}
+    const extra=grAdv?{alvo:grAdv.txt}:null;
+    if(grAdv&&!grAdv.revelado&&!$("grMsg").classList.contains("bom")){grCfg.fs=grCfg.fs.filter(f=>f.txt.trim())}else grCfg.fs=grCfg.fs.filter(f=>f.txt.trim());
+    if(grCfg.autoY||grCfg.igual){grAplicarPar(grCfg);const [Wd,Hd]=GR_TAM[grCfg.tam],J=grJanela(grCfg,grAdv?[Object.assign({},grCompilar(grAdv.txt))]:fs,Wd,Hd);grCfg.y0=J.y0;grCfg.y1=J.y1;grCfg.autoY=false}
+    if(grAdv){grCfg.fs=[{txt:grAdv.txt}].concat(grCfg.fs);grCfg.legenda=grAdv.revelado||$("grMsg").classList.contains("bom")}
+    const r=await grImagem(grCfg,null),cfg=JSON.parse(JSON.stringify(grCfg,(k,v)=>k==="_mostra"||k==="_d"?undefined:v));fecharModais();grAdv=null;
+    if(grAlvo){const o=grAlvo,antes={x:o.x,y:o.y,w:o.w,h:o.h};o.img=r.img;o.ratio=r.Hd/r.Wd;o.graf=cfg;o.h=o.w*o.ratio;camada().undo.push({tipo:"mover",o,antes});sujo=true;return}
+    const c=centro(r.Wd,r.Hd);addObj({k:"img",img:r.img,ratio:r.Hd/r.Wd,graf:cfg,x:c.x,y:c.y,w:r.Wd,h:r.Hd});aviso("Gráfico inserido · clique duplo nele para editar")});
+  document.querySelectorAll(".modal").forEach(m=>m.addEventListener("pointerdown",e=>{if(e.target===m)grPararAnim()}));
+  cv.addEventListener("dblclick",e=>{if(S.modo!=="quadro")return;const p=ponto(e),o=[...camada().objs].reverse().find(o=>dentro(o,p));if(o&&o.graf)abrirGraf(o)});
+
   // ================= SETOR E: ações =================
   function desfazer(){
     const c=camada(),u=c.undo.pop();if(!u)return;if(u.tipo==="delgrp"||u.tipo==="limpou")selecionarGrupo(null);
@@ -599,11 +981,12 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     return false}
   document.querySelectorAll(".esp").forEach(b=>b.addEventListener("click",()=>{S.esp=+b.dataset.e;cursor();document.querySelectorAll(".esp").forEach(x=>x.setAttribute("aria-pressed",x===b));if(S.sel&&S.sel.k==="forma"){S.sel.esp=S.esp;sujo=true}}));
   $("bUndo").addEventListener("click",desfazer);$("bLimpar").addEventListener("click",limpar);
-  $("inserir").addEventListener("change",e=>{const v=e.target.value;e.target.value="";if(!v)return;if(v==="imagem"){$("imgArq").click();return}if(v==="equacao"){abrirEq(null);return}inserirForma(v)});
+  $("inserir").addEventListener("change",e=>{const v=e.target.value;e.target.value="";if(!v)return;if(v==="imagem"){$("imgArq").click();return}if(v==="equacao"){abrirEq(null);return}if(v==="grafico"){abrirGraf(null);return}inserirForma(v)});
   $("imgArq").addEventListener("change",e=>{inserirImagem(e.target.files[0]);e.target.value=""});
   $("bExcluir").addEventListener("click",excluir);
   $("girar").addEventListener("change",e=>{const v=e.target.value;e.target.value="";e.target.blur();if(v)girarMenu(v)});
   $("bEq").addEventListener("click",()=>abrirEq(null));
+  $("bGraf").addEventListener("click",()=>abrirGraf(null));
   $("bFill").addEventListener("click",()=>{S.fill=!S.fill;$("bFill").setAttribute("aria-pressed",S.fill);if(S.sel&&S.sel.k==="forma"){S.sel.fill=S.fill;sujo=true}});
   $("fundo").addEventListener("change",e=>{S.fundo=e.target.value;sujo=true});
   $("bAnt").addEventListener("click",()=>{if(S.page>0)irPagina(S.page-1)});
@@ -621,7 +1004,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     if(k==="escape"){fecharModais();return}
     if(document.querySelector(".modal.on"))return;
     const m={t:()=>ferramenta(S.tool==="hand"?ultimaEscrita:"hand"),g:()=>ferramenta("sel"),r:()=>ferramenta("reta"),v:()=>ferramenta("vetor"),x:()=>ferramenta("texto"),p:()=>ferramenta("pen"),h:()=>ferramenta("hl"),c:()=>ferramenta("corr"),e:()=>ferramenta("eraser"),m:()=>ferramenta("hand"),
-      a:()=>modo("aula"),q:()=>modo("quadro"),l:limpar,n:()=>{modo("quadro");nova()},s:salvar,f:()=>$("bTela").click(),
+      a:()=>modo("aula"),q:()=>modo("quadro"),k:()=>abrirGraf(null),l:limpar,n:()=>{modo("quadro");nova()},s:salvar,f:()=>$("bTela").click(),
       home:inicio,"+":()=>zoomEm(passoZoom(1)),"=":()=>zoomEm(passoZoom(1)),"-":()=>zoomEm(passoZoom(-1)),"0":()=>zoomEm(1),
       "1":()=>document.querySelectorAll(".cor")[0].click(),"2":()=>document.querySelectorAll(".cor")[1].click(),"3":()=>document.querySelectorAll(".cor")[2].click(),"4":()=>document.querySelectorAll(".cor")[3].click(),"5":()=>document.querySelectorAll(".cor")[4].click()};
     if(m[k]){e.preventDefault();m[k]()}
