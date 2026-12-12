@@ -179,6 +179,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
         <option value="grafico">Gráfico de função…</option>
         <option value="figura">Figura geométrica (com elementos)…</option>
         <option value="tabela">Tabela periódica…</option>
+        <option value="memorex">Memorex (formulário)…</option>
         <optgroup label="Figuras planas"><option value="reta">Reta / segmento</option><option value="ret">Retângulo</option><option value="tri">Triângulo</option><option value="trir">Triângulo retângulo</option><option value="circ">Círculo / elipse</option><option value="los">Losango</option><option value="trap">Trapézio</option><option value="paral">Paralelogramo</option><option value="pent">Pentágono</option><option value="hex">Hexágono</option><option value="eixos">Eixos x e y</option></optgroup>
         <optgroup label="Figuras espaciais"><option value="cubo">Cubo</option><option value="para">Paralelepípedo</option><option value="pir">Pirâmide</option><option value="cil">Cilindro</option><option value="cone">Cone</option><option value="esf">Esfera</option></optgroup>
       </select>
@@ -187,6 +188,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
       <button id="bGraf" title="Gráfico de funções (K)">📈 Gráfico</button>
       <button id="bFg" title="Figuras geométricas planas e espaciais (D)">📐 Figuras</button>
       <button id="bTp" title="Tabela periódica (I)">⚛️ Tabela periódica</button>
+      <button id="bMx" title="Memorex: formulário de Matemática, Física e Química (O)">🧠 Memorex</button>
       <button id="bFill" aria-pressed="false" title="Preencher as figuras planas com cor clara">Preencher</button>
       <select id="girar" class="sosel" aria-label="Girar ou inverter a seleção"><option value="">Girar…</option><option value="d90">Girar 90° para a direita</option><option value="e90">Girar 90° para a esquerda</option><option value="180">Girar 180°</option><option value="iv">Inverter verticalmente</option><option value="ih">Inverter horizontalmente</option></select>
       <button id="bExcluir" title="Excluir o que está selecionado (Delete)">Excluir</button>
@@ -240,6 +242,11 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
 </div></div>
 
 <!-- JANELA: TABELA PERIÓDICA -->
+<div class="modal" id="mMx" role="dialog" aria-modal="true" aria-labelledby="tMx"><div class="mbox mxbox">
+  <div class="mxtopo"><h2 id="tMx">🧠 Memorex</h2><input type="search" id="mxBusca" placeholder="Buscar: bhaskara, cone, log, Snell, empuxo, pH, Clapeyron…" aria-label="Buscar no Memorex">
+    <button type="button" class="mini" id="mxImp" title="Imprimir os cartões que estão na tela">🖨️ Imprimir</button><button type="button" class="pri" id="mxFechar">Fechar</button></div>
+  <div class="mxcorpo"><nav id="mxNav" aria-label="Setores"></nav><div id="mxCards"></div></div>
+</div></div>
 <div class="modal" id="mTp" role="dialog" aria-modal="true" aria-labelledby="tTp"><div class="mbox tpbox">
   <div class="tptopo"><h2 id="tTp">⚛️ Tabela periódica</h2>
     <label>Colorir por <select id="tpModo"><option value="cat">Classificação</option><option value="est">Estado físico (25 °C)</option><option value="en">Eletronegatividade</option><option value="blo">Blocos s, p, d, f</option></select></label>
@@ -1071,18 +1078,25 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
         if(fim&&fim.includes(ch)){push();return r}
         if(ch==="{"){push();i++;const n=lista("|");i++;const d=lista("}");i++;r.push({t:"f",n,d});continue}
         if(ch==="√"&&s[i+1]==="["){push();i+=2;const c=lista("]");i++;r.push({t:"r",c});continue}
-        if(ch==="_"){push();i++;let v="";while(i<s.length&&/[A-Za-z0-9áéíóúçãõâêô]/.test(s[i]))v+=s[i++];r.push({t:"s",v});continue}
+        if(ch==="\\"&&i+1<s.length){t+=s[i+1];i+=2;continue}
+        if((ch==="^"||ch==="_")&&s[i+1]==="{"){push();i+=2;const c=lista("}");i++;r.push({t:ch==="^"?"P":"S",c});continue}
+        if(ch==="^"){push();i++;let v="";if(s[i]==="−"||s[i]==="-")v+=s[i++];while(i<s.length&&/[A-Za-z0-9\u00c0-\u00ff\u0370-\u03ff∞½]/.test(s[i]))v+=s[i++];r.push({t:"P",c:[{t:"x",v}]});continue}
+        if(ch==="_"){push();i++;let v="";while(i<s.length&&/[A-Za-z0-9\u00c0-\u00ff\u0370-\u03ff∞½]/.test(s[i]))v+=s[i++];r.push({t:"s",v});continue}
         t+=ch;i++}push();return r}
     return lista(null)}
   function fMed(c,L,z){let w=0,up=z*.75,dn=z*.25;
     L.forEach(n=>{let m;if(n.t==="x"){c.font=`${z}px ${FGF}`;m={w:c.measureText(n.v).width,up:z*.75,dn:z*.25}}
       else if(n.t==="s"){c.font=`${z*.66}px ${FGF}`;m={w:c.measureText(n.v).width+1,up:z*.4,dn:z*.45}}
       else if(n.t==="f"){const a=fMed(c,n.n,z*.92),b=fMed(c,n.d,z*.92);m={w:Math.max(a.w,b.w)+8,up:a.up+a.dn+z*.32+3,dn:b.up+b.dn-z*.32+3}}
+      else if(n.t==="P"){const a=fMed(c,n.c,z*.66);m={w:a.w+1,up:a.up+z*.42,dn:Math.max(0,a.dn-z*.42)}}
+      else if(n.t==="S"){const a=fMed(c,n.c,z*.66);m={w:a.w+1,up:Math.max(z*.3,a.up-z*.28),dn:a.dn+z*.28}}
       else{const a=fMed(c,n.c,z);m={w:a.w+z*.75,up:a.up+5,dn:a.dn+1}}
       n._m=m;w+=m.w;up=Math.max(up,m.up);dn=Math.max(dn,m.dn)});return {w,up,dn}}
   function fDes(c,L,x,y,z){fMed(c,L,z);L.forEach(n=>{const m=n._m;
       if(n.t==="x"){c.font=`${z}px ${FGF}`;c.fillText(n.v,x,y)}
       else if(n.t==="s"){c.font=`${z*.66}px ${FGF}`;c.fillText(n.v,x+.5,y+z*.28)}
+      else if(n.t==="P")fDes(c,n.c,x+.5,y-z*.42,z*.66);
+      else if(n.t==="S")fDes(c,n.c,x+.5,y+z*.28,z*.66);
       else if(n.t==="f"){const a=fMed(c,n.n,z*.92),b=fMed(c,n.d,z*.92),yb=y-z*.32;c.fillRect(x+2,yb-.7,m.w-4,1.4);
         fDes(c,n.n,x+(m.w-a.w)/2,yb-a.dn-3,z*.92);fDes(c,n.d,x+(m.w-b.w)/2,yb+b.up+3,z*.92)}
       else{const a=fMed(c,n.c,z),top=y-a.up-3;c.save();c.strokeStyle=c.fillStyle;c.lineWidth=1.4;c.beginPath();
@@ -1531,6 +1545,482 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
       const c=centro(W*.8,H*.8);addObj({k:"img",img,ratio:H/W,fig:cfg,x:c.x,y:c.y,w:W*.8,h:H*.8});aviso("Figura inserida · clique duplo nela para editar")};img.src=oc.toDataURL("image/png")});
   cv.addEventListener("dblclick",e=>{if(S.modo!=="quadro")return;const p=ponto(e),o=[...camada().objs].reverse().find(o=>dentro(o,p));if(o&&o.fig)abrirFg(o)});
 
+  // ---------- conteúdo do Memorex: [título, [linhas]]  ·  "~" = linha de texto  ·  {a|b} fração · √[x] raiz · ^ expoente · _ índice ----------
+  const MX=[
+  {g:"fm",ic:"🔢",n:"Operações e frações",c:[
+    ["Ordem das operações",["~1º potências e raízes","~2º multiplicações e divisões (na ordem em que aparecem)","~3º adições e subtrações","~sinais de associação: primeiro ( ), depois [ ], depois \\{ \\}"]],
+    ["Regra de sinais",["(+) · (+) = (+)     (−) · (−) = (+)","(+) · (−) = (−)     (−) · (+) = (−)","~vale também para a divisão: sinais iguais dão +, diferentes dão −"]],
+    ["Adição e subtração de frações",["{a|b} + {c|b} = {a + c|b}","{a|b} + {c|d} = {a · d + b · c|b · d}","~denominadores diferentes: reduza ao MMC dos denominadores"]],
+    ["Multiplicação e divisão de frações",["{a|b} · {c|d} = {a · c|b · d}","{a|b} : {c|d} = {a|b} · {d|c}","~divisão: conserva a primeira e multiplica pelo inverso da segunda"]],
+    ["Equivalência e simplificação",["{a|b} = {a · k|b · k}   (k ≠ 0)","~simplificar: divida numerador e denominador pelo mesmo número (de preferência o MDC)","~irredutível: MDC(numerador, denominador) = 1"]],
+    ["Número misto",["2{1|3} = {2 · 3 + 1|3} = {7|3}","~imprópria → mista: divida; o quociente é a parte inteira e o resto é o novo numerador"]],
+    ["Dízimas periódicas (fração geratriz)",["0,333… = {3|9} = {1|3}","0,1777… = {17 − 1|90} = {16|90} = {8|45}","1,2828… = 1 + {28|99} = {127|99}","0,999… = 1","~numerador: (tudo até o fim do 1º período) − (parte que não se repete)","~denominador: um 9 por algarismo do período e um 0 por algarismo do antiperíodo"]],
+    ["Comparação de frações",["~mesmo denominador: maior numerador, maior fração","~denominadores diferentes: reduza ao mesmo denominador","{a|b} < {c|d}  ⇔  a · d < b · c   (b, d > 0)"]]]},
+  {g:"fm",ic:"⚡",n:"Potências e raízes",c:[
+    ["Definições",["a^n = a · a · … · a   (n fatores)","a⁰ = 1   (a ≠ 0)","a¹ = a","a^{−n} = {1|a^n}"]],
+    ["Propriedades das potências",["a^m · a^n = a^{m + n}","{a^m|a^n} = a^{m − n}","(a^m)^n = a^{m · n}","(a · b)^n = a^n · b^n","({a|b})^n = {a^n|b^n}","({a|b})^{−n} = ({b|a})^n"]],
+    ["Cuidado!",["(−3)² = 9     mas     −3² = −9","(2³)² = 2⁶     mas     2^{3²} = 2⁹","(a + b)² ≠ a² + b²","√[a + b] ≠ √[a] + √[b]","√[a²] = ∣a∣"]],
+    ["Radicais",["ⁿ√[a] = b  ⇔  b^n = a","a^{{m|n}} = ⁿ√[a^m]","ⁿ√[a · b] = ⁿ√[a] · ⁿ√[b]","ⁿ√[{a|b}] = {ⁿ√[a]|ⁿ√[b]}","(ⁿ√[a])^m = ⁿ√[a^m]","ᵐ√[ⁿ√[a]] = ᵐⁿ√[a]","ⁿ√[a^m] = ⁿᵖ√[a^{m · p}]"]],
+    ["Racionalização",["{1|√[a]} = {1|√[a]} · {√[a]|√[a]} = {√[a]|a}","{1|ⁿ√[a^m]} = {ⁿ√[a^{n − m}]|a}","{1|√[a] + √[b]} = {√[a] − √[b]|a − b}   (conjugado)","{1|√[a] − √[b]} = {√[a] + √[b]|a − b}"]],
+    ["Notação científica e ordem de grandeza",["N = a · 10^n,   1 ≤ a < 10","~ordem de grandeza: 10^n se a < √[10] ≈ 3,16;  10^{n + 1} se a ≥ 3,16","~vírgula para a esquerda: expoente aumenta; para a direita: diminui"]]]},
+  {g:"fm",ic:"✖️",n:"Produtos notáveis e fatoração",c:[
+    ["Quadrados",["(a + b)² = a² + 2ab + b²","(a − b)² = a² − 2ab + b²","(a + b)(a − b) = a² − b²","(a + b + c)² = a² + b² + c² + 2ab + 2ac + 2bc"]],
+    ["Cubos",["(a + b)³ = a³ + 3a²b + 3ab² + b³","(a − b)³ = a³ − 3a²b + 3ab² − b³","a³ + b³ = (a + b)(a² − ab + b²)","a³ − b³ = (a − b)(a² + ab + b²)"]],
+    ["Fatoração",["ax + ay = a(x + y)   (fator comum)","ax + ay + bx + by = (x + y)(a + b)   (agrupamento)","a² − b² = (a + b)(a − b)   (diferença de quadrados)","a² ± 2ab + b² = (a ± b)²   (trinômio quadrado perfeito)","ax² + bx + c = a(x − x_1)(x − x_2)   (x_1 e x_2 raízes)","x² + Sx + P = (x + m)(x + n),  m + n = S,  m · n = P"]],
+    ["Triângulo de Pascal",["1","1  1","1  2  1","1  3  3  1","1  4  6  4  1","1  5  10  10  5  1","~linha n: coeficientes de (a + b)^n; a soma da linha n vale 2^n"]]]},
+  {g:"fm",ic:"🧮",n:"Divisibilidade, MMC e MDC",c:[
+    ["Critérios de divisibilidade",["~2: termina em 0, 2, 4, 6 ou 8","~3: soma dos algarismos divisível por 3","~4: os dois últimos algarismos formam número divisível por 4","~5: termina em 0 ou 5","~6: divisível por 2 e por 3","~8: os três últimos algarismos formam número divisível por 8","~9: soma dos algarismos divisível por 9","~10: termina em 0","~11: soma alternada dos algarismos (+ − + − …) divisível por 11","~12: por 3 e por 4  ·  15: por 3 e por 5"]],
+    ["Números primos",["~primo: tem exatamente 2 divisores naturais (1 e ele mesmo)","~0 e 1 não são primos nem compostos; 2 é o único primo par","~todo número composto é produto de primos de um único jeito","~teste: basta dividir pelos primos até √[n]"]],
+    ["Quantidade de divisores",["n = p^a · q^b · r^c   ⇒   d(n) = (a + 1)(b + 1)(c + 1)","~ex.: 36 = 2² · 3²  ⇒  (2 + 1)(2 + 1) = 9 divisores"]],
+    ["MMC e MDC",["~MMC: produto de todos os fatores primos, com os maiores expoentes","~MDC: produto dos fatores comuns, com os menores expoentes","MMC(a, b) · MDC(a, b) = a · b","~primos entre si: MDC = 1  ⇒  MMC = a · b","~se a divide b: MDC = a e MMC = b"]],
+    ["Divisão euclidiana",["D = d · q + r,   0 ≤ r < d","~D dividendo, d divisor, q quociente, r resto"]]]},
+  {g:"fm",ic:"⚖️",n:"Razão, proporção e médias",c:[
+    ["Proporção",["{a|b} = {c|d}  ⇔  a · d = b · c","{a|b} = {c|d} = {a + c|b + d} = {a − c|b − d}","~a e d: extremos  ·  b e c: meios"]],
+    ["Grandezas proporcionais",["diretamente:  {y|x} = k","inversamente:  x · y = k","~regra de três direta: multiplicação cruzada","~inversa: inverta uma das razões (multiplica na horizontal)","~composta: compare cada grandeza com a incógnita, mantendo as outras fixas"]],
+    ["Escala",["E = {medida no desenho|medida real}   (mesma unidade)","~1 : 100 000  →  1 cm no mapa = 1 km real","~escala de área: E²  ·  de volume: E³"]],
+    ["Médias",["aritmética:  {x_1 + x_2 + … + x_n|n}","ponderada:  {x_1 · p_1 + … + x_n · p_n|p_1 + … + p_n}","geométrica:  ⁿ√[x_1 · x_2 · … · x_n]","harmônica:  {n|{1|x_1} + … + {1|x_n}}","MH ≤ MG ≤ MA"]]]},
+  {g:"fm",ic:"💰",n:"Porcentagem e juros",c:[
+    ["Porcentagem",["p% = {p|100}","p% de x = {p|100} · x","~10%: vírgula uma casa para a esquerda  ·  1%: duas casas"]],
+    ["Aumentos e descontos",["aumento de p%:  × (1 + {p|100})","desconto de p%:  × (1 − {p|100})","~ex.: +20% → × 1,2   ·   −15% → × 0,85","~sucessivos: multiplique os fatores (+10% e depois −10% dá × 0,99)"]],
+    ["Juros simples",["J = C · i · t","M = C + J = C · (1 + i · t)","~crescimento linear (PA)"]],
+    ["Juros compostos",["M = C · (1 + i)^t","J = M − C","~crescimento exponencial (PG)  ·  i e t na mesma unidade de tempo","~taxas equivalentes: (1 + i_a) = (1 + i_m)^{12}"]],
+    ["Lucro",["L = V − C","~lucro sobre o custo: {L|C}   ·   sobre a venda: {L|V}"]]]},
+  {g:"fm",ic:"🔤",n:"Equações e inequações",c:[
+    ["1º grau",["ax + b = 0   ⇒   x = −{b|a}","~0x = 0: infinitas soluções  ·  0x = k (k ≠ 0): nenhuma"]],
+    ["2º grau (Bhaskara)",["ax² + bx + c = 0   (a ≠ 0)","Δ = b² − 4ac","x = {−b ± √[Δ]|2a}","~Δ > 0: duas raízes reais diferentes","~Δ = 0: duas raízes reais iguais","~Δ < 0: nenhuma raiz real"]],
+    ["Soma e produto",["S = x_1 + x_2 = −{b|a}","P = x_1 · x_2 = {c|a}","x² − Sx + P = 0","~comece pensando no produto"]],
+    ["Incompletas",["ax² + bx = 0  ⇒  x(ax + b) = 0  ⇒  x = 0  ou  x = −{b|a}","ax² + c = 0  ⇒  x = ±√[−{c|a}]","~se a · b = 0, então a = 0 ou b = 0"]],
+    ["Biquadrada e irracional",["ax⁴ + bx² + c = 0","~faça x² = y, resolva ay² + by + c = 0 e volte: x = ±√[y]","~irracional: eleve os dois lados ao quadrado e TESTE as raízes na equação original"]],
+    ["Módulo",["∣x∣ = a  (a ≥ 0)  ⇒  x = a  ou  x = −a","∣x∣ < a  ⇔  −a < x < a","∣x∣ > a  ⇔  x < −a  ou  x > a","∣x∣ = ∣y∣  ⇔  x = y  ou  x = −y"]],
+    ["Sistemas 2 × 2",["~substituição: isole uma incógnita e substitua na outra equação","~adição: multiplique para que uma incógnita se cancele e some","~SPD: uma solução  ·  SPI: infinitas  ·  SI: nenhuma"]],
+    ["Inequações",["~multiplicou ou dividiu por número negativo: inverta o sinal da desigualdade","~produto e quociente: estude o sinal de cada fator no quadro de sinais","~2º grau: estude o sinal da parábola (a, raízes)","~denominador nunca pode ser zero"]]]},
+  {g:"fm",ic:"🔗",n:"Conjuntos",c:[
+    ["Relações",["x ∈ A  (elemento pertence ao conjunto)","B ⊂ A  (conjunto está contido em conjunto)","~∅ ⊂ A para todo A  ·  A ⊂ A","nº de subconjuntos de A:  2^{n(A)}"]],
+    ["Operações",["A ∪ B = \\{x ∣ x ∈ A  ou  x ∈ B\\}","A ∩ B = \\{x ∣ x ∈ A  e  x ∈ B\\}","A − B = \\{x ∣ x ∈ A  e  x ∉ B\\}","C_A^B = A − B   (B ⊂ A)","~disjuntos: A ∩ B = ∅"]],
+    ["Contagem",["n(A ∪ B) = n(A) + n(B) − n(A ∩ B)","n(A ∪ B ∪ C) = n(A) + n(B) + n(C) − n(A ∩ B) − n(A ∩ C) − n(B ∩ C) + n(A ∩ B ∩ C)"]],
+    ["De Morgan",["(A ∪ B)^c = A^c ∩ B^c","(A ∩ B)^c = A^c ∪ B^c"]],
+    ["Conjuntos numéricos",["ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ","ℚ = \\{{a|b} ∣ a, b ∈ ℤ,  b ≠ 0\\}","𝕀 = ℝ − ℚ   (√[2], π, e, …)","~o asterisco retira o zero: ℕ* = \\{1, 2, 3, …\\}","~decimal exato e dízima periódica são racionais"]],
+    ["Intervalos reais",["[a, b] = \\{x ∈ ℝ ∣ a ≤ x ≤ b\\}   (fechado)","]a, b[ = \\{x ∈ ℝ ∣ a < x < b\\}   (aberto)","[a, b[ = \\{x ∈ ℝ ∣ a ≤ x < b\\}","[a, +∞[ = \\{x ∈ ℝ ∣ x ≥ a\\}","~na reta: bolinha cheia = fechado; vazia = aberto"]]]},
+  {g:"fm",ic:"📈",n:"Funções",c:[
+    ["Conceitos",["f: A → B","~domínio: A  ·  contradomínio: B  ·  imagem: valores que f realmente assume","~injetora: x_1 ≠ x_2 ⇒ f(x_1) ≠ f(x_2)  ·  sobrejetora: Im = B  ·  bijetora: as duas"]],
+    ["Afim (1º grau)",["f(x) = ax + b","a = {Δy|Δx} = {y_2 − y_1|x_2 − x_1} = tg θ","raiz:  x = −{b|a}","~a > 0 crescente  ·  a < 0 decrescente","~b: onde a reta corta o eixo y  ·  b = 0: função linear"]],
+    ["Quadrática (2º grau)",["f(x) = ax² + bx + c","x_v = −{b|2a}","y_v = −{Δ|4a}","f(x) = a(x − x_v)² + y_v","f(x) = a(x − x_1)(x − x_2)","~a > 0: concavidade para cima, valor mínimo y_v  ·  a < 0: para baixo, máximo","~corta o eixo y em (0, c)  ·  x_v é o ponto médio das raízes"]],
+    ["Composta e inversa",["(f ∘ g)(x) = f(g(x))","~inversa: troque x por y e isole y","f(f^{−1}(x)) = x","~gráfico de f^{−1}: simétrico ao de f em relação à reta y = x"]],
+    ["Par e ímpar",["par:  f(−x) = f(x)   (simétrica ao eixo y)","ímpar:  f(−x) = −f(x)   (simétrica à origem)"]],
+    ["Modular",["∣x∣ = x  se  x ≥ 0","∣x∣ = −x  se  x < 0","~gráfico de ∣f(x)∣: a parte abaixo do eixo x é refletida para cima"]],
+    ["Exponencial",["f(x) = a^x   (a > 0, a ≠ 1)","~a > 1 crescente  ·  0 < a < 1 decrescente  ·  passa por (0, 1)","a^x = a^y  ⇔  x = y","a > 1:  a^x > a^y  ⇔  x > y","0 < a < 1:  a^x > a^y  ⇔  x < y   (inverte)"]],
+    ["Transformações de gráficos",["f(x) + k:  sobe k","f(x − k):  desloca k para a direita","−f(x):  reflete no eixo x","f(−x):  reflete no eixo y","k · f(x):  estica na vertical","f(k · x):  comprime na horizontal"]]]},
+  {g:"fm",ic:"📒",n:"Logaritmos",c:[
+    ["Definição",["log_a b = x  ⇔  a^x = b","~condições: b > 0,  a > 0  e  a ≠ 1","log b = log_{10} b   ·   ln b = log_e b","e ≈ 2,71828"]],
+    ["Consequências",["log_a 1 = 0","log_a a = 1","log_a a^n = n","a^{log_a b} = b","log_a b = log_a c  ⇔  b = c"]],
+    ["Propriedades operatórias",["log_a (b · c) = log_a b + log_a c","log_a ({b|c}) = log_a b − log_a c","log_a b^n = n · log_a b","log_{a^m} b = {1|m} · log_a b","~cuidado: log_a b^n ≠ (log_a b)^n"]],
+    ["Mudança de base",["log_a b = {log_c b|log_c a}","log_a b · log_b a = 1","log_a b = {1|log_b a}"]],
+    ["Função logarítmica",["f(x) = log_a x   (x > 0)","~passa por (1, 0)  ·  é a inversa de a^x","a > 1:  log_a x > log_a y  ⇔  x > y","0 < a < 1:  log_a x > log_a y  ⇔  x < y   (inverte)"]],
+    ["Valores úteis",["log 2 ≈ 0,301     log 3 ≈ 0,477","log 5 ≈ 0,699     log 7 ≈ 0,845","ln 2 ≈ 0,693     ln 10 ≈ 2,303"]]]},
+  {g:"fm",ic:"🔁",n:"Progressões",c:[
+    ["PA: termo geral",["a_n = a_1 + (n − 1) · r","a_n = a_k + (n − k) · r","~r > 0 crescente  ·  r < 0 decrescente  ·  r = 0 constante"]],
+    ["PA: soma e propriedades",["S_n = {(a_1 + a_n) · n|2}","a_n = {a_{n − 1} + a_{n + 1}|2}   (termo do meio)","~termos equidistantes dos extremos têm a mesma soma","~3 termos: (x − r, x, x + r)  ·  5 termos: (x − 2r, x − r, x, x + r, x + 2r)"]],
+    ["PG: termo geral",["a_n = a_1 · q^{n − 1}","a_n = a_k · q^{n − k}","~q < 0: oscilante  ·  q = 1: constante"]],
+    ["PG: somas e propriedades",["S_n = {a_1 · (q^n − 1)|q − 1}   (q ≠ 1)","S_∞ = {a_1|1 − q}   (−1 < q < 1)","a_n² = a_{n − 1} · a_{n + 1}   (termo do meio)","∣P_n∣ = √[(a_1 · a_n)^n]","~3 termos: ({x|q}, x, x · q)"]],
+    ["Somas notáveis",["1 + 2 + … + n = {n(n + 1)|2}","1² + 2² + … + n² = {n(n + 1)(2n + 1)|6}","1³ + 2³ + … + n³ = ({n(n + 1)|2})²","1 + 3 + 5 + … + (2n − 1) = n²"]]]},
+  {g:"fm",ic:"📐",n:"Ângulos e polígonos",c:[
+    ["Ângulos",["complementares:  α + β = 90°","suplementares:  α + β = 180°","replementares:  α + β = 360°","~opostos pelo vértice são congruentes"]],
+    ["Paralelas e transversal",["~correspondentes, alternos internos e alternos externos são congruentes","~colaterais (internos ou externos) somam 180°"]],
+    ["Unidades",["180° = π rad","1° = 60'     1' = 60''","1 rad ≈ 57,3°"]],
+    ["Polígonos",["S_i = (n − 2) · 180°","S_e = 360°","d = {n(n − 3)|2}","~regular:  a_i = {(n − 2) · 180°|n}   a_e = a_c = {360°|n}","~n par: {n|2} diagonais passam pelo centro  ·  n ímpar: nenhuma"]],
+    ["Nomes",["~3 triângulo · 4 quadrilátero · 5 pentágono · 6 hexágono","~7 heptágono · 8 octógono · 9 eneágono · 10 decágono","~11 undecágono · 12 dodecágono · 15 pentadecágono · 20 icoságono"]],
+    ["Polígonos regulares inscritos (raio R)",["triângulo:  ℓ = R√[3]     a = {R|2}","quadrado:  ℓ = R√[2]     a = {R√[2]|2}","hexágono:  ℓ = R     a = {R√[3]|2}","ℓ = 2R · sen({180°|n})     a = R · cos({180°|n})"]]]},
+  {g:"fm",ic:"🔺",n:"Triângulos",c:[
+    ["Propriedades",["α + β + γ = 180°","ângulo externo:  e = α + β   (internos não adjacentes)","∣b − c∣ < a < b + c   (desigualdade triangular)","~ao maior lado opõe-se o maior ângulo"]],
+    ["Classificação",["~lados: equilátero (3 iguais) · isósceles (2 iguais) · escaleno (todos diferentes)","~ângulos: acutângulo · retângulo · obtusângulo","a² < b² + c²:  acutângulo","a² = b² + c²:  retângulo","a² > b² + c²:  obtusângulo   (a = maior lado)"]],
+    ["Pontos notáveis",["~baricentro G: encontro das medianas · AG = 2 · GM","~incentro I: encontro das bissetrizes · centro da circunferência inscrita","~circuncentro O: encontro das mediatrizes · centro da circunscrita","~ortocentro H: encontro das alturas","~no equilátero os quatro coincidem"]],
+    ["Teorema da bissetriz interna",["{BD|c} = {DC|b}","~a bissetriz de A divide BC em partes proporcionais aos lados adjacentes AB = c e AC = b"]],
+    ["Semelhança",["{a|a'} = {b|b'} = {c|c'} = {h|h'} = {P|P'} = k","{A|A'} = k²","~casos: AA · LAL · LLL"]],
+    ["Congruência",["~casos: LLL · LAL · ALA · LAAₒ","~triângulo retângulo: hipotenusa e cateto"]],
+    ["Tales e base média",["~feixe de paralelas cortado por transversais determina segmentos proporcionais","{a|b} = {a'|b'}","base média:  MN = {BC|2}   (MN ∥ BC)"]],
+    ["Teoremas clássicos",["Stewart:  b² · m + c² · n = a · (d² + m · n)","mediana:  m_a² = {2b² + 2c² − a²|4}","Ceva:  {AF|FB} · {BD|DC} · {CE|EA} = 1   (cevianas concorrentes)","Menelaus:  {AF|FB} · {BD|DC} · {CE|EA} = 1   (pontos alinhados)","Euler:  OI² = R² − 2Rr"]]]},
+  {g:"fm",ic:"📏",n:"Triângulo retângulo",c:[
+    ["Pitágoras",["a² = b² + c²","~a: hipotenusa  ·  b e c: catetos"]],
+    ["Relações métricas",["b² = a · n","c² = a · m","h² = m · n","a · h = b · c","~m e n: projeções dos catetos c e b sobre a hipotenusa"]],
+    ["Razões trigonométricas",["sen α = {CO|HIP}","cos α = {CA|HIP}","tg α = {CO|CA} = {sen α|cos α}","~α + β = 90°  ⇒  sen α = cos β"]],
+    ["Ângulos notáveis",["sen:  30° → {1|2}    45° → {√[2]|2}    60° → {√[3]|2}","cos:  30° → {√[3]|2}    45° → {√[2]|2}    60° → {1|2}","tg:  30° → {√[3]|3}    45° → 1    60° → √[3]"]],
+    ["Triângulos especiais",["45°–45°–90°:  catetos ℓ e ℓ, hipotenusa ℓ√[2]","30°–60°–90°:  hipotenusa 2x, catetos x e x√[3]","~ternos pitagóricos: (3, 4, 5) · (5, 12, 13) · (8, 15, 17) · (7, 24, 25)"]],
+    ["Triângulo equilátero (lado ℓ)",["h = {ℓ√[3]|2}","A = {ℓ²√[3]|4}","R = {2|3} · h     r = {1|3} · h"]],
+    ["Inscrito e circunscrito",["~inscrito numa circunferência: a hipotenusa é diâmetro (R = {a|2})","r = {b + c − a|2}   (Poncelet:  b + c = a + 2r)"]]]},
+  {g:"fm",ic:"🟦",n:"Áreas e quadriláteros",c:[
+    ["Quadriláteros",["quadrado:  A = ℓ²     d = ℓ√[2]","retângulo:  A = b · h     d = √[b² + h²]","paralelogramo:  A = b · h","losango:  A = {D · d|2}","trapézio:  A = {(B + b) · h|2}"]],
+    ["Áreas do triângulo",["A = {b · h|2}","A = {a · b · sen γ|2}","A = √[p(p − a)(p − b)(p − c)]   (Heron)","A = p · r     A = {a · b · c|4R}","~p = semiperímetro"]],
+    ["Polígono regular e hexágono",["A = p · a   (p semiperímetro, a apótema)","hexágono:  A = 6 · {ℓ²√[3]|4} = {3ℓ²√[3]|2}","hexágono:  R = ℓ     a = {ℓ√[3]|2}"]],
+    ["Círculo e suas partes",["C = 2πR","A = πR²","setor:  A = {α|360°} · πR² = {ℓ · R|2}","arco:  ℓ = {α|360°} · 2πR = α_{rad} · R","coroa:  A = π(R² − r²)","segmento circular:  A = A_{setor} − A_{triângulo}"]],
+    ["Propriedades dos quadriláteros",["~paralelogramo: lados opostos iguais e paralelos; diagonais se cortam ao meio","~retângulo: diagonais iguais  ·  losango: diagonais perpendiculares e bissetrizes","~todo quadrado é losango e retângulo","~trapézio isósceles: ângulos da base iguais; base média = {B + b|2}"]],
+    ["Razão entre áreas",["{A_1|A_2} = k²   (figuras semelhantes, razão de semelhança k)"]]]},
+  {g:"fm",ic:"⭕",n:"Circunferência",c:[
+    ["Ângulos na circunferência",["central:  α = arco","inscrito:  α = {arco|2}","de segmento (tangente e corda):  α = {arco|2}","excêntrico interior:  α = {a + b|2}","excêntrico exterior:  α = {a − b|2}"]],
+    ["Potência de ponto",["cordas:  PA · PB = PC · PD","secantes:  PA · PB = PC · PD   (parte externa × total)","tangente e secante:  PT² = PA · PB","~segmentos tangentes de um ponto externo são iguais"]],
+    ["Propriedades",["~a tangente é perpendicular ao raio no ponto de tangência","~ângulo inscrito que enxerga o diâmetro mede 90°","R² = d² + ({c|2})²   (distância d do centro à corda c)"]],
+    ["Quadriláteros inscrito e circunscrito",["inscrito:  Â + Ĉ = B̂ + D̂ = 180°","Ptolomeu:  AC · BD = AB · CD + AD · BC","circunscrito (Pitot):  AB + CD = AD + BC"]],
+    ["Posições relativas",["~reta: d > R externa · d = R tangente · d < R secante","~duas circunferências: d > R + r externas · d = R + r tangentes externas","~R − r < d < R + r secantes · d = R − r tangentes internas · d < R − r interiores · d = 0 concêntricas"]]]},
+  {g:"fm",ic:"🧊",n:"Geometria espacial",c:[
+    ["Poliedros",["V + F = A + 2   (Euler)","S = 360° · (V − 2)   (soma dos ângulos das faces)","~A = {soma dos lados de todas as faces|2}"]],
+    ["Poliedros de Platão",["tetraedro:  F = 4   V = 4   A = 6","cubo:  F = 6   V = 8   A = 12","octaedro:  F = 8   V = 6   A = 12","dodecaedro:  F = 12   V = 20   A = 30","icosaedro:  F = 20   V = 12   A = 30"]],
+    ["Prisma",["A_L = n · a_B · H   (regular reto)","A_T = A_L + 2 · A_B","V = A_B · H","~no prisma oblíquo a aresta lateral é maior que H"]],
+    ["Paralelepípedo e cubo",["D = √[a² + b² + c²]","A_T = 2(ab + ac + bc)","V = a · b · c","cubo:  d = a√[2]     D = a√[3]","cubo:  A_T = 6a²     V = a³"]],
+    ["Pirâmide regular",["a_p² = H² + m²","a_l² = H² + R²","a_l² = a_p² + ({a_B|2})²","A_L = n · {a_B · a_p|2}     A_T = A_B + A_L","V = {A_B · H|3}"]],
+    ["Tetraedro e octaedro regulares",["tetraedro:  H = {a√[6]|3}     A_T = a²√[3]     V = {a³√[2]|12}","octaedro:  A_T = 2a²√[3]     V = {a³√[2]|3}"]],
+    ["Cilindro",["A_B = πR²","A_L = 2πRH","A_T = 2πR(H + R)","V = πR²H","~equilátero: H = 2R (seção meridiana quadrada)"]],
+    ["Cone",["g² = H² + R²","A_L = πRg","A_T = πR(g + R)","V = {πR²H|3}","~equilátero: g = 2R  ·  planificação: θ = {360° · R|g}"]],
+    ["Esfera",["A = 4πR²","V = {4πR³|3}","seção:  r² = R² − d²","fuso:  A = {α|360°} · 4πR²","cunha:  V = {α|360°} · {4πR³|3}","calota:  A = 2πRh     V = {πh²(3R − h)|3}"]],
+    ["Troncos",["pirâmide:  V = {H|3} · (A_B + √[A_B · A_b] + A_b)","cone:  V = {πH|3} · (R² + Rr + r²)","cone:  A_L = πg(R + r)     g² = H² + (R − r)²"]],
+    ["Seção paralela (semelhança)",["{h|H} = {ℓ|L} = k","{a|A} = k²","{v|V} = k³","~h e H medidos a partir do vértice  ·  nunca use o tronco nas razões"]],
+    ["Inscritos e circunscritos",["esfera no cubo:  R = {a|2}     cubo na esfera:  R = {a√[3]|2}","esfera no cilindro equilátero:  V_{esf} = {2|3} · V_{cil}","esfera no cone:  r = {R · H|R + g}","esfera circunscrita ao cone:  ρ = {g²|2H}","tetraedro regular:  r = {H|4}     R = {3H|4}","~mais detalhes no 📐 Gerador de figuras"]],
+    ["Pappus-Guldin",["superfície:  A = 2π · d · ℓ","volume:  V = 2π · d · S","~d: distância do centro de gravidade da linha (ou região) ao eixo"]]]},
+  {g:"fm",ic:"🌀",n:"Trigonometria",c:[
+    ["Relações fundamentais",["sen² x + cos² x = 1","tg x = {sen x|cos x}     cotg x = {cos x|sen x}","sec x = {1|cos x}     cossec x = {1|sen x}","sec² x = 1 + tg² x","cossec² x = 1 + cotg² x"]],
+    ["Sinais nos quadrantes",["~1º Q: todas positivas","~2º Q: seno (e cossecante) positivo","~3º Q: tangente (e cotangente) positiva","~4º Q: cosseno (e secante) positivo"]],
+    ["Redução ao 1º quadrante",["sen(π − x) = sen x     cos(π − x) = −cos x","sen(π + x) = −sen x     cos(π + x) = −cos x","sen(2π − x) = −sen x     cos(2π − x) = cos x","sen({π|2} − x) = cos x     cos({π|2} − x) = sen x"]],
+    ["Paridade",["cos(−x) = cos x   (par)","sen(−x) = −sen x   (ímpar)","tg(−x) = −tg x   (ímpar)"]],
+    ["Soma e diferença",["sen(a ± b) = sen a · cos b ± sen b · cos a","cos(a ± b) = cos a · cos b ∓ sen a · sen b","tg(a ± b) = {tg a ± tg b|1 ∓ tg a · tg b}"]],
+    ["Arco duplo e triplo",["sen 2x = 2 · sen x · cos x","cos 2x = cos² x − sen² x = 1 − 2sen² x = 2cos² x − 1","tg 2x = {2 tg x|1 − tg² x}","sen 3x = 3 sen x − 4 sen³ x","cos 3x = 4 cos³ x − 3 cos x"]],
+    ["Arco metade",["sen² x = {1 − cos 2x|2}","cos² x = {1 + cos 2x|2}","tg({x|2}) = {1 − cos x|sen x} = {sen x|1 + cos x}"]],
+    ["Transformação em produto",["sen p + sen q = 2 sen({p + q|2}) cos({p − q|2})","sen p − sen q = 2 sen({p − q|2}) cos({p + q|2})","cos p + cos q = 2 cos({p + q|2}) cos({p − q|2})","cos p − cos q = −2 sen({p + q|2}) sen({p − q|2})"]],
+    ["Leis dos senos e dos cossenos",["{a|sen A} = {b|sen B} = {c|sen C} = 2R","a² = b² + c² − 2bc · cos A","~senos: 2 ângulos e 1 lado  ·  cossenos: 2 lados e o ângulo entre eles"]],
+    ["Equações fundamentais",["sen x = sen α  ⇒  x = α + 2kπ  ou  x = π − α + 2kπ","cos x = cos α  ⇒  x = ±α + 2kπ","tg x = tg α  ⇒  x = α + kπ"]],
+    ["Funções trigonométricas",["y = a + b · sen(cx + d)","P = {2π|∣c∣}     Im = [a − ∣b∣, a + ∣b∣]","~tangente: período π; não existe em x = {π|2} + kπ","~sen e cos: domínio ℝ, imagem [−1, 1]"]],
+    ["Arcos notáveis e outros valores",["0°: sen 0, cos 1  ·  90°: sen 1, cos 0  ·  180°: sen 0, cos −1  ·  270°: sen −1, cos 0","sen 15° = {√[6] − √[2]|4}     cos 15° = {√[6] + √[2]|4}","tg 15° = 2 − √[3]     tg 75° = 2 + √[3]","sen 18° = {√[5] − 1|4}"]],
+    ["Funções inversas",["arcsen: [−1, 1] → [−{π|2}, {π|2}]","arccos: [−1, 1] → [0, π]","arctg: ℝ → ]−{π|2}, {π|2}["]],
+    ["Ângulo dos ponteiros do relógio",["α = ∣30 · h − 5,5 · m∣","~h horas e m minutos; se passar de 180°, use 360° − α"]]]},
+  {g:"fm",ic:"🔲",n:"Matrizes e determinantes",c:[
+    ["Matrizes",["A = (a_{ij})_{m × n}","~i: linha  ·  j: coluna","(A^t)_{ij} = a_{ji}","~simétrica: A = A^t  ·  antissimétrica: A = −A^t","~diagonal principal: i = j  ·  secundária: i + j = n + 1"]],
+    ["Produto",["A_{m × n} · B_{n × p} = C_{m × p}","c_{ij} = a_{i1} · b_{1j} + a_{i2} · b_{2j} + … + a_{in} · b_{nj}","~linha da 1ª × coluna da 2ª  ·  em geral AB ≠ BA","~I (identidade) é o elemento neutro: A · I = A"]],
+    ["Inversa",["A · A^{−1} = A^{−1} · A = I","~2 × 2: troque a diagonal principal, mude o sinal da secundária e divida por det A","~existe ⇔ det A ≠ 0","(AB)^{−1} = B^{−1} · A^{−1}     (AB)^t = B^t · A^t"]],
+    ["Determinantes",["2 × 2:  det = a · d − b · c","~3 × 3: regra de Sarrus","Laplace:  det A = Σ a_{ij} · (−1)^{i + j} · D_{ij}"]],
+    ["Propriedades do determinante",["det(A^t) = det A","det(A · B) = det A · det B","det(k · A) = k^n · det A   (ordem n)","det(A^{−1}) = {1|det A}","~fila nula ou filas proporcionais: det = 0","~trocar duas filas troca o sinal"]],
+    ["Sistemas lineares (Cramer)",["x = {D_x|D}     y = {D_y|D}     z = {D_z|D}","~D ≠ 0: SPD  ·  D = 0: SPI ou SI (escalone para decidir)","~homogêneo: sempre tem a solução (0, 0, …, 0)"]]]},
+  {g:"fm",ic:"🎲",n:"Análise combinatória",c:[
+    ["Fatorial",["n! = n · (n − 1) · … · 2 · 1","0! = 1     1! = 1","(n + 1)! = (n + 1) · n!"]],
+    ["Princípio fundamental da contagem",["~etapas independentes: multiplique as possibilidades","~“e” → multiplicação  ·  “ou” → adição","~comece pela etapa com restrição"]],
+    ["Permutações",["simples:  P_n = n!","com repetição:  P_n^{a, b, …} = {n!|a! · b! · …}","circular:  PC_n = (n − 1)!"]],
+    ["Arranjo e combinação",["A_{n,p} = {n!|(n − p)!}   (a ordem importa)","C_{n,p} = {n!|p! · (n − p)!}   (a ordem não importa)","C_{n,p} = C_{n,n − p}","com repetição:  CR_{n,p} = C_{n + p − 1,p}","~teste: troque a ordem; se muda o agrupamento, é arranjo"]],
+    ["Binômio de Newton",["(x + a)^n = Σ C_{n,k} · a^k · x^{n − k}","T_{k + 1} = C_{n,k} · a^k · x^{n − k}","C_{n,0} + C_{n,1} + … + C_{n,n} = 2^n","Stifel:  C_{n,p} + C_{n,p + 1} = C_{n + 1,p + 1}","~soma dos coeficientes: substitua as variáveis por 1"]]]},
+  {g:"fm",ic:"🎯",n:"Probabilidade",c:[
+    ["Definição",["P(A) = {casos favoráveis|casos possíveis} = {n(A)|n(Ω)}","0 ≤ P(A) ≤ 1","P(Ā) = 1 − P(A)","~evento certo: 1  ·  impossível: 0"]],
+    ["União",["P(A ∪ B) = P(A) + P(B) − P(A ∩ B)","~mutuamente exclusivos: P(A ∩ B) = 0"]],
+    ["Condicional e independência",["P(A ∣ B) = {P(A ∩ B)|P(B)}","P(A ∩ B) = P(B) · P(A ∣ B)","~independentes: P(A ∩ B) = P(A) · P(B)"]],
+    ["Bayes e probabilidade total",["P(B) = Σ P(B ∣ A_i) · P(A_i)","P(A ∣ B) = {P(B ∣ A) · P(A)|P(B)}"]],
+    ["Distribuição binomial",["P(k) = C_{n,k} · p^k · (1 − p)^{n − k}","~n tentativas independentes, k sucessos, p = chance de sucesso","E(X) = n · p     Var(X) = n · p · (1 − p)"]],
+    ["Esperança e variância",["E(X) = Σ x_i · p_i","Var(X) = E(X²) − [E(X)]²"]]]},
+  {g:"fm",ic:"📊",n:"Estatística",c:[
+    ["Tendência central",["x̄ = {x_1 + x_2 + … + x_n|n}","ponderada:  x̄ = {Σ x_i · p_i|Σ p_i}","~mediana: valor central do rol (n par: média dos dois centrais)","~moda: valor mais frequente (pode haver mais de uma ou nenhuma)"]],
+    ["Dispersão",["amplitude = maior − menor","variância:  σ² = {Σ (x_i − x̄)²|n}","desvio padrão:  σ = √[σ²]","amostral:  s² = {Σ (x_i − x̄)²|n − 1}","coeficiente de variação:  CV = {σ|x̄}"]],
+    ["Frequências e gráficos",["f_r = {f|n}","~a soma das frequências relativas é 1 (100%)","setor:  ângulo = f_r · 360°"]],
+    ["Distribuição normal",["Z = {x − μ|σ}","~μ ± 1σ ≈ 68%  ·  μ ± 2σ ≈ 95%  ·  μ ± 3σ ≈ 99,7%"]]]},
+  {g:"fm",ic:"🗺️",n:"Geometria analítica",c:[
+    ["Ponto",["d_{AB} = √[(x_B − x_A)² + (y_B − y_A)²]","M = ({x_A + x_B|2}, {y_A + y_B|2})","G = ({x_A + x_B + x_C|3}, {y_A + y_B + y_C|3})"]],
+    ["Alinhamento e área",["~D = determinante das linhas (x_A, y_A, 1), (x_B, y_B, 1), (x_C, y_C, 1)","alinhados  ⇔  D = 0","A_{Δ} = {∣D∣|2}"]],
+    ["Reta",["geral:  ax + by + c = 0","reduzida:  y = mx + n","m = {y_B − y_A|x_B − x_A} = tg θ","ponto e inclinação:  y − y_0 = m(x − x_0)","segmentária:  {x|p} + {y|q} = 1"]],
+    ["Posições entre retas",["paralelas:  m_r = m_s","perpendiculares:  m_r · m_s = −1","ângulo:  tg θ = ∣{m_r − m_s|1 + m_r · m_s}∣"]],
+    ["Distâncias",["ponto e reta:  d = {∣ax_0 + by_0 + c∣|√[a² + b²]}","retas paralelas:  d = {∣c_1 − c_2∣|√[a² + b²]}"]],
+    ["Circunferência",["(x − a)² + (y − b)² = R²","x² + y² + Dx + Ey + F = 0","centro:  (−{D|2}, −{E|2})","R = √[a² + b² − F]","~condições: coeficientes de x² e y² iguais, sem termo xy, R² > 0"]],
+    ["Posições com a circunferência",["~ponto: substitua na equação; = 0 pertence · < 0 interno · > 0 externo","~reta: compare d(centro, reta) com R"]],
+    ["Elipse",["{(x − x_0)²|a²} + {(y − y_0)²|b²} = 1","a² = b² + c²","e = {c|a} < 1","~soma das distâncias aos focos = 2a"]],
+    ["Hipérbole",["{x²|a²} − {y²|b²} = 1","c² = a² + b²","e = {c|a} > 1","assíntotas:  y = ±{b|a} · x","~diferença das distâncias aos focos = 2a"]],
+    ["Parábola",["y² = 4px     ou     x² = 4py","~p: distância do vértice ao foco (e à diretriz)","~cada ponto é equidistante do foco e da diretriz"]]]},
+  {g:"fm",ic:"🔵",n:"Números complexos",c:[
+    ["Forma algébrica",["i² = −1","z = a + bi   (a = Re z,  b = Im z)","z̄ = a − bi","∣z∣ = ρ = √[a² + b²]","z · z̄ = ∣z∣²"]],
+    ["Potências de i",["i⁰ = 1   i¹ = i   i² = −1   i³ = −i","i^n = i^r   (r = resto de n por 4)"]],
+    ["Operações",["(a + bi)(c + di) = (ac − bd) + (ad + bc)i","{z_1|z_2} = {z_1 · z̄_2|z_2 · z̄_2}"]],
+    ["Forma trigonométrica",["z = ρ · (cos θ + i sen θ)","cos θ = {a|ρ}     sen θ = {b|ρ}","z_1 · z_2 = ρ_{1}ρ_{2} · [cos(θ_1 + θ_2) + i sen(θ_1 + θ_2)]","Moivre:  z^n = ρ^n · (cos nθ + i sen nθ)"]],
+    ["Raízes e Euler",["ⁿ√[z]:  ρ^{{1|n}} · [cos({θ + 2kπ|n}) + i sen({θ + 2kπ|n})],  k = 0, 1, …, n − 1","e^{iθ} = cos θ + i sen θ","e^{iπ} + 1 = 0"]]]},
+  {g:"fm",ic:"✏️",n:"Polinômios",c:[
+    ["Definições",["P(x) = a_n · x^n + … + a_1 · x + a_0","~grau: maior expoente com coeficiente não nulo","P(1) = soma dos coeficientes     P(0) = termo independente"]],
+    ["Divisão",["P(x) = D(x) · Q(x) + R(x),   gr R < gr D","~resto da divisão por (x − a): R = P(a)   (teorema do resto)","~Briot-Ruffini para divisor do tipo x − a"]],
+    ["Raízes",["~a é raiz  ⇔  P(a) = 0  ⇔  (x − a) divide P(x)","~grau n: n raízes complexas, contando multiplicidade","~coeficientes reais: raízes não reais vêm em pares conjugados","~raízes racionais {p|q}: p divide a_0 e q divide a_n","P(x) = a_n · (x − x_1)(x − x_2)…(x − x_n)"]],
+    ["Girard (grau 3)",["ax³ + bx² + cx + d = 0","x_1 + x_2 + x_3 = −{b|a}","x_{1}x_{2} + x_{1}x_{3} + x_{2}x_{3} = {c|a}","x_{1}x_{2}x_{3} = −{d|a}"]]]},
+  // ===================== SUPERIOR =====================
+  {g:"sup",ic:"∞",n:"Limites",c:[
+    ["Propriedades",["lim (f ± g) = lim f ± lim g","lim (f · g) = lim f · lim g","lim {f|g} = {lim f|lim g}   (lim g ≠ 0)","f contínua em a  ⇔  lim_{x→a} f(x) = f(a)"]],
+    ["Limites fundamentais",["lim_{x→0} {sen x|x} = 1","lim_{x→±∞} (1 + {1|x})^x = e","lim_{x→0} (1 + x)^{{1|x}} = e","lim_{x→0} {a^x − 1|x} = ln a","lim_{x→0} {e^x − 1|x} = 1","lim_{x→0} {ln(1 + x)|x} = 1","lim_{x→0} {1 − cos x|x} = 0"]],
+    ["Indeterminações",["{0|0}   {∞|∞}   0 · ∞   ∞ − ∞   1^∞   0⁰   ∞⁰","~fatore, racionalize (conjugado), divida pela maior potência ou use L'Hôpital"]],
+    ["L'Hôpital",["lim {f(x)|g(x)} = lim {f'(x)|g'(x)}","~vale para {0|0} e {∞|∞}; outras formas: reescreva antes"]],
+    ["Racionais no infinito",["lim_{x→∞} {a_n · x^n + …|b_m · x^m + …}","~n < m: 0  ·  n = m: {a_n|b_m}  ·  n > m: ±∞"]],
+    ["Confronto (sanduíche)",["g(x) ≤ f(x) ≤ h(x)   e   lim g = lim h = L   ⇒   lim f = L"]]]},
+  {g:"sup",ic:"∂",n:"Derivadas",c:[
+    ["Definição",["f'(x) = lim_{h→0} {f(x + h) − f(x)|h}","~reta tangente:  y − f(a) = f'(a) · (x − a)"]],
+    ["Regras",["(c)' = 0","(x^n)' = n · x^{n − 1}","(c · u)' = c · u'","(u ± v)' = u' ± v'","(u · v)' = u'v + uv'","({u|v})' = {u'v − uv'|v²}","cadeia:  [f(g(x))]' = f'(g(x)) · g'(x)"]],
+    ["Exponenciais e logaritmos",["(e^u)' = e^u · u'","(a^u)' = a^u · ln a · u'","(ln u)' = {u'|u}","(log_a u)' = {u'|u · ln a}","(√[u])' = {u'|2√[u]}","(u^v)' = v · u^{v − 1} · u' + u^v · ln u · v'"]],
+    ["Trigonométricas",["(sen u)' = cos u · u'","(cos u)' = −sen u · u'","(tg u)' = sec² u · u'","(cotg u)' = −cossec² u · u'","(sec u)' = sec u · tg u · u'","(cossec u)' = −cossec u · cotg u · u'"]],
+    ["Trigonométricas inversas",["(arcsen u)' = {u'|√[1 − u²]}","(arccos u)' = −{u'|√[1 − u²]}","(arctg u)' = {u'|1 + u²}","(arccotg u)' = −{u'|1 + u²}","(arcsec u)' = {u'|∣u∣√[u² − 1]}"]],
+    ["Hiperbólicas",["senh x = {e^x − e^{−x}|2}     cosh x = {e^x + e^{−x}|2}","cosh² x − senh² x = 1","(senh u)' = cosh u · u'","(cosh u)' = senh u · u'","(tgh u)' = sech² u · u'"]],
+    ["Estudo da função",["~f' > 0: crescente  ·  f' < 0: decrescente  ·  f'(c) = 0: ponto crítico","~f'' > 0: concavidade para cima (mínimo)  ·  f'' < 0: para baixo (máximo)","~inflexão: f'' troca de sinal","v(t) = s'(t)     a(t) = v'(t) = s''(t)"]],
+    ["Implícita, paramétrica e diferencial",["{dy|dx} = −{F_x|F_y}","paramétrica:  {dy|dx} = {y'(t)|x'(t)}","dy = f'(x) · dx","f(a + Δx) ≈ f(a) + f'(a) · Δx"]],
+    ["Várias variáveis",["∇f = ({∂f|∂x}, {∂f|∂y}, {∂f|∂z})","df = {∂f|∂x} dx + {∂f|∂y} dy","D = f_{xx} · f_{yy} − (f_{xy})²","~D > 0 e f_{xx} > 0: mínimo · D > 0 e f_{xx} < 0: máximo · D < 0: sela","~Lagrange: ∇f = λ · ∇g"]]]},
+  {g:"sup",ic:"∫",n:"Integrais",c:[
+    ["Imediatas",["∫ k dx = kx + C","∫ x^n dx = {x^{n + 1}|n + 1} + C   (n ≠ −1)","∫ {1|x} dx = ln ∣x∣ + C","∫ e^x dx = e^x + C","∫ a^x dx = {a^x|ln a} + C"]],
+    ["Trigonométricas",["∫ sen x dx = −cos x + C","∫ cos x dx = sen x + C","∫ sec² x dx = tg x + C","∫ cossec² x dx = −cotg x + C","∫ sec x · tg x dx = sec x + C","∫ tg x dx = −ln ∣cos x∣ + C","∫ cotg x dx = ln ∣sen x∣ + C","∫ sec x dx = ln ∣sec x + tg x∣ + C","∫ cossec x dx = ln ∣cossec x − cotg x∣ + C"]],
+    ["Com raízes e frações",["∫ {dx|√[a² − x²]} = arcsen({x|a}) + C","∫ {dx|a² + x²} = {1|a} · arctg({x|a}) + C","∫ {dx|x² − a²} = {1|2a} · ln ∣{x − a|x + a}∣ + C","∫ {dx|√[x² ± a²]} = ln ∣x + √[x² ± a²]∣ + C","∫ √[a² − x²] dx = {x|2}√[a² − x²] + {a²|2} arcsen({x|a}) + C"]],
+    ["Potências trigonométricas",["∫ sen² x dx = {x|2} − {sen 2x|4} + C","∫ cos² x dx = {x|2} + {sen 2x|4} + C","~expoente ímpar: separe um fator e use sen² + cos² = 1"]],
+    ["Técnicas",["substituição:  ∫ f(g(x)) · g'(x) dx = ∫ f(u) du","por partes:  ∫ u dv = u · v − ∫ v du","~escolha de u (LIATE): Logarítmica, Inversa trig., Algébrica, Trigonométrica, Exponencial","~frações parciais: decomponha {P(x)|Q(x)} com gr P < gr Q"]],
+    ["Substituições",["√[a² − x²]:  x = a · sen θ","√[a² + x²]:  x = a · tg θ","√[x² − a²]:  x = a · sec θ","~t = tg({x|2}):  sen x = {2t|1 + t²},  cos x = {1 − t²|1 + t²},  dx = {2 dt|1 + t²}"]],
+    ["Integral definida",["∫_a^b f(x) dx = F(b) − F(a)   (F' = f)","∫_a^b f = −∫_b^a f","valor médio:  f̄ = {1|b − a} · ∫_a^b f(x) dx"]],
+    ["Áreas e volumes",["área entre curvas:  A = ∫_a^b [f(x) − g(x)] dx","discos:  V = π ∫_a^b [f(x)]² dx","anéis:  V = π ∫_a^b ([f(x)]² − [g(x)]²) dx","cascas:  V = 2π ∫_a^b x · f(x) dx","área polar:  A = {1|2} ∫_α^β r² dθ"]],
+    ["Comprimento e superfície",["L = ∫_a^b √[1 + [f'(x)]²] dx","S = 2π ∫_a^b f(x) · √[1 + [f'(x)]²] dx","x̄ = {∫ x · f(x) dx|∫ f(x) dx}   (centroide)"]],
+    ["Imprópria",["∫_a^∞ f(x) dx = lim_{b→∞} ∫_a^b f(x) dx","~∫_1^∞ {1|x^p} dx converge  ⇔  p > 1"]],
+    ["Integrais múltiplas",["∬_R f dA = ∫_a^b ∫_c^d f(x, y) dy dx   (Fubini)","polares:  dA = r dr dθ","cilíndricas:  dV = r dr dθ dz","esféricas:  dV = ρ² sen φ dρ dφ dθ"]]]},
+  {g:"sup",ic:"Σ",n:"Séries",c:[
+    ["Geométrica",["Σ x^n = {1|1 − x}   (∣x∣ < 1, n de 0 a ∞)","Σ a · q^{n} = {a|1 − q}   (∣q∣ < 1)"]],
+    ["Testes de convergência",["~termo geral: se lim a_n ≠ 0, a série diverge","~série p: Σ {1|n^p} converge ⇔ p > 1 (a harmônica, p = 1, diverge)","~razão: L = lim ∣{a_{n + 1}|a_n}∣; L < 1 converge, L > 1 diverge, L = 1 nada se conclui","~raiz: L = lim ⁿ√[∣a_n∣], mesma regra","~comparação, comparação no limite e teste da integral","~alternada (Leibniz): ∣a_n∣ decresce e tende a 0 ⇒ converge"]],
+    ["Taylor e Maclaurin",["f(x) = Σ {f^{(n)}(a)|n!} · (x − a)^n","~Maclaurin: a = 0"]],
+    ["Séries importantes",["e^x = 1 + x + {x²|2!} + {x³|3!} + …","sen x = x − {x³|3!} + {x⁵|5!} − …","cos x = 1 − {x²|2!} + {x⁴|4!} − …","ln(1 + x) = x − {x²|2} + {x³|3} − …   (−1 < x ≤ 1)","arctg x = x − {x³|3} + {x⁵|5} − …","(1 + x)^k = 1 + kx + {k(k − 1)|2!} x² + …"]],
+    ["Fourier",["f(x) = {a_0|2} + Σ [a_n cos({nπx|L}) + b_n sen({nπx|L})]","a_n = {1|L} ∫_{−L}^{L} f(x) cos({nπx|L}) dx","b_n = {1|L} ∫_{−L}^{L} f(x) sen({nπx|L}) dx"]]]},
+  {g:"sup",ic:"➡️",n:"Vetores e Álgebra linear",c:[
+    ["Vetores",["v⃗ = (x, y, z)","∣v⃗∣ = √[x² + y² + z²]","versor:  û = {v⃗|∣v⃗∣}","AB⃗ = B − A"]],
+    ["Produto escalar",["u⃗ · v⃗ = x_{1}x_{2} + y_{1}y_{2} + z_{1}z_{2}","u⃗ · v⃗ = ∣u⃗∣ · ∣v⃗∣ · cos θ","~u⃗ ⊥ v⃗  ⇔  u⃗ · v⃗ = 0","proj_{v⃗} u⃗ = ({u⃗ · v⃗|∣v⃗∣²}) · v⃗"]],
+    ["Produto vetorial",["~u⃗ × v⃗ = determinante das linhas (i⃗, j⃗, k⃗), (x_1, y_1, z_1), (x_2, y_2, z_2)","∣u⃗ × v⃗∣ = ∣u⃗∣ · ∣v⃗∣ · sen θ = área do paralelogramo","~u⃗ × v⃗ é perpendicular a u⃗ e a v⃗ (regra da mão direita)"]],
+    ["Produto misto",["[u⃗, v⃗, w⃗] = u⃗ · (v⃗ × w⃗)","volume do paralelepípedo = ∣[u⃗, v⃗, w⃗]∣","tetraedro:  V = {1|6} · ∣[u⃗, v⃗, w⃗]∣","~coplanares  ⇔  [u⃗, v⃗, w⃗] = 0"]],
+    ["Reta e plano no espaço",["reta:  (x, y, z) = (x_0, y_0, z_0) + t · (a, b, c)","plano:  ax + by + cz + d = 0   (normal n⃗ = (a, b, c))","d(P, π) = {∣ax_0 + by_0 + cz_0 + d∣|√[a² + b² + c²]}"]],
+    ["Espaços vetoriais",["~subespaço: contém o vetor nulo; fechado para soma e produto por escalar","~LI: c_{1}v_{1} + … + c_{n}v_{n} = 0 só com todos os c_i = 0","~base: LI e gera o espaço  ·  dimensão = nº de vetores da base"]],
+    ["Transformações lineares",["T(u + v) = T(u) + T(v)","T(k · u) = k · T(u)","dim Nuc T + dim Im T = dim V"]],
+    ["Autovalores e autovetores",["A · v = λ · v   (v ≠ 0)","det(A − λI) = 0   (polinômio característico)","A = P · D · P^{−1}   (diagonalização)","~soma dos autovalores = traço  ·  produto = det A"]]]},
+  {g:"sup",ic:"🌀",n:"Equações diferenciais",c:[
+    ["Separáveis",["{dy|dx} = g(x) · h(y)  ⇒  ∫ {dy|h(y)} = ∫ g(x) dx"]],
+    ["Linear de 1ª ordem",["y' + P(x) · y = Q(x)","fator integrante:  μ = e^{∫P dx}","y = {1|μ} · [∫ μ · Q dx + C]"]],
+    ["2ª ordem homogênea",["ay'' + by' + cy = 0   →   ar² + br + c = 0","r_1 ≠ r_2 reais:  y = C_1 e^{r_{1}x} + C_2 e^{r_{2}x}","r_1 = r_2 = r:  y = (C_1 + C_2 x) e^{rx}","r = α ± βi:  y = e^{αx} (C_1 cos βx + C_2 sen βx)"]],
+    ["Crescimento e decaimento",["{dy|dt} = k · y  ⇒  y = y_0 · e^{kt}","meia-vida:  t = {ln 2|∣k∣}"]]]},
+  // ===================== REFERÊNCIA =====================
+  // ===================== FÍSICA =====================
+  {g:"fis",ic:"🏃",n:"Cinemática",c:[
+    ["Vetores",["R² = A² + B² + 2 · A · B · cos α","V_x = V · cos θ     V_y = V · sen θ","~mesmo sentido: R = A + B  ·  opostos: R = ∣A − B∣  ·  perpendiculares: R² = A² + B²"]],
+    ["Velocidade e aceleração médias",["v_m = {Δs|Δt}","a_m = {Δv|Δt}","~km/h → m/s: divida por 3,6"]],
+    ["MU e MUV",["MU:  s = s_0 + v · t","v = v_0 + a · t","s = s_0 + v_0 · t + {a · t²|2}","v² = v_0² + 2 · a · Δs   (Torricelli)","v_m = {v_0 + v|2}   (MUV)"]],
+    ["Queda livre e lançamento vertical",["v = g · t     h = {g · t²|2}     v² = 2 · g · h","t_{subida} = {v_0|g}","H_{máx} = {v_0²|2g}"]],
+    ["Lançamentos horizontal e oblíquo",["horizontal:  x = v_0 · t     y = {g · t²|2}","v_x = v_0 · cos θ     v_{0y} = v_0 · sen θ","H_{máx} = {v_0² · sen² θ|2g}","alcance:  A = {v_0² · sen 2θ|g}   (máximo em 45°)"]],
+    ["Movimento circular uniforme",["ω = {Δφ|Δt} = {2π|T} = 2π · f","f = {1|T}","v = ω · R","a_c = {v²|R} = ω² · R","~correia ou engrenagem: v_A = v_B  ⇒  f_A · R_A = f_B · R_B  ·  mesmo eixo: ω_A = ω_B"]],
+    ["Leitura de gráficos",["~s × t: inclinação = velocidade","~v × t: inclinação = aceleração; área = deslocamento","~a × t: área = variação da velocidade"]]]},
+  {g:"fis",ic:"🍎",n:"Dinâmica",c:[
+    ["Leis de Newton",["~1ª (inércia): F_R = 0 ⇔ repouso ou MRU","F_R = m · a   (2ª lei)","~3ª: ação e reação têm mesmo módulo e direção, sentidos opostos, em corpos diferentes"]],
+    ["Forças",["P = m · g","F_{el} = k · x   (Hooke)","F_{at} = μ · N","~estático (máximo): μ_e · N  ·  cinético: μ_c · N"]],
+    ["Plano inclinado",["P_x = P · sen θ     P_y = P · cos θ","N = P · cos θ","sem atrito:  a = g · sen θ","com atrito (descendo):  a = g · (sen θ − μ · cos θ)"]],
+    ["Resultante centrípeta",["F_c = {m · v²|R} = m · ω² · R","~topo do looping: v_{mín} = √[g · R]"]],
+    ["Molas e sistemas de blocos",["série:  {1|k_{eq}} = {1|k_1} + {1|k_2}","paralelo:  k_{eq} = k_1 + k_2","a = {F_{externa}|m_{total}}","Atwood:  a = {(m_1 − m_2) · g|m_1 + m_2}"]]]},
+  {g:"fis",ic:"🔋",n:"Energia e quantidade de movimento",c:[
+    ["Trabalho",["τ = F · d · cos θ","τ_P = ± m · g · h","τ_{el} = {k · x²|2}","τ_{total} = ΔE_c   (teorema da energia cinética)","~gráfico F × d: área = trabalho"]],
+    ["Energias",["E_c = {m · v²|2}","E_{pg} = m · g · h","E_{pel} = {k · x²|2}","E_m = E_c + E_p","~sem atrito: E_m inicial = E_m final"]],
+    ["Potência e rendimento",["P = {τ|Δt} = F · v","η = {P_{útil}|P_{total}}","1 cv ≈ 735 W     1 HP ≈ 746 W","1 kWh = 3,6 · 10⁶ J"]],
+    ["Impulso e quantidade de movimento",["Q = m · v","I = F · Δt = ΔQ","~sistema isolado: Q antes = Q depois","~gráfico F × t: área = impulso"]],
+    ["Colisões",["e = {v_{afastamento}|v_{aproximação}}","~elástica: e = 1 (conserva E_c)  ·  parcial: 0 < e < 1  ·  inelástica: e = 0 (seguem juntos)"]],
+    ["Centro de massa",["x_{CM} = {m_1 · x_1 + m_2 · x_2 + …|m_1 + m_2 + …}"]]]},
+  {g:"fis",ic:"⚓",n:"Estática e Hidrostática",c:[
+    ["Equilíbrio",["ponto material:  Σ F = 0","corpo extenso:  Σ F = 0   e   Σ M = 0","M = F · d   (momento ou torque)","~alavanca: F_p · b_p = F_r · b_r","Lamy:  {F_1|sen α} = {F_2|sen β} = {F_3|sen γ}"]],
+    ["Pressão e densidade",["p = {F|A}","d = {m|V}","1 atm = 1,013 · 10⁵ Pa = 76 cmHg ≈ 10 m de água"]],
+    ["Stevin e Pascal",["p = p_0 + μ · g · h","~vasos comunicantes: μ_1 · h_1 = μ_2 · h_2","{F_1|A_1} = {F_2|A_2}   (prensa hidráulica)","F_1 · d_1 = F_2 · d_2"]],
+    ["Empuxo (Arquimedes)",["E = μ_{líq} · V_{sub} · g","P_{ap} = P − E","~flutuando: E = P  ⇒  {V_{sub}|V} = {μ_{corpo}|μ_{líq}}"]],
+    ["Hidrodinâmica",["Q = {V|Δt} = A · v","A_1 · v_1 = A_2 · v_2   (continuidade)","p + {μ · v²|2} + μ · g · h = constante   (Bernoulli)"]]]},
+  {g:"fis",ic:"🪐",n:"Gravitação",c:[
+    ["Leis de Kepler",["~1ª: órbitas elípticas, com o Sol num dos focos","~2ª: áreas iguais em tempos iguais","{T²|R³} = constante   (3ª lei)"]],
+    ["Lei da gravitação",["F = G · {M · m|d²}","g = {G · M|R²}","g_h = g · ({R|R + h})²","G = 6,67 · 10^{−11} {N · m²|kg²}"]],
+    ["Satélites",["v = √[{G · M|r}]","T = 2π · √[{r³|G · M}]","v_{escape} = √[{2 · G · M|R}]","E_p = −{G · M · m|r}"]]]},
+  {g:"fis",ic:"🌡️",n:"Termologia",c:[
+    ["Escalas",["{T_C|5} = {T_F − 32|9} = {T_K − 273|5}","{ΔT_C|5} = {ΔT_F|9}     ΔT_C = ΔT_K","~gelo: 0 °C = 32 °F = 273 K  ·  água fervendo: 100 °C = 212 °F = 373 K"]],
+    ["Dilatação",["ΔL = L_0 · α · ΔT","ΔA = A_0 · β · ΔT   (β = 2α)","ΔV = V_0 · γ · ΔT   (γ = 3α)","ΔV_{ap} = V_0 · (γ_{líq} − γ_{frasco}) · ΔT"]],
+    ["Calorimetria",["Q = m · c · ΔT   (calor sensível)","Q = m · L   (calor latente)","C = m · c = {Q|ΔT}   (capacidade térmica)","Σ Q = 0   (trocas de calor)","c_{água} = 1 {cal|g · °C}     1 cal ≈ 4,186 J"]],
+    ["Propagação do calor",["Φ = {Q|Δt} = {k · A · ΔT|L}   (Fourier)","P = σ · A · T⁴   (Stefan-Boltzmann)","~condução (sólidos) · convecção (fluidos) · irradiação (inclusive no vácuo)"]],
+    ["Gases ideais",["P · V = n · R · T","{P_1 · V_1|T_1} = {P_2 · V_2|T_2}","~isotérmica: PV = cte  ·  isobárica: {V|T} = cte  ·  isocórica: {P|T} = cte","U = {3|2} · n · R · T   (monoatômico)"]],
+    ["1ª lei da termodinâmica",["Q = τ + ΔU","τ = P · ΔV   (isobárica)","~isotérmica: ΔU = 0  ·  isocórica: τ = 0  ·  adiabática: Q = 0  ·  ciclo: ΔU = 0","~gráfico P × V: área = trabalho; ciclo horário: motor"]],
+    ["Máquinas térmicas",["η = {τ|Q_q} = 1 − {Q_f|Q_q}","Carnot:  η = 1 − {T_f|T_q}   (T em kelvin)","refrigerador:  e = {Q_f|τ}"]]]},
+  {g:"fis",ic:"🔦",n:"Óptica",c:[
+    ["Princípios e espelho plano",["~propagação retilínea · independência · reversibilidade","câmara escura:  {o|i} = {p|p'}","n = {360°|α} − 1   (imagens entre dois espelhos)","~espelho plano: imagem virtual, mesmo tamanho, simétrica; girar α gira o raio 2α"]],
+    ["Espelhos esféricos e lentes (Gauss)",["{1|f} = {1|p} + {1|p'}","A = {i|o} = −{p'|p}","f = {R|2}   (espelhos)","~p' > 0 imagem real  ·  p' < 0 virtual","~f > 0: côncavo ou convergente  ·  f < 0: convexo ou divergente"]],
+    ["Refração",["n = {c|v}","n_1 · sen θ_1 = n_2 · sen θ_2   (Snell)","sen L = {n_{menor}|n_{maior}}   (ângulo limite)","~reflexão total: do meio mais refringente para o menos, com ângulo > L"]],
+    ["Lentes",["V = {1|f}   (dioptrias, f em metros)","{1|f} = ({n_{lente}|n_{meio}} − 1) · ({1|R_1} + {1|R_2})","justapostas:  V = V_1 + V_2"]],
+    ["Prisma e lâmina",["A = r_1 + r_2","Δ = i_1 + i_2 − A   (desvio)","lâmina:  d = {e · sen(i − r)|cos r}"]],
+    ["Visão",["~miopia: lente divergente  ·  hipermetropia e presbiopia: convergente  ·  astigmatismo: cilíndrica","~míope: f = −(distância do ponto remoto)"]]]},
+  {g:"fis",ic:"🌊",n:"Ondas, MHS e som",c:[
+    ["MHS",["x = A · cos(ω · t + φ_0)","v = −ω · A · sen(ω · t + φ_0)","a = −ω² · x","v_{máx} = ω · A     a_{máx} = ω² · A"]],
+    ["Períodos",["massa-mola:  T = 2π · √[{m|k}]","pêndulo simples:  T = 2π · √[{L|g}]","ω = {2π|T} = 2π · f"]],
+    ["Ondas",["v = λ · f = {λ|T}","corda:  v = √[{F|μ}]   (μ = {m|L})","~transversal: vibração ⊥ propagação  ·  longitudinal: vibração ∥ propagação (som)","~na refração a frequência não muda"]],
+    ["Cordas e tubos",["corda e tubo aberto:  f_n = {n · v|2L}","tubo fechado:  f_n = {n · v|4L}   (n ímpar)"]],
+    ["Som",["β = 10 · log({I|I_0})   (dB)","I_0 = 10^{−12} {W|m²}","I = {P|A} = {P|4π · r²}","~altura: frequência  ·  intensidade: amplitude  ·  timbre: forma da onda","~audível: de 20 Hz a 20 000 Hz"]],
+    ["Doppler e interferência",["f' = f · {v ± v_o|v ∓ v_f}   (sinal de cima: aproximação)","~construtiva: Δx = n · λ  ·  destrutiva: Δx = (2n + 1) · {λ|2}","Young:  Δy = {λ · L|d}"]]]},
+  {g:"fis",ic:"⚡",n:"Eletrostática",c:[
+    ["Carga elétrica",["Q = n · e","e = 1,6 · 10^{−19} C","~esferas iguais em contato: Q_f = {Q_1 + Q_2|2}"]],
+    ["Lei de Coulomb",["F = k · {∣Q · q∣|d²}","k_0 = 9 · 10⁹ {N · m²|C²}"]],
+    ["Campo elétrico",["E = {F|q}","E = k · {∣Q∣|d²}","~linhas saem da carga positiva e chegam à negativa","campo uniforme:  U = E · d"]],
+    ["Potencial e energia",["V = k · {Q|d}","E_p = k · {Q · q|d}","τ_{AB} = q · (V_A − V_B)"]],
+    ["Condutores",["~em equilíbrio: carga na superfície e campo interno nulo","esfera:  E_{sup} = k · {Q|R²}     V = k · {Q|R}"]],
+    ["Capacitores",["C = {Q|U}","plano:  C = ε · {A|d}","W = {Q · U|2} = {C · U²|2}","série:  {1|C_{eq}} = {1|C_1} + {1|C_2}","paralelo:  C_{eq} = C_1 + C_2"]]]},
+  {g:"fis",ic:"🔌",n:"Eletrodinâmica",c:[
+    ["Corrente e Ohm",["i = {ΔQ|Δt}","U = R · i   (1ª lei)","R = ρ · {L|A}   (2ª lei)","~gráfico i × t: área = carga"]],
+    ["Potência e energia",["P = U · i = R · i² = {U²|R}","E = P · Δt","~1 kWh = 3,6 · 10⁶ J"]],
+    ["Associação de resistores",["série:  R_{eq} = R_1 + R_2 + …","paralelo:  {1|R_{eq}} = {1|R_1} + {1|R_2} + …","dois em paralelo:  R_{eq} = {R_1 · R_2|R_1 + R_2}","n iguais em paralelo:  R_{eq} = {R|n}"]],
+    ["Geradores e receptores",["gerador:  U = ε − r · i","receptor:  U = ε' + r' · i","i = {ε − ε'|R + r + r'}   (Pouillet)","η = {U|ε}","i_{cc} = {ε|r}   ·   potência máxima quando R = r"]],
+    ["Kirchhoff e medidores",["~nós: Σ i que chega = Σ i que sai","~malhas: Σ U = 0","~ponte de Wheatstone equilibrada: R_1 · R_3 = R_2 · R_4","~amperímetro em série (ideal R = 0)  ·  voltímetro em paralelo (ideal R = ∞)"]]]},
+  {g:"fis",ic:"🧲",n:"Magnetismo",c:[
+    ["Campo gerado por corrente",["fio:  B = {μ_0 · i|2π · d}","espira:  B = {μ_0 · i|2R}","bobina chata:  B = N · {μ_0 · i|2R}","solenoide:  B = μ_0 · {N|L} · i","μ_0 = 4π · 10^{−7} {T · m|A}"]],
+    ["Força magnética",["carga:  F = ∣q∣ · v · B · sen θ","fio:  F = B · i · L · sen θ","fios paralelos:  F = {μ_0 · i_1 · i_2 · L|2π · d}","~correntes no mesmo sentido se atraem"]],
+    ["Carga em campo uniforme",["R = {m · v|∣q∣ · B}","T = {2π · m|∣q∣ · B}"]],
+    ["Indução",["Φ = B · A · cos θ","ε = −{ΔΦ|Δt}   (Faraday-Lenz)","haste móvel:  ε = B · L · v","transformador:  {U_1|U_2} = {N_1|N_2} = {i_2|i_1}"]]]},
+  {g:"fis",ic:"⚛️",n:"Física moderna",c:[
+    ["Quântica",["E = h · f","efeito fotoelétrico:  E_c = h · f − φ","de Broglie:  λ = {h|m · v}","Bohr (H):  E_n = −{13,6|n²} eV","h = 6,63 · 10^{−34} J · s"]],
+    ["Relatividade",["γ = {1|√[1 − {v²|c²}]}","Δt = γ · Δt_0     L = {L_0|γ}","E = m · c²"]],
+    ["Radioatividade",["m = {m_0|2^x}   (x meias-vidas)","~α: A − 4 e Z − 2  ·  β: Z + 1  ·  γ: não altera A nem Z"]]]},
+  // ===================== QUÍMICA =====================
+  {g:"qui",ic:"⚛️",n:"Átomo e tabela periódica",c:[
+    ["Conceitos",["A = Z + n","~neutro: prótons = elétrons  ·  cátion perdeu elétrons  ·  ânion ganhou","~isótopos: mesmo Z  ·  isóbaros: mesmo A  ·  isótonos: mesmo n  ·  isoeletrônicos: mesmo nº de elétrons"]],
+    ["Modelos atômicos",["~Dalton: esfera maciça  ·  Thomson: “pudim de passas”","~Rutherford: núcleo e eletrosfera  ·  Bohr: órbitas de energia quantizada","~atual: orbitais (Schrödinger, Heisenberg, de Broglie)"]],
+    ["Distribuição eletrônica (Pauling)",["1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p 7s 5f 6d 7p","~máximo por subnível: s² p⁶ d¹⁰ f¹⁴","~camadas K L M N O P Q: 2, 8, 18, 32, 32, 18, 2","~íons: distribua o átomo e depois tire (ou ponha) elétrons da camada de valência"]],
+    ["Números quânticos",["~n principal (nível)  ·  ℓ secundário (s = 0, p = 1, d = 2, f = 3)","~m magnético (de −ℓ a +ℓ)  ·  s spin (±½)","~Hund: um elétron em cada orbital antes de emparelhar"]],
+    ["Famílias",["~1 alcalinos · 2 alcalinoterrosos · 13 boro · 14 carbono · 15 nitrogênio","~16 calcogênios · 17 halogênios · 18 gases nobres","~família A: elétrons na valência = número da família  ·  período = nº de camadas","~consulte a ⚛️ Tabela periódica da lousa (tecla I)"]],
+    ["Propriedades periódicas",["~raio atômico: aumenta para baixo e para a esquerda","~energia de ionização, afinidade eletrônica e eletronegatividade: aumentam para cima e para a direita","~eletronegatividade: F > O > N ≈ Cl > Br > I ≈ S ≈ C > P ≈ H","~raio: cátion < átomo < ânion"]]]},
+  {g:"qui",ic:"🔗",n:"Ligações e moléculas",c:[
+    ["Ligações",["~iônica: metal + ametal (transferência de elétrons)","~covalente: ametal + ametal ou H (compartilhamento)","~metálica: metais (mar de elétrons)","~octeto: 8 elétrons na valência (H e He: 2)"]],
+    ["Geometria molecular",["~2 nuvens: linear, 180° (CO₂)","~3 nuvens: trigonal plana, 120° (BF₃) · angular (SO₂)","~4 nuvens: tetraédrica 109°28' (CH₄) · piramidal 107° (NH₃) · angular 104,5° (H₂O)","~5: bipirâmide trigonal (PCl₅)  ·  6: octaédrica (SF₆)"]],
+    ["Polaridade",["~ligação polar: eletronegatividades diferentes","~molécula apolar: momento dipolar resultante nulo","~“semelhante dissolve semelhante”"]],
+    ["Forças intermoleculares",["~dipolo induzido (London) < dipolo-dipolo < ligação de hidrogênio","~ligação de hidrogênio: H ligado a F, O ou N","~forças mais intensas e maior massa molar: maiores PF e PE"]],
+    ["Hibridização do carbono",["~sp³: só ligações simples (109°28')","~sp²: uma dupla (120°)","~sp: uma tripla ou duas duplas (180°)"]]]},
+  {g:"qui",ic:"🧫",n:"Funções inorgânicas",c:[
+    ["Ácidos",["~Arrhenius: liberam H⁺ (H₃O⁺) em água","~hidrácido: …ídrico → ânion …eto  ·  oxiácido: …ico → …ato, …oso → …ito","~per…ico > …ico > …oso > hipo…oso (do mais ao menos oxigenado)","~oxiácidos: (nº de O − nº de H ionizáveis) ≥ 2 forte; = 1 moderado; = 0 fraco","~hidrácidos fortes: HCl, HBr, HI"]],
+    ["Bases",["~liberam OH⁻ em água","~fortes: famílias 1 e 2 (exceto Be e Mg)","~solúveis: família 1 e NH₄OH","~fenolftaleína: incolor no ácido, rosa na base  ·  tornassol: vermelho no ácido, azul na base"]],
+    ["Sais",["ácido + base → sal + água","~nome: (ânion) de (cátion)","~neutralização parcial: sal ácido (NaHSO₄) ou sal básico (Ca(OH)Cl)","~fórmula: cátion C^{x+} e ânion A^{y−}  ⇒  C_{y}A_{x} (simplifique)"]],
+    ["Óxidos",["~básicos (metais 1 e 2): óxido + água → base","~ácidos (ametais, anidridos): óxido + água → ácido","~anfóteros: ZnO, Al₂O₃  ·  neutros: CO, NO, N₂O  ·  peróxidos: O₂²⁻"]],
+    ["Solubilidade de sais",["~solúveis: nitratos, acetatos, cloratos, sais da família 1 e de NH₄⁺","~cloretos, brometos, iodetos: solúveis, exceto Ag⁺, Pb²⁺, Hg₂²⁺","~sulfatos: solúveis, exceto Ca²⁺, Sr²⁺, Ba²⁺, Pb²⁺","~carbonatos, fosfatos e sulfetos: insolúveis, exceto família 1 e NH₄⁺"]],
+    ["Reações",["~síntese: A + B → AB  ·  análise: AB → A + B","~simples troca: A + BC → AC + B (o mais reativo desloca)","~dupla troca: AB + CD → AD + CB (forma precipitado, gás ou eletrólito mais fraco)","~metais: alcalinos > alcalinoterrosos > Al > Zn > Fe > H > Cu > Hg > Ag > Au","~ametais: F > O > Cl > Br > I > S"]],
+    ["Número de oxidação (Nox)",["~substância simples: 0  ·  família 1: +1  ·  família 2: +2  ·  Al: +3","~H: +1 (hidretos metálicos: −1)  ·  O: −2 (peróxidos: −1; OF₂: +2)","~halogênio na ponta direita da fórmula: −1","~soma dos Nox: 0 na molécula; carga do íon no íon"]]]},
+  {g:"qui",ic:"🧂",n:"Ânions e cátions",c:[
+    ["Ânions",["~F⁻ fluoreto · Cl⁻ cloreto · Br⁻ brometo · I⁻ iodeto · S²⁻ sulfeto · CN⁻ cianeto","~OH⁻ hidróxido · O²⁻ óxido · O₂²⁻ peróxido · H⁻ hidreto","~NO₃⁻ nitrato · NO₂⁻ nitrito · SO₄²⁻ sulfato · SO₃²⁻ sulfito","~CO₃²⁻ carbonato · HCO₃⁻ bicarbonato · PO₄³⁻ fosfato","~ClO⁻ hipoclorito · ClO₃⁻ clorato · ClO₄⁻ perclorato · MnO₄⁻ permanganato","~CH₃COO⁻ acetato · C₂O₄²⁻ oxalato · CrO₄²⁻ cromato · Cr₂O₇²⁻ dicromato"]],
+    ["Cátions",["~+1: H⁺, Li⁺, Na⁺, K⁺, Ag⁺, NH₄⁺","~+2: Mg²⁺, Ca²⁺, Ba²⁺, Zn²⁺, Cd²⁺  ·  +3: Al³⁺, Bi³⁺","~carga variável: Fe²⁺/Fe³⁺, Cu⁺/Cu²⁺, Pb²⁺/Pb⁴⁺, Sn²⁺/Sn⁴⁺, Au⁺/Au³⁺","~menor carga: …oso (ferroso)  ·  maior: …ico (férrico)"]]]},
+  {g:"qui",ic:"⚖️",n:"Mol e estequiometria",c:[
+    ["Mol",["1 mol = 6,02 · 10^{23} entidades","n = {m|M}","n = {N|N_A}","n = {V|V_m}","~CNTP (0 °C, 1 atm): 22,4 L/mol  ·  CATP (25 °C, 1 bar): 24,5 L/mol"]],
+    ["Massas e fórmulas",["~massa atômica: média ponderada dos isótopos (u)","~massa molar: soma das massas atômicas (g/mol)","~fórmula mínima: divida os mols de cada elemento pelo menor","fórmula molecular = (fórmula mínima)_n"]],
+    ["Leis ponderais",["~Lavoisier: massa dos reagentes = massa dos produtos (sistema fechado)","~Proust: proporção constante entre as massas","~Gay-Lussac: volumes de gases (mesma P e T) proporcionais aos coeficientes"]],
+    ["Estequiometria",["~1) equação balanceada  ·  2) proporção dos coeficientes  ·  3) regra de três","~reagente limitante: o que acaba primeiro; o outro está em excesso","pureza = {m_{pura}|m_{total}}","rendimento = {quantidade obtida|quantidade teórica}"]],
+    ["Densidade",["d = {m|V}"]]]},
+  {g:"qui",ic:"💨",n:"Gases",c:[
+    ["Equações",["P · V = n · R · T   (Clapeyron)","{P_1 · V_1|T_1} = {P_2 · V_2|T_2}","T(K) = t(°C) + 273","1 atm = 760 mmHg"]],
+    ["Constante R",["R = 0,082 {atm · L|mol · K}","R = 62,3 {mmHg · L|mol · K}","R = 8,31 {J|mol · K}"]],
+    ["Densidade",["d = {P · M|R · T}","d_{rel} = {d_A|d_B} = {M_A|M_B}","~ar: M ≈ 28,9 g/mol; gás mais leve que o ar sobe"]],
+    ["Misturas e difusão",["x_A = {n_A|n_{total}}","p_A = x_A · P   (pressão parcial)","P = p_A + p_B + …   (Dalton)","V_A = x_A · V   (volume parcial)","Graham:  {v_A|v_B} = √[{M_B|M_A}]"]]]},
+  {g:"qui",ic:"🧪",n:"Soluções",c:[
+    ["Concentrações",["C = {m_1|V}   (g/L)","M = {n_1|V} = {m_1|M_1 · V}   (mol/L)","τ = {m_1|m}   (título em massa)","ppm = {m_{soluto}|m_{solução}} · 10⁶","C = 1000 · d · τ = M · M_1   (d em g/mL)"]],
+    ["Fração molar e molalidade",["x_1 = {n_1|n_1 + n_2}     x_1 + x_2 = 1","W = {n_1|m_2 (kg)}"]],
+    ["Diluição, mistura e titulação",["C_i · V_i = C_f · V_f","M_i · V_i = M_f · V_f","mesmo soluto:  C_f · V_f = C_1 · V_1 + C_2 · V_2","titulação 1 : 1:  M_a · V_a = M_b · V_b","~outras proporções: use os coeficientes da equação"]],
+    ["Solubilidade",["~coeficiente de solubilidade: g de soluto por 100 g de água","~insaturada · saturada · supersaturada (instável)","~gases: solubilidade cai com a temperatura e sobe com a pressão (Henry)"]],
+    ["Propriedades coligativas",["~tonoscopia (↓ pressão de vapor) · ebulioscopia (↑ PE) · crioscopia (↓ PF) · osmoscopia","Δt_e = K_e · W · i     Δt_c = K_c · W · i","π = M · R · T · i   (pressão osmótica)","i = 1 + α · (q − 1)   (Van't Hoff)","Raoult:  P = x_{solvente} · P_0"]]]},
+  {g:"qui",ic:"🔥",n:"Termoquímica",c:[
+    ["Entalpia",["ΔH = H_P − H_R","~ΔH < 0: exotérmica (libera calor)  ·  ΔH > 0: endotérmica (absorve)","ΔH = Σ H_f(produtos) − Σ H_f(reagentes)","~substância simples na forma mais estável (25 °C, 1 atm): H_f = 0"]],
+    ["Energia de ligação",["~quebrar ligação absorve energia (+)  ·  formar libera (−)","ΔH = Σ E(quebradas) − Σ E(formadas)"]],
+    ["Lei de Hess",["~ΔH depende só dos estados inicial e final","~inverteu a equação: troque o sinal de ΔH","~multiplicou a equação: multiplique ΔH","ΔH_{total} = ΔH_1 + ΔH_2 + …"]],
+    ["Espontaneidade",["ΔG = ΔH − T · ΔS","~ΔG < 0: espontânea  ·  ΔG = 0: equilíbrio"]]]},
+  {g:"qui",ic:"⏱️",n:"Cinética e equilíbrio",c:[
+    ["Cinética",["v_m = {∣Δ quantidade∣|Δt}","aA + bB → produtos:   v = k · [A]^x · [B]^y","~x e y experimentais (etapa única: coeficientes)  ·  ordem = x + y","~a etapa lenta determina a velocidade"]],
+    ["Fatores da velocidade",["~temperatura, concentração, superfície de contato e catalisador (diminui a energia de ativação)","~Van't Hoff: +10 °C ≈ dobra a velocidade","~choque efetivo: energia ≥ E_a e orientação adequada"]],
+    ["Constante de equilíbrio",["K_c = {[C]^c · [D]^d|[A]^a · [B]^b}","K_p = {(p_C)^c · (p_D)^d|(p_A)^a · (p_B)^b}","K_p = K_c · (R · T)^{Δn}","~sólidos e líquidos puros não entram na expressão"]],
+    ["Le Chatelier",["~o equilíbrio se desloca contra a perturbação","~↑ concentração de um lado: desloca para o outro","~↑ temperatura: favorece a endotérmica","~↑ pressão: favorece o lado com menos mols de gás","~catalisador não desloca; só acelera"]],
+    ["Equilíbrio iônico",["K_a = {[H⁺] · [A⁻]|[HA]}","α = {mols ionizados|mols dissolvidos}","Ostwald:  K_i = {α² · M|1 − α} ≈ α² · M"]]]},
+  {g:"qui",ic:"🧴",n:"pH, hidrólise e Kps",c:[
+    ["pH e pOH",["K_w = [H⁺] · [OH⁻] = 10^{−14}   (25 °C)","pH = −log [H⁺]     pOH = −log [OH⁻]","pH + pOH = 14","[H⁺] = 10^{−pH}","~pH < 7 ácido  ·  = 7 neutro  ·  > 7 básico","ácido fraco:  [H⁺] = α · M = √[K_a · M]"]],
+    ["Hidrólise salina",["~ácido forte + base fraca: pH < 7,  K_h = {K_w|K_b}","~ácido fraco + base forte: pH > 7,  K_h = {K_w|K_a}","~ambos fracos: K_h = {K_w|K_a · K_b}","~ambos fortes: não há hidrólise (pH = 7)"]],
+    ["Tampão",["pH = pK_a + log({[sal]|[ácido]})   (Henderson-Hasselbalch)"]],
+    ["Produto de solubilidade",["B_{x}A_{y} ⇌ x B^{y+} + y A^{x−}","K_{ps} = [B^{y+}]^x · [A^{x−}]^y","~produto das concentrações < K_ps: não precipita  ·  > K_ps: precipita","AB:  K_{ps} = s²     AB₂:  K_{ps} = 4s³"]]]},
+  {g:"qui",ic:"🔋",n:"Eletroquímica",c:[
+    ["Oxirredução",["~oxidação: perde elétrons (Nox sobe)  ·  redução: ganha elétrons (Nox desce)","~agente redutor sofre oxidação  ·  agente oxidante sofre redução","~balanceamento: Δ = (variação do Nox) × (atomicidade); troque os Δ como coeficientes"]],
+    ["Pilhas",["ΔE° = E°_{red maior} − E°_{red menor}","~ânodo (−): oxidação, perde massa  ·  cátodo (+): redução, ganha massa","~elétrons vão do ânodo ao cátodo pelo fio; a ponte salina mantém a neutralidade","~notação: A / A⁺ // B⁺ / B  ·  ΔE° > 0: espontânea"]],
+    ["Eletrólise",["Q = i · t","1 F = 96 500 C   (carga de 1 mol de elétrons)","m = {M · i · t|k · 96 500}   (k = elétrons por íon)","~não espontânea: ânodo (+) oxidação, cátodo (−) redução","~cátodo: outros cátions descarregam antes do H⁺; H⁺ antes de Al³⁺, família 2 e família 1","~ânodo: ânions não oxigenados antes do OH⁻; OH⁻ antes dos oxigenados e do F⁻"]]]},
+  {g:"qui",ic:"🌿",n:"Química orgânica",c:[
+    ["Cadeias carbônicas",["~carbono tetravalente  ·  primário, secundário, terciário, quaternário: ligado a 1, 2, 3, 4 carbonos","~aberta ou fechada · normal ou ramificada · saturada ou insaturada · homogênea ou heterogênea · aromática"]],
+    ["Nomenclatura",["prefixo + infixo + sufixo","~1 met · 2 et · 3 prop · 4 but · 5 pent · 6 hex · 7 hept · 8 oct · 9 non · 10 dec","~an (simples) · en (dupla) · in (tripla) · dien (duas duplas)","~menores números: primeiro a função, depois a insaturação, depois os radicais"]],
+    ["Fórmulas gerais",["alcanos:  C_{n}H_{2n + 2}","alcenos e ciclanos:  C_{n}H_{2n}","alcinos e alcadienos:  C_{n}H_{2n − 2}"]],
+    ["Funções orgânicas",["~álcool: OH em C saturado (…ol)  ·  fenol: OH no anel  ·  enol: OH no C da dupla","~aldeído: CHO na ponta (…al)  ·  cetona: C=O entre carbonos (…ona)","~ácido carboxílico: COOH (ácido …oico)  ·  éster: COO entre carbonos (…oato de …ila)","~éter: O entre carbonos (…oxi…ano)  ·  amina: N  ·  amida: CONH₂","~nitrila: C≡N  ·  nitrocomposto: NO₂  ·  haleto: F, Cl, Br, I"]],
+    ["Isomeria",["~plana: de função, de cadeia, de posição, metameria, tautomeria","~geométrica (cis-trans): dupla com ligantes diferentes em cada carbono, ou ciclo","~óptica: carbono quiral C* (4 ligantes diferentes)","isômeros ópticos ativos: 2^n     misturas racêmicas: 2^{n − 1}"]],
+    ["Reações orgânicas",["~substituição: alcanos (sai primeiro o H do C terciário) e aromáticos","~adição: alcenos e alcinos (Markovnikov: H vai para o C mais hidrogenado)","~eliminação: desidratação de álcool (170 °C → alceno; 140 °C → éter)","~oxidação: álcool 1º → aldeído → ácido  ·  2º → cetona  ·  3º não oxida","~esterificação: ácido + álcool ⇌ éster + água  ·  saponificação: éster + base → sabão + álcool"]],
+    ["Dirigentes no anel aromático",["~orto/para: −CH₃, −OH, −NH₂, halogênios","~meta: −NO₂, −SO₃H, −COOH, −CN, −CHO"]]]},
+  {g:"qui",ic:"☢️",n:"Radioatividade",c:[
+    ["Emissões",["~α (₂⁴He): A diminui 4 e Z diminui 2","~β (₋₁⁰e): A não muda e Z aumenta 1","~γ: onda eletromagnética, não altera A nem Z","~poder de penetração: α < β < γ"]],
+    ["Meia-vida",["m = {m_0|2^x}","t = x · P   (P = meia-vida, x = nº de meias-vidas)"]],
+    ["Fissão e fusão",["~fissão: núcleo grande se divide (usinas, bomba atômica)","~fusão: núcleos pequenos se unem (Sol)"]]]},
+  {g:"qui",ic:"🔬",n:"Matéria e separação de misturas",c:[
+    ["Estados físicos",["~fusão, vaporização (evaporação, ebulição, calefação), condensação, solidificação, sublimação","~substância pura: PF e PE constantes","~mistura eutética: PF constante  ·  azeotrópica: PE constante"]],
+    ["Misturas heterogêneas",["~filtração (S + L) · decantação (S + L; L + L com funil de bromo) · centrifugação","~peneiração · levigação · flotação · separação magnética · dissolução fracionada"]],
+    ["Misturas homogêneas",["~destilação simples (S + L) · destilação fracionada (L + L)","~fusão fracionada (S + S) · liquefação fracionada (gases)","~tratamento de água: floculação → decantação → filtração → cloração e fluoretação"]],
+    ["Alotropia",["~C: grafite, diamante, fulereno  ·  O: O₂ e O₃","~S: rômbico e monoclínico  ·  P: branco e vermelho"]]]},
+  {g:"ref",ic:"🔣",n:"Símbolos matemáticos",c:[
+    ["Relações",["=  igual     ≠  diferente     ≡  idêntico, congruente","≈  aproximadamente     ∝  proporcional","<  menor     >  maior     ≤  menor ou igual     ≥  maior ou igual","≪  muito menor     ≫  muito maior     ∼  semelhante     ≅  congruente"]],
+    ["Lógica",["∀  para todo     ∃  existe     ∄  não existe     ∃!  existe um único","⇒  implica     ⇔  se e somente se","∴  portanto     ∵  porque","∧  e     ∨  ou     ¬  não     ∣  tal que","∎  fim da demonstração (c.q.d.)"]],
+    ["Conjuntos",["∈  pertence     ∉  não pertence","⊂  está contido     ⊄  não está contido     ⊃  contém","∪  união     ∩  interseção     ∅  vazio","ℕ naturais   ℤ inteiros   ℚ racionais   ℝ reais   ℂ complexos","A^c  complementar     A × B  produto cartesiano"]],
+    ["Cálculo",["Σ  somatório     Π  produtório","∫  integral     ∬  dupla     ∭  tripla     ∮  de linha","∂  derivada parcial     ∇  nabla (gradiente)","Δ  variação     ∞  infinito     →  tende a","n!  fatorial     ∣x∣  módulo     ⌊x⌋  piso     ⌈x⌉  teto"]],
+    ["Geometria",["∠  ângulo     ⊥  perpendicular     ∥  paralelo     △  triângulo","AB⃗  vetor     ‖v‖  norma     °  grau     '  minuto     ''  segundo"]],
+    ["Outros",["f ∘ g  composta     f^{−1}  inversa     ↦  associa a","⟨u, v⟩  produto interno     z̄  conjugado","a ∣ b  a divide b     mod  resto da divisão"]],
+    ["Alfabeto grego",["Α α alfa     Β β beta     Γ γ gama     Δ δ delta","Ε ε épsilon     Ζ ζ zeta     Η η eta     Θ θ teta","Ι ι iota     Κ κ capa     Λ λ lambda     Μ μ mi","Ν ν ni     Ξ ξ csi     Ο ο ômicron     Π π pi","Ρ ρ rô     Σ σ sigma     Τ τ tau     Υ υ úpsilon","Φ φ fi     Χ χ qui     Ψ ψ psi     Ω ω ômega"]]]},
+  {g:"ref",ic:"🧪",n:"Constantes e unidades",c:[
+    ["Prefixos do SI",["tera T 10^{12}     giga G 10⁹     mega M 10⁶","quilo k 10³     hecto h 10²     deca da 10¹","deci d 10^{−1}     centi c 10^{−2}     mili m 10^{−3}","micro μ 10^{−6}     nano n 10^{−9}     pico p 10^{−12}"]],
+    ["Conversões",["1 m² = 10⁴ cm²     1 km² = 10⁶ m²     1 ha = 10⁴ m²","1 m³ = 1000 L     1 dm³ = 1 L     1 cm³ = 1 mL","1 h = 60 min = 3600 s","{km|h}  →  {m|s}:  divida por 3,6","1 t = 1000 kg     1 polegada = 2,54 cm     1 milha ≈ 1,609 km","~comprimento: × 10 por casa · área: × 100 · volume: × 1000"]],
+    ["Temperatura",["{T_C|5} = {T_F − 32|9} = {T_K − 273|5}"]],
+    ["Unidades do SI (Física)",["força N     energia J     potência W     pressão Pa","carga C     corrente A     tensão V     resistência Ω","capacitância F     campo magnético T     fluxo Wb","frequência Hz     temperatura K     matéria mol"]],
+    ["Constantes matemáticas",["π ≈ 3,14159265","e ≈ 2,71828183","φ = {1 + √[5]|2} ≈ 1,618   (número de ouro)","√[2] ≈ 1,414     √[3] ≈ 1,732     √[5] ≈ 2,236","1 rad = {180°|π} ≈ 57,296°"]],
+    ["Constantes físicas",["g ≈ 9,8 {m|s²}     c = 3,0 · 10⁸ {m|s}","G = 6,67 · 10^{−11} {N · m²|kg²}","k = 9,0 · 10⁹ {N · m²|C²}     e = 1,6 · 10^{−19} C","N_A = 6,02 · 10^{23} mol^{−1}","R = 8,31 {J|mol · K} = 0,082 {atm · L|mol · K}","h = 6,63 · 10^{−34} J · s","1 cal ≈ 4,186 J     1 atm ≈ 1,013 · 10⁵ Pa"]]]},
+  {g:"ref",ic:"🔢",n:"Tabelas numéricas",c:[
+    ["Quadrados",["11² = 121   12² = 144   13² = 169   14² = 196   15² = 225","16² = 256   17² = 289   18² = 324   19² = 361   20² = 400","21² = 441   22² = 484   23² = 529   24² = 576   25² = 625"]],
+    ["Cubos",["2³ = 8   3³ = 27   4³ = 64   5³ = 125   6³ = 216","7³ = 343   8³ = 512   9³ = 729   10³ = 1000"]],
+    ["Potências de 2",["2⁵ = 32   2⁶ = 64   2⁷ = 128   2⁸ = 256","2⁹ = 512   2^{10} = 1024   2^{11} = 2048   2^{12} = 4096"]],
+    ["Primos até 100",["2  3  5  7  11  13  17  19  23  29  31  37  41","43  47  53  59  61  67  71  73  79  83  89  97","~são 25 primos"]],
+    ["Fatoriais",["3! = 6   4! = 24   5! = 120   6! = 720","7! = 5040   8! = 40 320   9! = 362 880   10! = 3 628 800"]],
+    ["Graus e radianos",["30° = {π|6}   45° = {π|4}   60° = {π|3}   90° = {π|2}","120° = {2π|3}   135° = {3π|4}   150° = {5π|6}   180° = π","210° = {7π|6}   225° = {5π|4}   240° = {4π|3}   270° = {3π|2}","300° = {5π|3}   315° = {7π|4}   330° = {11π|6}   360° = 2π"]]]}
+  ];
+  // ================= SETOR D6: Memorex (formulário de consulta rápida) =================
+  // Setores por assunto, busca e envio de qualquer cartão para o quadro como imagem.
+  const MX_RUN=/[A-Za-z0-9À-ÿͰ-Ͽ∞½]/;
+  function mxH(s){let i=0;const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    function lista(fim){let r="",t="";const push=()=>{if(t){r+=esc(t);t=""}};
+      while(i<s.length){const ch=s[i];
+        if(fim&&fim.includes(ch)){push();return r}
+        if(ch==="\\"&&i+1<s.length){t+=s[i+1];i+=2;continue}
+        if(ch==="{"){push();i++;const n=lista("|");i++;const d=lista("}");i++;r+=`<span class="mxfr"><span>${n}</span><span>${d}</span></span>`;continue}
+        if(ch==="√"&&s[i+1]==="["){push();i+=2;const c=lista("]");i++;r+=`<span class="mxrq"><i>√</i><span>${c}</span></span>`;continue}
+        if(ch==="^"||ch==="_"){push();i++;let c;if(s[i]==="{"){i++;c=lista("}");i++}else{let v="";if(s[i]==="−"||s[i]==="-")v+=s[i++];while(i<s.length&&MX_RUN.test(s[i]))v+=s[i++];c=esc(v)}r+=ch==="^"?`<sup>${c}</sup>`:`<sub>${c}</sub>`;continue}
+        t+=ch;i++}push();return r}
+    return lista(null)}
+  const mxSem=t=>t.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+  let mxSetor=0;
+  function mxCartao(si,ci){const [tit,lin]=MX[si].c[ci];
+    return `<div class="mxc"><div class="mxct"><b>${mxH(tit)}</b><button type="button" class="mini mxins" data-s="${si}" data-c="${ci}" title="Inserir este cartão no quadro">➕ quadro</button></div>`+
+      lin.map(l=>l[0]==="~"?`<div class="mxt">${mxH(l.slice(1))}</div>`:`<div class="mxl">${mxH(l)}</div>`).join("")+`</div>`}
+  function mxNav(){let h="",g0="";const G={fm:"Matemática · Fundamental e Médio",sup:"Matemática · Ensino Superior",fis:"Física",qui:"Química",ref:"Referência"};
+    MX.forEach((s,i)=>{if(s.g!==g0){g0=s.g;h+=`<div class="mxg">${G[s.g]}</div>`}h+=`<button type="button" class="mxs${i===mxSetor?" on":""}" data-i="${i}"><span>${s.ic}</span>${s.n}<em>${s.c.length}</em></button>`});
+    $("mxNav").innerHTML=h;$("mxNav").querySelectorAll(".mxs").forEach(b=>b.addEventListener("click",()=>{mxSetor=+b.dataset.i;$("mxBusca").value="";mxMostrar()}))}
+  function mxMostrar(){const q=mxSem($("mxBusca").value.trim());let h="";
+    if(q){const ps=q.split(/\s+/);let n=0;MX.forEach((s,si)=>{const cs=[];s.c.forEach((c,ci)=>{const txt=mxSem(s.n+" "+c[0]+" "+c[1].join(" "));if(ps.every(p=>txt.includes(p)))cs.push(ci)});
+        if(cs.length){n+=cs.length;h+=`<h3 class="mxh">${s.ic} ${s.n}</h3><div class="mxgrid">${cs.map(ci=>mxCartao(si,ci)).join("")}</div>`}});
+      h=`<div class="mxinfo">${n?n+" cartão(ões) para “"+$("mxBusca").value.replace(/</g,"")+"”":"Nada encontrado. Tente outra palavra (ex.: cone, log, bhaskara, seno)."}</div>`+h;
+      $("mxNav").querySelectorAll(".mxs").forEach(b=>b.classList.remove("on"))}
+    else{const s=MX[mxSetor];h=`<h3 class="mxh">${s.ic} ${s.n}</h3><div class="mxgrid">${s.c.map((c,ci)=>mxCartao(mxSetor,ci)).join("")}</div>`;
+      $("mxNav").querySelectorAll(".mxs").forEach(b=>b.classList.toggle("on",+b.dataset.i===mxSetor))}
+    $("mxCards").innerHTML=h;$("mxCards").scrollTop=0;
+    $("mxCards").querySelectorAll(".mxins").forEach(b=>b.addEventListener("click",()=>mxInserir(+b.dataset.s,+b.dataset.c)))}
+  // desenha o cartão num canvas (mesmo renderizador de fórmulas das figuras) e põe no quadro
+  function mxDesenhar(c,si,ci,esc,soMedir){const [tit,lin]=MX[si].c[ci],z=20,tz=15,PAD=18,MAXT=620;
+    c.save();c.font=`bold 19px ${FGF}`;let W=c.measureText(MX[si].ic+"  "+tit.replace(/[{}|_^\\]/g,"")).width+2*PAD;
+    const itens=lin.map(l=>{if(l[0]==="~"&&/[{√^_]/.test(l.slice(1))){const L=fParse(l.slice(1)),m=fMed(c,L,tz+1);return {L,m,w:m.w,h:m.up+m.dn+8,cinza:1,zz:tz+1}}
+      if(l[0]==="~"){c.font=`${tz}px ${FGF}`;const pal=l.slice(1).replace(/\\([{}|])/g,"$1").split(" "),ls=[];let a="";pal.forEach(p=>{const t=a?a+" "+p:p;if(c.measureText(t).width>MAXT&&a){ls.push(a);a=p}else a=t});if(a)ls.push(a);
+        const w=Math.max(...ls.map(x=>c.measureText(x).width));return {tx:ls,w,h:ls.length*(tz+6)}}
+      const L=fParse(l),m=fMed(c,L,z);return {L,m,w:m.w,h:m.up+m.dn+10}});
+    W=Math.max(W,...itens.map(q=>q.w+2*PAD+6),300);const H=PAD+30+itens.reduce((s,q)=>s+q.h,0)+PAD;c.restore();if(soMedir)return [W,H];
+    c.save();c.scale(esc,esc);c.fillStyle="#fff8e1";c.strokeStyle="#f0c040";c.lineWidth=1.6;c.beginPath();c.roundRect?c.roundRect(1,1,W-2,H-2,12):c.rect(1,1,W-2,H-2);c.fill();c.stroke();
+    c.textBaseline="alphabetic";c.fillStyle="#b26a00";c.font=`bold 19px ${FGF}`;c.fillText(MX[si].ic+"  ",PAD,PAD+18);const wi=c.measureText(MX[si].ic+"  ").width;
+    const LT=fParse(tit);c.fillStyle="#b26a00";fDesB(c,LT,PAD+wi,PAD+18,19);
+    let y=PAD+34;itens.forEach(q=>{if(q.tx){c.fillStyle="#5b6475";c.font=`${tz}px ${FGF}`;q.tx.forEach(t=>{y+=tz+2;c.fillText(t,PAD+4,y);y+=4})}else{y+=q.m.up+4;c.fillStyle=q.cinza?"#5b6475":"#16213a";fDes(c,q.L,PAD+4,y,q.zz||z);y+=q.m.dn+(q.cinza?4:6)}});
+    c.restore()}
+  function fDesB(c,L,x,y,z){const f=FGF;L.forEach(n=>{if(n.t==="x"){c.font=`bold ${z}px ${f}`;c.fillText(n.v,x,y);x+=c.measureText(n.v).width}else{fMed(c,[n],z);fDes(c,[n],x,y,z);x+=n._m.w}})}
+  function mxInserir(si,ci){const oc=document.createElement("canvas"),[W,H]=mxDesenhar(oc.getContext("2d"),si,ci,1,true);oc.width=W*2;oc.height=H*2;mxDesenhar(oc.getContext("2d"),si,ci,2);
+    const img=new Image();img.onload=()=>{fecharModais();const k=W>700?700/W:1,c=centro(W*k,H*k);addObj({k:"img",img,ratio:H/W,x:c.x,y:c.y,w:W*k,h:H*k});aviso("Cartão do Memorex inserido no quadro")};img.src=oc.toDataURL("image/png")}
+  function mxImprimir(){const q=$("mxBusca").value.trim(),tit=q?"Memorex — busca: "+q:"Memorex — "+MX[mxSetor].n,w=window.open("","_blank");
+    if(!w){aviso("O navegador bloqueou a janela de impressão. Permita pop-ups para esta página.");return}
+    w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${tit}</title><style>${MX_CSS}body{font-family:system-ui,sans-serif;margin:16px;color:#16213a}h1{font-size:20px}.mxins{display:none}.mxgrid{grid-template-columns:repeat(2,1fr)}.mxc{break-inside:avoid}</style></head><body><h1>🧠 ${tit}</h1><p style="color:#5b6475;font-size:12px">Prof. Jorge Basílio · ExatasParticulares</p>${$("mxCards").innerHTML}</body></html>`);
+    w.document.close();setTimeout(()=>{w.focus();w.print()},400)}
+  const MX_CSS='.mxbox{width:99vw!important;max-width:99vw!important;height:96vh;display:flex;flex-direction:column;padding:12px 16px!important}\n.mxtopo{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.mxtopo h2{margin:0;font-size:20px}\n#mxBusca{flex:1;min-width:220px;font-size:16px;padding:7px 10px;border:1px solid #c9d2e3;border-radius:8px}\n.mxcorpo{flex:1;display:grid;grid-template-columns:250px 1fr;gap:12px;min-height:0;margin-top:10px}\n#mxNav{overflow:auto;border-right:1px solid #e3e8f2;padding-right:8px}\n.mxg{font-size:12px;font-weight:700;color:#7a8499;text-transform:uppercase;letter-spacing:.04em;margin:12px 4px 4px}\n.mxs{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;padding:6px 8px;border-radius:7px;font-size:14px;cursor:pointer;color:#16213a}\n.mxs span{width:22px;text-align:center}.mxs em{margin-left:auto;font-style:normal;font-size:11px;color:#9aa4b8}\n.mxs:hover{background:#f1f4fa}.mxs.on{background:#fff1cc;font-weight:600}\n#mxCards{overflow:auto;padding-right:6px}\n.mxh{margin:4px 0 10px;font-size:18px;color:#16213a}.mxinfo{color:#5b6475;font-size:14px;margin:2px 0 10px}\n.mxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;margin-bottom:18px}\n.mxc{background:#fffdf5;border:1px solid #f0d48a;border-radius:10px;padding:10px 14px}\n.mxct{display:flex;align-items:center;gap:8px;margin-bottom:6px;color:#b26a00;font-size:15px}.mxct button{margin-left:auto;flex:none}\n.mxl{white-space:pre-wrap;font-size:17px;line-height:1.55;margin:4px 0;color:#16213a;font-family:"Cambria Math","STIX Two Math","Times New Roman",serif}\n.mxt{font-size:13.5px;color:#5b6475;margin:3px 0;line-height:1.4}\n.mxfr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;font-size:.9em;line-height:1.15}\n.mxfr>span:first-child{border-bottom:1.3px solid currentColor;padding:0 3px 1px}.mxfr>span:last-child{padding:1px 3px 0}\n.mxrq{display:inline-flex;align-items:stretch;white-space:nowrap}.mxrq>i{font-style:normal;padding-right:1px}\n.mxrq>span{border-top:1.3px solid currentColor;padding:1px 2px 0;margin-top:3px}\n.mxl sup,.mxl sub,.mxt sup,.mxt sub{font-size:.68em}\n@media (max-width:800px){.mxcorpo{grid-template-columns:1fr}#mxNav{max-height:30vh;border-right:0}}';
+  document.head.insertAdjacentHTML("beforeend","<style>"+MX_CSS+"</style>");
+  function abrirMx(){modo("quadro");$("mMx").classList.add("on");mxNav();mxMostrar();setTimeout(()=>$("mxBusca").focus(),50)}
+  $("mxBusca").addEventListener("input",mxMostrar);
+  $("mxFechar").addEventListener("click",fecharModais);
+  $("mxImp").addEventListener("click",mxImprimir);
   // ================= SETOR E: ações =================
   function desfazer(){
     const c=camada(),u=c.undo.pop();if(!u)return;if(u.tipo==="delgrp"||u.tipo==="limpou")selecionarGrupo(null);
@@ -1629,13 +2119,14 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     return false}
   document.querySelectorAll(".esp").forEach(b=>b.addEventListener("click",()=>{S.esp=+b.dataset.e;cursor();document.querySelectorAll(".esp").forEach(x=>x.setAttribute("aria-pressed",x===b));if(S.sel&&S.sel.k==="forma"){S.sel.esp=S.esp;sujo=true}}));
   $("bUndo").addEventListener("click",desfazer);$("bLimpar").addEventListener("click",limpar);
-  $("inserir").addEventListener("change",e=>{const v=e.target.value;e.target.value="";if(!v)return;if(v==="imagem"){$("imgArq").click();return}if(v==="equacao"){abrirEq(null);return}if(v==="grafico"){abrirGraf(null);return}if(v==="tabela"){abrirTP();return}if(v==="figura"){abrirFg(null);return}inserirForma(v)});
+  $("inserir").addEventListener("change",e=>{const v=e.target.value;e.target.value="";if(!v)return;if(v==="imagem"){$("imgArq").click();return}if(v==="equacao"){abrirEq(null);return}if(v==="grafico"){abrirGraf(null);return}if(v==="tabela"){abrirTP();return}if(v==="memorex"){abrirMx();return}if(v==="figura"){abrirFg(null);return}inserirForma(v)});
   $("imgArq").addEventListener("change",e=>{inserirImagem(e.target.files[0]);e.target.value=""});
   $("bExcluir").addEventListener("click",excluir);
   $("girar").addEventListener("change",e=>{const v=e.target.value;e.target.value="";e.target.blur();if(v)girarMenu(v)});
   $("bEq").addEventListener("click",()=>abrirEq(null));
   $("bGraf").addEventListener("click",()=>abrirGraf(null));
   $("bTp").addEventListener("click",abrirTP);
+  $("bMx").addEventListener("click",abrirMx);
   $("bFg").addEventListener("click",()=>abrirFg(null));
   $("bFill").addEventListener("click",()=>{S.fill=!S.fill;$("bFill").setAttribute("aria-pressed",S.fill);if(S.sel&&S.sel.k==="forma"){S.sel.fill=S.fill;sujo=true}});
   $("fundo").addEventListener("change",e=>{S.fundo=e.target.value;sujo=true});
@@ -1654,7 +2145,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     if(k==="escape"){fecharModais();return}
     if(document.querySelector(".modal.on"))return;
     const m={t:()=>ferramenta(S.tool==="hand"?ultimaEscrita:"hand"),g:()=>ferramenta("sel"),r:()=>ferramenta("reta"),v:()=>ferramenta("vetor"),x:()=>ferramenta("texto"),p:()=>ferramenta("pen"),h:()=>ferramenta("hl"),c:()=>ferramenta("corr"),e:()=>ferramenta("eraser"),m:()=>ferramenta("hand"),
-      a:()=>modo("aula"),q:()=>modo("quadro"),k:()=>abrirGraf(null),i:abrirTP,d:()=>abrirFg(null),l:limpar,n:()=>{modo("quadro");nova()},s:salvar,f:()=>$("bTela").click(),
+      a:()=>modo("aula"),q:()=>modo("quadro"),k:()=>abrirGraf(null),i:abrirTP,d:()=>abrirFg(null),o:abrirMx,l:limpar,n:()=>{modo("quadro");nova()},s:salvar,f:()=>$("bTela").click(),
       home:inicio,"+":()=>zoomEm(passoZoom(1)),"=":()=>zoomEm(passoZoom(1)),"-":()=>zoomEm(passoZoom(-1)),"0":()=>zoomEm(1),
       "1":()=>document.querySelectorAll(".cor")[0].click(),"2":()=>document.querySelectorAll(".cor")[1].click(),"3":()=>document.querySelectorAll(".cor")[2].click(),"4":()=>document.querySelectorAll(".cor")[3].click(),"5":()=>document.querySelectorAll(".cor")[4].click()};
     if(m[k]){e.preventDefault();m[k]()}
