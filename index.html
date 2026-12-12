@@ -109,6 +109,11 @@ nav a.it:hover{color:var(--ink)}
 .area{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
 .area b{display:block;margin-bottom:8px}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
+.exp .ico{width:64px;height:64px;display:grid;place-items:center;font-size:34px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.prem{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.pr{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.pr-ico{font-size:28px;line-height:1}.pr b{display:block}.pr span{color:var(--soft);font-size:14px}
+@media(max-width:700px){.prem{grid-template-columns:1fr}}
 .pill{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;background:var(--bg)}
 @media(max-width:860px){.cv{grid-template-columns:1fr}.inst{position:static}.areas{grid-template-columns:1fr}}
 /* minhas aulas (YouTube) */
@@ -199,6 +204,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
     <img class="flag" src="img/bandeira-brasil.png" alt="Bandeira do Brasil" width="40" height="26">
     <a class="logo" href="#inicio"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="7" fill="var(--ink)"/><path d="M7 20 Q11 6 15 15 T23 10" fill="none" stroke="var(--red)" stroke-width="2.6" stroke-linecap="round"/></svg>Exatas Particulares</a>
     <a class="it" href="#como">Como funciona</a>
+    <a class="it" href="#recursos">Recursos</a>
     <a class="it" href="#videos">Minhas aulas</a>
     <a class="it" href="#aluno">Área do aluno</a>
     <a class="it" href="#curriculo">Currículo</a>
@@ -239,6 +245,20 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
       <div class="step"><div class="n hand">1.</div><h3>Combine o horário</h3><p>Chame no WhatsApp, diga a matéria e o conteúdo que você precisa e marcamos a aula.</p></div>
       <div class="step"><div class="n hand">2.</div><h3>Aula ao vivo no Meet</h3><p>No horário, clique em “Entrar na aula ao vivo”. A explicação é passo a passo, sem pular etapas.</p></div>
       <div class="step"><div class="n hand">3.</div><h3>Revise na Área do aluno</h3><p>O material de cada aula fica na sua turma do Google Classroom, com exercícios resolvidos para estudar depois.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== RECURSOS DAS AULAS ===== -->
+<section class="band" id="recursos" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2>Recursos das aulas</h2>
+    <p class="lead">Ferramentas desenvolvidas pelo próprio professor para que nenhuma etapa do raciocínio fique escondida.</p>
+    <div class="steps">
+      <div class="step"><div class="n">🖊️</div><h3>Lousa digital própria</h3><p>Quadro quadriculado ou pautado, caneta, marca-texto, régua, vetores, equações com fração no padrão brasileiro e figuras planas e espaciais — tudo no navegador, durante a aula ao vivo.</p></div>
+      <div class="step"><div class="n">📈</div><h3>Gráficos sem sair da lousa</h3><p>Plotador de funções com raízes, vértices e interseções marcados, parâmetros animados (a, b, c), funções por várias sentenças, reta tangente percorrendo a curva e o jogo “Adivinhe a função”.</p></div>
+      <div class="step"><div class="n">🧩</div><h3>Materiais passo a passo</h3><p>Listas em HTML com uma aba por questão, alternativas comentadas e resolução revelada um passo por vez pelo botão “próximo passo” — prontas também para imprimir.</p></div>
     </div>
   </div>
 </section>
@@ -288,6 +308,8 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
         <div class="grau" style="font-size:16px;margin-top:6px">Especialista em Docência no Ensino Superior</div>
         <div class="uni">Universidade Cruzeiro do Sul · 2021</div>
         <a class="btn" href="https://www.linkedin.com/in/francisco-jorge-bas%C3%ADlio-12883470/" target="_blank" rel="noopener">Ver perfil no LinkedIn</a>
+        <a class="btn" style="margin-top:10px" href="http://lattes.cnpq.br/5097255139408536" target="_blank" rel="noopener">Currículo Lattes</a>
+        <a class="btn" style="margin-top:10px" href="https://orcid.org/0009-0005-4938-4791" target="_blank" rel="noopener">ORCID · 0009-0005-4938-4791</a>
       </aside>
       <div class="cvb">
         <div>
@@ -319,10 +341,10 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
             <div class="exp">
               <img src="img/logo-cmb.png" alt="Brasão do Colégio Militar de Brasília" width="64" height="78">
               <div>
-                <span class="yr">2012–2021</span>
+                <span class="yr">2010–2021</span>
                 <b>Colégio Militar de Brasília</b>
-                <span class="cg">Docente e, depois, Coordenador da Disciplina de Matemática · Ensino Fundamental e Médio</span>
-                <p>Lecionou para turmas do Ensino Fundamental e, com foco prioritário, do Ensino Médio. Ao longo de quase uma década, desenvolveu e aplicou planos de ensino, metodologias e avaliações voltados para uma formação acadêmica sólida e para a preparação dos estudantes para o ensino superior.</p>
+                <span class="cg">Professor de Matemática (2013–2021) · Coordenador de Matemática de ano escolar (2018–2020) · Ensino Fundamental e Médio</span>
+                <p>Chegou ao Colégio em 2010 e, a partir de 2013, assumiu turmas de Matemática: no Ensino Médio em 2013 e, de 2014 a 2021, no Ensino Fundamental. De 2018 a 2020 coordenou a Matemática de ano escolar do 7º, do 8º e do 9º Ano, orientando a equipe de professores no planejamento, nas metodologias e nas avaliações. Ao longo de quase uma década, desenvolveu e aplicou planos de ensino e materiais voltados para uma formação sólida e para a preparação dos estudantes para as etapas seguintes.</p>
               </div>
             </div>
             <div class="exp">
@@ -340,6 +362,25 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
         <div>
           <h3>Ensino remoto</h3>
           <p>Com a suspensão das aulas presenciais, participou ativamente da nova dinâmica do Ambiente Virtual de Aprendizagem (AVA): criou conteúdos, desenvolveu materiais e implementou estratégias didáticas adaptadas ao ensino remoto, assegurando a continuidade e a qualidade do aprendizado.</p>
+        </div>
+        <div id="producao">
+          <h3>Produção acadêmica e eventos</h3>
+          <div class="exps">
+            <div class="exp"><div class="ico">🎓</div><div><span class="yr">2027</span><b>VI ENSIPEX — Congresso Brasileiro de Ensino, Pesquisa e Extensão</b>
+              <span class="cg">Trabalho aprovado · apresentação oral · evento on-line, 25 a 28 de janeiro de 2027 · publicação nos anais com DOI</span>
+              <p><i>Site pedagógico com lousa digital integrada no ensino on-line de Ciências Exatas: relato de experiência.</i> Apresenta o desenvolvimento deste site, da lousa digital própria e dos materiais interativos passo a passo usados nas aulas.</p></div></div>
+          </div>
+        </div>
+        <div id="premios">
+          <h3>Prêmios e distinções</h3>
+          <div class="prem">
+            <div class="pr"><span class="pr-ico">🏅</span><div><b>Medalha Marechal Trompowsky — passador de ouro</b><span>DECEx · 2021 · distinção a docentes dos estabelecimentos de ensino do Exército Brasileiro</span></div></div>
+            <div class="pr"><span class="pr-ico">🏅</span><div><b>Medalha Marechal Trompowsky</b><span>2017 · concedida no formato anterior, antes da criação dos passadores</span></div></div>
+            <div class="pr"><span class="pr-ico">🎖️</span><div><b>Medalha Corpo de Tropa — passador de bronze</b><span>Exército Brasileiro · 2009</span></div></div>
+            <div class="pr"><span class="pr-ico">🎖️</span><div><b>Medalha Cinquentenário das Forças de Paz do Brasil</b><span>ABFIP ONU-SP · 2007</span></div></div>
+            <div class="pr"><span class="pr-ico">✒️</span><div><b>1º e 2º Lugar Nacional em Poesia</b><span>1º Concurso Literário ALMA (Associação Literária Mário Quintana, Santo Cristo-RS) · 2000 · poemas “Romancência” (1º) e “Solidom” (2º)</span></div></div>
+            <div class="pr"><span class="pr-ico">✒️</span><div><b>Prêmio de Edição</b><span>Concurso Grandes Nomes da Nova Literatura Brasileira (Phoenix Editora, São Paulo) · II edição, 2001, com “Limitação” · III edição, 2002, com “Carpe Diem”</span></div></div>
+          </div>
         </div>
         <div>
           <h3>Áreas de atuação</h3>
