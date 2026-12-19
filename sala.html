@@ -41,6 +41,33 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
 .mao.quadro canvas{cursor:grab}
 .vazio{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#55607a;padding:24px;background:#fbfcff}
 .vazio b{display:block;font-size:22px;color:#16213a;margin-bottom:6px}
+.rcajuda{position:absolute;inset:0;background:#fff;overflow:auto;padding:16px 22px;display:none;z-index:3}.rcajuda.on{display:block}
+.rcajuda h3{margin:0 0 10px;font-size:19px;display:flex;justify-content:space-between;align-items:center}.rcajuda h4{margin:16px 0 6px;font-size:15.5px;color:#b26a00}
+.rcajgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}.rcajc{background:#fffdf5;border:1px solid #f0d48a;border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.45}
+.rcajc ul,.rcajc ol{margin:4px 0;padding-left:20px}.rcajt{width:100%;border-collapse:collapse;font-size:13.5px}.rcajt td{padding:4px 6px;border-bottom:1px solid #f1e3b5;vertical-align:top}.rcajt td:first-child{white-space:nowrap;font-weight:600}
+.rcajc kbd{background:#eef1f6;border:1px solid #c9d2e3;border-radius:4px;padding:0 5px;font-size:12.5px}
+.rcfr{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}.rcfr .rcpd{flex:1 1 360px;margin:4px 0}.rcfrt{display:grid;grid-template-columns:repeat(2,minmax(210px,auto));gap:4px 22px;font-size:13.5px;margin:4px 0;align-items:center}.rcfrt>div{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px dotted #f0d48a;padding:1px 0}
+.rcfrt span{color:#5b6475}.rcfrt b{font-family:"Cambria Math","Times New Roman",serif;font-weight:600;font-size:15px}.rcpb input[type=range]{flex:0 1 220px}
+.rcbox{width:99vw!important;max-width:99vw!important;height:97vh;max-height:97vh!important;display:flex;flex-direction:column;padding:10px 14px!important;overflow:hidden!important}
+.rctopo{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.rctopo h2{margin:0;font-size:19px;white-space:nowrap}
+.rcferr{display:flex;flex-wrap:wrap;gap:4px}
+.rcferr button{display:flex;align-items:center;gap:4px;border:1px solid #d6dcea;background:#f7f9fc;border-radius:8px;padding:5px 8px;font-size:13px;cursor:pointer;color:#16213a}
+.rcferr button span{font-size:15px;min-width:16px;text-align:center}.rcferr button.on{background:#1971c2;color:#fff;border-color:#1971c2}
+.rcopc{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0 6px;font-size:13.5px;color:#334}.rcopc label{display:flex;gap:4px;align-items:center;cursor:pointer}.rcsp{flex:1}
+.rccor{width:20px;height:20px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #c9d2e3;margin:0 2px;cursor:pointer;padding:0}.rccor.on{box-shadow:0 0 0 2px #16213a}
+.rccorpo{flex:1;display:grid;grid-template-columns:250px 1fr;gap:10px;min-height:0}
+#rcGuias{overflow:auto;border-right:1px solid #e3e8f2;padding-right:6px}
+#rcGuias button{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;border:0;background:none;padding:6px 8px;border-radius:7px;font-size:13.5px;cursor:pointer;color:#16213a;line-height:1.25}
+#rcGuias button em{font-style:normal;font-size:11px;color:#fff;background:#9aa4b8;border-radius:10px;min-width:20px;text-align:center;padding:1px 0;flex:none}
+#rcGuias button:hover{background:#f1f4fa}#rcGuias button.on{background:#fff1cc;font-weight:600}#rcGuias button.on em{background:#e8590c}#rcGuias .rclivre{font-weight:600;background:#eef4ff}
+.rcarea{position:relative;border:1px solid #e3e8f2;border-radius:10px;overflow:hidden;min-height:0}
+#rcCv{display:block;touch-action:none;cursor:grab}
+.rcdica{position:absolute;left:10px;top:8px;background:rgba(255,255,255,.92);border:1px solid #e3e8f2;border-radius:8px;padding:4px 10px;font-size:13px;color:#46506a;pointer-events:none;max-width:70%}
+.rcmsg{position:absolute;left:50%;top:44px;transform:translateX(-50%);background:#16213a;color:#fff;border-radius:8px;padding:6px 12px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none}.rcmsg.on{opacity:1}
+.rcpasso{position:absolute;left:10px;right:10px;bottom:10px;background:#fffdf5;border:1px solid #f0d48a;border-radius:10px;padding:8px 12px;box-shadow:0 4px 14px rgba(0,0,0,.08);display:none}.rcpasso.on{display:block}
+.rcpt{display:flex;justify-content:space-between;color:#b26a00;font-size:14px}.rcpt span{color:#7a8499;font-size:12.5px}
+.rcpd{font-size:14.5px;margin:4px 0 6px;line-height:1.4;color:#16213a}.rcpb{display:flex;gap:6px;flex-wrap:wrap}.rcpb button[disabled]{opacity:.45;cursor:default}
+@media(max-width:800px){.rccorpo{grid-template-columns:1fr}#rcGuias{max-height:22vh}}
 .modal{position:fixed;inset:0;background:rgba(13,20,34,.45);display:none;place-items:center;z-index:10;padding:12px}
 .modal.on{display:grid}
 .mbox{background:#fff;color:#16213a;border-radius:14px;padding:18px 20px;width:min(760px,96vw);max-height:92vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.35)}
@@ -180,6 +207,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
         <option value="figura">Figura geométrica (com elementos)…</option>
         <option value="tabela">Tabela periódica…</option>
         <option value="memorex">Memorex (formulário)…</option>
+        <option value="regua">Régua e compasso…</option>
         <optgroup label="Figuras planas"><option value="reta">Reta / segmento</option><option value="ret">Retângulo</option><option value="tri">Triângulo</option><option value="trir">Triângulo retângulo</option><option value="circ">Círculo / elipse</option><option value="los">Losango</option><option value="trap">Trapézio</option><option value="paral">Paralelogramo</option><option value="pent">Pentágono</option><option value="hex">Hexágono</option><option value="eixos">Eixos x e y</option></optgroup>
         <optgroup label="Figuras espaciais"><option value="cubo">Cubo</option><option value="para">Paralelepípedo</option><option value="pir">Pirâmide</option><option value="cil">Cilindro</option><option value="cone">Cone</option><option value="esf">Esfera</option></optgroup>
       </select>
@@ -189,6 +217,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
       <button id="bFg" title="Figuras geométricas planas e espaciais (D)">📐 Figuras</button>
       <button id="bTp" title="Tabela periódica (I)">⚛️ Tabela periódica</button>
       <button id="bMx" title="Memorex: formulário de Matemática, Física e Química (O)">🧠 Memorex</button>
+      <button id="bRc" title="Régua e compasso: construções geométricas (J)">📏 Régua e compasso</button>
       <button id="bFill" aria-pressed="false" title="Preencher as figuras planas com cor clara">Preencher</button>
       <select id="girar" class="sosel" aria-label="Girar ou inverter a seleção"><option value="">Girar…</option><option value="d90">Girar 90° para a direita</option><option value="e90">Girar 90° para a esquerda</option><option value="180">Girar 180°</option><option value="iv">Inverter verticalmente</option><option value="ih">Inverter horizontalmente</option></select>
       <button id="bExcluir" title="Excluir o que está selecionado (Delete)">Excluir</button>
@@ -242,6 +271,17 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
 </div></div>
 
 <!-- JANELA: TABELA PERIÓDICA -->
+<div class="modal" id="mRc" role="dialog" aria-modal="true" aria-labelledby="tRc"><div class="mbox rcbox">
+  <div class="rctopo"><h2 id="tRc">📏 Régua e compasso</h2><div id="rcFerr" class="rcferr" role="toolbar" aria-label="Ferramentas de construção"></div></div>
+  <div class="rcopc"><label title="Os próximos objetos saem finos e cinza, como linhas de construção"><input type="checkbox" id="rcTAux"> Traço auxiliar</label>
+    <label title="Circunferências auxiliares aparecem como arcos de compasso"><input type="checkbox" id="rcTArcos"> Arcos de compasso</label>
+    <label><input type="checkbox" id="rcTNomes"> Nomes dos pontos</label><label><input type="checkbox" id="rcTMalha"> Malha</label>
+    <label title="Esconde as linhas de construção e deixa só o resultado"><input type="checkbox" id="rcTEsc"> Esconder auxiliares</label>
+    <span id="rcCores" aria-label="Cor"></span><span class="rcsp"></span>
+    <button type="button" class="mini" id="rcAjB" title="Como usar o Régua e compasso">❓ Como usar</button><button type="button" class="mini" id="rcDesf" title="Desfazer (Ctrl+Z)">↶ Desfazer</button><button type="button" class="mini" id="rcLimpar">🧹 Limpar</button>
+    <button type="button" class="pri" id="rcIns">➕ Inserir no quadro</button><button type="button" class="mini" id="rcFechar">Fechar</button></div>
+  <div class="rccorpo"><nav id="rcGuias" aria-label="Construções"></nav><div class="rcarea" id="rcArea"><canvas id="rcCv"></canvas><div id="rcDica" class="rcdica"></div><div id="rcMsg" class="rcmsg" role="status"></div><div id="rcPasso" class="rcpasso"></div><div id="rcAjuda" class="rcajuda" role="region" aria-label="Como usar"></div></div></div>
+</div></div>
 <div class="modal" id="mMx" role="dialog" aria-modal="true" aria-labelledby="tMx"><div class="mbox mxbox">
   <div class="mxtopo"><h2 id="tMx">🧠 Memorex</h2><input type="search" id="mxBusca" placeholder="Buscar: bhaskara, cone, log, Snell, empuxo, pH, Clapeyron…" aria-label="Buscar no Memorex">
     <button type="button" class="mini" id="mxImp" title="Imprimir os cartões que estão na tela">🖨️ Imprimir</button><button type="button" class="pri" id="mxFechar">Fechar</button></div>
@@ -2021,6 +2061,470 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
   $("mxBusca").addEventListener("input",mxMostrar);
   $("mxFechar").addEventListener("click",fecharModais);
   $("mxImp").addEventListener("click",mxImprimir);
+  // ================= SETOR D7: Régua e compasso (geometria dinâmica) =================
+  // Objetos: pontos (livre, sobre objeto, interseção), retas/segmentos/semirretas, paralela, perpendicular,
+  // circunferências (centro e ponto, ou compasso que transporta uma medida), polígonos, marcas e medidas.
+  // Tudo é recalculado a cada movimento: arrastar um ponto livre atualiza a construção inteira.
+  const RC={objs:[],map:{},hist:[],tool:"mover",semAux:false,arcos:true,nomes:true,malha:false,cor:"#16213a",aux:false,
+    sel:[],drag:null,mouse:null,guia:null,passo:0,passoAtual:-1,basePos:{},alvo:null,W:900,H:560,fr:null,nivel:1};
+  let rcSeq=0;
+  const RC_LIN=["seg","reta","semi","par","perp"],rcEhLin=o=>o&&RC_LIN.includes(o.t),rcEhCirc=o=>o&&o.t==="circ",rcEhCurva=o=>rcEhLin(o)||rcEhCirc(o);
+  const RC_CORES=["#16213a","#1971c2","#e03131","#2f9e44","#e8590c","#7048e8"],RC_AUX="#8f9bb3",RC_NOVO="#e8590c";
+  const rcD=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  const rcPt=id=>{const o=RC.map[id];return o&&o.t==="pt"&&o.g?o.g:null};
+  function rcNomeLivre(){const us=new Set(RC.objs.filter(o=>o.t==="pt").map(o=>o.nome));const L="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    for(let k=0;;k++){const n=L[k%26]+(k>=26?String(Math.floor(k/26)):"");if(!us.has(n))return n}}
+  // ---------- interseções ----------
+  function rcInter(o1,o2){let A=o1.g,B=o2.g;if(!A||!B)return [];
+    if(rcEhCirc(o1)&&rcEhLin(o2))return rcInter(o2,o1).map(p=>({x:p.x,y:p.y,ta:p.tb,tb:p.ta}));
+    if(rcEhLin(o1)&&rcEhLin(o2)){const den=A.dx*B.dy-A.dy*B.dx;if(Math.abs(den)<1e-9)return [];
+      const ex=B.px-A.px,ey=B.py-A.py,t=(ex*B.dy-ey*B.dx)/den,u=(ex*A.dy-ey*A.dx)/den;return [{x:A.px+t*A.dx,y:A.py+t*A.dy,ta:t,tb:u}]}
+    if(rcEhLin(o1)&&rcEhCirc(o2)){const fx=A.px-B.cx,fy=A.py-B.cy,a=A.dx*A.dx+A.dy*A.dy,b=2*(fx*A.dx+fy*A.dy),c=fx*fx+fy*fy-B.r*B.r,ds=b*b-4*a*c;
+      if(ds<-1e-7*a*B.r*B.r)return [];const q=Math.sqrt(Math.max(0,ds));return [(-b-q)/(2*a),(-b+q)/(2*a)].map(t=>({x:A.px+t*A.dx,y:A.py+t*A.dy,ta:t}))}
+    if(rcEhCirc(o1)&&rcEhCirc(o2)){const d=Math.hypot(B.cx-A.cx,B.cy-A.cy);if(d<1e-9||d>A.r+B.r+1e-6||d<Math.abs(A.r-B.r)-1e-6)return [];
+      const a=(A.r*A.r-B.r*B.r+d*d)/(2*d),h=Math.sqrt(Math.max(0,A.r*A.r-a*a)),ux=(B.cx-A.cx)/d,uy=(B.cy-A.cy)/d,mx=A.cx+a*ux,my=A.cy+a*uy;
+      return [{x:mx-h*uy,y:my+h*ux},{x:mx+h*uy,y:my-h*ux}]}
+    return []}
+  function rcEscolhe(o,rs){if(!rs.length)return null;const r=o.regra||{};
+    if(r.k!==undefined)return rs[Math.min(r.k,rs.length-1)];
+    if(r.lado){const P=rcPt(r.lado[0]),Q=rcPt(r.lado[1]);if(!P||!Q)return null;const cr=p=>(Q.x-P.x)*(p.y-P.y)-(Q.y-P.y)*(p.x-P.x);const f=rs.find(p=>Math.sign(cr(p))===r.s);return f||rs[0]}
+    if(r.longe){const P=rcPt(r.longe);if(!P)return null;return rs.reduce((m,p)=>rcD(p,P)>rcD(m,P)?p:m)}
+    if(r.perto){const P=rcPt(r.perto);if(!P)return null;return rs.reduce((m,p)=>rcD(p,P)<rcD(m,P)?p:m)}
+    if(r.prev){const p=rs.reduce((m,p)=>rcD(p,r.prev)<rcD(m,r.prev)?p:m);r.prev={x:p.x,y:p.y};return p}
+    return rs[0]}
+  // ---------- cálculo de toda a construção ----------
+  function rcCalc(){RC.map={};RC.objs.forEach(o=>{RC.map[o.id]=o;o.g=rcCalc1(o)})}
+  function rcCalc1(o){const M=RC.map;
+    if(o.t==="pt"){if(o.kind==="livre")return {x:o.x,y:o.y};
+      if(o.kind==="sobre"){const b=M[o.on];if(!b||!b.g)return null;if(rcEhCirc(b))return {x:b.g.cx+b.g.r*Math.cos(o.s),y:b.g.cy+b.g.r*Math.sin(o.s)};return {x:b.g.px+o.s*b.g.dx,y:b.g.py+o.s*b.g.dy}}
+      if(o.kind==="int"){const a=M[o.a],b=M[o.b];if(!a||!b||!a.g||!b.g)return null;const p=rcEscolhe(o,rcInter(a,b));return p?{x:p.x,y:p.y}:null}}
+    if(o.t==="seg"||o.t==="reta"||o.t==="semi"){const A=rcPt(o.a),B=rcPt(o.b);if(!A||!B||rcD(A,B)<1e-9)return null;
+      return {px:A.x,py:A.y,dx:B.x-A.x,dy:B.y-A.y,t0:o.t==="reta"?-Infinity:0,t1:o.t==="seg"?1:Infinity}}
+    if(o.t==="par"||o.t==="perp"){const P=rcPt(o.p),L=M[o.l];if(!P||!L||!L.g)return null;const dx=o.t==="par"?L.g.dx:-L.g.dy,dy=o.t==="par"?L.g.dy:L.g.dx;return {px:P.x,py:P.y,dx,dy,t0:-Infinity,t1:Infinity}}
+    if(o.t==="circ"){const C=rcPt(o.c);if(!C)return null;let r;if(o.p!==undefined){const P=rcPt(o.p);if(!P)return null;r=rcD(C,P)}else{const a=rcPt(o.r[0]),b=rcPt(o.r[1]);if(!a||!b)return null;r=rcD(a,b)}
+      return r>1e-9?{cx:C.x,cy:C.y,r}:null}
+    const ids=rcDeps(o);return ids.every(i=>M[i]&&M[i].g)?{ok:1}:null}
+  function rcDeps(o){const r=[];["a","b","c","d","at","p","l","on","v"].forEach(k=>{if(o[k]!==undefined&&!(o.t==="pt"&&o.kind==="int"&&false))r.push(o[k])});if(o.r)r.push(...o.r);if(o.pts)r.push(...o.pts);
+    if(o.t==="pt"&&o.kind==="livre")return [];return r.filter(x=>typeof x==="number")}
+  // ---------- histórico ----------
+  const rcLimpo=()=>RC.objs.map(o=>{const c={...o};delete c.g;if(c.regra)c.regra=JSON.parse(JSON.stringify(c.regra));return c});
+  function rcGuardar(){RC.hist.push(JSON.stringify({objs:rcLimpo(),seq:rcSeq}));if(RC.hist.length>80)RC.hist.shift()}
+  function rcDesfazer(){if(RC.guia&&!RC.hist.length){rcPassoAnt();return}const h=RC.hist.pop();if(!h){rcAviso("Nada para desfazer");return}const d=JSON.parse(h);RC.objs=d.objs;rcSeq=d.seq;RC.sel=[];rcCalc();if(RC.guia)RC.objs.forEach(o=>{if(o.base)RC.basePos[o.base]=o.kind==="livre"?{x:o.x,y:o.y}:{s:o.s}});rcDesenhar()}
+  function rcNovo(o){o.id=++rcSeq;if(o.passo===undefined)o.passo=RC.passoAtual;if(o.aux===undefined)o.aux=RC.aux;if(!o.cor)o.cor=RC.cor;RC.objs.push(o);rcCalc();return o.id}
+  function rcApagar(id){const mata=new Set([id]);let mud=true;while(mud){mud=false;RC.objs.forEach(o=>{if(!mata.has(o.id)&&rcDeps(o).some(d=>mata.has(d))){mata.add(o.id);mud=true}})}
+    RC.objs=RC.objs.filter(o=>!mata.has(o.id));rcCalc()}
+  // ---------- busca sob o mouse ----------
+  const rcVis=o=>!o.oculto&&!(RC.semAux&&o.aux)&&o.g;
+  function rcDistLin(g,x,y){const a=g.dx*g.dx+g.dy*g.dy;let t=((x-g.px)*g.dx+(y-g.py)*g.dy)/a;t=Math.max(g.t0,Math.min(g.t1,t));return Math.hypot(g.px+t*g.dx-x,g.py+t*g.dy-y)}
+  const rcDistObj=(o,x,y)=>rcEhCirc(o)?Math.abs(Math.hypot(x-o.g.cx,y-o.g.cy)-o.g.r):rcDistLin(o.g,x,y);
+  function rcAchaPonto(x,y,raio=11){let m=null,md=raio;for(let i=RC.objs.length-1;i>=0;i--){const o=RC.objs[i];if(o.t!=="pt"||!rcVis(o))continue;const d=Math.hypot(o.g.x-x,o.g.y-y);if(d<md){md=d;m=o}}return m}
+  function rcAchaCurvas(x,y,tol=8){return RC.objs.filter(o=>rcEhCurva(o)&&rcVis(o)&&rcDistObj(o,x,y)<=tol).sort((a,b)=>rcDistObj(a,x,y)-rcDistObj(b,x,y))}
+  const rcDentro=(o,t)=>!rcEhLin(o)||t===undefined||(t>=o.g.t0-1e-6&&t<=o.g.t1+1e-6);
+  // devolve o id de um ponto: existente, interseção, sobre um objeto ou livre
+  function rcPegaPonto(x,y,criar=true){const p=rcAchaPonto(x,y);if(p)return p.id;
+    const cs=rcAchaCurvas(x,y,14);let melhor=null,md=13;
+    for(let i=0;i<cs.length;i++)for(let j=i+1;j<cs.length;j++)rcInter(cs[i],cs[j]).forEach(q=>{const d=Math.hypot(q.x-x,q.y-y);if(d<md&&rcDentro(cs[i],q.ta)&&rcDentro(cs[j],q.tb)){md=d;melhor={a:cs[i].id,b:cs[j].id,q}}});
+    if(!criar)return null;
+    if(melhor)return rcNovo({t:"pt",kind:"int",a:melhor.a,b:melhor.b,regra:{prev:{x:melhor.q.x,y:melhor.q.y}},nome:rcNomeLivre(),aux:false,cor:"#16213a"});
+    const c=rcAchaCurvas(x,y,7)[0];if(c){let s;if(rcEhCirc(c))s=Math.atan2(y-c.g.cy,x-c.g.cx);else{const g=c.g;s=((x-g.px)*g.dx+(y-g.py)*g.dy)/(g.dx*g.dx+g.dy*g.dy);s=Math.max(g.t0,Math.min(g.t1,s))}
+      return rcNovo({t:"pt",kind:"sobre",on:c.id,s,nome:rcNomeLivre(),aux:false,cor:"#1971c2"})}
+    return rcNovo({t:"pt",kind:"livre",x,y,nome:rcNomeLivre(),aux:false,cor:"#1971c2"})}
+  // ---------- desenho ----------
+  function rcClip(g,W,H){let t0=g.t0,t1=g.t1;const m=-20,Mx=W+20,My=H+20;
+    const corta=(p,q)=>{if(Math.abs(p)<1e-12)return q>=0;const r=q/p;if(p<0){if(r>t1)return false;if(r>t0)t0=r}else{if(r<t0)return false;if(r<t1)t1=r}return true};
+    if(!corta(-g.dx,g.px-m)||!corta(g.dx,Mx-g.px)||!corta(-g.dy,g.py-m)||!corta(g.dy,My-g.py))return null;if(!isFinite(t0)||!isFinite(t1))return null;
+    return [g.px+t0*g.dx,g.py+t0*g.dy,g.px+t1*g.dx,g.py+t1*g.dy]}
+  function rcEstilo(o){const novo=RC.guia&&o.passo===RC.passo-1&&RC.passo>0;
+    if(o.aux)return {cor:novo?RC_NOVO:RC_AUX,lw:novo?1.9:1.3};return {cor:novo?RC_NOVO:o.cor,lw:novo?3.1:2.5}}
+  function rcRender(c,W,H,exp){
+    if(!exp){c.fillStyle="#fff";c.fillRect(0,0,W,H);if(RC.malha){c.strokeStyle="#eef1f6";c.lineWidth=1;for(let x=0;x<W;x+=25){c.beginPath();c.moveTo(x+.5,0);c.lineTo(x+.5,H);c.stroke()}for(let y=0;y<H;y+=25){c.beginPath();c.moveTo(0,y+.5);c.lineTo(W,y+.5);c.stroke()}}}
+    const V=RC.objs.filter(rcVis),P=id=>rcPt(id);c.lineCap="round";c.lineJoin="round";
+    // polígonos
+    V.filter(o=>o.t==="pol").forEach(o=>{const ps=o.pts.map(P);c.beginPath();ps.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));c.closePath();c.save();c.globalAlpha=o.fill===undefined?.13:o.fill;c.fillStyle=o.cor;c.fill();c.restore();
+      const e=rcEstilo(o);c.strokeStyle=e.cor;c.lineWidth=e.lw;c.setLineDash([]);c.stroke()});
+    if(RC.fr)rcFrDesenhar(c);
+    // circunferências (estilo compasso: arcos firmes onde há pontos, o resto bem claro)
+    V.filter(rcEhCirc).forEach(o=>{const g=o.g,e=rcEstilo(o);c.strokeStyle=e.cor;
+      if(o.aux&&RC.arcos){const angs=[];RC.objs.forEach(q=>{if(q.t!=="pt"||!q.g||!rcVis(q))return;if((q.kind==="int"&&(q.a===o.id||q.b===o.id))||(q.kind==="sobre"&&q.on===o.id)||q.id===o.p)angs.push(Math.atan2(q.g.y-g.cy,q.g.x-g.cx))});
+        c.save();c.globalAlpha=.28;c.lineWidth=1;c.setLineDash([3,5]);c.beginPath();c.arc(g.cx,g.cy,g.r,0,7);c.stroke();c.restore();c.setLineDash([]);c.lineWidth=e.lw+.4;
+        const da=Math.min(.42,26/Math.max(g.r,1)+.12);if(!angs.length){c.beginPath();c.arc(g.cx,g.cy,g.r,0,7);c.stroke()}else angs.forEach(a=>{c.beginPath();c.arc(g.cx,g.cy,g.r,a-da,a+da);c.stroke()})}
+      else{c.lineWidth=e.lw;c.setLineDash(o.aux?[6,5]:[]);c.beginPath();c.arc(g.cx,g.cy,g.r,0,7);c.stroke();c.setLineDash([])}});
+    // retas, semirretas, segmentos
+    V.filter(rcEhLin).forEach(o=>{const s=rcClip(o.g,W,H);if(!s)return;const e=rcEstilo(o);c.strokeStyle=e.cor;c.lineWidth=e.lw;c.setLineDash(o.aux&&o.t!=="seg"?[7,5]:[]);c.beginPath();c.moveTo(s[0],s[1]);c.lineTo(s[2],s[3]);c.stroke();c.setLineDash([]);
+      if(o.rot&&o.t==="seg"){const mx=o.g.px+o.g.dx/2,my=o.g.py+o.g.dy/2,L=Math.hypot(o.g.dx,o.g.dy),nx=-o.g.dy/L,ny=o.g.dx/L;c.fillStyle=e.cor;c.font=`italic bold 17px ${FGF}`;c.textAlign="center";c.textBaseline="middle";c.fillText(o.rot,mx+nx*14,my+ny*14);c.textAlign="left";c.textBaseline="alphabetic"}});
+    // marcas e medidas
+    V.forEach(o=>{if(o.t==="reto"){const v=P(o.v),a=P(o.a),b=P(o.b),u=n=>{const d=Math.hypot(n.x-v.x,n.y-v.y)||1;return {x:(n.x-v.x)/d,y:(n.y-v.y)/d}},ua=u(a),ub=u(b),k=11;
+        c.strokeStyle=o.cor||RC_NOVO;c.lineWidth=1.6;c.beginPath();c.moveTo(v.x+ua.x*k,v.y+ua.y*k);c.lineTo(v.x+(ua.x+ub.x)*k,v.y+(ua.y+ub.y)*k);c.lineTo(v.x+ub.x*k,v.y+ub.y*k);c.stroke();c.fillStyle=o.cor||RC_NOVO;c.beginPath();c.arc(v.x+(ua.x+ub.x)*k*.5,v.y+(ua.y+ub.y)*k*.5,1.6,0,7);c.fill()}
+      if(o.t==="arcang"||o.t==="angm"){const v=P(o.v),a=P(o.a),b=P(o.b);let a1=Math.atan2(a.y-v.y,a.x-v.x),a2=Math.atan2(b.y-v.y,b.x-v.x),d=a2-a1;while(d<=-Math.PI)d+=2*Math.PI;while(d>Math.PI)d-=2*Math.PI;
+        const r=o.raio||28;c.strokeStyle=o.cor;c.lineWidth=1.8;c.beginPath();c.arc(v.x,v.y,r,a1,a1+d,d<0);c.stroke();const am=a1+d/2,txt=o.t==="angm"?(Math.abs(d)*180/Math.PI).toFixed(1).replace(".",",")+"°":o.txt;
+        if(txt){c.fillStyle=o.cor;c.font=`bold 15px ${FGF}`;c.textAlign="center";c.textBaseline="middle";c.fillText(txt,v.x+(r+14)*Math.cos(am),v.y+(r+14)*Math.sin(am));c.textAlign="left";c.textBaseline="alphabetic"}}
+      if(o.t==="razao"){const L1=rcD(P(o.a),P(o.b)),L2=rcD(P(o.c),P(o.d)),at=P(o.at);if(L2>1e-9){const t=o.txt+" = "+(L1/L2).toFixed(3).replace(".",",");c.font=`bold 15px ${FGF}`;const w=c.measureText(t).width;c.fillStyle="rgba(255,248,225,.95)";c.strokeStyle="#f0c040";c.lineWidth=1;c.fillRect(at.x-w/2-6,at.y+30,w+12,22);c.strokeRect(at.x-w/2-6,at.y+30,w+12,22);c.fillStyle=o.cor;c.textAlign="center";c.fillText(t,at.x,at.y+46);c.textAlign="left"}}
+      if(o.t==="dist"){const a=P(o.a),b=P(o.b),L=rcD(a,b)/40,mx=(a.x+b.x)/2,my=(a.y+b.y)/2;c.setLineDash([2,4]);c.strokeStyle=o.cor;c.lineWidth=1.2;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();c.setLineDash([]);
+        const t=(RC.map[o.a].nome||"")+(RC.map[o.b].nome||"")+" = "+L.toFixed(2).replace(".",",");c.font=`bold 14px ${FGF}`;const w=c.measureText(t).width;c.fillStyle="rgba(255,255,255,.85)";c.fillRect(mx-w/2-4,my+8,w+8,19);c.fillStyle=o.cor;c.textAlign="center";c.fillText(t,mx,my+22);c.textAlign="left"}});
+    // pontos e nomes
+    V.filter(o=>o.t==="pt").forEach(o=>{const g=o.g,novo=RC.guia&&o.passo===RC.passo-1&&RC.passo>0,mov=o.kind!=="int";
+      if(o.aux&&!novo&&!o.nome){c.fillStyle=RC_AUX;c.beginPath();c.arc(g.x,g.y,2.6,0,7);c.fill();return}
+      c.fillStyle=novo?RC_NOVO:(mov?"#1971c2":"#16213a");c.strokeStyle="#fff";c.lineWidth=1.6;c.beginPath();c.arc(g.x,g.y,mov?5:4.2,0,7);c.fill();c.stroke();
+      if(o.kind==="sobre"){c.fillStyle="#fff";c.beginPath();c.arc(g.x,g.y,1.8,0,7);c.fill()}
+      if(RC.nomes&&o.nome){c.font=`bold 16px ${FGF}`;c.lineWidth=3.5;c.strokeStyle="rgba(255,255,255,.9)";c.strokeText(o.nome,g.x+7,g.y-8);c.fillStyle=novo?RC_NOVO:"#16213a";c.fillText(o.nome,g.x+7,g.y-8)}});
+    if(exp)return;
+    // pré-visualização da ferramenta
+    const m=RC.mouse;if(!m)return;const sel=RC.sel.map(P).filter(Boolean);c.setLineDash([5,5]);c.strokeStyle="#1971c2";c.lineWidth=1.4;
+    const t=RC.tool;if(sel.length){
+      if(["seg","reta","semi","dist"].includes(t)){c.beginPath();c.moveTo(sel[0].x,sel[0].y);c.lineTo(m.x,m.y);c.stroke()}
+      if(t==="circ"){c.beginPath();c.arc(sel[0].x,sel[0].y,rcD(sel[0],m),0,7);c.stroke()}
+      if(t==="comp"&&sel.length===2){c.beginPath();c.arc(m.x,m.y,rcD(sel[0],sel[1]),0,7);c.stroke()}
+      if(t==="comp"&&sel.length===1){c.beginPath();c.moveTo(sel[0].x,sel[0].y);c.lineTo(m.x,m.y);c.stroke()}
+      if(t==="pol"||t==="angm"){c.beginPath();sel.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));c.lineTo(m.x,m.y);c.stroke()}}
+    c.setLineDash([]);
+    // destaque do que está sob o mouse
+    const hp=rcAchaPonto(m.x,m.y);if(hp){c.strokeStyle="#1971c2";c.lineWidth=2;c.beginPath();c.arc(hp.g.x,hp.g.y,9,0,7);c.stroke()}
+    else if(t!=="mover"){const q=rcPegaPonto(m.x,m.y,false);if(q===null){const cs=rcAchaCurvas(m.x,m.y,14);for(let i=0;i<cs.length;i++)for(let j=i+1;j<cs.length;j++)rcInter(cs[i],cs[j]).forEach(p=>{if(Math.hypot(p.x-m.x,p.y-m.y)<13&&rcDentro(cs[i],p.ta)&&rcDentro(cs[j],p.tb)){c.strokeStyle=RC_NOVO;c.lineWidth=2;c.beginPath();c.arc(p.x,p.y,8,0,7);c.stroke()}})}}
+    if(["apagar","inter","perp","par"].includes(t)){const o=hp||rcAchaCurvas(m.x,m.y,8)[0];if(o&&o!==hp&&o.g){c.save();c.strokeStyle=t==="apagar"?"#e03131":"#1971c2";c.globalAlpha=.35;c.lineWidth=8;
+      if(rcEhCirc(o)){c.beginPath();c.arc(o.g.cx,o.g.cy,o.g.r,0,7);c.stroke()}else{const s=rcClip(o.g,W,H);if(s){c.beginPath();c.moveTo(s[0],s[1]);c.lineTo(s[2],s[3]);c.stroke()}}c.restore()}}}
+  function rcDesenhar(){const cv=$("rcCv"),c=cv.getContext("2d"),d=window.devicePixelRatio||1;c.setTransform(d,0,0,d,0,0);rcRender(c,RC.W,RC.H,false);rcStatus()}
+  // ---------- ferramentas ----------
+  const RC_FERR=[["mover","✋","Mover","Arraste os pontos azuis: a construção inteira se ajusta (geometria dinâmica)."],["ponto","•","Ponto","Clique para criar um ponto. Perto de um cruzamento, ele vira ponto de interseção; sobre uma linha, fica preso nela."],
+    ["seg","⟋","Segmento","Clique em dois pontos."],["reta","↔","Reta","Clique em dois pontos."],["semi","→","Semirreta","Clique na origem e depois em outro ponto."],
+    ["circ","◯","Circunferência","Clique no centro (ponta-seca) e depois num ponto por onde ela passa."],["comp","🧭","Compasso","Transporte de medida: clique em dois pontos (a abertura) e depois no novo centro."],
+    ["inter","✕","Interseção","Clique em duas linhas (retas ou circunferências) para marcar onde se cruzam."],["perp","⊥","Perpendicular","Clique numa reta (ou segmento) e depois no ponto por onde passa a perpendicular."],["par","∥","Paralela","Clique numa reta (ou segmento) e depois no ponto por onde passa a paralela."],
+    ["pol","▱","Polígono","Clique nos vértices e termine clicando de novo no primeiro."],["dist","📏","Medir distância","Clique em dois pontos (unidade: 1 quadradinho da malha = 0,625)."],["angm","∠","Medir ângulo","Clique em um ponto, no vértice e no outro ponto."],["apagar","🗑","Apagar","Clique no objeto: ele e tudo o que depende dele somem."]];
+  function rcStatus(){const f=RC_FERR.find(x=>x[0]===RC.tool),n=RC.sel.length;let t=f?f[3]:"";
+    if(RC.tool==="comp")t=["Compasso: clique no 1º ponto da abertura.","Compasso: clique no 2º ponto da abertura.","Compasso: agora clique no centro (ponta-seca)."][Math.min(n,2)];
+    else if(n&&["seg","reta","semi","circ","dist"].includes(RC.tool))t="Agora clique no segundo ponto (Esc cancela).";
+    else if(n&&RC.tool==="pol")t=`${n} vértice(s). Clique no primeiro vértice para fechar.`;
+    else if(n&&RC.tool==="angm")t=n===1?"Clique no vértice do ângulo.":"Clique no outro ponto do ângulo.";
+    else if(n&&(RC.tool==="perp"||RC.tool==="par"))t="Agora clique no ponto por onde ela passa.";
+    else if(n&&RC.tool==="inter")t="Clique na segunda linha.";
+    $("rcDica").textContent=t}
+  function rcFerramenta(t){RC.tool=t;RC.sel=[];document.querySelectorAll("#rcFerr button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));$("rcCv").style.cursor=t==="mover"?"grab":"crosshair";rcDesenhar()}
+  function rcClique(x,y){const t=RC.tool,need={seg:2,reta:2,semi:2,circ:2,dist:2,comp:3,angm:3};
+    if(t==="ponto"){rcGuardar();rcPegaPonto(x,y);rcDesenhar();return}
+    if(t==="apagar"){const o=rcAchaPonto(x,y)||rcAchaCurvas(x,y,8)[0]||RC.objs.slice().reverse().find(o=>o.t==="pol"&&rcVis(o)&&rcNoPol(o,x,y));if(o){rcGuardar();rcApagar(o.id)}rcDesenhar();return}
+    if(t==="inter"){const o=rcAchaCurvas(x,y,9)[0];if(!o)return;RC.sel.push(o.id);if(RC.sel.length===2){const a=RC.map[RC.sel[0]],b=RC.map[RC.sel[1]];const rs=rcInter(a,b);
+        if(!rs.length)rcAviso("Essas duas linhas não se cruzam");else{rcGuardar();const p=rs.reduce((m,q)=>Math.hypot(q.x-x,q.y-y)<Math.hypot(m.x-x,m.y-y)?q:m);rcNovo({t:"pt",kind:"int",a:a.id,b:b.id,regra:{prev:{x:p.x,y:p.y}},nome:rcNomeLivre(),aux:false,cor:"#16213a"})}RC.sel=[]}rcDesenhar();return}
+    if(t==="perp"||t==="par"){if(!RC.sel.length){const o=rcAchaCurvas(x,y,9).find(rcEhLin);if(!o){rcAviso("Clique primeiro numa reta ou segmento");return}RC.sel=[o.id];rcDesenhar();return}
+      rcGuardar();const p=rcPegaPonto(x,y);rcNovo({t,p,l:RC.sel[0]});RC.sel=[];rcDesenhar();return}
+    if(t==="pol"){const id=rcPegaPonto(x,y,true);if(RC.sel.length===0)rcGuardar();if(RC.sel.length>=3&&id===RC.sel[0]){rcNovo({t:"pol",pts:[...RC.sel],fill:.13,aux:false});RC.sel=[];rcDesenhar();return}if(!RC.sel.includes(id))RC.sel.push(id);rcDesenhar();return}
+    if(need[t]){if(!RC.sel.length)rcGuardar();const id=rcPegaPonto(x,y);if(RC.sel[RC.sel.length-1]===id&&t!=="comp")return;RC.sel.push(id);
+      if(RC.sel.length===need[t]){const s=RC.sel;
+        if(["seg","reta","semi"].includes(t))rcNovo({t,a:s[0],b:s[1]});
+        if(t==="circ")rcNovo({t:"circ",c:s[0],p:s[1]});
+        if(t==="comp")rcNovo({t:"circ",c:s[2],r:[s[0],s[1]]});
+        if(t==="dist")rcNovo({t:"dist",a:s[0],b:s[1],cor:"#7048e8",aux:false});
+        if(t==="angm")rcNovo({t:"angm",a:s[0],v:s[1],b:s[2],cor:"#7048e8",aux:false});
+        RC.sel=[]}rcDesenhar()}}
+  function rcNoPol(o,x,y){const ps=o.pts.map(rcPt);let d=false;for(let i=0,j=ps.length-1;i<ps.length;j=i++){const a=ps[i],b=ps[j];if((a.y>y)!==(b.y>y)&&x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x)d=!d}return d}
+  let rcTT;function rcAviso(t){const e=$("rcMsg");e.textContent=t;e.classList.add("on");clearTimeout(rcTT);rcTT=setTimeout(()=>e.classList.remove("on"),2600)}
+  // ---------- mouse / caneta ----------
+  function rcXY(e){const r=$("rcCv").getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+  function rcLigarEventos(){const cv=$("rcCv");
+    cv.addEventListener("pointerdown",e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);const p=rcXY(e);RC.mouse=p;
+      if(RC.tool==="mover"){const o=rcAchaPonto(p.x,p.y,13);if(o&&o.kind!=="int"){rcGuardar();RC.drag=o;cv.style.cursor="grabbing"}else if(o)rcAviso("Ponto de interseção: mova os objetos que o definem");return}
+      rcClique(p.x,p.y)});
+    cv.addEventListener("pointermove",e=>{const p=rcXY(e);RC.mouse=p;const o=RC.drag;
+      if(o){if(o.kind==="livre"){o.x=p.x;o.y=p.y}else if(o.kind==="sobre"){const b=RC.map[o.on];if(b&&b.g){if(rcEhCirc(b))o.s=Math.atan2(p.y-b.g.cy,p.x-b.g.cx);else{const g=b.g;let s=((p.x-g.px)*g.dx+(p.y-g.py)*g.dy)/(g.dx*g.dx+g.dy*g.dy);o.s=Math.max(g.t0,Math.min(g.t1,s))}}}rcCalc()}
+      rcDesenhar()});
+    const fim=()=>{const o=RC.drag;if(o){if((RC.guia||RC.fr)&&o.base)RC.basePos[o.base]=o.kind==="livre"?{x:o.x,y:o.y}:{s:o.s};RC.drag=null;$("rcCv").style.cursor=RC.tool==="mover"?"grab":"crosshair";rcDesenhar()}};
+    cv.addEventListener("pointerup",fim);cv.addEventListener("pointercancel",fim);cv.addEventListener("pointerleave",()=>{if(!RC.drag){RC.mouse=null;rcDesenhar()}});
+    document.addEventListener("keydown",e=>{if(!$("mRc").classList.contains("on"))return;if(e.target&&["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName))return;const k=e.key.toLowerCase();
+      if((e.ctrlKey||e.metaKey)&&k==="z"){e.preventDefault();e.stopImmediatePropagation();rcDesfazer();return}
+      if(k==="escape"&&$("rcAjuda").classList.contains("on")){e.preventDefault();e.stopImmediatePropagation();rcAjuda(false);return}
+      if(k==="escape"&&RC.sel.length){e.preventDefault();e.stopImmediatePropagation();RC.sel=[];rcDesenhar();return}
+      if(k==="delete"||k==="backspace"){e.preventDefault();e.stopImmediatePropagation();return}
+      if(RC.fr&&(k==="arrowright"||k==="arrowleft")){e.preventDefault();e.stopImmediatePropagation();rcFrNivel(k==="arrowright"?1:-1);return}
+      if(RC.guia&&(k==="arrowright"||k==="pagedown"||k===" ")){e.preventDefault();e.stopImmediatePropagation();rcPassoProx();return}
+      if(RC.guia&&(k==="arrowleft"||k==="pageup")){e.preventDefault();e.stopImmediatePropagation();rcPassoAnt();return}},true)}
+  function rcTamanho(){const a=$("rcArea"),cv=$("rcCv"),d=window.devicePixelRatio||1,W=Math.max(300,a.clientWidth),H=Math.max(240,a.clientHeight);
+    const dx=(W-RC.W)/2,dy=(H-RC.H)/2;if(RC.W&&(Math.abs(dx)>.5||Math.abs(dy)>.5)&&RC.objs.length){RC.objs.forEach(o=>{if(o.kind==="livre"){o.x+=dx;o.y+=dy}});Object.values(RC.basePos).forEach(b=>{if(b.x!==undefined){b.x+=dx;b.y+=dy}})}
+    RC.W=W;RC.H=H;cv.width=W*d;cv.height=H*d;cv.style.width=W+"px";cv.style.height=H+"px";rcCalc()}
+  // ---------- roteiros guiados (método passo a passo) ----------
+  const RCA="#1971c2",RCV="#2f9e44",RCR="#e03131";
+  function rcApi(){const HU=RC.H-(RC.guia||RC.fr?150:0),k=Math.max(.6,Math.min(1.35,Math.min(RC.W/900,HU/520))),cx=RC.W/2,cy=HU/2+12,N={};
+    const id=n=>{if(!(n in N))throw new Error("roteiro: objeto inexistente "+n);return N[n]};
+    const novo=(o,n)=>{o.id=++rcSeq;o.passo=RC.passoAtual;RC.objs.push(o);if(n)N[n]=o.id;return n};
+    const reg=r=>{const q={...r};if(q.lado)q.lado=q.lado.map(id);if(q.longe)q.longe=id(q.longe);if(q.perto)q.perto=id(q.perto);return q};
+    const api={
+      P:(n,x,y,o={})=>{const b=RC.basePos[n];return novo({t:"pt",kind:"livre",x:b?b.x:cx+x*k,y:b?b.y:cy+y*k,nome:o.semNome?"":n,base:n,aux:!!o.aux,cor:"#1971c2"},n)},
+      Ps:(n,on,s,o={})=>{const b=RC.basePos[n];return novo({t:"pt",kind:"sobre",on:id(on),s:b?b.s:s,nome:o.semNome?"":n,base:n,aux:!!o.aux,cor:"#1971c2"},n)},
+      X:(a,b,n,r={},o={})=>novo({t:"pt",kind:"int",a:id(a),b:id(b),regra:reg(r),nome:o.semNome?"":n,aux:!!o.aux,cor:"#16213a"},n),
+      L:(t,a,b,n,o={})=>novo({t,a:id(a),b:id(b),aux:o.aux===undefined?false:o.aux,cor:o.cor||"#16213a",rot:o.rot||""},n),
+      C:(c,p,n,o={})=>novo({t:"circ",c:id(c),p:id(p),aux:o.aux===undefined?true:o.aux,cor:o.cor||"#16213a"},n),
+      CT:(c,a,b,n,o={})=>novo({t:"circ",c:id(c),r:[id(a),id(b)],aux:o.aux===undefined?true:o.aux,cor:o.cor||"#16213a"},n),
+      PAR:(p,l,n,o={})=>novo({t:"par",p:id(p),l:id(l),aux:o.aux===undefined?true:o.aux,cor:o.cor||"#16213a"},n),
+      PERP:(p,l,n,o={})=>novo({t:"perp",p:id(p),l:id(l),aux:o.aux===undefined?true:o.aux,cor:o.cor||"#16213a"},n),
+      POL:(ps,o={})=>novo({t:"pol",pts:ps.map(id),cor:o.cor||RCA,fill:o.fill===undefined?.13:o.fill,aux:false}),
+      RETO:(v,a,b)=>novo({t:"reto",v:id(v),a:id(a),b:id(b),cor:RCR,aux:false}),
+      ANG:(a,v,b,txt,o={})=>novo({t:"arcang",a:id(a),v:id(v),b:id(b),txt,cor:o.cor||RCR,raio:o.raio||30,aux:false}),
+      MED:(a,v,b)=>novo({t:"angm",a:id(a),v:id(v),b:id(b),cor:"#7048e8",aux:false}),
+      DIST:(a,b)=>novo({t:"dist",a:id(a),b:id(b),cor:"#7048e8",aux:false}),
+      RAZ:(a,b,c2,d,at,txt)=>novo({t:"razao",a:id(a),b:id(b),c:id(c2),d:id(d),at:id(at),txt,cor:"#7048e8",aux:false})};
+    // ponto médio pela mediatriz (roteiro 1), com arcos auxiliares; devolve o nome do ponto médio; a mediatriz fica em n+"_m"
+    api.MEIO=(a,b,n,o={})=>{const k=n+"_";api.C(a,b,k+"c1");api.C(b,a,k+"c2");api.X(k+"c1",k+"c2",k+"u",{k:0},{aux:true,semNome:1});api.X(k+"c1",k+"c2",k+"w",{k:1},{aux:true,semNome:1});
+      api.L("reta",k+"u",k+"w",k+"m",{aux:true});let sg=o.seg;if(!sg){sg=k+"s";api.L("seg",a,b,sg,{aux:true})}api.X(k+"m",sg,n,{});return n};
+    return api}
+  const RC_GUIAS=[
+  {id:"mediatriz",n:"Mediatriz e ponto médio",ini:"Temos o segmento AB. Objetivo: achar o ponto médio M e a reta perpendicular a AB que passa por M (a mediatriz).",
+    base:g=>{g.P("A",-150,10);g.P("B",150,10);g.L("seg","A","B","s")},
+    passos:[
+      {t:"Ponta-seca em A, abertura AB",d:"Trace a circunferência de centro A passando por B. Todo ponto dela está à distância AB de A. (Qualquer abertura maior que a metade de AB também serve.)",f:g=>g.C("A","B","c1")},
+      {t:"Mesma abertura, ponta-seca em B",d:"Sem fechar o compasso, trace a circunferência de centro B passando por A.",f:g=>g.C("B","A","c2")},
+      {t:"Marque os cruzamentos P e Q",d:"P e Q estão nas duas circunferências: PA = PB = AB e QA = QB = AB. Cada um está à mesma distância de A e de B.",f:g=>{g.X("c1","c2","P",{lado:["A","B"],s:-1});g.X("c1","c2","Q",{lado:["A","B"],s:1})}},
+      {t:"Trace a reta PQ: é a mediatriz",d:"A mediatriz é o lugar dos pontos que equidistam de A e de B. Como P e Q têm essa propriedade, a reta PQ é a mediatriz.",f:g=>g.L("reta","P","Q","m",{cor:RCA})},
+      {t:"M = PQ ∩ AB é o ponto médio",d:"Por quê? APBQ é um losango (os 4 lados medem AB). Em todo losango as diagonais se cortam ao meio e são perpendiculares: AM = MB e o ângulo em M é reto. Arraste A ou B e confira!",f:g=>{g.X("m","s","M",{});g.RETO("M","B","P");g.DIST("A","M");g.DIST("M","B")}}]},
+  {id:"perp1",n:"Perpendicular por um ponto da reta",ini:"Temos a reta r (por A e B) e o ponto P sobre ela. Objetivo: traçar a reta perpendicular a r que passa por P.",
+    base:g=>{g.P("A",-240,50,{semNome:1});g.P("B",240,50,{semNome:1});g.L("reta","A","B","r");g.Ps("P","r",.55);g.Ps("D","r",.32)},
+    passos:[
+      {t:"Ponta-seca em P, abertura PD",d:"Com uma abertura qualquer (PD), trace a circunferência de centro P. Ela corta r em D e em E: PD = PE. (Arraste D para mudar a abertura.)",f:g=>{g.C("P","D","c1");g.X("c1","r","E",{longe:"D"})}},
+      {t:"Arcos de centros D e E",d:"Com abertura DE (maior que a metade de DE), trace as circunferências de centros D e E. Elas se cruzam em Q.",f:g=>{g.C("D","E","c2");g.C("E","D","c3");g.X("c2","c3","Q",{lado:["A","B"],s:-1})}},
+      {t:"Trace PQ: é a perpendicular",d:"Por quê? P e Q equidistam de D e de E, então PQ é a mediatriz de DE, que está sobre r. Logo PQ ⊥ r.",f:g=>{g.L("reta","P","Q","p",{cor:RCA});g.RETO("P","E","Q")}}]},
+  {id:"perp2",n:"Perpendicular por um ponto fora da reta",ini:"Temos a reta r e o ponto P fora dela. Objetivo: traçar por P a perpendicular a r e achar o pé F (a distância de P a r).",
+    base:g=>{g.P("A",-150,15);g.P("B",240,15,{semNome:1});g.L("reta","A","B","r");g.P("P",30,-135)},
+    passos:[
+      {t:"Ponta-seca em P, abertura PA",d:"Trace a circunferência de centro P com abertura maior que a distância de P até r (aqui, PA). Ela corta r em A e em E.",f:g=>{g.C("P","A","c1");g.X("c1","r","E",{longe:"A"})}},
+      {t:"Arcos de centros A e E, passando por P",d:"Trace as circunferências de centro A e de centro E, ambas passando por P. Elas se cruzam de novo em P', do outro lado de r.",f:g=>{g.C("A","P","c2");g.C("E","P","c3");g.X("c2","c3","P'",{longe:"P"})}},
+      {t:"Trace PP' e marque o pé F",d:"Por quê? A e E equidistam de P e de P', então r é a mediatriz de PP'. Logo PP' ⊥ r. F é o pé da perpendicular e PF é a distância de P à reta.",f:g=>{g.L("reta","P","P'","p",{cor:RCA});g.X("p","r","F",{});g.RETO("F","E","P");g.L("seg","P","F","d",{cor:RCR})}}]},
+  {id:"paralela",n:"Paralela por um ponto",ini:"Temos a reta r e o ponto P fora dela. Objetivo: traçar por P a reta paralela a r, usando um losango.",
+    base:g=>{g.P("A",-120,80);g.P("B",240,80,{semNome:1});g.L("reta","A","B","r");g.P("P",-40,-70)},
+    passos:[
+      {t:"Ponta-seca em A, abertura AP",d:"Trace a circunferência de centro A passando por P. Ela corta r em C. Assim AC = AP.",f:g=>{g.C("A","P","c1");g.X("c1","r","C",{perto:"B"})}},
+      {t:"Ponta-seca em P, mesma abertura",d:"Trace a circunferência de centro P com a mesma abertura AP.",f:g=>g.C("P","A","c2")},
+      {t:"Ponta-seca em C, mesma abertura",d:"Trace a circunferência de centro C com abertura CA (= AP). Ela cruza a anterior em D.",f:g=>{g.C("C","A","c3");g.X("c2","c3","D",{longe:"A"})}},
+      {t:"Trace PD: é a paralela",d:"Por quê? APDC tem os 4 lados iguais a AP: é um losango. Os lados opostos de um losango são paralelos, então PD ∥ AC, que está em r.",f:g=>{g.L("reta","P","D","q",{cor:RCA});g.POL(["A","C","D","P"],{cor:RCV,fill:.1})}}]},
+  {id:"bissetriz",n:"Bissetriz de um ângulo",ini:"Temos o ângulo AVB. Objetivo: dividi-lo em dois ângulos iguais.",
+    base:g=>{g.P("V",-200,110);g.P("A",230,110);g.P("B",120,-150);g.L("semi","V","A","va");g.L("semi","V","B","vb");g.Ps("D","va",.42)},
+    passos:[
+      {t:"Ponta-seca em V, abertura VD",d:"Trace a circunferência de centro V com uma abertura qualquer (VD). Ela corta o outro lado em E: VD = VE.",f:g=>{g.C("V","D","c1");g.X("c1","vb","E",{perto:"B"})}},
+      {t:"Arcos de centros D e E",d:"Com a mesma abertura (DE), trace as circunferências de centros D e E. Elas se cruzam em F, no interior do ângulo.",f:g=>{g.C("D","E","c2");g.C("E","D","c3");g.X("c2","c3","F",{longe:"V"})}},
+      {t:"Trace a semirreta VF: é a bissetriz",d:"Por quê? Os triângulos VDF e VEF têm VD = VE, DF = EF e o lado VF comum: são congruentes (LLL). Logo os ângulos DVF e FVE são iguais.",f:g=>{g.L("semi","V","F","b",{cor:RCA});g.ANG("D","V","F","α",{raio:62});g.ANG("F","V","E","α",{raio:72});g.MED("D","V","E")}}]},
+  {id:"transporte",n:"Transporte de ângulo",ini:"Temos o ângulo AVB e a semirreta OX. Objetivo: construir sobre OX um ângulo igual a AVB.",
+    base:g=>{g.P("V",-330,90);g.P("A",-120,90);g.P("B",-190,-80);g.L("semi","V","A","va");g.L("semi","V","B","vb");g.Ps("D","va",.6);g.P("O",40,90);g.P("X",330,90);g.L("semi","O","X","ox")},
+    passos:[
+      {t:"Arco no ângulo dado",d:"Ponta-seca em V, abertura VD: trace o arco que corta os lados em D e E.",f:g=>{g.C("V","D","c1");g.X("c1","vb","E",{perto:"B"})}},
+      {t:"Mesmo arco a partir de O",d:"Sem mudar a abertura (VD), ponta-seca em O: o arco corta OX em D'.",f:g=>{g.CT("O","V","D","c2");g.X("c2","ox","D'",{perto:"X"})}},
+      {t:"Copie a abertura DE",d:"Pegue com o compasso a abertura DE e, com ponta-seca em D', marque E' sobre o arco anterior.",f:g=>{g.CT("D'","D","E","c3");g.X("c3","c2","E'",{lado:["O","X"],s:-1})}},
+      {t:"Trace a semirreta OE'",d:"Por quê? Os triângulos VDE e OD'E' têm os três lados iguais (LLL), então o ângulo D'OE' é igual ao ângulo DVE.",f:g=>{g.L("semi","O","E'","oe",{cor:RCA});g.MED("D","V","E");g.MED("D'","O","E'")}}]},
+  {id:"equilatero",n:"Triângulo equilátero (Euclides I.1)",ini:"Temos o segmento AB. Objetivo: construir o triângulo equilátero de lado AB. É a primeira proposição dos Elementos de Euclides!",
+    base:g=>{g.P("A",-140,90);g.P("B",140,90);g.L("seg","A","B","s")},
+    passos:[
+      {t:"Ponta-seca em A, abertura AB",d:"Todo ponto desta circunferência está à distância AB de A.",f:g=>g.C("A","B","c1")},
+      {t:"Ponta-seca em B, abertura BA",d:"Todo ponto desta circunferência está à distância AB de B.",f:g=>g.C("B","A","c2")},
+      {t:"Marque C e trace o triângulo",d:"Por quê? C está nas duas circunferências: CA = AB e CB = AB. Os três lados são iguais.",f:g=>{g.X("c1","c2","C",{lado:["A","B"],s:-1});g.POL(["A","B","C"]);g.DIST("A","C");g.DIST("B","C")}}]},
+  {id:"tres_lados",n:"Triângulo dados os três lados",ini:"Temos três segmentos a, b e c. Objetivo: construir o triângulo ABC com BC = a, AC = b e AB = c. Arraste as pontas de a, b, c para mudar as medidas.",
+    base:g=>{g.P("a1",-330,-190,{semNome:1});g.P("a2",-130,-190,{semNome:1});g.L("seg","a1","a2","a",{rot:"a",cor:RCR});
+      g.P("b1",-60,-190,{semNome:1});g.P("b2",110,-190,{semNome:1});g.L("seg","b1","b2","b",{rot:"b",cor:RCV});
+      g.P("c1",180,-190,{semNome:1});g.P("c2",400,-190,{semNome:1});g.L("seg","c1","c2","c",{rot:"c",cor:RCA});
+      g.P("A",-180,140);g.P("R",350,140,{semNome:1});g.L("semi","A","R","ar",{aux:true})},
+    passos:[
+      {t:"Transporte c para a semirreta",d:"Abra o compasso com a medida c e, ponta-seca em A, marque B na semirreta: AB = c.",f:g=>{g.CT("A","c1","c2","k1");g.X("k1","ar","B",{perto:"R"})}},
+      {t:"Arco de raio b com centro em A",d:"Abra o compasso com a medida b e trace o arco de centro A: todo ponto dele está à distância b de A.",f:g=>g.CT("A","b1","b2","k2")},
+      {t:"Arco de raio a com centro em B",d:"Abra com a medida a e trace o arco de centro B. O cruzamento é o vértice C.",f:g=>{g.CT("B","a1","a2","k3");g.X("k2","k3","C",{lado:["A","B"],s:-1})}},
+      {t:"Trace o triângulo",d:"CA = b e CB = a. Condição de existência: cada lado tem de ser menor que a soma dos outros dois; se não for, os arcos não se cruzam (experimente encurtar a).",f:g=>g.POL(["A","B","C"])}]},
+  {id:"quadrado",n:"Quadrado sobre um lado",ini:"Temos o segmento AB. Objetivo: construir o quadrado ABCD.",
+    base:g=>{g.P("A",-110,120);g.P("B",110,120);g.L("seg","A","B","s")},
+    passos:[
+      {t:"Prolongue AB e marque B'",d:"Trace a reta AB. Ponta-seca em A, abertura AB: a circunferência corta a reta em B e em B' (AB' = AB).",f:g=>{g.L("reta","A","B","r",{aux:true});g.C("A","B","c1");g.X("c1","r","B'",{longe:"B"})}},
+      {t:"Perpendicular em A",d:"Arcos de centros B e B' com abertura BB' se cruzam em Q. A reta AQ é perpendicular a AB (A é o ponto médio de BB').",f:g=>{g.C("B","B'","c2");g.C("B'","B","c3");g.X("c2","c3","Q",{lado:["A","B"],s:-1},{aux:true});g.L("reta","A","Q","p",{aux:true})}},
+      {t:"Marque D com abertura AB",d:"A circunferência de centro A e raio AB corta a perpendicular em D: AD = AB e AD ⊥ AB.",f:g=>g.X("c1","p","D",{perto:"Q"})},
+      {t:"Ache C e feche o quadrado",d:"Arcos de centro B e de centro D, ambos com raio AB, se cruzam em C. ABCD tem os 4 lados iguais e um ângulo reto: é um quadrado.",f:g=>{g.C("B","A","c4");g.C("D","A","c5");g.X("c4","c5","C",{longe:"A"});g.POL(["A","B","C","D"]);g.RETO("A","B","D")}}]},
+  {id:"hexagono",n:"Hexágono regular inscrito",ini:"Temos a circunferência de centro O passando por A. Objetivo: inscrever o hexágono regular. O segredo: o lado do hexágono é igual ao raio.",
+    base:g=>{g.P("O",0,0);g.P("A",0,-180);g.C("O","A","c",{aux:false,cor:"#16213a"})},
+    passos:[
+      {t:"Ponta-seca em A, abertura igual ao raio",d:"O arco de centro A e raio OA corta a circunferência em B. O triângulo OAB tem os três lados iguais ao raio: é equilátero, então o ângulo AOB mede 60°.",f:g=>{g.C("A","O","k1");g.X("k1","c","B",{lado:["O","A"],s:1})}},
+      {t:"Repita a partir de B, C, D e E",d:"Com a mesma abertura, vá “caminhando” pela circunferência: C, D, E e F. São 6 arcos de 60° (6 × 60° = 360°).",f:g=>{g.C("B","O","k2");g.X("k2","c","C",{longe:"A"});g.C("C","O","k3");g.X("k3","c","D",{longe:"B"});g.C("D","O","k4");g.X("k4","c","E",{longe:"C"});g.C("E","O","k5");g.X("k5","c","F",{longe:"D"})}},
+      {t:"Ligue os pontos: hexágono regular",d:"ℓ = R. Bônus: ligando os vértices alternados (A, C, E) você obtém o triângulo equilátero inscrito.",f:g=>{g.POL(["A","B","C","D","E","F"]);g.POL(["A","C","E"],{cor:RCV,fill:.08})}}]},
+  {id:"divisao",n:"Dividir um segmento em 5 partes (Tales)",ini:"Temos o segmento AB. Objetivo: dividi-lo em 5 partes iguais usando o teorema de Tales.",
+    base:g=>{g.P("A",-250,110);g.P("B",230,110);g.L("seg","A","B","s");g.P("R",160,-120,{semNome:1});g.L("semi","A","R","ar",{aux:true});g.Ps("T₁","ar",.2)},
+    passos:[
+      {t:"Semirreta auxiliar e uma abertura qualquer",d:"Por A trace uma semirreta qualquer. Com uma abertura qualquer (AT₁), marque T₁ nela. (Arraste T₁ para mudar a abertura.)",f:g=>g.DIST("A","T₁")},
+      {t:"Transporte a mesma abertura 4 vezes",d:"Sem mudar o compasso, marque T₂, T₃, T₄ e T₅: AT₁ = T₁T₂ = T₂T₃ = T₃T₄ = T₄T₅.",f:g=>{g.CT("T₁","A","T₁","k1");g.X("k1","ar","T₂",{longe:"A"});g.CT("T₂","A","T₁","k2");g.X("k2","ar","T₃",{longe:"T₁"});g.CT("T₃","A","T₁","k3");g.X("k3","ar","T₄",{longe:"T₂"});g.CT("T₄","A","T₁","k4");g.X("k4","ar","T₅",{longe:"T₃"})}},
+      {t:"Ligue T₅ a B",d:"O segmento T₅B será a direção das paralelas.",f:g=>g.L("seg","T₅","B","t5b",{cor:RCR})},
+      {t:"Paralelas a T₅B por T₁, T₂, T₃, T₄",d:"Use a construção da paralela (roteiro “Paralela por um ponto”). Elas cortam AB em P₁, P₂, P₃ e P₄. Por quê? Teorema de Tales: um feixe de paralelas corta transversais em segmentos proporcionais. Como na semirreta as partes são iguais, em AB também são.",
+        f:g=>{["T₁","T₂","T₃","T₄"].forEach((t,i)=>{g.PAR(t,"t5b","q"+i);g.X("q"+i,"s","P"+"₁₂₃₄"[i],{})});g.DIST("A","P₁");g.DIST("P₄","B")}}]},
+  {id:"tangentes",n:"Tangentes por um ponto externo",ini:"Temos a circunferência de centro O (raio OA) e o ponto P fora dela. Objetivo: traçar as duas retas tangentes que passam por P.",
+    base:g=>{g.P("O",-130,30);g.P("A",-130,-100,{semNome:1});g.C("O","A","c",{aux:false,cor:"#16213a"});g.P("P",230,10)},
+    passos:[
+      {t:"Ponto médio M de OP",d:"Trace OP e a mediatriz de OP (arcos de centros O e P com abertura OP). Ela corta OP no ponto médio M.",f:g=>{g.L("seg","O","P","op",{aux:true});g.C("O","P","k1");g.C("P","O","k2");g.X("k1","k2","U",{lado:["O","P"],s:-1},{aux:true,semNome:1});g.X("k1","k2","W",{lado:["O","P"],s:1},{aux:true,semNome:1});g.L("reta","U","W","m",{aux:true});g.X("m","op","M",{})}},
+      {t:"Circunferência de diâmetro OP",d:"Ponta-seca em M, abertura MO: a circunferência passa por O e por P e corta a circunferência dada em T₁ e T₂.",f:g=>{g.C("M","O","k3");g.X("k3","c","T₁",{lado:["O","P"],s:-1});g.X("k3","c","T₂",{lado:["O","P"],s:1})}},
+      {t:"Trace PT₁ e PT₂: as tangentes",d:"Por quê? O ângulo OT₁P está inscrito numa semicircunferência (diâmetro OP), então mede 90°. A reta PT₁ é perpendicular ao raio OT₁ no ponto de tangência. Bônus: PT₁ = PT₂.",f:g=>{g.L("reta","P","T₁","t1",{cor:RCA});g.L("reta","P","T₂","t2",{cor:RCA});g.L("seg","O","T₁","r1",{cor:RCR});g.RETO("T₁","O","P");g.DIST("P","T₁");g.DIST("P","T₂")}}]},
+  {id:"circunscrita",n:"Circunferência circunscrita (circuncentro)",ini:"Temos o triângulo ABC. Objetivo: traçar a circunferência que passa pelos três vértices.",
+    base:g=>{g.P("A",-200,110);g.P("B",190,120);g.P("C",-20,-140);g.POL(["A","B","C"],{cor:"#16213a",fill:.06})},
+    passos:[
+      {t:"Mediatriz de AB",d:"Arcos de centros A e B (abertura AB) se cruzam em dois pontos; a reta por eles é a mediatriz de AB.",f:g=>{g.C("A","B","k1");g.C("B","A","k2");g.X("k1","k2","U1",{k:0},{aux:true,semNome:1});g.X("k1","k2","U2",{k:1},{aux:true,semNome:1});g.L("reta","U1","U2","m1",{cor:RCV})}},
+      {t:"Mediatriz de BC",d:"Mesmo processo com B e C.",f:g=>{g.C("B","C","k3");g.C("C","B","k4");g.X("k3","k4","V1",{k:0},{aux:true,semNome:1});g.X("k3","k4","V2",{k:1},{aux:true,semNome:1});g.L("reta","V1","V2","m2",{cor:RCV})}},
+      {t:"O circuncentro O",d:"O cruzamento das mediatrizes, O, equidista de A e B (está na 1ª) e de B e C (está na 2ª): OA = OB = OC.",f:g=>g.X("m1","m2","O",{})},
+      {t:"Trace a circunferência de centro O",d:"Raio OA. Ela passa por A, B e C. Experimente arrastar C para formar um ângulo obtuso: O sai do triângulo!",f:g=>{g.C("O","A","cc",{aux:false,cor:RCA});g.L("seg","O","A","ra",{cor:RCR})}}]},
+  {id:"inscrita",n:"Circunferência inscrita (incentro)",ini:"Temos o triângulo ABC. Objetivo: traçar a circunferência que tangencia os três lados.",
+    base:g=>{g.P("A",-220,120);g.P("B",210,120);g.P("C",-40,-150);g.L("seg","A","B","ab");g.L("seg","B","C","bc");g.L("seg","C","A","ca");g.POL(["A","B","C"],{cor:"#16213a",fill:.05})},
+    passos:[
+      {t:"Bissetriz do ângulo A",d:"Use a construção da bissetriz (roteiro “Bissetriz de um ângulo”): arco de centro A, depois dois arcos iguais a partir dos cruzamentos.",f:g=>{g.Ps("D","ab",.25,{aux:true,semNome:1});g.C("A","D","k1");g.X("k1","ca","E",{perto:"C"},{aux:true,semNome:1});g.C("D","E","k2");g.C("E","D","k3");g.X("k2","k3","F",{longe:"A"},{aux:true,semNome:1});g.L("semi","A","F","b1",{cor:RCV})}},
+      {t:"Bissetriz do ângulo B",d:"Mesmo processo no vértice B.",f:g=>{g.Ps("G","ab",.75,{aux:true,semNome:1});g.C("B","G","k4");g.X("k4","bc","H",{perto:"C"},{aux:true,semNome:1});g.C("G","H","k5");g.C("H","G","k6");g.X("k5","k6","K",{longe:"B"},{aux:true,semNome:1});g.L("semi","B","K","b2",{cor:RCV})}},
+      {t:"O incentro I",d:"O cruzamento das bissetrizes, I, está à mesma distância dos três lados.",f:g=>g.X("b1","b2","I",{})},
+      {t:"Raio: perpendicular de I até AB",d:"Trace por I a perpendicular a AB (roteiro “Perpendicular por um ponto fora da reta”); o pé T é o ponto de tangência e IT é o raio.",f:g=>{g.PERP("I","ab","pp");g.X("pp","ab","T",{});g.RETO("T","B","I")}},
+      {t:"Trace a circunferência inscrita",d:"Centro I, raio IT. Ela toca os três lados. Lembre: o raio da inscrita é a área do triângulo dividida pelo semiperímetro.",f:g=>{g.C("I","T","ci",{aux:false,cor:RCA});g.L("seg","I","T","rt",{cor:RCR})}}]},
+  {id:"pentagono",n:"Pentágono regular inscrito",ini:"Temos a circunferência de centro O e o ponto A no topo. Objetivo: inscrever o pentágono regular (construção clássica de Ptolomeu).",
+    base:g=>{g.P("O",-40,20);g.P("A",-40,-170);g.C("O","A","c",{aux:false,cor:"#16213a"})},
+    passos:[
+      {t:"Diâmetro vertical AA'",d:"Trace a reta OA; ela corta a circunferência também em A'.",f:g=>{g.L("reta","O","A","v",{aux:true});g.X("v","c","A'",{longe:"A"})}},
+      {t:"Diâmetro horizontal (perpendicular)",d:"Arcos de centros A e A' (abertura AA') se cruzam em dois pontos; a reta por eles é perpendicular em O. Marque B, onde ela corta a circunferência à direita.",f:g=>{g.C("A","A'","k1");g.C("A'","A","k2");g.X("k1","k2","U",{lado:["A","A'"],s:-1},{aux:true,semNome:1});g.X("k1","k2","W",{lado:["A","A'"],s:1},{aux:true,semNome:1});g.L("reta","U","W","h",{aux:true});g.X("h","c","B",{perto:"U"});g.X("h","c","B'",{perto:"W"},{aux:true})}},
+      {t:"Ponto médio M de OB",d:"Mediatriz de OB: arcos de centros O e B (abertura OB) definem uma reta que corta OB em M.",f:g=>{g.C("O","B","k3");g.C("B","O","k4");g.X("k3","k4","Y1",{k:0},{aux:true,semNome:1});g.X("k3","k4","Y2",{k:1},{aux:true,semNome:1});g.L("reta","Y1","Y2","mm",{aux:true});g.X("mm","h","M",{})}},
+      {t:"Arco de centro M passando por A",d:"A circunferência de centro M e raio MA corta o diâmetro horizontal em N (do lado oposto a B). O segmento AN é o lado do pentágono!",f:g=>{g.C("M","A","k5");g.X("k5","h","N",{longe:"B"});g.L("seg","A","N","ln",{cor:RCR})}},
+      {t:"Caminhe com a abertura AN",d:"Ponta-seca em A, abertura AN: marque P₂ e P₅. Depois, com a mesma abertura, P₃ (a partir de P₂) e P₄ (a partir de P₅).",f:g=>{g.CT("A","A","N","k6");g.X("k6","c","P₂",{lado:["A","A'"],s:-1});g.X("k6","c","P₅",{lado:["A","A'"],s:1});g.CT("P₂","A","N","k7");g.X("k7","c","P₃",{longe:"A"});g.CT("P₅","A","N","k8");g.X("k8","c","P₄",{longe:"A"})}},
+      {t:"Ligue os vértices",d:"A P₂ P₃ P₄ P₅ é o pentágono regular. Cada ângulo central mede 72° e cada ângulo interno, 108°. (Bônus: ON é o lado do decágono regular inscrito.)",f:g=>{g.POL(["A","P₂","P₃","P₄","P₅"]);g.MED("P₅","A","P₂")}}]},
+  {id:"baricentro",n:"Baricentro (medianas)",ini:"Temos o triângulo ABC. Objetivo: encontrar o baricentro G, o encontro das medianas (centro de gravidade).",
+    base:g=>{g.P("A",-230,150);g.P("B",220,150);g.P("C",40,-170);g.L("seg","A","B","ab");g.L("seg","B","C","bc");g.L("seg","C","A","ca");g.POL(["A","B","C"],{cor:"#16213a",fill:.05})},
+    passos:[
+      {t:"Ponto médio M₁ de BC",d:"Pela mediatriz de BC (roteiro 1): arcos de centros B e C com abertura BC; a reta pelos cruzamentos corta BC no ponto médio M₁.",f:g=>g.MEIO("B","C","M₁",{seg:"bc"})},
+      {t:"Pontos médios M₂ e M₃",d:"Mesmo processo nos lados CA e AB.",f:g=>{g.MEIO("C","A","M₂",{seg:"ca"});g.MEIO("A","B","M₃",{seg:"ab"})}},
+      {t:"Duas medianas: AM₁ e BM₂",d:"Mediana liga um vértice ao ponto médio do lado oposto. O cruzamento das duas é o baricentro G.",f:g=>{g.L("seg","A","M₁","ma",{cor:RCV});g.L("seg","B","M₂","mb",{cor:RCV});g.X("ma","mb","G",{})}},
+      {t:"A terceira mediana também passa por G",d:"Trace CM₃ e confira: ela passa por G (as três medianas são concorrentes). E mais: AG = 2 · GM₁. Arraste os vértices para verificar!",f:g=>{g.L("seg","C","M₃","mc",{cor:RCV});g.DIST("A","G");g.DIST("G","M₁");g.RAZ("A","G","G","M₁","G","AG ÷ GM₁")}}]},
+  {id:"euler",n:"Ortocentro e reta de Euler",ini:"Temos o triângulo ABC. Objetivo: achar o ortocentro H, o baricentro G e o circuncentro O, e descobrir que os três estão alinhados (reta de Euler).",
+    base:g=>{g.P("A",-240,150);g.P("B",230,150);g.P("C",-60,-170);g.L("seg","A","B","ab");g.L("seg","B","C","bc");g.L("seg","C","A","ca");g.POL(["A","B","C"],{cor:"#16213a",fill:.05})},
+    passos:[
+      {t:"Duas alturas: o ortocentro H",d:"Altura é a perpendicular de um vértice até a reta do lado oposto (roteiro 3). As alturas de A e de B se cruzam no ortocentro H.",f:g=>{g.PERP("A","bc","ha",{aux:false,cor:RCR});g.PERP("B","ca","hb",{aux:false,cor:RCR});g.X("ha","hb","H",{});g.X("ha","bc","Hₐ",{},{aux:true,semNome:1});g.RETO("Hₐ","B","A")}},
+      {t:"Baricentro G",d:"Pontos médios de BC e CA pelas mediatrizes e duas medianas (roteiro anterior). O cruzamento é G.",f:g=>{g.MEIO("B","C","M₁",{seg:"bc"});g.MEIO("C","A","M₂",{seg:"ca"});g.L("seg","A","M₁","ma",{cor:RCV});g.L("seg","B","M₂","mb",{cor:RCV});g.X("ma","mb","G",{})}},
+      {t:"Circuncentro O",d:"As mediatrizes de BC e de CA (já traçadas no passo anterior) se cruzam no circuncentro O.",f:g=>g.X("M₁_m","M₂_m","O",{})},
+      {t:"A reta de Euler",d:"Trace a reta OH: ela passa por G! E G divide OH na razão 1 : 2 (GH = 2 · OG). Arraste os vértices: a propriedade se mantém em qualquer triângulo (no equilátero, os três pontos coincidem).",f:g=>{g.L("reta","O","H","eu",{cor:"#7048e8"});g.DIST("O","G");g.DIST("G","H");g.RAZ("G","H","O","G","G","GH ÷ OG")}}]},
+  {id:"pontoaureo",n:"Ponto áureo (divisão áurea)",ini:"Temos o segmento AB. Objetivo: achar o ponto P que divide AB em média e extrema razão: {AB|AP} = {AP|PB} = φ ≈ 1,618.".replace("{AB|AP} = {AP|PB}","AB ÷ AP = AP ÷ PB"),
+    base:g=>{g.P("A",-200,110);g.P("B",200,110);g.L("seg","A","B","ab")},
+    passos:[
+      {t:"Ponto médio M de AB",d:"Pela mediatriz (roteiro 1). Se AB = 2, então MB = 1.",f:g=>g.MEIO("A","B","M",{seg:"ab"})},
+      {t:"Perpendicular em B e o ponto C",d:"Trace por B a perpendicular a AB e marque C com BC = BM (compasso com abertura BM). Se AB = 2, então BC = 1.",f:g=>{g.PERP("B","ab","pb");g.CT("B","B","M","k1");g.X("k1","pb","C",{lado:["A","B"],s:-1});g.L("seg","A","C","ac",{cor:"#16213a"});g.RETO("B","A","C")}},
+      {t:"Ponta-seca em C, abertura CB",d:"A circunferência de centro C e raio CB corta AC em D. Por Pitágoras, AC = √5 (com AB = 2), então AD = √5 − 1.",f:g=>{g.C("C","B","k2");g.X("k2","ac","D",{perto:"A"})}},
+      {t:"Ponta-seca em A, abertura AD: o ponto áureo P",d:"Transporte AD para AB: AP = √5 − 1 ≈ 1,236 e PB = 3 − √5 ≈ 0,764. A razão AP ÷ PB = φ = (1 + √5) ÷ 2 ≈ 1,618. É a proporção do retângulo áureo (veja a seção recursiva).",f:g=>{g.C("A","D","k3");g.X("k3","ab","P",{perto:"B"});g.L("seg","A","P","ap",{cor:RCR});g.DIST("A","P");g.DIST("P","B");g.RAZ("A","P","P","B","P","AP ÷ PB")}}]}];
+  function rcMontarGuia(){RC.objs=[];rcSeq=0;RC.hist=[];RC.sel=[];const G=RC_GUIAS.find(x=>x.id===RC.guia);if(!G)return;const g=rcApi();
+    try{RC.passoAtual=-1;G.base(g);for(let i=0;i<RC.passo;i++){RC.passoAtual=i;G.passos[i].f(g)}}catch(e){console.error(e)}RC.passoAtual=-1;rcCalc()}
+  function rcPainel(){const G=RC_GUIAS.find(x=>x.id===RC.guia),el=$("rcPasso");document.querySelectorAll("#rcGuias button").forEach(b=>b.classList.toggle("on",!!((b.dataset.g&&b.dataset.g===RC.guia)||(b.dataset.f&&b.dataset.f===RC.fr))));
+    if(RC.fr){el.classList.add("on");rcPainelFr(el);return}
+    if(!G){el.classList.remove("on");return}el.classList.add("on");const N=G.passos.length,p=RC.passo,s=p>0?G.passos[p-1]:null;
+    el.innerHTML=`<div class="rcpt"><b>${G.n}</b><span>${p===0?"Ponto de partida":`Passo ${p} de ${N}`}</span></div>
+      <div class="rcpd">${s?`<b>${p}. ${s.t}.</b> ${s.d}`:G.ini+" <i>Clique em “Próximo passo”. Você pode arrastar os pontos azuis a qualquer momento.</i>"}</div>
+      <div class="rcpb"><button type="button" class="mini" id="rcAnt" ${p===0?"disabled":""}>◀ Passo anterior</button><button type="button" class="pri" id="rcProx" ${p===N?"disabled":""}>${p===N?"Concluído ✓":"Próximo passo ▶"}</button>
+      <button type="button" class="mini" id="rcTudo" title="Mostrar a construção completa">⏭ Tudo</button><button type="button" class="mini" id="rcRec" title="Voltar ao começo e às posições originais">↺ Recomeçar</button><button type="button" class="mini" id="rcSair" title="Sair do roteiro e continuar livre com a construção atual">Sair do roteiro</button></div>`;
+    $("rcAnt").onclick=rcPassoAnt;$("rcProx").onclick=rcPassoProx;$("rcTudo").onclick=()=>{RC.passo=N;rcMontarGuia();rcPainel();rcDesenhar()};
+    $("rcRec").onclick=()=>{RC.passo=0;RC.basePos={};rcMontarGuia();rcPainel();rcDesenhar()};$("rcSair").onclick=()=>{RC.guia=null;RC.objs.forEach(o=>o.passo=-1);rcPainel();rcDesenhar()}}
+  function rcPassoProx(){const G=RC_GUIAS.find(x=>x.id===RC.guia);if(!G||RC.passo>=G.passos.length)return;RC.passo++;rcMontarGuia();rcPainel();rcDesenhar()}
+  function rcPassoAnt(){if(!RC.guia||RC.passo<=0)return;RC.passo--;rcMontarGuia();rcPainel();rcDesenhar()}
+  function rcAbrirGuia(id){if(RC.objs.length&&!RC.guia&&!RC.fr){RC.backup={objs:rcLimpo(),seq:rcSeq};rcAviso("Sua construção livre foi guardada: “✏️ Construção livre” volta para ela")}RC.fr=null;RC.guia=id;RC.passo=0;RC.basePos={};rcFerramenta("mover");rcMontarGuia();rcPainel();rcDesenhar()}
+  
+  // ---------- construções recursivas (fractais) ----------
+  // Cada nível aplica a mesma regra de construção a cada peça do nível anterior (recursão).
+  const rcFrCor=(d,n)=>{const t=n<=0?0:d/n;const a=[22,113,194],b=[47,158,68];return `rgb(${Math.round(a[0]+(b[0]-a[0])*t)},${Math.round(a[1]+(b[1]-a[1])*t)},${Math.round(a[2]+(b[2]-a[2])*t)})`};
+  const rcM=(p,q)=>({x:(p.x+q.x)/2,y:(p.y+q.y)/2}),rcS=(p,q,t)=>({x:p.x+(q.x-p.x)*t,y:p.y+(q.y-p.y)*t}),rcCima=v=>({x:v.y,y:-v.x}),rcAdd=(p,v,k=1)=>({x:p.x+v.x*k,y:p.y+v.y*k}),rcV=(p,q)=>({x:q.x-p.x,y:q.y-p.y});
+  const rcPoly=(c,ps,fill,stroke,lw=1)=>{c.beginPath();ps.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}};
+  const PHI=(1+Math.sqrt(5))/2,rcN=(x,d=4)=>x.toLocaleString("pt-BR",{maximumFractionDigits:d});
+  const RC_FR=[
+  {id:"sierpinski",n:"Triângulo de Sierpinski",max:8,ini:1,
+    regra:"Regra: ligue os pontos médios dos lados (mediatriz, roteiro 1), retire o triângulo do meio e repita a regra em cada um dos 3 triângulos que sobram.",
+    base:g=>{g.P("A",-260,170);g.P("B",260,170);g.P("C",0,-230)},
+    draw:(c,P,n)=>{const tri=(a,b,e,d)=>{if(d===0){rcPoly(c,[a,b,e],"rgba(25,113,194,.78)","#0b3d6b",.8);return}const ab=rcM(a,b),be=rcM(b,e),ea=rcM(e,a);
+        if(d===1)rcPoly(c,[ab,be,ea],"rgba(232,89,12,.10)","rgba(232,89,12,.8)",1.2);tri(a,ab,ea,d-1);tri(ab,b,be,d-1);tri(ea,be,e,d-1)};tri(P("A"),P("B"),P("C"),n)},
+    info:n=>[["Triângulos",`3^${n} = ${rcN(3**n)}`],["Lado de cada um",`{ℓ|2^${n}}`],["Área que sobra",`({3|4})^${n} ≈ ${rcN((3/4)**n*100,2)}% da original`],["Dimensão fractal",`{log 3|log 2} ≈ 1,585`]],
+    extra:"Curiosidade: pinte de preto os números ímpares do triângulo de Pascal e aparece o Sierpinski!"},
+  {id:"tapete",n:"Tapete de Sierpinski",max:5,ini:1,
+    regra:"Regra: divida o quadrado em 9 quadrados iguais (lado ÷ 3, por Tales), retire o do centro e repita em cada um dos 8 que sobram.",
+    base:g=>{g.P("A",-210,210);g.P("B",210,210)},
+    draw:(c,P,n)=>{const A=P("A"),B=P("B"),e1=rcV(A,B),e2=rcCima(e1);const sq=(o,u,v,d)=>{if(d===0){rcPoly(c,[o,rcAdd(o,u),rcAdd(rcAdd(o,u),v),rcAdd(o,v)],"rgba(25,113,194,.8)",null);return}
+        const u3={x:u.x/3,y:u.y/3},v3={x:v.x/3,y:v.y/3};for(let i=0;i<3;i++)for(let j=0;j<3;j++){const q=rcAdd(rcAdd(o,u3,i),v3,j);if(i===1&&j===1){if(d===1)rcPoly(c,[q,rcAdd(q,u3),rcAdd(rcAdd(q,u3),v3),rcAdd(q,v3)],"rgba(232,89,12,.08)","rgba(232,89,12,.7)",1);continue}sq(q,u3,v3,d-1)}};
+      sq(A,e1,e2,n);rcPoly(c,[A,B,rcAdd(B,e2),rcAdd(A,e2)],null,"#0b3d6b",1.4)},
+    info:n=>[["Quadrados",`8^${n} = ${rcN(8**n)}`],["Lado de cada um",`{ℓ|3^${n}}`],["Área que sobra",`({8|9})^${n} ≈ ${rcN((8/9)**n*100,2)}%`],["Dimensão fractal",`{log 8|log 3} ≈ 1,893`]]},
+  {id:"koch",n:"Floco de neve de Koch",max:6,ini:1,
+    regra:"Regra: divida cada lado em 3 partes iguais (Tales), construa um triângulo equilátero sobre a parte do meio (Euclides I.1), apague a base dele e repita em cada novo segmento.",
+    base:g=>{g.P("A",-200,130);g.P("B",200,130);g.P("C",0,-216)},
+    draw:(c,P,n)=>{const A=P("A"),B=P("B"),C=P("C"),sg=Math.sign((B.x-A.x)*(C.y-A.y)-(B.y-A.y)*(C.x-A.x))||1,th=-sg*Math.PI/3,cs=Math.cos(th),sn=Math.sin(th);const pts=[A];
+      const k=(p,q,d)=>{if(d===0){pts.push(q);return}const a=rcS(p,q,1/3),b=rcS(p,q,2/3),v=rcV(a,b),pk={x:a.x+v.x*cs-v.y*sn,y:a.y+v.x*sn+v.y*cs};k(p,a,d-1);k(a,pk,d-1);k(pk,b,d-1);k(b,q,d-1)};
+      k(A,B,n);k(B,C,n);k(C,A,n);pts.pop();if(n>0)rcPoly(c,[A,B,C],null,"rgba(232,89,12,.55)",1);rcPoly(c,pts,"rgba(25,113,194,.18)","#0b3d6b",1.6)},
+    info:n=>[["Lados",`3 · 4^${n} = ${rcN(3*4**n)}`],["Perímetro",`3ℓ · ({4|3})^${n} ≈ ${rcN((4/3)**n,3)} × o inicial`],["Área",`tende a {8|5} da área do triângulo inicial`],["Dimensão fractal",`{log 4|log 3} ≈ 1,262`]],
+    extra:"O perímetro cresce sem limite, mas a área fica limitada: uma curva infinita cercando uma região finita!"},
+  {id:"pitagoras",n:"Árvore pitagórica",max:11,ini:2,
+    regra:"Regra: sobre o lado de cima de cada quadrado, construa um triângulo retângulo isósceles (ângulo de 90°: semicircunferência) e, sobre os catetos, dois novos quadrados. Repita.",
+    base:g=>{g.P("A",-55,215);g.P("B",55,215)},
+    draw:(c,P,n)=>{const sq=(a,b,d)=>{const u=rcCima(rcV(a,b)),C=rcAdd(b,u),D=rcAdd(a,u);rcPoly(c,[a,b,C,D],rcFrCor(n-d,Math.max(n,1)),"rgba(11,61,107,.55)",.7);if(d===0)return;
+        const E=rcAdd(rcM(D,C),rcCima(rcV(D,C)),.5);rcPoly(c,[D,C,E],"rgba(232,89,12,.25)",null);sq(D,E,d-1);sq(E,C,d-1)};sq(P("A"),P("B"),n)},
+    info:n=>[["Quadrados novos no nível",`2^${n} = ${rcN(2**n)}`],["Total de quadrados",`2^${n+1} − 1 = ${rcN(2**(n+1)-1)}`],["Área de cada novo",`{A_0|2^${n}}`],["Área de cada geração",`2^${n} · {A_0|2^${n}} = A_0 (Pitágoras!)`]],
+    extra:"Em cada triângulo, a² = b² + c²: os dois quadrados novos somam a área do quadrado de baixo."},
+  {id:"aureo",n:"Retângulo áureo e espiral",max:10,ini:3,
+    regra:"Regra: o retângulo áureo (lados na razão φ) se divide num quadrado e num retângulo menor, também áureo. Repita no retângulo menor; um quarto de circunferência em cada quadrado forma a espiral.",
+    base:g=>{g.P("A",-250,160);g.P("B",250,160)},
+    draw:(c,P,n)=>{const A=P("A"),B=P("B"),a0=rcV(A,B),L=Math.hypot(a0.x,a0.y);if(L<1)return;const up=rcCima(a0);let O=A,a=a0,b={x:up.x/PHI,y:up.y/PHI};
+      rcPoly(c,[O,rcAdd(O,a),rcAdd(rcAdd(O,a),b),rcAdd(O,b)],"rgba(25,113,194,.06)","#0b3d6b",1.6);const arcos=[];
+      for(let d=0;d<=n;d++){const la=Math.hypot(a.x,a.y),lb=Math.hypot(b.x,b.y);if(lb<.4)break;const ah={x:a.x/la,y:a.y/la},q1=rcAdd(O,ah,lb),q2=rcAdd(q1,b),q3=rcAdd(O,b);
+        rcPoly(c,[O,q1,q2,q3],d%2?"rgba(47,158,68,.13)":"rgba(25,113,194,.13)","rgba(11,61,107,.7)",1);arcos.push([q3,lb,Math.atan2(O.y-q3.y,O.x-q3.x),Math.atan2(q2.y-q3.y,q2.x-q3.x)]);
+        const nb={x:ah.x*(la-lb),y:ah.y*(la-lb)};O=q2;a={x:-b.x,y:-b.y};b=nb}
+      c.strokeStyle="#e8590c";c.lineWidth=2.6;arcos.forEach(([C,r,a1,a2])=>{let dd=a2-a1;while(dd<=-Math.PI)dd+=2*Math.PI;while(dd>Math.PI)dd-=2*Math.PI;c.beginPath();c.arc(C.x,C.y,r,a1,a1+dd,dd<0);c.stroke()})},
+    info:n=>[["Razão dos lados",`φ = {1 + √[5]|2} ≈ 1,618`],["Quadrados",`${n+1}`],["Lado do último quadrado",`{ℓ|φ^${n+1}}`],["Propriedade",`φ² = φ + 1`]],
+    extra:"Os quadrados têm lados proporcionais à sequência de Fibonacci: a razão entre termos vizinhos se aproxima de φ."},
+  {id:"triaureo",n:"Triângulo áureo e espiral",max:10,ini:3,
+    regra:"Regra: no triângulo de ângulos 72°, 72° e 36°, a bissetriz de um ângulo da base (roteiro 5) corta um triângulo menor semelhante ao original. Repita; um arco em cada pedaço forma a espiral.",
+    base:g=>{g.P("A",-120,190);g.P("B",120,190)},
+    draw:(c,P,n)=>{const A=P("A"),B=P("B"),m=rcM(A,B),u=rcCima(rcV(A,B)),h=Math.tan(72*Math.PI/180)/2;let X=rcAdd(m,u,h),Y=A,Z=B;
+      rcPoly(c,[X,Y,Z],"rgba(25,113,194,.06)","#0b3d6b",1.6);const arcos=[];
+      for(let d=0;d<=n;d++){const xy=rcD(X,Y),yz=rcD(Y,Z);if(yz<.5)break;const W=rcS(X,Z,xy/(xy+yz));rcPoly(c,[X,Y,W],d%2?"rgba(47,158,68,.14)":"rgba(25,113,194,.14)","rgba(11,61,107,.7)",1);
+        arcos.push([W,rcD(W,X),Math.atan2(X.y-W.y,X.x-W.x),Math.atan2(Y.y-W.y,Y.x-W.x)]);const nX=Y,nY=Z,nZ=W;X=nX;Y=nY;Z=nZ}
+      c.strokeStyle="#e8590c";c.lineWidth=2.6;arcos.forEach(([C,r,a1,a2])=>{let dd=a2-a1;while(dd<=-Math.PI)dd+=2*Math.PI;while(dd>Math.PI)dd-=2*Math.PI;c.beginPath();c.arc(C.x,C.y,r,a1,a1+dd,dd<0);c.stroke()})},
+    info:n=>[["Ângulos",`72°, 72° e 36°`],["{lado|base}",`φ ≈ 1,618`],["Cada novo triângulo",`é o anterior reduzido na razão {1|φ}`],["Peças",`${n+1}`]],
+    extra:"É o triângulo das pontas do pentagrama: o pentágono regular (roteiro 15) está cheio de φ."}];
+  function rcFrDesenhar(c){const F=RC_FR.find(f=>f.id===RC.fr);if(!F)return;const por={};RC.objs.forEach(o=>{if(o.base&&o.g)por[o.base]=o.g});
+    try{c.save();c.lineJoin="round";F.draw(c,n=>por[n],RC.nivel);c.restore()}catch(e){console.error(e);c.restore()}}
+  function rcAbrirFr(id){if(RC.objs.length&&!RC.guia&&!RC.fr){RC.backup={objs:rcLimpo(),seq:rcSeq};rcAviso("Sua construção livre foi guardada: “✏️ Construção livre” volta para ela")}
+    const F=RC_FR.find(f=>f.id===id);RC.guia=null;RC.fr=id;RC.nivel=F.ini;RC.basePos={};RC.objs=[];rcSeq=0;RC.hist=[];RC.sel=[];const g=rcApi();RC.passoAtual=-1;F.base(g);rcCalc();rcFerramenta("mover");rcPainel();rcDesenhar()}
+  function rcFrNivel(d){const F=RC_FR.find(f=>f.id===RC.fr);if(!F)return;RC.nivel=Math.max(0,Math.min(F.max,RC.nivel+d));rcFrAtualiza();rcDesenhar()}
+  function rcFrAtualiza(){const F=RC_FR.find(f=>f.id===RC.fr);if(!F||!$("rcNv"))return;const n=RC.nivel;$("rcNv").value=n;$("rcNm").disabled=n===0;$("rcNp").disabled=n===F.max;
+    document.querySelector("#rcPasso .rcpt span").textContent=`Nível ${n} de ${F.max}`;document.querySelector("#rcPasso .rcfrt").innerHTML=F.info(n).map(([a,b])=>`<div><span>${mxH(a)}</span><b>${mxH(b)}</b></div>`).join("")}
+  function rcPainelFr(el){const F=RC_FR.find(f=>f.id===RC.fr),n=RC.nivel;
+    el.innerHTML=`<div class="rcpt"><b>🔁 ${F.n}</b><span>Nível ${n} de ${F.max}</span></div>
+      <div class="rcfr"><div class="rcpd">${F.regra}${F.extra?` <i>${F.extra}</i>`:""}</div><div class="rcfrt">${F.info(n).map(([a,b])=>`<div><span>${mxH(a)}</span><b>${mxH(b)}</b></div>`).join("")}</div></div>
+      <div class="rcpb"><button type="button" class="mini" id="rcNm" ${n===0?"disabled":""}>◀ Nível anterior</button><input type="range" id="rcNv" min="0" max="${F.max}" value="${n}" aria-label="Nível da recursão"><button type="button" class="pri" id="rcNp" ${n===F.max?"disabled":""}>Próximo nível ▶</button>
+      <button type="button" class="mini" id="rcFrRec">↺ Recomeçar</button><button type="button" class="mini" id="rcSairFr">Sair</button></div>`;
+    $("rcNm").onclick=()=>rcFrNivel(-1);$("rcNp").onclick=()=>rcFrNivel(1);$("rcNv").oninput=e=>{RC.nivel=+e.target.value;rcFrAtualiza();rcDesenhar()};
+    $("rcFrRec").onclick=()=>rcAbrirFr(RC.fr);$("rcSairFr").onclick=()=>rcLivre()}
+  // ---------- janela, botões, inserir no quadro ----------
+  function rcMontarUI(){
+    $("rcFerr").innerHTML=RC_FERR.map(f=>`<button type="button" data-t="${f[0]}" title="${f[2]}: ${f[3]}"><span>${f[1]}</span>${f[2]}</button>`).join("");
+    $("rcFerr").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>rcFerramenta(b.dataset.t)));
+    $("rcGuias").innerHTML=`<button type="button" class="rclivre" data-g="">✏️ Construção livre</button><div class="mxg">Roteiros passo a passo</div>`+RC_GUIAS.map((g,i)=>`<button type="button" data-g="${g.id}"><em>${i+1}</em>${g.n}</button>`).join("")+`<div class="mxg">🔁 Construções recursivas</div>`+RC_FR.map(f=>`<button type="button" data-f="${f.id}"><em>∞</em>${f.n}</button>`).join("");
+    $("rcGuias").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.f)rcAbrirFr(b.dataset.f);else if(b.dataset.g)rcAbrirGuia(b.dataset.g);else rcLivre()}));
+    $("rcCores").innerHTML=RC_CORES.map(c=>`<button type="button" class="rccor${c===RC.cor?" on":""}" data-c="${c}" style="background:${c}" title="Cor dos próximos objetos"></button>`).join("");
+    $("rcCores").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{RC.cor=b.dataset.c;$("rcCores").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))}));
+    const tg=(id,ch,fn)=>{const el=$(id);el.checked=RC[ch];el.addEventListener("change",()=>{RC[ch]=el.checked;if(fn)fn();rcDesenhar()})};
+    tg("rcTAux","aux");tg("rcTArcos","arcos");tg("rcTNomes","nomes");tg("rcTMalha","malha");tg("rcTEsc","semAux");
+    $("rcDesf").addEventListener("click",rcDesfazer);$("rcAjB").addEventListener("click",()=>rcAjuda());
+    $("rcLimpar").addEventListener("click",()=>{if(!RC.objs.length)return;rcGuardar();RC.objs=[];RC.guia=null;RC.fr=null;RC.sel=[];rcCalc();rcPainel();rcDesenhar();rcAviso("Tela limpa · Ctrl+Z desfaz")});
+    $("rcFechar").addEventListener("click",fecharModais);$("rcIns").addEventListener("click",rcInserir);
+    rcLigarEventos();window.addEventListener("resize",()=>{if($("mRc").classList.contains("on")){rcTamanho();rcDesenhar()}})}
+  function rcLivre(){if(RC.guia||RC.fr){RC.guia=null;RC.fr=null;if(RC.backup){RC.objs=RC.backup.objs;rcSeq=RC.backup.seq;RC.backup=null}else{RC.objs=[];rcSeq=0}RC.hist=[]}
+    RC.objs.forEach(o=>o.passo=-1);rcCalc();rcPainel();rcFerramenta("ponto");rcAviso("Construção livre: escolha uma ferramenta na barra de cima")}
+  const RC_AJUDA=()=>`<h3>❓ Como usar o Régua e compasso <button type="button" class="pri" id="rcAjF">✕ Voltar à construção</button></h3>
+    <div class="rcajgrid">
+    <div class="rcajc"><h4>🚀 Primeiros passos</h4><ol><li>Escolha uma ferramenta na barra de cima (o balão no canto da tela diz o que fazer).</li><li>Clique na tela para marcar os pontos.</li><li>Use <b>✋ Mover</b> para arrastar os pontos azuis: a construção inteira acompanha.</li><li>Errou? <kbd>Ctrl</kbd>+<kbd>Z</kbd> ou ↶ Desfazer. Mudou de ideia no meio? <kbd>Esc</kbd>.</li><li>Pronto? <b>➕ Inserir no quadro</b>.</li></ol></div>
+    <div class="rcajc"><h4>🎯 Os pontos</h4><ul><li><b style="color:#1971c2">● Azul</b>: ponto livre; pode ser arrastado.</li><li><b style="color:#1971c2">◉ Azul com centro branco</b>: preso numa linha; desliza sobre ela.</li><li><b>● Preto</b>: interseção; só muda quando as linhas que o definem mudam.</li><li>Clicando perto de um cruzamento, o ponto vira <b>interseção</b> sozinho (aparece um círculo laranja avisando).</li></ul></div>
+    <div class="rcajc"><h4>🧰 Ferramentas</h4><table class="rcajt">${RC_FERR.map(f=>`<tr><td>${f[1]} ${f[2]}</td><td>${f[3]}</td></tr>`).join("")}</table></div>
+    <div class="rcajc"><h4>🧭 Compasso de verdade</h4><ul><li><b>◯ Circunferência</b>: ponta-seca no centro e abertura até um ponto.</li><li><b>🧭 Compasso</b>: pega uma medida (dois pontos) e leva para outro centro — é o transporte de segmento de Euclides.</li><li>Com <b>Arcos de compasso</b> ligado, as circunferências auxiliares aparecem só como os arquinhos que o compasso deixaria no papel.</li></ul></div>
+    <div class="rcajc"><h4>📚 Roteiros passo a passo</h4><ul><li>Escolha uma construção na lista da esquerda.</li><li><b>Próximo passo ▶ / ◀ Passo anterior</b> (ou as setas <kbd>→</kbd> <kbd>←</kbd>). O que acabou de ser traçado aparece em <b style="color:#e8590c">laranja</b>.</li><li>Cada passo diz <b>o que fazer</b> e <b>por quê</b>.</li><li>Arraste os pontos azuis em qualquer passo para ver a propriedade valendo sempre.</li><li><b>⏭ Tudo</b> mostra a construção pronta; <b>↺ Recomeçar</b> volta ao início; <b>Sair do roteiro</b> mantém o desenho para você continuar livre.</li></ul></div>
+    <div class="rcajc"><h4>🔁 Construções recursivas (fractais)</h4><ul><li>A mesma regra de construção é repetida dentro de cada peça.</li><li>Mude o <b>nível</b> com os botões, a barrinha ou as setas <kbd>→</kbd> <kbd>←</kbd>.</li><li>O painel mostra a matemática de cada nível: quantas peças, áreas, perímetros, dimensão fractal.</li><li>Arraste os vértices azuis: o fractal inteiro se refaz.</li></ul></div>
+    <div class="rcajc"><h4>👁️ Exibição</h4><ul><li><b>Traço auxiliar</b>: os próximos objetos saem finos e cinza (linhas de construção).</li><li><b>Esconder auxiliares</b>: mostra só o resultado final — ótimo depois de construir ao vivo.</li><li><b>Nomes</b>, <b>Malha</b> e as <b>cores</b> para os próximos objetos.</li><li><b>📏 Medir</b> e <b>∠</b> criam medidas que se atualizam quando você arrasta.</li></ul></div>
+    <div class="rcajc"><h4>🖼️ Levar para o quadro</h4><ul><li><b>➕ Inserir no quadro</b>: a construção vira uma imagem que se move, muda de tamanho e aceita escrita por cima.</li><li><b>Clique duplo</b> nela no quadro: reabre do jeito que estava (inclusive no passo ou no nível) e o botão vira <b>💾 Salvar no quadro</b>.</li></ul></div>
+    <div class="rcajc"><h4>⌨️ Atalhos</h4><table class="rcajt"><tr><td><kbd>J</kbd></td><td>abre o Régua e compasso (no quadro)</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>desfaz</td></tr><tr><td><kbd>Esc</kbd></td><td>cancela a ferramenta; de novo, fecha a janela</td></tr><tr><td><kbd>→</kbd> <kbd>←</kbd></td><td>passo ou nível seguinte e anterior</td></tr></table></div>
+    <div class="rcajc"><h4>💡 Dica de aula</h4><ul><li>Construa ao vivo com a turma, um passo por vez; depois <b>esconda os auxiliares</b> e mostre só o resultado.</li><li>Peça para o aluno <b>arrastar</b> e responder: “o que não muda?” — é ali que mora a propriedade (geometria dinâmica).</li><li>Desafio: refazer no modo livre uma construção do roteiro, sem olhar.</li></ul></div>
+    </div>`;
+  function rcAjuda(on){const el=$("rcAjuda");if(on===undefined)on=!el.classList.contains("on");if(on){el.innerHTML=RC_AJUDA();$("rcAjF").onclick=()=>rcAjuda(false)}el.classList.toggle("on",on)}
+  let rcPronto=false;
+  function abrirRc(o){modo("quadro");$("mRc").classList.add("on");if(!rcPronto){rcMontarUI();rcPronto=true}RC.alvo=o||null;
+    $("rcIns").textContent=o?"💾 Salvar no quadro":"➕ Inserir no quadro";
+    requestAnimationFrame(()=>{if(o&&o.rc){const s=JSON.parse(o.rc);RC.objs=s.objs;rcSeq=s.seq;RC.guia=s.guia;RC.passo=s.passo;RC.fr=s.fr||null;RC.nivel=s.nivel===undefined?1:s.nivel;RC.basePos=s.basePos||{};RC.W=s.W;RC.H=s.H;RC.hist=[]}
+      rcTamanho();if(RC.guia&&!(o&&o.rc))rcMontarGuia();rcCalc();rcPainel();rcFerramenta(RC.tool||"mover");
+      if(!RC.objs.length&&!RC.guia)rcAviso("Escolha uma ferramenta acima ou um roteiro passo a passo à esquerda")})}
+  function rcInserir(){const vis=RC.objs.filter(rcVis);if(!vis.length&&!RC.fr){rcAviso("A construção está vazia");return}
+    const pg=RC.passo;RC.passo=-99;const tc=document.createElement("canvas");tc.width=Math.ceil(RC.W);tc.height=Math.ceil(RC.H);const tx=tc.getContext("2d");rcRender(tx,RC.W,RC.H,true);
+    const dd=tx.getImageData(0,0,tc.width,tc.height).data;let x0=1e9,y0=1e9,x1=-1,y1=-1;for(let y=0;y<tc.height;y+=2)for(let x=0;x<tc.width;x+=2){if(dd[(y*tc.width+x)*4+3]>8){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+    if(x1<0){RC.passo=pg;rcAviso("A construção está vazia");return}const M=14;x0=Math.max(0,x0-M);y0=Math.max(0,y0-M);x1=Math.min(RC.W,x1+M);y1=Math.min(RC.H,y1+M);const W=x1-x0,H=y1-y0;
+    const oc=document.createElement("canvas"),z=2;oc.width=W*z;oc.height=H*z;const c=oc.getContext("2d");c.scale(z,z);c.translate(-x0,-y0);rcRender(c,RC.W,RC.H,true);RC.passo=pg;
+    const estado=JSON.stringify({objs:rcLimpo(),seq:rcSeq,guia:RC.guia,passo:RC.passo,fr:RC.fr,nivel:RC.nivel,basePos:RC.basePos,W:RC.W,H:RC.H});
+    const img=new Image();img.onload=()=>{fecharModais();
+      if(RC.alvo){const o=RC.alvo,antes={x:o.x,y:o.y,w:o.w,h:o.h};o.img=img;o.ratio=H/W;o.rc=estado;o.h=o.w*o.ratio;camada().undo.push({tipo:"mover",o,antes});sujo=true;aviso("Construção atualizada no quadro");return}
+      const k=Math.min(1,700/W),p=centro(W*k,H*k);addObj({k:"img",img,ratio:H/W,rc:estado,x:p.x,y:p.y,w:W*k,h:H*k});aviso("Construção inserida · clique duplo nela para continuar editando")};img.src=oc.toDataURL("image/png")}
+  cv.addEventListener("dblclick",e=>{if(S.modo!=="quadro")return;const p=ponto(e),o=[...camada().objs].reverse().find(o=>dentro(o,p));if(o&&o.rc)abrirRc(o)});
+  $("bRc").addEventListener("click",()=>abrirRc(null));
   // ================= SETOR E: ações =================
   function desfazer(){
     const c=camada(),u=c.undo.pop();if(!u)return;if(u.tipo==="delgrp"||u.tipo==="limpou")selecionarGrupo(null);
@@ -2119,7 +2623,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     return false}
   document.querySelectorAll(".esp").forEach(b=>b.addEventListener("click",()=>{S.esp=+b.dataset.e;cursor();document.querySelectorAll(".esp").forEach(x=>x.setAttribute("aria-pressed",x===b));if(S.sel&&S.sel.k==="forma"){S.sel.esp=S.esp;sujo=true}}));
   $("bUndo").addEventListener("click",desfazer);$("bLimpar").addEventListener("click",limpar);
-  $("inserir").addEventListener("change",e=>{const v=e.target.value;e.target.value="";if(!v)return;if(v==="imagem"){$("imgArq").click();return}if(v==="equacao"){abrirEq(null);return}if(v==="grafico"){abrirGraf(null);return}if(v==="tabela"){abrirTP();return}if(v==="memorex"){abrirMx();return}if(v==="figura"){abrirFg(null);return}inserirForma(v)});
+  $("inserir").addEventListener("change",e=>{const v=e.target.value;e.target.value="";if(!v)return;if(v==="imagem"){$("imgArq").click();return}if(v==="equacao"){abrirEq(null);return}if(v==="grafico"){abrirGraf(null);return}if(v==="tabela"){abrirTP();return}if(v==="memorex"){abrirMx();return}if(v==="regua"){abrirRc(null);return}if(v==="figura"){abrirFg(null);return}inserirForma(v)});
   $("imgArq").addEventListener("change",e=>{inserirImagem(e.target.files[0]);e.target.value=""});
   $("bExcluir").addEventListener("click",excluir);
   $("girar").addEventListener("change",e=>{const v=e.target.value;e.target.value="";e.target.blur();if(v)girarMenu(v)});
@@ -2145,7 +2649,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     if(k==="escape"){fecharModais();return}
     if(document.querySelector(".modal.on"))return;
     const m={t:()=>ferramenta(S.tool==="hand"?ultimaEscrita:"hand"),g:()=>ferramenta("sel"),r:()=>ferramenta("reta"),v:()=>ferramenta("vetor"),x:()=>ferramenta("texto"),p:()=>ferramenta("pen"),h:()=>ferramenta("hl"),c:()=>ferramenta("corr"),e:()=>ferramenta("eraser"),m:()=>ferramenta("hand"),
-      a:()=>modo("aula"),q:()=>modo("quadro"),k:()=>abrirGraf(null),i:abrirTP,d:()=>abrirFg(null),o:abrirMx,l:limpar,n:()=>{modo("quadro");nova()},s:salvar,f:()=>$("bTela").click(),
+      a:()=>modo("aula"),q:()=>modo("quadro"),k:()=>abrirGraf(null),i:abrirTP,d:()=>abrirFg(null),o:abrirMx,j:()=>abrirRc(null),l:limpar,n:()=>{modo("quadro");nova()},s:salvar,f:()=>$("bTela").click(),
       home:inicio,"+":()=>zoomEm(passoZoom(1)),"=":()=>zoomEm(passoZoom(1)),"-":()=>zoomEm(passoZoom(-1)),"0":()=>zoomEm(1),
       "1":()=>document.querySelectorAll(".cor")[0].click(),"2":()=>document.querySelectorAll(".cor")[1].click(),"3":()=>document.querySelectorAll(".cor")[2].click(),"4":()=>document.querySelectorAll(".cor")[3].click(),"5":()=>document.querySelectorAll(".cor")[4].click()};
     if(m[k]){e.preventDefault();m[k]()}
