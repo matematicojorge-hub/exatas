@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendário Permanente — dia da semana, intervalos e dias úteis</title>
+<style>
+:root{--azul:#1971c2;--azulc:#e7f1fc;--verde:#2b8a3e;--verdec:#ebfbee;--lar:#e8590c;--larc:#fff4e6;--verm:#c92a2a;--vermc:#fff0f0;--roxo:#7048e8;--roxoc:#f3f0ff;--tinta:#16213a;--cinza:#6b7590;--linha:#dfe4ee;--fundo:#f6f8fc}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--tinta);background:var(--fundo)}
+header{background:linear-gradient(120deg,#0b3d6b,#1971c2);color:#fff;padding:18px 22px 0}
+header h1{margin:0;font-size:25px;letter-spacing:.01em}header p{margin:4px 0 12px;opacity:.9;font-size:14.5px}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav button{border:0;background:rgba(255,255,255,.14);color:#fff;font:600 15px inherit;font-family:inherit;padding:10px 16px;border-radius:10px 10px 0 0;cursor:pointer}
+nav button:hover{background:rgba(255,255,255,.25)}nav button[aria-selected="true"]{background:var(--fundo);color:var(--tinta)}
+main{max-width:1180px;margin:0 auto;padding:18px}
+section.aba{display:none}section.aba.on{display:block}
+.card{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:16px 18px;margin-bottom:16px;box-shadow:0 1px 2px rgba(20,30,60,.04)}
+.card h2{margin:0 0 10px;font-size:19px}.card h3{margin:14px 0 6px;font-size:16px}
+.linha{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end}
+label.campo{display:flex;flex-direction:column;gap:3px;font-size:13.5px;color:var(--cinza);font-weight:600}
+input,select,textarea{font:16px inherit;font-family:inherit;color:var(--tinta);border:1.5px solid var(--linha);border-radius:9px;padding:8px 10px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px rgba(25,113,194,.15)}
+input[type=number]{width:110px}
+button.bt{font:600 15px inherit;font-family:inherit;border:1.5px solid var(--azul);background:var(--azul);color:#fff;border-radius:9px;padding:9px 16px;cursor:pointer}
+button.bt:hover{filter:brightness(1.08)}button.bt.sec{background:#fff;color:var(--azul)}button.bt.peq{padding:5px 11px;font-size:14px}
+.dica{color:var(--cinza);font-size:14px;margin:6px 0}
+.chk{display:flex;align-items:center;gap:7px;font-size:15px;cursor:pointer}.chk input{width:18px;height:18px}
+/* passos (MQP) */
+.passos{display:flex;flex-direction:column;gap:10px}
+.passo{border:1.5px solid var(--linha);border-left:6px solid var(--azul);border-radius:12px;padding:12px 14px;background:#fff}.passo.novo{animation:surge .35s ease}
+.passo .num{display:inline-block;background:var(--azul);color:#fff;font-weight:700;border-radius:7px;padding:1px 9px;margin-right:8px;font-size:14px}
+.passo .tit{font-weight:700}.passo .corpo{margin-top:6px}
+.passo .nav{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.passo.final{border-left-color:var(--verde)}
+@keyframes surge{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hl{background:#fff3bf;border-radius:5px;padding:0 5px;font-weight:700}
+.hla{background:var(--azulc);color:var(--azul);border-radius:5px;padding:0 6px;font-weight:700}
+.hlv{background:var(--verdec);color:var(--verde);border-radius:5px;padding:0 6px;font-weight:700}
+.hll{background:var(--larc);color:var(--lar);border-radius:5px;padding:0 6px;font-weight:700}
+.caixa{border:3px solid var(--verde);background:var(--verdec);border-radius:12px;padding:10px 16px;font-size:19px;font-weight:700;color:#1e5e2b;display:inline-block;margin-top:4px}
+.conta{font:18px "Cambria Math","Times New Roman",serif;margin:4px 0}
+.mostra-tudo{margin-top:6px}
+/* tabelas do calendário permanente */
+.tabs-perm{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1.6fr);gap:14px;align-items:start}
+.tp{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.tp th,.tp td{border:1px solid #cfd6e4;padding:3px 4px;text-align:center}
+.tp thead th{background:#eef3fa;font-size:12px}
+.tp caption{font-weight:800;text-align:left;padding:4px 2px;font-size:14px;letter-spacing:.03em}
+.tp td.anos{text-align:left;font-size:12px;line-height:1.35;word-spacing:2px}
+.tp td.lin{font-weight:700;background:#f7f9fc}
+.tp .marca{background:#ffe066!important;outline:2.5px solid #e67700;outline-offset:-2px;font-weight:800}
+.tp tr.marcal td{background:#fff9db}.tp td.colm{background:#e7f5ff}
+.tp .ano{display:inline-block;padding:0 2px;border-radius:3px}.tp .ano.marca{outline-offset:0}
+.tc td:first-child{font-weight:700;background:#f7f9fc;width:70px}
+.pequeno{font-size:12px;color:var(--cinza)}
+/* calendário mensal */
+.mes{border-collapse:separate;border-spacing:4px;width:100%;table-layout:fixed}
+.mes th{font-size:13px;color:var(--cinza);font-weight:700;padding:4px 0}
+.mes td{height:62px;vertical-align:top;border:1px solid var(--linha);border-radius:9px;padding:4px 6px;background:#fff;cursor:pointer;position:relative}
+.mes td:hover{border-color:var(--azul)}
+.mes td.vazio{background:transparent;border:0;cursor:default}
+.mes td .d{font-weight:700;font-size:16px}.mes td .f{font-size:10.5px;line-height:1.2;display:block;margin-top:2px}
+.mes td.fds{background:#f4f6fa;color:#7a8499}
+.mes td.nac{background:var(--vermc);border-color:#f3b5b5;color:var(--verm)}
+.mes td.pf{background:var(--larc);border-color:#f8c99a;color:#a14406}
+.mes td.extra{background:var(--roxoc);border-color:#cfc3fb;color:#5235c4}
+.mes td.info .f{color:var(--cinza)}
+.mes td.hoje{box-shadow:inset 0 0 0 2.5px var(--azul)}
+.mes td.sel{box-shadow:inset 0 0 0 3px var(--verde)}
+.mes td.ini,.mes td.fim{box-shadow:inset 0 0 0 3px var(--verde)}
+.mes td.faixa{background-image:linear-gradient(0deg,rgba(43,138,62,.10),rgba(43,138,62,.10))}
+.legenda{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;margin-top:6px}.legenda span{display:inline-flex;align-items:center;gap:6px}
+.legenda i{width:16px;height:16px;border-radius:4px;border:1px solid var(--linha);display:inline-block}
+.ano12{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.mini{border-collapse:collapse;width:100%;font-size:12.5px;text-align:center}.mini caption{font-weight:700;padding:3px}.mini th{color:var(--cinza);font-size:11px}.mini td{padding:2px 0;border-radius:5px}
+.mini td.fds{color:#9aa3b5}.mini td.nac{background:var(--vermc);color:var(--verm);font-weight:700}.mini td.pf{background:var(--larc);color:#a14406;font-weight:700}.mini td.extra{background:var(--roxoc);color:#5235c4;font-weight:700}.mini td.hoje{outline:2px solid var(--azul)}
+.navmes{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}.navmes h2{margin:0 8px;min-width:200px;text-align:center}
+.detalhe{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--azulc);font-size:15px;min-height:44px}
+/* resultados */
+.grade-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:10px 0}
+.res{border:1.5px solid var(--linha);border-radius:12px;padding:10px 12px;background:#fff}
+.res .v{font-size:30px;font-weight:800;line-height:1.1}.res .r{font-size:13px;color:var(--cinza);font-weight:600}
+.res.u{border-color:#8ce99a;background:var(--verdec)}.res.u .v{color:var(--verde)}
+.res.c{border-color:#a5d8ff;background:var(--azulc)}.res.c .v{color:var(--azul)}
+.res.w{background:#f4f6fa}.res.h .v{color:var(--verm)}
+table.lista{border-collapse:collapse;width:100%;font-size:14.5px}table.lista td,table.lista th{border-bottom:1px solid var(--linha);padding:5px 8px;text-align:left}table.lista th{color:var(--cinza);font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 6px}.tag.nac{background:var(--vermc);color:var(--verm)}.tag.pf{background:var(--larc);color:#a14406}.tag.extra{background:var(--roxoc);color:#5235c4}.tag.fds{background:#eef1f6;color:var(--cinza)}
+details summary{cursor:pointer;font-weight:600;color:var(--azul)}
+.ajuda h3{color:var(--azul)}.ajuda li{margin:3px 0}
+kbd{border:1px solid #c9d0dc;border-bottom-width:2px;border-radius:5px;padding:0 5px;font-size:13px;background:#fff}
+@media(max-width:860px){.tabs-perm{grid-template-columns:1fr}.mes td{height:52px;padding:3px}.mes td .f{display:none}nav button{padding:8px 10px;font-size:14px}header h1{font-size:21px}}
+body.embutido header{padding:8px 12px 0}body.embutido header h1,body.embutido header p{display:none}body.embutido main{padding:12px}
+@media print{header nav,.naoimprime,.passo .nav{display:none!important}body{background:#fff}.card{box-shadow:none;border:0}section.aba{display:none!important}section.aba.on{display:block!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>📅 Calendário Permanente</h1>
+  <p>Descubra o dia da semana de qualquer data pelo método das tabelas, veja o calendário com os feriados e conte dias corridos e dias úteis.</p>
+  <nav role="tablist" aria-label="Partes do calendário">
+    <button role="tab" data-aba="dia" aria-selected="true">📅 Dia da semana</button>
+    <button role="tab" data-aba="cal" aria-selected="false">🗓️ Calendário</button>
+    <button role="tab" data-aba="int" aria-selected="false">⏱️ Intervalo entre datas</button>
+    <button role="tab" data-aba="pra" aria-selected="false">➕ Prazo (somar dias)</button>
+    <button role="tab" data-aba="fer" aria-selected="false">🎌 Feriados</button>
+    <button role="tab" data-aba="aj" aria-selected="false">❓ Como usar</button>
+  </nav>
+</header>
+<main>
+<!-- ================= DIA DA SEMANA ================= -->
+<section class="aba on" id="aba-dia" role="tabpanel">
+  <div class="card naoimprime">
+    <h2>Em que dia da semana caiu (ou vai cair)?</h2>
+    <div class="linha">
+      <label class="campo">Dia<input type="number" id="dDia" min="1" max="31" value="13"></label>
+      <label class="campo">Mês<select id="dMes"></select></label>
+      <label class="campo">Ano<input type="number" id="dAno" min="1583" max="9999" value="1913"></label>
+      <button class="bt" id="dOk">Resolver passo a passo</button>
+      <button class="bt sec" id="dHoje">Hoje</button>
+    </div>
+    <p class="dica">Vale para qualquer ano de 1583 a 9999 (calendário gregoriano). A Tabela A impressa abaixo vai de 1901 a 2092, como no calendário de papel; fora dessa faixa, a linha é achada pela conta.</p>
+  </div>
+  <div class="card">
+    <div id="dPassos" class="passos"></div>
+    <button class="bt sec peq mostra-tudo naoimprime" id="dTudo">Mostrar todos os passos de uma vez</button>
+  </div>
+  <div class="card">
+    <h2 style="text-align:center;letter-spacing:.05em">CALENDÁRIO PERMANENTE 1901 – 2092</h2>
+    <div class="tabs-perm">
+      <div><table class="tp" id="tabA"></table></div>
+      <div><table class="tp" id="tabB"></table><br><table class="tp tc" id="tabC"></table>
+        <p class="pequeno"><b>Como usar as tabelas:</b> ache o ano na Tabela A e anote a linha. Nessa linha da Tabela B, pegue o número do mês. Some esse número com o dia. Procure a soma na Tabela C: ela diz o dia da semana.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CALENDÁRIO ================= -->
+<section class="aba" id="aba-cal" role="tabpanel">
+  <div class="card">
+    <div class="navmes naoimprime">
+      <button class="bt sec peq" id="cAnt" aria-label="Mês anterior">◀</button>
+      <h2 id="cTit"></h2>
+      <button class="bt sec peq" id="cProx" aria-label="Próximo mês">▶</button>
+      <select id="cMes" aria-label="Mês"></select><input type="number" id="cAno" min="1583" max="9999" aria-label="Ano">
+      <button class="bt sec peq" id="cHoje">Hoje</button>
+      <label class="chk"><input type="checkbox" id="cAnoTodo"> Ano inteiro</label>
+      <button class="bt sec peq" id="cImp">🖨️ Imprimir</button>
+    </div>
+    <div id="cCorpo"></div>
+    <div class="legenda">
+      <span><i style="background:var(--vermc);border-color:#f3b5b5"></i>Feriado nacional</span>
+      <span><i style="background:var(--larc);border-color:#f8c99a"></i>Ponto facultativo</span>
+      <span><i style="background:var(--roxoc);border-color:#cfc3fb"></i>Feriado que você cadastrou</span>
+      <span><i style="background:#f4f6fa"></i>Sábado e domingo</span>
+      <span><i style="box-shadow:inset 0 0 0 2px var(--azul)"></i>Hoje</span>
+    </div>
+    <div class="detalhe naoimprime" id="cDet">Clique num dia para ver os detalhes.</div>
+    <h3 id="cFerTit"></h3>
+    <table class="lista" id="cFer"></table>
+  </div>
+</section>
+
+<!-- ================= INTERVALO ================= -->
+<section class="aba" id="aba-int" role="tabpanel">
+  <div class="card naoimprime">
+    <h2>Quantos dias há entre duas datas?</h2>
+    <div class="linha">
+      <label class="campo">Data inicial<input type="date" id="iIni"></label>
+      <label class="campo">Data final<input type="date" id="iFim"></label>
+      <label class="campo">Como contar
+        <select id="iRegra">
+          <option value="ambos">Incluir os dois dias (de … até …)</option>
+          <option value="prazo">Não contar o dia inicial (como prazo)</option>
+          <option value="nenhum">Só os dias entre elas (sem os dois)</option>
+        </select></label>
+      <button class="bt" id="iOk">Contar</button>
+    </div>
+    <div class="linha" style="margin-top:10px">
+      <label class="chk"><input type="checkbox" class="opFer" data-op="nac" checked> Descontar feriados nacionais</label>
+      <label class="chk"><input type="checkbox" class="opFer" data-op="pf"> Descontar pontos facultativos federais</label>
+      <label class="chk"><input type="checkbox" class="opFer" data-op="extra" checked> Descontar os feriados que cadastrei</label>
+    </div>
+  </div>
+  <div class="card" id="iRes"></div>
+  <div class="card"><h2>Por que dá esse número de dias úteis? (passo a passo)</h2><div id="iPassos" class="passos"></div><button class="bt sec peq mostra-tudo naoimprime" id="iTudo">Mostrar todos os passos</button></div>
+</section>
+
+<!-- ================= PRAZO ================= -->
+<section class="aba" id="aba-pra" role="tabpanel">
+  <div class="card naoimprime">
+    <h2>Que dia cai daqui a N dias?</h2>
+    <div class="linha">
+      <label class="campo">A partir de<input type="date" id="pIni"></label>
+      <label class="campo">Operação<select id="pOp"><option value="1">somar</option><option value="-1">subtrair</option></select></label>
+      <label class="campo">Quantidade<input type="number" id="pN" min="0" max="36500" value="10"></label>
+      <label class="campo">Tipo de dia<select id="pTipo"><option value="u">dias úteis</option><option value="c">dias corridos</option></select></label>
+      <button class="bt" id="pOk">Calcular</button>
+    </div>
+    <div class="linha" style="margin-top:10px">
+      <label class="chk"><input type="checkbox" id="pProrroga" checked> Nos dias corridos, se o último dia não for útil, passar para o próximo dia útil</label>
+    </div>
+    <p class="dica">O dia de partida não é contado; a contagem começa no dia seguinte (é assim que se contam os prazos). Os feriados descontados são os marcados na aba ⏱️ Intervalo.</p>
+  </div>
+  <div class="card" id="pRes"></div>
+</section>
+
+<!-- ================= FERIADOS ================= -->
+<section class="aba" id="aba-fer" role="tabpanel">
+  <div class="card">
+    <h2>Feriados usados nas contas</h2>
+    <h3>Feriados nacionais (lei federal)</h3>
+    <p class="dica">1º de janeiro (Confraternização Universal) · Sexta-feira da Paixão (2 dias antes da Páscoa) · 21 de abril (Tiradentes) · 1º de maio (Dia do Trabalho) · 7 de setembro (Independência) · 12 de outubro (Nossa Senhora Aparecida) · 2 de novembro (Finados) · 15 de novembro (Proclamação da República) · 20 de novembro (Zumbi e Consciência Negra, nacional a partir de 2024) · 25 de dezembro (Natal).</p>
+    <h3>Pontos facultativos federais</h3>
+    <p class="dica">Segunda e terça de Carnaval, Quarta-feira de Cinzas (até as 14h), Corpus Christi (60 dias depois da Páscoa), 28 de outubro (Dia do Servidor Público), 24 e 31 de dezembro. A lista exata sai todo ano numa portaria do governo federal e pode mudar; confira a do ano e ajuste abaixo se precisar.</p>
+    <h3>Meus feriados (estaduais, municipais, do quartel, da escola…)</h3>
+    <p class="dica">Um por linha. <b>dd/mm Nome</b> repete todo ano; <b>dd/mm/aaaa Nome</b> vale só naquele ano. Ex.: <code>13/06 Santo Antônio</code> · <code>21/09/2027 Recesso</code>. Fica salvo neste navegador.</p>
+    <textarea id="fExtra" rows="7" style="width:100%;font-family:Consolas,monospace" spellcheck="false" placeholder="13/06 Santo Antônio"></textarea>
+    <div class="linha" style="margin-top:8px"><button class="bt" id="fSalva">Salvar meus feriados</button><span id="fMsg" class="dica"></span></div>
+    <h3>Feriados e pontos facultativos de <input type="number" id="fAno" min="1583" max="9999" style="width:100px"></h3>
+    <table class="lista" id="fLista"></table>
+  </div>
+</section>
+
+<!-- ================= AJUDA ================= -->
+<section class="aba" id="aba-aj" role="tabpanel">
+  <div class="card ajuda">
+    <h2>❓ Como usar</h2>
+    <h3>📅 Dia da semana</h3>
+    <ol><li>Digite dia, mês e ano e clique em <b>Resolver passo a passo</b>.</li><li>Cada passo aparece por vez: use <b>▶ Próximo passo</b> e <b>◀ Passo anterior</b>, ao lado do passo. As casas usadas ficam destacadas em amarelo nas tabelas.</li><li>O último passo, <b>Por que funciona?</b>, explica a matemática por trás do método.</li></ol>
+    <h3>O método das três tabelas</h3>
+    <ul><li><b>Tabela A</b> (anos): cada ano pertence a uma das 14 linhas. Só existem 14 calendários diferentes: o ano começa num dos 7 dias da semana e pode ser comum ou bissexto (7 × 2 = 14).</li>
+      <li><b>Tabela B</b> (meses): o número do mês é o dia da semana em que cai o dia 1º daquele mês (0 = domingo, 1 = segunda, …, 6 = sábado).</li>
+      <li><b>Tabela C</b>: some o número do mês com o dia e procure a soma. Ex.: 13/03/1913 → linha 4 → março = 6 → 6 + 13 = 19 → <b>quinta-feira</b>.</li></ul>
+    <h3>🗓️ Calendário</h3>
+    <ul><li>◀ ▶ trocam o mês. <b>Ano inteiro</b> mostra os 12 meses, prontos para imprimir.</li><li>Clique num dia: aparecem o dia da semana, o número do dia no ano, a semana do ano e o feriado, se houver.</li></ul>
+    <h3>⏱️ Intervalo entre datas</h3>
+    <ul><li><b>Dias corridos</b>: todos os dias (úteis, sábados, domingos e feriados).</li><li><b>Dias úteis</b>: de segunda a sexta, sem os feriados marcados.</li><li><b>Como contar</b>: “incluir os dois dias” conta de … até … (de 1º a 31 de março são 31 dias); “não contar o dia inicial” é a regra dos prazos; a <b>diferença entre as datas</b> sempre aparece também.</li><li>O passo a passo mostra a conta: semanas completas × 5, mais os dias úteis que sobram, menos os feriados.</li></ul>
+    <h3>➕ Prazo</h3>
+    <ul><li>Some ou subtraia dias corridos ou úteis de uma data. O dia de partida não conta.</li><li>“Ver a contagem dia a dia” mostra cada dia contado, para conferir.</li></ul>
+    <h3>🎌 Feriados</h3>
+    <ul><li>Cadastre os feriados da sua cidade ou do seu trabalho; eles entram nas contas de dias úteis e aparecem no calendário em roxo.</li></ul>
+    <h3>✏️ Dentro da lousa</h3>
+    <ul><li>Abra com a tecla <kbd>B</kbd>, pelo botão 📅 ou por <b>Inserir… → Calendário permanente</b>.</li><li><b>➕ Pôr no quadro</b> leva o que está na tela: a resposta do dia da semana com a conta, o mês ou o ano desenhado, o resumo do intervalo, o prazo ou a lista de feriados.</li><li>A Páscoa é calculada pela regra do calendário gregoriano; dela saem o Carnaval, a Sexta-feira da Paixão e o Corpus Christi.</li></ul>
+  </div>
+</section>
+</main>
+
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const MESES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const MES3=["JAN","FEV","MAR","ABR","MAI","JUN","JUL","AGO","SET","OUT","NOV","DEZ"];
+const DSEM=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+const num_=w=>w%6===0?"num":"numa";const DABR=["D","S","T","Q","Q","S","S"],DABR3=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+// ---------- datas como número de dias (sem fuso horário) ----------
+const dn=(a,m,d)=>Math.round(Date.UTC(a,m-1,d)/864e5);
+const deDn=n=>{const t=new Date(n*864e5);return {a:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate()}};
+const dsem=n=>((n%7)+7+4)%7;   // 0 = domingo (01/01/1970 foi quinta)
+const bis=a=>(a%4===0&&a%100!==0)||a%400===0;
+const diasMes=(a,m)=>[31,bis(a)?29:28,31,30,31,30,31,31,30,31,30,31][m-1];
+const dois=n=>String(n).padStart(2,"0");
+const fmt=n=>{const x=deDn(n);return `${dois(x.d)}/${dois(x.m)}/${x.a}`};
+const fmtL=n=>{const x=deDn(n);return `${x.d}${x.d===1?"º":""} de ${MESES[x.m-1]} de ${x.a}`};
+const hojeDn=()=>{const t=new Date();return dn(t.getFullYear(),t.getMonth()+1,t.getDate())};
+const isoDn=s=>{const m=/^(\d{4,})-(\d{2})-(\d{2})$/.exec(s||"");return m?dn(+m[1],+m[2],+m[3]):null};
+const dnIso=n=>{const x=deDn(n);return `${String(x.a).padStart(4,"0")}-${dois(x.m)}-${dois(x.d)}`};
+// ---------- Páscoa (regra gregoriana, algoritmo de Meeus) ----------
+function pascoa(a){const A=a%19,b=Math.floor(a/100),c=a%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*A+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((A+11*h+22*l)/451),mes=Math.floor((h+l-7*m+114)/31),dia=((h+l-7*m+114)%31)+1;return dn(a,mes,dia)}
+// ---------- feriados ----------
+let EXTRA=[];try{EXTRA=JSON.parse(localStorage.getItem("calPermExtra")||"[]")}catch(e){}
+const cacheF={};
+function feriados(a){if(cacheF[a])return cacheF[a];const F=new Map(),p=pascoa(a),put=(n,nome,tipo)=>{if(!F.has(n)||tipo==="nac")F.set(n,{nome,tipo})};
+  put(dn(a,1,1),"Confraternização Universal","nac");put(p-2,"Paixão de Cristo (Sexta-feira Santa)","nac");put(dn(a,4,21),"Tiradentes","nac");put(dn(a,5,1),"Dia do Trabalho","nac");
+  put(dn(a,9,7),"Independência do Brasil","nac");if(a>=1980)put(dn(a,10,12),"Nossa Senhora Aparecida","nac");put(dn(a,11,2),"Finados","nac");put(dn(a,11,15),"Proclamação da República","nac");
+  if(a>=2024)put(dn(a,11,20),"Dia Nacional de Zumbi e da Consciência Negra","nac");put(dn(a,12,25),"Natal","nac");
+  put(p-48,"Carnaval (segunda)","pf");put(p-47,"Carnaval (terça)","pf");put(p-46,"Quarta-feira de Cinzas (até 14h)","pf");put(p+60,"Corpus Christi","pf");
+  put(dn(a,10,28),"Dia do Servidor Público","pf");put(dn(a,12,24),"Véspera de Natal","pf");put(dn(a,12,31),"Véspera de Ano Novo","pf");
+  if(!F.has(p))F.set(p,{nome:"Páscoa",tipo:"info"});
+  EXTRA.forEach(x=>{if(x.a&&x.a!==a)return;if(x.m<1||x.m>12||x.d<1||x.d>diasMes(a,x.m))return;const n=dn(a,x.m,x.d);if(!F.has(n)||F.get(n).tipo==="info"||F.get(n).tipo==="pf")F.set(n,{nome:x.nome||"Feriado cadastrado",tipo:"extra"})});
+  return cacheF[a]=F}
+const ferDe=n=>feriados(deDn(n).a).get(n)||null;
+const OPF={nac:true,pf:false,extra:true};
+const naoUtilFer=n=>{const f=ferDe(n);return !!(f&&OPF[f.tipo])};
+const util=n=>{const w=dsem(n);return w>0&&w<6&&!naoUtilFer(n)};
+// ---------- abas ----------
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>abrirAba(b.dataset.aba)));
+function abrirAba(a){document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.aba===a));document.querySelectorAll("section.aba").forEach(s=>s.classList.toggle("on",s.id==="aba-"+a));if(a==="cal")desenhaCal();if(a==="fer")listaFer()}
+// ---------- passos (um por vez, com próximo e anterior ao lado do passo) ----------
+function Passos(el,btTudo){this.el=el;this.lista=[];this.vis=0;btTudo.onclick=()=>{this.vis=this.lista.length;this.desenha()}}
+Passos.prototype.def=function(lista,ao){this.lista=lista;this.ao=ao;this.vis=1;this.desenha()};
+Passos.prototype.desenha=function(){const L=this.lista,v=this.vis;this.el.innerHTML="";
+  L.slice(0,v).forEach((p,i)=>{const d=document.createElement("div");d.className="passo"+(p.final?" final":"")+(i===v-1&&this.anima?" novo":"");
+    d.innerHTML=`<span class="num">${i+1}</span><span class="tit">${p.tit}</span><div class="corpo">${p.html}</div>`;
+    if(i===v-1){const nv=document.createElement("div");nv.className="nav";
+      if(v>1){const b=document.createElement("button");b.className="bt sec peq";b.textContent="◀ Passo anterior";b.onclick=()=>{this.vis--;this.desenha()};nv.appendChild(b)}
+      if(v<L.length){const b=document.createElement("button");b.className="bt peq";b.textContent="▶ Próximo passo";b.onclick=()=>{this.vis++;this.anima=true;this.desenha();this.anima=false;const u=this.el.lastElementChild;if(u)u.scrollIntoView({block:"nearest",behavior:"smooth"})};nv.appendChild(b)}
+      d.appendChild(nv)}
+    this.el.appendChild(d)});
+  if(this.ao)this.ao(v)};
+// ======================= DIA DA SEMANA =======================
+// linha da Tabela A: 1–7 anos comuns que começam em dom…sáb; 8–14 bissextos que começam em dom…sáb
+const linhaAno=a=>dsem(dn(a,1,1))+1+(bis(a)?7:0);
+const codMes=(L,m)=>{const b=L>7,j=(L-1)%7;let s=j;for(let i=1;i<m;i++)s+=[31,b?29:28,31,30,31,30,31,31,30,31,30,31][i-1];return s%7};
+const descLinha=L=>`ano ${L>7?"bissexto":"comum"} que começa num${(L-1)%7===0||(L-1)%7===6?"":"a"} ${DSEM[(L-1)%7]}`;
+function montaTabA(){const g={};for(let a=1901;a<=2092;a++){const L=linhaAno(a);(g[L]=g[L]||{x:[],y:[]})[a<=2000?"x":"y"].push(a)}
+  $("tabA").innerHTML=`<caption>A – ANOS</caption><thead><tr><th>Linha</th><th>1901 – 2000</th><th>2001 – 2092</th></tr></thead><tbody>${Array.from({length:14},(_,i)=>{const L=i+1;
+    return `<tr data-l="${L}"><td class="lin">${L}</td><td class="anos">${(g[L]?g[L].x:[]).map(a=>`<span class="ano" data-a="${a}">${String(a).slice(2)}</span>`).join(" ")}</td><td class="anos">${(g[L]?g[L].y:[]).map(a=>`<span class="ano" data-a="${a}">${String(a).slice(2)}</span>`).join(" ")}</td></tr>`}).join("")}</tbody>`;
+  $("tabB").innerHTML=`<caption>B – MESES</caption><thead><tr><th>Linha</th>${MES3.map((m,i)=>`<th data-m="${i+1}">${m}</th>`).join("")}</tr></thead><tbody>${Array.from({length:14},(_,i)=>{const L=i+1;
+    return `<tr data-l="${L}"><td class="lin">${L}</td>${MES3.map((_,m)=>`<td data-m="${m+1}">${codMes(L,m+1)}</td>`).join("")}</tr>`}).join("")}</tbody>`;
+  $("tabC").innerHTML=`<caption>C – DIA DA SEMANA</caption><tbody>${DSEM.map((d,w)=>`<tr data-w="${w}"><td>${d.replace("-feira","")}</td>${[0,1,2,3,4,5].map(k=>{const v=w+1+7*k;return v<=37?`<td data-v="${v}">${dois(v)}</td>`:"<td></td>"}).join("")}</tr>`).join("")}</tbody>`}
+function limpaMarcas(){document.querySelectorAll(".tp .marca,.tp .marcal,.tp .colm").forEach(e=>e.classList.remove("marca","marcal","colm"))}
+let D={};
+function resolverDia(){const d=+$("dDia").value,m=+$("dMes").value,a=+$("dAno").value;
+  if(!(a>=1583&&a<=9999)){alert("Use um ano de 1583 a 9999.");return}if(!(m>=1&&m<=12)){alert("Escolha o mês.");return}
+  if(!(d>=1&&d<=diasMes(a,m))){alert(`${MESES[m-1]} de ${a} tem ${diasMes(a,m)} dias.`);return}
+  const L=linhaAno(a),c=codMes(L,m),s=c+d,w=(s-1)%7,n=dn(a,m,d),naTab=a>=1901&&a<=2092;D={d,m,a,L,c,s,w,naTab};
+  const b4=a%4===0,b100=a%100===0,b400=a%400===0;
+  const passosBis=`<div class="conta">${a} ÷ 4 → ${b4?`resto 0 (divisível)`:`resto ${a%4} (não divisível)`}</div>`+(b4?`<div class="conta">${a} ÷ 100 → ${b100?"resto 0":`resto ${a%100}`}${b100?` &nbsp;e&nbsp; ${a} ÷ 400 → ${b400?"resto 0":`resto ${a%400}`}`:""}</div>`:"");
+  const P=[
+    {tit:"Dados",html:`<div class="conta">Dia: <span class="hla">${d}</span> &nbsp; Mês: <span class="hla">${MESES[m-1]}</span> &nbsp; Ano: <span class="hla">${a}</span></div>`},
+    {tit:`O ano ${a} é bissexto?`,html:`Regra: é bissexto o ano divisível por 4, menos os divisíveis por 100 que não são divisíveis por 400.${passosBis}<div>Conclusão: ${a} <span class="hll">${bis(a)?"é bissexto (fevereiro tem 29 dias)":"não é bissexto (ano comum)"}</span>.</div>`},
+    {tit:"Tabela A: achar a linha do ano",html:naTab?`Procure <span class="hl">${String(a).slice(2)}</span> na coluna <b>${a<=2000?"1901 – 2000":"2001 – 2092"}</b> da Tabela A (marcado em amarelo).<div>Ele está na <span class="hla">linha ${L}</span> (${descLinha(L)}).</div>`
+      :`O ano ${a} está fora da Tabela A impressa (1901 – 2092). A linha sai do dia da semana de 1º de janeiro e de o ano ser ou não bissexto: 1º/01/${a} cai num${dsem(dn(a,1,1))%6===0?"":"a"} <b>${DSEM[dsem(dn(a,1,1))]}</b> e o ano ${bis(a)?"é bissexto":"é comum"} → <span class="hla">linha ${L}</span>.`},
+    {tit:"Tabela B: achar o número do mês",html:`Na Tabela B, vá à <span class="hla">linha ${L}</span> e desça até a coluna <b>${MES3[m-1]}</b>.<div>O número do mês é <span class="hla">${c}</span>.</div>`},
+    {tit:"Somar o número do mês com o dia",html:`<div class="conta">${c} + ${d}</div>`},
+    {tit:"Resultado da soma",html:`<div class="conta"><span class="hla">${s}</span></div>`},
+    {tit:"Tabela C: achar o dia da semana",html:`Procure <span class="hl">${dois(s)}</span> na Tabela C: está na linha de <b>${DSEM[w]}</b>.<div style="margin-top:8px"><span class="caixa">${dois(d)}/${dois(m)}/${a} ${n<hojeDn()?"caiu":n===hojeDn()?"é hoje,":"vai cair"} ${num_(w)} ${DSEM[w]}</span></div>`,final:true},
+    {tit:"Por que funciona?",html:`<ul style="margin:4px 0 0 18px;padding:0">
+      <li>O número da Tabela B é o dia da semana do <b>dia 1º</b> do mês, contando <b>0 = domingo, 1 = segunda, …, 6 = sábado</b>. Em ${MESES[m-1]} de ${a}, o dia 1º caiu num${c%6===0?"":"a"} ${DSEM[c]} → ${c}.</li>
+      <li>Se o dia 1º tem número ${c}, o dia ${d} está ${d-1} dias depois. Então o dia da semana dele é ${c} + ${d} − 1 = ${s-1}, só que dando voltas de 7 em 7.</li>
+      <li>Na Tabela C, os números de uma mesma linha diferem de 7 em 7 (01, 08, 15, 22, 29, 36 são todos domingo). Ela faz o “dar voltas de 7” por você: ${s} − 1 = ${s-1} e ${s-1} ÷ 7 deixa <b>resto ${w}</b> → ${DSEM[w]}.</li>
+      <li>A Tabela A existe porque só há <b>14 calendários diferentes</b>: o ano começa num dos 7 dias e é comum ou bissexto (7 × 2 = 14). Anos da mesma linha têm calendários iguais${naTab?`: ${a} tem o mesmo calendário que ${outrosAnos(a,L).join(", ")}`:""}.</li></ul>`}];
+  passosDia.def(P,v=>marcarTabs(v))}
+function outrosAnos(a,L){const r=[];for(let x=1901;x<=2092&&r.length<6;x++)if(x!==a&&linhaAno(x)===L)r.push(x);return r}
+function marcarTabs(v){limpaMarcas();const {a,L,m,s,naTab}=D;if(!L)return;
+  if(v>=3){document.querySelectorAll(`#tabA tr[data-l="${L}"]`).forEach(t=>t.classList.add("marcal"));if(naTab){const e=document.querySelector(`#tabA .ano[data-a="${a}"]`);if(e){e.classList.add("marca");if(v===3)e.scrollIntoView({block:"nearest",behavior:"smooth"})}}}
+  if(v>=4){const tr=document.querySelector(`#tabB tr[data-l="${L}"]`);tr.classList.add("marcal");document.querySelectorAll(`#tabB [data-m="${m}"]`).forEach(c=>c.classList.add("colm"));tr.querySelector(`[data-m="${m}"]`).classList.add("marca")}
+  if(v>=7){const c=document.querySelector(`#tabC [data-v="${s}"]`);if(c){c.classList.add("marca");c.parentNode.classList.add("marcal")}}}
+const passosDia=new Passos($("dPassos"),$("dTudo"));
+$("dMes").innerHTML=MESES.map((m,i)=>`<option value="${i+1}"${i===2?" selected":""}>${m}</option>`).join("");
+$("dOk").onclick=resolverDia;["dDia","dAno"].forEach(i=>$(i).addEventListener("keydown",e=>{if(e.key==="Enter")resolverDia()}));
+$("dHoje").onclick=()=>{const x=deDn(hojeDn());$("dDia").value=x.d;$("dMes").value=x.m;$("dAno").value=x.a;resolverDia()};
+montaTabA();resolverDia();
+// ======================= CALENDÁRIO =======================
+const C={a:deDn(hojeDn()).a,m:deDn(hojeDn()).m,sel:null};
+$("cMes").innerHTML=MESES.map((m,i)=>`<option value="${i+1}">${m}</option>`).join("");
+function classeDia(n){const w=dsem(n),f=ferDe(n);let c=[];if(w===0||w===6)c.push("fds");if(f)c.push(f.tipo);if(n===hojeDn())c.push("hoje");return c}
+function desenhaCal(){$("cMes").value=C.m;$("cAno").value=C.a;const todo=$("cAnoTodo").checked,corpo=$("cCorpo");
+  if(todo){$("cTit").textContent=String(C.a);corpo.innerHTML=`<div class="ano12">${MESES.map((nm,i)=>miniMes(C.a,i+1)).join("")}</div>`;
+    corpo.querySelectorAll("td[data-n]").forEach(td=>td.onclick=()=>detalhe(+td.dataset.n))}
+  else{$("cTit").textContent=`${MESES[C.m-1][0].toUpperCase()+MESES[C.m-1].slice(1)} de ${C.a}`;const n1=dn(C.a,C.m,1),w1=dsem(n1),tot=diasMes(C.a,C.m);let h="<table class='mes'><thead><tr>"+DSEM.map(d=>`<th>${d.slice(0,3)}</th>`).join("")+"</tr></thead><tbody><tr>";
+    for(let i=0;i<w1;i++)h+="<td class='vazio'></td>";
+    for(let d=1;d<=tot;d++){const n=n1+d-1,f=ferDe(n),cl=classeDia(n);if(C.sel===n)cl.push("sel");h+=`<td class="${cl.join(" ")}" data-n="${n}" tabindex="0" aria-label="${fmtL(n)}, ${DSEM[dsem(n)]}${f?", "+f.nome:""}"><span class="d">${d}</span>${f?`<span class="f">${f.nome}</span>`:""}</td>`;if(dsem(n)===6&&d<tot)h+="</tr><tr>"}
+    const resto=(7-((w1+tot)%7))%7;for(let i=0;i<resto;i++)h+="<td class='vazio'></td>";corpo.innerHTML=h+"</tr></tbody></table>";
+    corpo.querySelectorAll("td[data-n]").forEach(td=>{td.onclick=()=>detalhe(+td.dataset.n);td.onkeydown=e=>{if(e.key==="Enter")detalhe(+td.dataset.n)}})}
+  const F=[...feriados(C.a)].filter(([n,f])=>f.tipo!=="info"&&(todo||deDn(n).m===C.m)).sort((x,y)=>x[0]-y[0]);
+  $("cFerTit").textContent=F.length?`Feriados e pontos facultativos ${todo?"de "+C.a:"do mês"}`:"";$("cFer").innerHTML=F.map(([n,f])=>linhaFer(n,f)).join("")}
+function miniMes(a,m){const n1=dn(a,m,1),w1=dsem(n1),tot=diasMes(a,m);let h=`<table class="mini"><caption>${MESES[m-1]}</caption><thead><tr>${DABR.map(d=>`<th>${d}</th>`).join("")}</tr></thead><tbody><tr>`;
+  for(let i=0;i<w1;i++)h+="<td></td>";for(let d=1;d<=tot;d++){const n=n1+d-1,f=ferDe(n);h+=`<td class="${classeDia(n).join(" ")}" data-n="${n}" title="${f?f.nome:""}">${d}</td>`;if(dsem(n)===6&&d<tot)h+="</tr><tr>"}return h+"</tr></tbody></table>"}
+const nomeTipo={nac:"feriado nacional",pf:"ponto facultativo",extra:"meu feriado",info:"domingo de Páscoa"};
+function linhaFer(n,f){return `<tr><td>${fmt(n)}</td><td>${DSEM[dsem(n)]}</td><td>${f.nome}</td><td><span class="tag ${f.tipo}">${nomeTipo[f.tipo]}</span></td></tr>`}
+function semanaISO(n){const w=(dsem(n)+6)%7,qui=n-w+3,a=deDn(qui).a;return Math.floor((qui-dn(a,1,1))/7)+1}
+function detalhe(n){C.sel=n;const x=deDn(n),f=ferDe(n),doAno=n-dn(x.a,1,1)+1,tot=bis(x.a)?366:365,dif=n-hojeDn();
+  $("cDet").innerHTML=`<b>${fmtL(n)}</b> — ${DSEM[dsem(n)]}${f?` · <span class="tag ${f.tipo}">${f.nome}</span>`:""}<br>${doAno}º dia do ano (faltam ${tot-doAno} para acabar) · semana ${semanaISO(n)} do ano · ${util(n)?"dia útil":"não é dia útil"} · ${dif===0?"hoje":dif>0?`daqui a ${dif} dia${dif>1?"s":""}`:`há ${-dif} dia${dif<-1?"s":""}`}
+    <div style="margin-top:6px"><button class="bt peq" id="cUsaD">Ver o passo a passo do dia da semana</button> <button class="bt sec peq" id="cUsaI">Usar como data inicial</button> <button class="bt sec peq" id="cUsaF">Usar como data final</button></div>`;
+  $("cUsaD").onclick=()=>{$("dDia").value=x.d;$("dMes").value=x.m;$("dAno").value=x.a;abrirAba("dia");resolverDia()};
+  $("cUsaI").onclick=()=>{$("iIni").value=dnIso(n);abrirAba("int");contar()};$("cUsaF").onclick=()=>{$("iFim").value=dnIso(n);abrirAba("int");contar()};
+  if(!$("cAnoTodo").checked)desenhaCal()}
+$("cAnt").onclick=()=>{if($("cAnoTodo").checked)C.a--;else if(--C.m<1){C.m=12;C.a--}desenhaCal()};
+$("cProx").onclick=()=>{if($("cAnoTodo").checked)C.a++;else if(++C.m>12){C.m=1;C.a++}desenhaCal()};
+$("cMes").onchange=e=>{C.m=+e.target.value;desenhaCal()};$("cAno").onchange=e=>{const v=+e.target.value;if(v>=1583&&v<=9999){C.a=v;desenhaCal()}};
+$("cHoje").onclick=()=>{const x=deDn(hojeDn());C.a=x.a;C.m=x.m;desenhaCal();detalhe(hojeDn())};$("cAnoTodo").onchange=desenhaCal;$("cImp").onclick=()=>window.print();
+// ======================= INTERVALO =======================
+document.querySelectorAll(".opFer").forEach(c=>{c.checked=OPF[c.dataset.op];c.onchange=()=>{OPF[c.dataset.op]=c.checked;contar();if($("pRes").innerHTML)prazo()}});
+const passosInt=new Passos($("iPassos"),$("iTudo"));
+function anosMesesDias(n1,n2){let a=deDn(n1),b=deDn(n2),neg=false;if(n2<n1){[a,b]=[b,a];neg=true}
+  let A=b.a-a.a,M=b.m-a.m,Dd=b.d-a.d;if(Dd<0){M--;const pm=b.m===1?12:b.m-1,pa=b.m===1?b.a-1:b.a;Dd+=diasMes(pa,pm)}if(M<0){A--;M+=12}
+  const p=[];if(A)p.push(`${A} ano${A>1?"s":""}`);if(M)p.push(`${M} ${M>1?"meses":"mês"}`);if(Dd||!p.length)p.push(`${Dd} dia${Dd!==1?"s":""}`);return p.join(", ").replace(/, ([^,]*)$/," e $1")}
+const pl=(n,s,p)=>`${n} ${n===1?s:(p||s+"s")}`;
+function contar(){const a=isoDn($("iIni").value),b=isoDn($("iFim").value),R=$("iRes");if(a===null||b===null){R.innerHTML="<p class='dica'>Escolha as duas datas.</p>";passosInt.def([],null);return}
+  let ini=Math.min(a,b),fim=Math.max(a,b);const troca=b<a,regra=$("iRegra").value,dif=fim-ini;
+  let p0=ini,p1=fim;if(regra==="prazo")p0=ini+1;else if(regra==="nenhum"){p0=ini+1;p1=fim-1}
+  const T=Math.max(0,p1-p0+1);if(T>3660000){R.innerHTML="<p class='dica'>Intervalo grande demais.</p>";return}
+  let uteisSem=0,sab=0,dom=0;const fer=[];for(let n=p0;n<=p1;n++){const w=dsem(n);if(w===6)sab++;else if(w===0)dom++;else{uteisSem++;const f=ferDe(n);if(f&&OPF[f.tipo])fer.push([n,f])}}
+  const U=uteisSem-fer.length,descr={ambos:"incluindo os dois dias",prazo:"sem contar o dia inicial",nenhum:"sem contar os dois dias"}[regra];
+  const ferTodos=[];for(let n=p0;n<=p1&&ferTodos.length<400;n++){const f=ferDe(n);if(f&&f.tipo!=="info")ferTodos.push([n,f])}
+  R.innerHTML=`<h2>De ${fmt(ini)} (${DABR3[dsem(ini)]}) a ${fmt(fim)} (${DABR3[dsem(fim)]})</h2>${troca?"<p class='dica'>As datas estavam invertidas; contei da menor para a maior.</p>":""}
+    <p>Diferença entre as datas: <b>${pl(dif,"dia")}</b> = ${pl(Math.floor(dif/7),"semana")} e ${pl(dif%7,"dia")} = ${anosMesesDias(ini,fim)}.</p>
+    <p class="dica">Contagem ${descr}${T?`: de ${fmt(p0)} a ${fmt(p1)}`:""}.</p>
+    <div class="grade-res"><div class="res c"><div class="r">Dias corridos</div><div class="v">${T}</div><div class="r">úteis + fins de semana + feriados</div></div>
+      <div class="res u"><div class="r">Dias úteis</div><div class="v">${U}</div><div class="r">segunda a sexta, sem os feriados marcados</div></div>
+      <div class="res w"><div class="r">Fins de semana</div><div class="v">${sab+dom}</div><div class="r">${pl(sab,"sábado")} e ${pl(dom,"domingo")}</div></div>
+      <div class="res h"><div class="r">Feriados em dia útil</div><div class="v">${fer.length}</div><div class="r">descontados dos dias úteis</div></div></div>
+    ${ferTodos.length?`<details${ferTodos.length<=12?" open":""}><summary>Feriados e pontos facultativos no período (${ferTodos.length})</summary><table class="lista">${ferTodos.map(([n,f])=>`<tr><td>${fmt(n)}</td><td>${DSEM[dsem(n)]}</td><td>${f.nome}</td><td><span class="tag ${f.tipo}">${nomeTipo[f.tipo]}</span></td><td>${dsem(n)%6===0?"<span class='tag fds'>caiu no fim de semana</span>":OPF[f.tipo]?"descontado":"<span class='dica'>não descontado (opção desmarcada)</span>"}</td></tr>`).join("")}</table></details>`:""}`;
+  // passo a passo dos dias úteis
+  if(!T){passosInt.def([{tit:"Não há dias para contar",html:"Com essa regra, o período ficou vazio.",final:true}]);return}
+  const q=Math.floor(T/7),r=T%7,A5=q*5,sobra=[];for(let n=p0+q*7;n<=p1;n++)sobra.push(n);const Bs=sobra.filter(n=>dsem(n)%6!==0).length,C5=A5+Bs;
+  passosInt.def([
+    {tit:"Dados",html:`Período: <span class="hla">${fmt(p0)}</span> a <span class="hla">${fmt(p1)}</span> (${descr}).`},
+    {tit:"Total de dias corridos",html:`<div class="conta">${regra==="ambos"?`${fmt(fim)} − ${fmt(ini)} + 1`:regra==="prazo"?`${fmt(fim)} − ${fmt(ini)}`:`${fmt(fim)} − ${fmt(ini)} − 1`}</div><div class="conta">${dif} ${regra==="ambos"?"+ 1":regra==="nenhum"?"− 1":""} = <span class="hla">${T} dias corridos</span></div>`},
+    {tit:"Quantas semanas completas cabem?",html:`<div class="conta">${T} ÷ 7</div>`},
+    {tit:"Resultado da divisão",html:`<div class="conta">${T} = 7 × <span class="hla">${q}</span> + <span class="hll">${r}</span></div><div>São <span class="hla">${pl(q,"semana completa","semanas completas")}</span> e sobram <span class="hll">${pl(r,"dia")}</span>.</div>`},
+    {tit:"Dias úteis nas semanas completas",html:`Toda semana completa tem 5 dias úteis (segunda a sexta).<div class="conta">${q} × 5</div>`},
+    {tit:"Resultado",html:`<div class="conta"><span class="hla">${A5}</span> dias úteis</div>`},
+    {tit:`Os ${pl(r,"dia")} que sobram`,html:r?`<table class="lista">${sobra.map(n=>`<tr><td>${fmt(n)}</td><td>${DSEM[dsem(n)]}</td><td>${dsem(n)%6===0?"<span class='tag fds'>fim de semana</span>":"<b>útil</b>"}</td></tr>`).join("")}</table><div>Entre eles há <span class="hll">${pl(Bs,"dia útil","dias úteis")}</span>.</div>`:`Não sobrou nenhum dia: <span class="hll">0</span>.`},
+    {tit:"Somar",html:`<div class="conta">${A5} + ${Bs}</div>`},
+    {tit:"Resultado (ainda sem os feriados)",html:`<div class="conta"><span class="hla">${C5}</span> dias de segunda a sexta</div><div class="dica">Fins de semana: ${T} − ${C5} = ${T-C5}.</div>`},
+    {tit:"Feriados que caem em dia útil",html:fer.length?`<table class="lista">${fer.map(([n,f])=>`<tr><td>${fmt(n)}</td><td>${DSEM[dsem(n)]}</td><td>${f.nome}</td></tr>`).join("")}</table><div>Total: <span class="hll">${pl(fer.length,"feriado")}</span>.</div>`:`Nenhum feriado marcado cai em dia útil nesse período: <span class="hll">0</span>.`},
+    {tit:"Descontar os feriados",html:`<div class="conta">${C5} − ${fer.length}</div>`},
+    {tit:"Resposta",html:`<span class="caixa">${pl(U,"dia útil","dias úteis")} em ${pl(T,"dia corrido","dias corridos")}</span>`,final:true}],null)}
+$("iOk").onclick=contar;["iIni","iFim","iRegra"].forEach(i=>$(i).addEventListener("change",contar));
+// ======================= PRAZO =======================
+function proxUtil(n,dir){while(!util(n))n+=dir;return n}
+function prazo(){const a=isoDn($("pIni").value),N=Math.max(0,Math.floor(+$("pN").value||0)),dir=+$("pOp").value,tipo=$("pTipo").value,R=$("pRes");if(a===null){R.innerHTML="<p class='dica'>Escolha a data de partida.</p>";return}
+  const cont=[];let n=a,pulados=[];if(tipo==="c"){n=a+dir*N}else{let k=0;while(k<N){n+=dir;if(util(n)){k++;cont.push(n)}else pulados.push(n);if(Math.abs(n-a)>40000)break}}
+  let fim=n,obs="";if(tipo==="c"&&$("pProrroga").checked&&!util(n)){fim=proxUtil(n,dir>0?1:-1);obs=`O ${dir>0?"":"dia "}${fmt(n)} (${DSEM[dsem(n)]}${ferDe(n)?", "+ferDe(n).nome:""}) não é dia útil; ${dir>0?"passa para o próximo":"volta para o dia útil anterior"}: <b>${fmt(fim)}</b>.`}
+  R.innerHTML=`<h2>${fmt(a)} ${dir>0?"+":"−"} ${pl(N,tipo==="u"?"dia útil":"dia corrido",tipo==="u"?"dias úteis":"dias corridos")}</h2>
+    <div class="caixa">${fmtL(fim)} — ${DSEM[dsem(fim)]}</div>${obs?`<p>${obs}</p>`:""}
+    <p class="dica">Partida: ${fmt(a)} (${DSEM[dsem(a)]}), não contada. ${tipo==="u"?`Foram pulados ${pl(pulados.length,"dia")} que não são úteis (fins de semana e feriados marcados).`:""} Entre a partida e o resultado há ${pl(Math.abs(fim-a),"dia corrido","dias corridos")}.</p>
+    ${tipo==="u"&&N<=400?`<details><summary>Ver a contagem dia a dia</summary><table class="lista">${(()=>{let k=0,h="";const ini=Math.min(a,n),fimR=Math.max(a,n);for(let x=dir>0?a+1:a-1;dir>0?x<=n:x>=n;x+=dir){const f=ferDe(x),u=util(x);if(u)k++;h+=`<tr><td>${fmt(x)}</td><td>${DSEM[dsem(x)]}</td><td>${u?`<b>${k}º dia útil</b>`:`<span class="tag ${f&&OPF[f.tipo]?f.tipo:"fds"}">${f&&OPF[f.tipo]?f.nome:"fim de semana"}</span>`}</td></tr>`}return h})()}</table></details>`:""}`}
+$("pOk").onclick=prazo;["pIni","pOp","pN","pTipo","pProrroga"].forEach(i=>$(i).addEventListener("change",prazo));$("pN").addEventListener("keydown",e=>{if(e.key==="Enter")prazo()});
+// ======================= FERIADOS =======================
+function extraTexto(){return EXTRA.map(x=>`${dois(x.d)}/${dois(x.m)}${x.a?"/"+x.a:""} ${x.nome||""}`.trim()).join("\n")}
+$("fExtra").value=extraTexto();
+$("fSalva").onclick=()=>{const L=[],erros=[];$("fExtra").value.split("\n").map(s=>s.trim()).filter(Boolean).forEach(s=>{const m=/^(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?\s*(.*)$/.exec(s);if(!m||+m[2]<1||+m[2]>12||+m[1]<1||+m[1]>31){erros.push(s);return}L.push({d:+m[1],m:+m[2],a:m[3]?+m[3]:0,nome:m[4]})});
+  EXTRA=L;Object.keys(cacheF).forEach(k=>delete cacheF[k]);try{localStorage.setItem("calPermExtra",JSON.stringify(EXTRA))}catch(e){}
+  $("fMsg").textContent=erros.length?`Não entendi: ${erros.join(" · ")} (use dd/mm Nome)`:`Salvo: ${pl(L.length,"feriado")}.`;listaFer();if($("iRes").innerHTML)contar()};
+function listaFer(){const a=+$("fAno").value||deDn(hojeDn()).a;$("fAno").value=a;$("fLista").innerHTML=`<tr><th>Data</th><th>Dia da semana</th><th>Nome</th><th>Tipo</th></tr>`+[...feriados(a)].filter(([,f])=>f.tipo!=="info").sort((x,y)=>x[0]-y[0]).map(([n,f])=>linhaFer(n,f)).join("")+`<tr><td colspan="4" class="dica">Páscoa de ${a}: ${fmt(pascoa(a))} (domingo).</td></tr>`}
+$("fAno").onchange=listaFer;
+
+// ======================= IMAGEM PARA O QUADRO (usada quando o calendário está dentro da lousa) =======================
+const COR={tinta:"#16213a",cinza:"#6b7590",azul:"#1971c2",verde:"#2b8a3e",verm:"#c92a2a",vermc:"#fff0f0",lar:"#a14406",larc:"#fff4e6",roxo:"#5235c4",roxoc:"#f3f0ff",fds:"#f4f6fa",linha:"#dfe4ee"};
+function tela(w,h){const c=document.createElement("canvas"),z=2;c.width=w*z;c.height=h*z;const x=c.getContext("2d");x.scale(z,z);x.fillStyle="#fff";x.fillRect(0,0,w,h);x.textBaseline="alphabetic";return {c,x,w,h}}
+const FONTE='"Segoe UI",system-ui,Arial,sans-serif';
+function txt(x,t,px,py,tam,cor,peso,alinha){x.font=`${peso||400} ${tam}px ${FONTE}`;x.fillStyle=cor||COR.tinta;x.textAlign=alinha||"left";x.fillText(t,px,py)}
+function caixaR(x,px,py,w,h,r,fundo,borda,lw){x.beginPath();x.roundRect?x.roundRect(px,py,w,h,r):x.rect(px,py,w,h);if(fundo){x.fillStyle=fundo;x.fill()}if(borda){x.strokeStyle=borda;x.lineWidth=lw||1;x.stroke()}}
+function quebra(x,t,maxw,tam,peso){x.font=`${peso||400} ${tam}px ${FONTE}`;const p=t.split(" "),L=[];let l="";p.forEach(w=>{const n=l?l+" "+w:w;if(x.measureText(n).width>maxw&&l){L.push(l);l=w}else l=n});if(l)L.push(l);return L}
+function imgMes(a,m,larg){const W=larg||980,cw=(W-40)/7,ch=Math.round(cw*0.62),n1=dn(a,m,1),w1=dsem(n1),tot=diasMes(a,m),sem=Math.ceil((w1+tot)/7),H=110+sem*(ch+6)+20,T=tela(W,H),x=T.x;
+  txt(x,`${MESES[m-1][0].toUpperCase()+MESES[m-1].slice(1)} de ${a}`,W/2,46,30,COR.tinta,800,"center");
+  DSEM.forEach((d,i)=>txt(x,d.slice(0,3),20+i*cw+cw/2,88,16,i%6===0?COR.verm:COR.cinza,700,"center"));
+  for(let d=1;d<=tot;d++){const n=n1+d-1,k=w1+d-1,col=k%7,lin=Math.floor(k/7),px=20+col*cw+3,py=100+lin*(ch+6),f=ferDe(n),w=dsem(n);
+    let fundo="#fff",borda=COR.linha,cor=COR.tinta;if(w===0||w===6){fundo=COR.fds;cor="#7a8499"}if(f&&f.tipo==="nac"){fundo=COR.vermc;borda="#f3b5b5";cor=COR.verm}else if(f&&f.tipo==="pf"){fundo=COR.larc;borda="#f8c99a";cor=COR.lar}else if(f&&f.tipo==="extra"){fundo=COR.roxoc;borda="#cfc3fb";cor=COR.roxo}
+    caixaR(x,px,py,cw-6,ch,9,fundo,borda,1.2);txt(x,String(d),px+9,py+26,21,cor,800);
+    if(f&&f.tipo!=="info"){const L=quebra(x,f.nome,cw-20,11.5,600).slice(0,2);L.forEach((l,i)=>txt(x,l,px+9,py+ch-10-(L.length-1-i)*13,11.5,cor,600))}}
+  return T}
+function imgAno(a){const W=1200,cw=W/4,mw=cw-24,cel=mw/7,H=90+3*(cel*7+40),T=tela(W,H),x=T.x;txt(x,`Calendário de ${a}`,W/2,52,32,COR.tinta,800,"center");
+  for(let m=1;m<=12;m++){const ox=12+((m-1)%4)*cw,oy=80+Math.floor((m-1)/4)*(cel*7+40),n1=dn(a,m,1),w1=dsem(n1);txt(x,MESES[m-1],ox+mw/2,oy+20,17,COR.azul,800,"center");
+    DABR.forEach((d,i)=>txt(x,d,ox+i*cel+cel/2,oy+42,12,i%6===0?COR.verm:COR.cinza,700,"center"));
+    for(let d=1;d<=diasMes(a,m);d++){const n=n1+d-1,k=w1+d-1,px=ox+(k%7)*cel,py=oy+50+Math.floor(k/7)*cel*0.92,f=ferDe(n),w=dsem(n);let cor=w%6===0?"#9aa3b5":COR.tinta;
+      if(f&&f.tipo!=="info"){const fu={nac:COR.vermc,pf:COR.larc,extra:COR.roxoc}[f.tipo];cor={nac:COR.verm,pf:COR.lar,extra:COR.roxo}[f.tipo];caixaR(x,px+2,py,cel-4,cel*0.86,5,fu)}
+      txt(x,String(d),px+cel/2,py+cel*0.6,13,cor,f&&f.tipo!=="info"?800:500,"center")}}
+  return T}
+function imgCartao(titulo,linhas,destaque){const W=900,T0=tela(W,10),x0=T0.x;let h=70;const L=[];linhas.forEach(l=>{const q=quebra(x0,l.t,W-60,l.tam||19,l.peso);q.forEach(t=>L.push(Object.assign({},l,{t})));h+=q.length*((l.tam||19)+10)});if(destaque)h+=86;
+  const T=tela(W,h+24),x=T.x;caixaR(x,6,6,W-12,h+12,16,"#fff",COR.linha,2);txt(x,titulo,30,50,24,COR.azul,800);let y=88;
+  L.forEach(l=>{txt(x,l.t,30,y,l.tam||19,l.cor||COR.tinta,l.peso||400);y+=(l.tam||19)+10});
+  if(destaque){x.font=`800 25px ${FONTE}`;const w=Math.min(W-60,x.measureText(destaque).width+44);caixaR(x,30,y-4,w,58,12,"#ebfbee","#2b8a3e",3);txt(x,destaque,52,y+34,25,"#1e5e2b",800)}
+  return T}
+window.calImagem=function(){const aba=document.querySelector("section.aba.on").id.slice(4);
+  if(aba==="dia"){if(!D.L)return null;const n=dn(D.a,D.m,D.d);return imgCartao("Em que dia da semana?",[
+      {t:`Data: ${dois(D.d)}/${dois(D.m)}/${D.a}`,tam:22,peso:700},{t:`Tabela A: o ano ${D.a} está na linha ${D.L} (${descLinha(D.L)}).`},{t:`Tabela B: linha ${D.L}, mês ${MES3[D.m-1]} → ${D.c}.`},
+      {t:`Soma: ${D.c} + ${D.d} = ${D.s}.`},{t:`Tabela C: ${dois(D.s)} está na linha de ${DSEM[D.w]}.`}],`${dois(D.d)}/${dois(D.m)}/${D.a} ${n<hojeDn()?"caiu":n===hojeDn()?"é hoje,":"vai cair"} ${num_(D.w)} ${DSEM[D.w]}`).c}
+  if(aba==="cal")return ($("cAnoTodo").checked?imgAno(C.a):imgMes(C.a,C.m)).c;
+  if(aba==="int"){const a=isoDn($("iIni").value),b=isoDn($("iFim").value);if(a===null||b===null)return null;const g=[...document.querySelectorAll("#iRes .res")].map(r=>({rot:r.querySelector(".r").textContent,v:r.querySelector(".v").textContent,obs:r.querySelectorAll(".r")[1]?r.querySelectorAll(".r")[1].textContent:""}));
+    const ini=Math.min(a,b),fim=Math.max(a,b),descr={ambos:"incluindo os dois dias",prazo:"sem contar o dia inicial",nenhum:"sem contar os dois dias"}[$("iRegra").value];
+    const des=[];if(OPF.nac)des.push("feriados nacionais");if(OPF.pf)des.push("pontos facultativos");if(OPF.extra&&EXTRA.length)des.push("feriados cadastrados");
+    return imgCartao(`De ${fmt(ini)} (${DABR3[dsem(ini)]}) a ${fmt(fim)} (${DABR3[dsem(fim)]})`,[{t:`Contagem ${descr}.`,cor:COR.cinza,tam:17},
+      ...g.map(r=>({t:`${r.rot}: ${r.v}  (${r.obs})`,tam:21,peso:r.rot==="Dias úteis"?800:500,cor:r.rot==="Dias úteis"?COR.verde:r.rot==="Dias corridos"?COR.azul:COR.tinta})),
+      {t:des.length?`Dias úteis sem: ${des.join(", ")}.`:"Nenhum feriado descontado.",cor:COR.cinza,tam:16}]).c}
+  if(aba==="pra"){const cx=$("pRes").querySelector(".caixa");if(!cx)return null;return imgCartao($("pRes").querySelector("h2").textContent,[{t:"O dia de partida não é contado.",cor:COR.cinza,tam:17}],cx.textContent).c}
+  if(aba==="fer"){const a=+$("fAno").value,F=[...feriados(a)].filter(([,f])=>f.tipo!=="info").sort((x,y)=>x[0]-y[0]);const nomeT={nac:"feriado nacional",pf:"ponto facultativo",extra:"meu feriado"};
+    return imgCartao(`Feriados e pontos facultativos de ${a}`,F.map(([n,f])=>({t:`${fmt(n)} (${DABR3[dsem(n)]}) — ${f.nome} · ${nomeT[f.tipo]}`,tam:18,cor:{nac:COR.verm,pf:COR.lar,extra:COR.roxo}[f.tipo],peso:f.tipo==="nac"?700:400}))).c}
+  return null};
+// dentro da lousa: cabeçalho compacto
+try{if(window.frameElement)document.body.classList.add("embutido")}catch(e){}
+// ---------- valores iniciais ----------
+const h=hojeDn(),hx=deDn(h);$("iIni").value=dnIso(dn(hx.a,hx.m,1));$("iFim").value=dnIso(dn(hx.a,hx.m,diasMes(hx.a,hx.m)));$("pIni").value=dnIso(h);contar();prazo();listaFer();
+})();
+</script>
+</body>
+</html>
