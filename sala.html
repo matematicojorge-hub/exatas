@@ -205,6 +205,52 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
 .toast.on{opacity:1}
 .zoom input[type=range]{width:110px;accent-color:#7ea2ff;cursor:pointer}
 .bar .zpct{min-width:58px;padding:0 6px}
+.cabox{width:min(1240px,98vw);height:94vh;max-height:94vh;display:flex;flex-direction:column;padding:12px 16px}
+.catopo{display:flex;align-items:center;gap:8px;margin-bottom:8px}.catopo h2{margin:0}
+.cacorpo{flex:1;display:grid;grid-template-columns:400px 1fr;gap:14px;min-height:0}
+.cacalc{background:linear-gradient(160deg,#cfd8e6 0%,#b4bfd3 55%,#a5b1c7 100%);border-radius:26px 26px 34px 34px;padding:14px 16px 18px;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -3px 6px rgba(0,0,0,.12),0 8px 22px rgba(20,30,60,.25);overflow:auto;user-select:none}
+.camarca{display:flex;justify-content:space-between;align-items:baseline;color:#2b3550;margin:0 4px 6px;font-size:11px;letter-spacing:.08em}.camarca b{font:italic 800 17px/1 Arial,sans-serif;letter-spacing:.02em}
+.calcd{position:relative;background:linear-gradient(180deg,#c9d4bf,#bfcab4);border:7px solid #46505f;border-radius:10px;min-height:150px;padding:4px 8px 6px;box-shadow:inset 0 3px 8px rgba(0,0,0,.25);color:#1b2117;display:flex;flex-direction:column}
+.caind{display:flex;gap:7px;font:700 10px/1.4 Arial,sans-serif;min-height:14px}.caind span{opacity:.13}.caind span.on{opacity:.85}
+.caent{flex:1;display:flex;align-items:flex-start}.caent math-field{width:100%;background:transparent;border:0;outline:none;font-size:25px;color:#1b2117;--caret-color:#1b2117;--selection-background-color:#9fae94;--placeholder-color:#1b2117;padding:2px 0}
+.caent math-field::part(virtual-keyboard-toggle),.caent math-field::part(menu-toggle){display:none}.cainp{width:100%;background:transparent;border:0;border-bottom:1px dashed #6b7a60;font:22px Consolas,monospace;color:#1b2117;outline:none}.casem{font-size:13px;opacity:.6}
+.cares{text-align:right;font-size:25px;min-height:40px;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end}.cares .carv{overflow-x:auto;max-width:100%}.cardica{font-size:11px;opacity:.7;min-height:12px}
+.cares.err{align-items:flex-start;text-align:left;font-size:14px}.cares.err b{font-size:20px;letter-spacing:.04em}.cares.err small{opacity:.7;font-size:11px}.caav{font-size:13px;text-align:left;align-self:flex-start}
+.camenu{position:absolute;inset:0;background:#c3ceb8;border-radius:3px;padding:6px 8px;display:none;flex-direction:column;gap:4px;overflow:auto;z-index:2}.camenu.on{display:flex}
+.camt{display:flex;justify-content:space-between;align-items:center;font:700 13px Arial,sans-serif;border-bottom:1px solid #8c9a80;padding-bottom:3px}.camx{border:0;background:transparent;font-size:14px;cursor:pointer;color:#1b2117}
+.camg{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}.cami{text-align:left;border:0;background:transparent;font:14px Arial,sans-serif;color:#1b2117;padding:3px 4px;border-radius:4px;cursor:pointer}.cami:hover,.cami.on{background:#1b2117;color:#c9d4bf}
+.camf{display:flex;flex-wrap:wrap;gap:6px 12px}.camf label{font:700 15px Arial,sans-serif;display:flex;gap:5px;align-items:center}.camf input{width:110px;font:16px Consolas,monospace;background:#d9e2d0;border:1px solid #6b7a60;border-radius:4px;padding:2px 5px}
+.camd{font-size:11px;opacity:.75}.camok{align-self:flex-end;border:1px solid #46505f;background:#46505f;color:#fff;border-radius:6px;padding:3px 10px;cursor:pointer;font-weight:700}
+#caTec{margin-top:12px}.cafun{display:grid;grid-template-columns:repeat(6,1fr);gap:7px 6px}.canum{display:grid;grid-template-columns:repeat(5,1fr);gap:9px 8px;margin-top:14px}
+.ckw{display:flex;flex-direction:column;align-items:stretch}.ckl{display:flex;justify-content:space-between;font:700 9.5px/1.25 Arial,sans-serif;min-height:12px;padding:0 1px;white-space:nowrap}.ckl .s{color:#b86a00}.ckl .a{color:#c0392b}
+.cak{height:30px;border-radius:7px 7px 11px 11px;border:0;cursor:pointer;font:700 13px/1 Arial,sans-serif;color:#fff;background:linear-gradient(180deg,#5b6578,#3c4556);box-shadow:0 2px 0 #262c38,0 3px 4px rgba(0,0,0,.25);padding:0 2px;display:flex;align-items:center;justify-content:center;gap:1px}
+.cak:active,.cak.ativo{transform:translateY(2px);box-shadow:0 0 0 #262c38,inset 0 2px 3px rgba(0,0,0,.35)}.cak sup{font-size:9px}.cak sub{font-size:9px}
+.cak.sh{background:linear-gradient(180deg,#f2b13c,#d98e12);color:#3a2600;box-shadow:0 2px 0 #9a6100}.cak.al{background:linear-gradient(180deg,#e26a5b,#bf4335);box-shadow:0 2px 0 #842a20}.cak.ctl{background:linear-gradient(180deg,#e9edf4,#c9d0dc);color:#2b3550;box-shadow:0 2px 0 #8d96a8}
+.cak.sh.ativo,.cak.al.ativo{outline:3px solid #fff;outline-offset:1px}
+.canum .cak{height:44px;font-size:21px;border-radius:9px 9px 14px 14px;color:#1d2433;background:linear-gradient(180deg,#f7f9fc,#d9dfe9);box-shadow:0 3px 0 #8f99ab,0 4px 6px rgba(0,0,0,.2)}.canum .cak sup{font-size:11px}
+.canum .cak.op{font-size:24px}.canum .cak.del{background:linear-gradient(180deg,#f7c4ae,#e8a084);color:#5b2410;box-shadow:0 3px 0 #ad6248;font-size:16px}.canum .cak.igual{font-size:26px}
+.ckfr{display:inline-flex;flex-direction:column;align-items:center;line-height:.8;font-size:10px}.ckfr i{font-style:normal}.ckfr i:first-child{border-bottom:1.5px solid currentColor;padding:0 2px}
+.capad{grid-column:3/5;grid-row:1/3;position:relative;border-radius:50%;background:radial-gradient(circle at 50% 40%,#eef1f6,#bcc4d2);box-shadow:inset 0 2px 0 #fff,0 3px 5px rgba(0,0,0,.25);margin:4px 8px;aspect-ratio:1.6;align-self:center}
+.capad button{position:absolute;border:0;background:transparent;font-size:15px;color:#2b3550;cursor:pointer;width:34%;height:34%}.capad button:hover{color:#1971c2}
+.capad .cpu{top:0;left:33%}.capad .cpd{bottom:0;left:33%}.capad .cpl{left:0;top:33%}.capad .cpr{right:0;top:33%}.capad span{position:absolute;left:0;right:0;top:44%;text-align:center;font:700 7px Arial,sans-serif;color:#7a8499;letter-spacing:.1em;pointer-events:none}
+.capainel{display:flex;flex-direction:column;min-height:0;border:1px solid #e3e8f2;border-radius:12px;background:#fbfcff}
+.caabas{display:flex;flex-wrap:wrap;gap:3px;padding:6px;border-bottom:1px solid #e3e8f2}.caaba{border:1px solid transparent;background:transparent;border-radius:8px;padding:6px 9px;cursor:pointer;font-size:13.5px;color:#16213a}
+.caaba:hover{background:#eef4ff}.caaba.on{background:#1971c2;color:#fff}
+.capan{flex:1;overflow:auto;padding:10px 14px}.capan .mini{white-space:nowrap}
+.caph{display:flex;align-items:center;gap:8px;margin:6px 0}.cadica{color:#55607a;font-size:13px;margin:4px 0 8px}.cavazio{color:#7a8499;padding:20px;text-align:center}
+.cahl{display:flex;flex-direction:column;gap:4px}.cahi{display:flex;align-items:center;gap:6px;border:1px solid #e3e8f2;border-radius:8px;padding:6px 8px;background:#fff;overflow-x:auto}.caht{font-size:17px}
+.caf label,.caci{display:flex;align-items:center;gap:6px;font-size:14px}.caci span{color:#55607a;white-space:nowrap}.caci input,.caci textarea,.caf select,.caci select{font:16px Consolas,monospace;border:1px solid #d6dcea;border-radius:7px;padding:5px 7px;min-width:0;color:#16213a;background:#fff}
+.caci input{width:84px}.caci.w{flex:1}.caci.w input,.caci.w textarea{width:100%;flex:1}.caci.w{align-items:flex-start}.caci textarea{resize:vertical}
+.carow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0}.cavr{font:italic 17px "Times New Roman",serif;color:#16213a;margin-left:-6px}.casis .carow{gap:6px 10px}
+.caforma{font-size:18px;margin:4px 0 8px}.cabts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}.caops .mini{min-width:58px}
+.cares2{margin:8px 0}.carl{display:flex;align-items:center;gap:12px;padding:5px 2px;border-bottom:1px dashed #e3e8f2;font-size:18px;overflow-x:auto}.carla{color:#7a8499;font-size:14px;white-space:nowrap}
+.capan textarea{min-height:0;font:16px/1.35 Consolas,monospace;padding:5px 7px;border:1px solid #d6dcea;border-radius:7px}.caerr{background:#fff0ee;border:1px solid #f2b8ae;color:#a3291b;border-radius:8px;padding:8px 10px;font-size:14px}
+.camats{display:flex;flex-wrap:wrap;gap:16px}.camb{border:1px solid #e3e8f2;border-radius:10px;padding:8px;background:#fff}.camh{display:flex;align-items:center;gap:5px;margin-bottom:6px}.camh b{font:italic 700 20px "Times New Roman",serif;margin-right:6px}
+.camh select{border:1px solid #d6dcea;border-radius:6px;padding:2px}.camg2{display:grid;gap:4px}.camg2 input{width:62px;font:15px Consolas,monospace;border:1px solid #d6dcea;border-radius:6px;padding:4px;text-align:center}
+.catb{border-collapse:collapse;font-size:15px;margin:4px 0}.catb td,.catb th{border-bottom:1px solid #eef1f6;padding:4px 10px;text-align:left}.catb .catd{color:#7a8499;font-size:12.5px}.catb .mono{font-family:Consolas,monospace;letter-spacing:.04em}
+.catb.tab th{background:#eef4ff;text-align:center}.catb.tab td{text-align:center;font-family:Consolas,monospace}
+.caaj{display:block;position:static;max-height:none;box-shadow:none;border:0;padding:0}
+@media(max-width:900px){.cacorpo{display:block;overflow:auto}.cacalc{max-width:420px;margin:0 auto 12px;width:100%;overflow:visible;box-sizing:border-box}.capainel{min-height:480px}.catopo h2{font-size:18px}.cabox{padding:10px}}
 </style>
 </head>
 <body>
@@ -249,6 +295,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
         <option value="memorex">Memorex (formulário)…</option>
         <option value="regua">Régua e compasso…</option>
         <option value="editor">Editor matemático…</option>
+        <option value="calc">Calculadora científica…</option>
         <optgroup label="Figuras planas"><option value="reta">Reta / segmento</option><option value="ret">Retângulo</option><option value="tri">Triângulo</option><option value="trir">Triângulo retângulo</option><option value="circ">Círculo / elipse</option><option value="los">Losango</option><option value="trap">Trapézio</option><option value="paral">Paralelogramo</option><option value="pent">Pentágono</option><option value="hex">Hexágono</option><option value="eixos">Eixos x e y</option></optgroup>
         <optgroup label="Figuras espaciais"><option value="cubo">Cubo</option><option value="para">Paralelepípedo</option><option value="pir">Pirâmide</option><option value="cil">Cilindro</option><option value="cone">Cone</option><option value="esf">Esfera</option></optgroup>
       </select>
@@ -260,6 +307,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
       <button id="bMx" title="Memorex: formulário de Matemática, Física e Química (O)">🧠 Memorex</button>
       <button id="bRc" title="Régua e compasso: construções geométricas (J)">📏 Régua e compasso</button>
       <button id="bEd" title="Editor matemático: texto e fórmulas para copiar, imprimir ou pôr no quadro (W)">📝 Editor</button>
+      <button id="bCa" title="Calculadora científica: visor natural, equações, matrizes, estatística (U)" aria-label="Calculadora científica">🧮</button>
       <button id="bFill" aria-pressed="false" title="Preencher as figuras planas com cor clara">Preencher</button>
       <select id="girar" class="sosel" aria-label="Girar ou inverter a seleção"><option value="">Girar…</option><option value="d90">Girar 90° para a direita</option><option value="e90">Girar 90° para a esquerda</option><option value="180">Girar 180°</option><option value="iv">Inverter verticalmente</option><option value="ih">Inverter horizontalmente</option></select>
       <button id="bExcluir" title="Excluir o que está selecionado (Delete)">Excluir</button>
@@ -331,6 +379,20 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     </div>
     <div class="edcol edprev"><div class="edrot">👁️ Como fica (assim sai na impressão, na imagem e no quadro)</div><div id="edVer" class="edver edverbox"></div></div>
     <div id="edDocsP" class="rcajuda eddocs" role="region" aria-label="Documentos"></div><div id="edAjuda" class="rcajuda" role="region" aria-label="Como usar"></div><div id="edMsg" class="rcmsg" role="status"></div>
+  </div>
+</div></div>
+<div class="modal" id="mCa" role="dialog" aria-modal="true" aria-labelledby="tCa"><div class="mbox cabox">
+  <div class="catopo"><h2 id="tCa">🧮 Calculadora científica</h2><span class="rcsp"></span><button type="button" class="mini" id="caQuadro">➕ Pôr no quadro</button><button type="button" class="mini" id="caFechar">Fechar</button></div>
+  <div class="cacorpo">
+    <div class="cacalc">
+      <div class="camarca"><b>fx-Lousa</b><span>CIENTÍFICA · VISOR NATURAL</span></div>
+      <div class="calcd" id="caLcd"><div class="caind" id="caInd" aria-hidden="true"></div><div class="caent" id="caEnt"><div class="casem">Carregando o visor…</div></div><div class="cares" id="caRes" role="status" aria-live="polite"></div><div class="camenu" id="caMenu"></div></div>
+      <div id="caTec"><div class="cafun" id="caFun"></div><div class="canum" id="caNum"></div></div>
+    </div>
+    <div class="capainel"><div class="caabas" role="tablist" aria-label="Modos da calculadora">
+      <button type="button" class="caaba" data-a="hist" role="tab">🕘 Histórico</button><button type="button" class="caaba" data-a="eq" role="tab">🧮 Equações</button><button type="button" class="caaba" data-a="mat" role="tab">▦ Matrizes</button><button type="button" class="caaba" data-a="vet" role="tab">↗ Vetores</button>
+      <button type="button" class="caaba" data-a="est" role="tab">📊 Estatística</button><button type="button" class="caaba" data-a="tab" role="tab">📋 Tabela</button><button type="button" class="caaba" data-a="base" role="tab">💻 Bases</button><button type="button" class="caaba" data-a="aj" role="tab">❓ Como usar</button></div>
+      <div class="capan" id="caPan" role="tabpanel"></div></div>
   </div>
 </div></div>
 <div class="modal" id="mRc" role="dialog" aria-modal="true" aria-labelledby="tRc"><div class="mbox rcbox">
@@ -2845,6 +2907,615 @@ body{margin:0}.edver{max-width:820px;margin:0 auto;padding:28px 32px}.edrod{colo
     edAlvo("mf");const edPc=edCarregar();edFolhaCriar();edPc.then(()=>{$("edEstado").textContent=ED.mj?"":"sem internet";edAtualizar(true);if(ED.mj&&!ED.palSvg){ED.palSvg=1;edPaleta()}})}
   cv.addEventListener("dblclick",e=>{if(S.modo!=="quadro")return;const p=ponto(e),o=[...camada().objs].reverse().find(o=>dentro(o,p));if(o&&o.ed)abrirEd(o)});
   $("bEd").addEventListener("click",()=>abrirEd(null));
+  // ================= SETOR D9: Calculadora científica (motor de cálculo) =================
+  // Lê o LaTeX do visor natural (MathLive) ou texto simples ("2/3", "sqrt(2)") e calcula com reais ou complexos.
+  const CA={ang:"D",cmplx:false,fix:null,vars:{A:0,B:0,C:0,D:0,E:0,F:0,X:0,Y:0,M:0},ans:0};
+  class CErr extends Error{constructor(t,d){super(t);this.tipo=t;this.det=d||""}}
+  const ERRM=d=>new CErr("Math ERROR",d),ERRS=d=>new CErr("Syntax ERROR",d);
+  // ---------- números reais ou complexos ----------
+  const CX=(r,i)=>Math.abs(i)<=1e-13*Math.max(1,Math.abs(r))&&!(r===0&&i!==0&&Math.abs(i)>1e-300)?r:{re:r,im:i};
+  const Re=a=>typeof a==="number"?a:a.re,Im=a=>typeof a==="number"?0:a.im,ehR=a=>typeof a==="number";
+  const cAdd=(a,b)=>ehR(a)&&ehR(b)?a+b:CX(Re(a)+Re(b),Im(a)+Im(b));
+  const cSub=(a,b)=>ehR(a)&&ehR(b)?a-b:CX(Re(a)-Re(b),Im(a)-Im(b));
+  const cNeg=a=>ehR(a)?-a:{re:-a.re,im:-a.im};
+  const cMul=(a,b)=>ehR(a)&&ehR(b)?a*b:CX(Re(a)*Re(b)-Im(a)*Im(b),Re(a)*Im(b)+Im(a)*Re(b));
+  function cDiv(a,b){if(ehR(a)&&ehR(b)){if(b===0)throw ERRM("divisão por zero");return a/b}const c=Re(b),d=Im(b),q=c*c+d*d;if(q===0)throw ERRM("divisão por zero");return CX((Re(a)*c+Im(a)*d)/q,(Im(a)*c-Re(a)*d)/q)}
+  const cAbs=a=>ehR(a)?Math.abs(a):Math.hypot(a.re,a.im),cArg=a=>Math.atan2(Im(a),Re(a));
+  const cExp=a=>{if(ehR(a))return Math.exp(a);const m=Math.exp(a.re);return CX(m*Math.cos(a.im),m*Math.sin(a.im))};
+  function cLn(a){if(ehR(a)&&a>0)return Math.log(a);if(ehR(a)&&a===0)throw ERRM("ln de zero");if(!CA.cmplx&&ehR(a))throw ERRM("log de número negativo (só no modo complexo)");return CX(Math.log(cAbs(a)),cArg(a))}
+  function cSqrt(a){if(ehR(a)){if(a>=0)return Math.sqrt(a);if(!CA.cmplx)throw ERRM("raiz de número negativo (só no modo complexo)");return CX(0,Math.sqrt(-a))}
+    const m=Math.sqrt(cAbs(a)),t=cArg(a)/2;return CX(m*Math.cos(t),m*Math.sin(t))}
+  function cPow(a,b){if(ehR(a)&&ehR(b)){if(a===0&&b<=0)throw ERRM(b===0?"0 elevado a 0":"divisão por zero");
+      if(a<0&&!Number.isInteger(b)){const den=1/b,ri=Math.round(den);if(Math.abs(den-ri)<1e-12&&ri%2!==0)return -Math.pow(-a,b);if(!CA.cmplx)throw ERRM("potência de negativo com expoente fracionário");return cExp(cMul(b,cLn(a)))}
+      const r=Math.pow(a,b);if(!isFinite(r))throw ERRM("resultado grande demais");return r}
+    if(ehR(b)&&Number.isInteger(b)&&Math.abs(b)<=64){let r=1,x=a,n=Math.abs(b);while(n){if(n&1)r=cMul(r,x);x=cMul(x,x);n>>=1}return b<0?cDiv(1,r):r}
+    if(cAbs(a)===0)return 0;return cExp(cMul(b,cLn(a)))}
+  // raiz de índice n: raiz real de negativo com índice ímpar (∛-8 = -2)
+  function cRaiz(a,n){if(ehR(n)&&Number.isInteger(n)&&n!==0&&ehR(a)&&a<0&&Math.abs(n)%2===1)return -Math.pow(-a,1/n);return cPow(a,cDiv(1,n))}
+  // ---------- ângulos e trigonometria ----------
+  const paraRad=x=>CA.ang==="D"?x*Math.PI/180:CA.ang==="G"?x*Math.PI/200:x,deRad=x=>CA.ang==="D"?x*180/Math.PI:CA.ang==="G"?x*200/Math.PI:x;
+  const limpa=r=>Math.abs(r)<1e-15?0:Math.abs(r-1)<1e-15?1:Math.abs(r+1)<1e-15?-1:r;
+  function trig(f,a){if(!ehR(a)){if(!CA.cmplx)throw ERRM();const x=paraRad(a.re),y=a.im;
+      const s=CX(Math.sin(x)*Math.cosh(y),Math.cos(x)*Math.sinh(y)),c=CX(Math.cos(x)*Math.cosh(y),-Math.sin(x)*Math.sinh(y));return f==="sin"?s:f==="cos"?c:cDiv(s,c)}
+    // ângulos notáveis exatos em graus (sen 180° = 0, tg 45° = 1)
+    if(CA.ang!=="R"){const g=CA.ang==="D"?a:a*0.9,t=((g%360)+360)%360;
+      if(Math.abs(t-Math.round(t))<1e-11){const k=Math.round(t)%360,T={0:[0,1],30:[.5],60:[,.5],90:[1,0],120:[,-.5],150:[.5],180:[0,-1],210:[-.5],240:[,-.5],270:[-1,0],300:[,.5],330:[-.5]};
+        if(f==="tan"&&(k===90||k===270))throw ERRM("tangente de 90°");if(f==="tan"&&k%45===0)return [0,1,0,-1,0,1,0,-1][k/45]
+        if(T[k]){if(f==="sin"&&T[k][0]!==undefined)return T[k][0];if(f==="cos"&&T[k][1]!==undefined)return T[k][1]}}}
+    const x=paraRad(a);let r=f==="sin"?Math.sin(x):f==="cos"?Math.cos(x):Math.tan(x);if(f==="tan"&&Math.abs(Math.cos(x))<1e-15)throw ERRM("tangente de 90°");return limpa(r)}
+  function trigInv(f,a){if(!ehR(a))throw ERRM("inversa trigonométrica de complexo");if(f!=="atan"&&Math.abs(a)>1)throw ERRM("valor fora de [−1, 1]");
+    const r=f==="asin"?Math.asin(a):f==="acos"?Math.acos(a):Math.atan(a);return deRad(r)}
+  const FN={sin:a=>trig("sin",a),cos:a=>trig("cos",a),tan:a=>trig("tan",a),asin:a=>trigInv("asin",a),acos:a=>trigInv("acos",a),atan:a=>trigInv("atan",a),
+    sinh:a=>{if(!ehR(a))throw ERRM();return Math.sinh(a)},cosh:a=>{if(!ehR(a))throw ERRM();return Math.cosh(a)},tanh:a=>{if(!ehR(a))throw ERRM();return Math.tanh(a)},
+    asinh:a=>{if(!ehR(a))throw ERRM();return Math.asinh(a)},acosh:a=>{if(!ehR(a)||a<1)throw ERRM("arccosh exige x ≥ 1");return Math.acosh(a)},atanh:a=>{if(!ehR(a)||Math.abs(a)>=1)throw ERRM("arctgh exige |x| < 1");return Math.atanh(a)},
+    ln:cLn,log:a=>cDiv(cLn(a),Math.LN10),exp:cExp,abs:a=>cAbs(a),arg:a=>deRad(cArg(a)),conj:a=>ehR(a)?a:{re:a.re,im:-a.im},re:a=>Re(a),im:a=>Im(a)};
+  function fat(a){if(!ehR(a)||a<0||!Number.isInteger(Math.round(a*1e9)/1e9)||Math.abs(a-Math.round(a))>1e-9)throw ERRM("fatorial só de inteiro ≥ 0");const n=Math.round(a);if(n>170)throw ERRM("fatorial grande demais");let r=1;for(let i=2;i<=n;i++)r*=i;return r}
+  function nPr(n,r){if(!ehR(n)||!ehR(r)||[n,r].some(v=>v<0||Math.abs(v-Math.round(v))>1e-9)||r>n)throw ERRM("nPr exige inteiros com 0 ≤ r ≤ n");let p=1;for(let i=0;i<Math.round(r);i++)p*=Math.round(n)-i;return p}
+  function nCr(n,r){if(!ehR(n)||!ehR(r)||[n,r].some(v=>v<0||Math.abs(v-Math.round(v))>1e-9)||r>n)throw ERRM("nCr exige inteiros com 0 ≤ r ≤ n");n=Math.round(n);r=Math.round(Math.min(r,n-r));let p=1;for(let i=1;i<=r;i++)p=p*(n-r+i)/i;return Math.round(p)}
+  // ---------- leitura do LaTeX ----------
+  // põe chaves nos argumentos de um caractere: \frac12 → \frac{1}{2}, x^2 → x^{2}, \sqrt2 → \sqrt{2}
+  function caArg(s,i){while(s[i]===" ")i++;if(s[i]==="{"){let d=1,j=i+1;while(j<s.length&&d){if(s[j]==="\\"){j+=2;continue}if(s[j]==="{")d++;else if(s[j]==="}")d--;j++}return [s.slice(i,j),j]}
+    if(s[i]==="\\"){let j=i+1;if(/[a-zA-Z]/.test(s[j]||"")){while(/[a-zA-Z]/.test(s[j]||""))j++}else j++;return ["{"+s.slice(i,j)+"}",j]}
+    if(i<s.length)return ["{"+s[i]+"}",i+1];return ["{}",i]}
+  function caNorm(s){let o="",i=0;
+    while(i<s.length){const m=s.slice(i).match(/^\\(d?frac|tfrac|binom)(?![a-zA-Z])/);
+      if(m){i+=m[0].length;let a,b;[a,i]=caArg(s,i);[b,i]=caArg(s,i);o+="\\frac"+caNorm(a)+caNorm(b);continue}
+      const r=s.slice(i).match(/^\\sqrt(?![a-zA-Z])/);
+      if(r){i+=r[0].length;while(s[i]===" ")i++;let idx="";if(s[i]==="["){let d=1,j=i+1;while(j<s.length&&d){if(s[j]==="[")d++;else if(s[j]==="]")d--;j++}idx=s.slice(i,j);i=j}let a;[a,i]=caArg(s,i);o+="\\sqrt"+idx+caNorm(a);continue}
+      if(s[i]==="^"||s[i]==="_"){const c=s[i];let a;[a,i]=caArg(s,i+1);o+=c+caNorm(a);continue}
+      if(s[i]==="\\"){const k=s.slice(i).match(/^\\([a-zA-Z]+|.)/);o+=k[0];i+=k[0].length;continue}
+      o+=s[i];i++}
+    return o}
+  const CA_FNOMES={sin:"sin",cos:"cos",tan:"tan",tg:"tan",sen:"sin",arcsin:"asin",arccos:"acos",arctan:"atan",arcsen:"asin",arctg:"atan",sinh:"sinh",cosh:"cosh",tanh:"tanh",senh:"sinh",tgh:"tanh",
+    arsinh:"asinh",arcsinh:"asinh",arcosh:"acosh",arccosh:"acosh",artanh:"atanh",arctanh:"atanh",ln:"ln",log:"log",exp:"exp",Abs:"abs",abs:"abs",arg:"arg",Arg:"arg",conj:"conj",Conjg:"conj",Re:"re",Im:"im",ReP:"re",ImP:"im"};
+  function caTokens(src){
+    let s=caNorm(String(src)).replace(/\\placeholder(\[[^\]]*\])?\{[^}]*\}/g,"\u25A1").replace(/\\operatorname\*?\{\\mathrm\{([^}]*)\}\}/g,"\\$1").replace(/\\operatorname\*?\{([^}]*)\}/g,"\\$1").replace(/\\mathrm\{([PC])\}/g,(m,a)=>a==="P"?"\\nPr ":"\\nCr ").replace(/\\mathrm\{(Ans|Ran\\#|Ran#|ran)\}/g,(m,a)=>a.startsWith("Ran")||a==="ran"?"\\Ran":"\\Ans")
+      .replace(/\\mathrm\{d\}|\\differentialD|\\mathrm\{\\,d\}/g,"\u2146").replace(/\\(mathrm|text|textrm|mathit|mathbf|mathsf|textit)\{([^{}]*)\}/g,"$2")
+      .replace(/\\left\.|\\right\./g,"").replace(/\\left\||\\left\\vert|\\left\\lvert|\\lvert/g,"\u27E8").replace(/\\right\||\\right\\vert|\\right\\rvert|\\rvert/g,"\u27E9")
+      .replace(/\\(left|right|big|Big|bigg|Bigg)(l|r|m)?/g,"").replace(/\\vert|\\mid/g,"|").replace(/\\(!|,|;|:| |quad|qquad|displaystyle|textstyle)/g," ")
+      .replace(/\^\{\s*\\circ\s*\}|\\degree|°/g,"\u00B0").replace(/\\exponentialE/g,"e").replace(/\\imaginaryI/g,"i").replace(/\{,\}/g,",").replace(/\\lbrace|\\\{/g,"(").replace(/\\rbrace|\\\}/g,")")
+      .replace(/\\sqrt\[([^\[\]]*)\]/g,"\\sqrt\u2039$1\u203A").replace(/\\lparen|\\lbrack|\[/g,"(").replace(/\\rparen|\\rbrack|\]/g,")").replace(/\\ast|\\cdot|\\times|×|·|\*/g,"*").replace(/\\div|÷|:/g,"/").replace(/−/g,"-").replace(/\\pm/g,"±");
+    const T=[];let i=0;
+    while(i<s.length){const c=s[i];
+      if(/\s/.test(c)){i++;continue}
+      if(c==="\u25A1")throw ERRS("há uma casinha vazia");
+      if(/[0-9]/.test(c)||(c==="."||c===",")&&/[0-9]/.test(s[i+1]||"")){let j=i;while(/[0-9]/.test(s[j]||""))j++;let dec=false;
+        if((s[j]===","||s[j]===".")&&/[0-9]/.test(s[j+1]||"")){dec=true;j++;while(/[0-9]/.test(s[j]||""))j++}
+        T.push({t:"n",v:parseFloat(s.slice(i,j).replace(",",".")),dec});i=j;continue}
+      if(c==="\\"){const m=s.slice(i).match(/^\\([a-zA-Z]+|.)/);const w=m[1];i+=m[0].length;
+        if(w==="frac"){T.push({t:"frac"});continue}if(w==="sqrt"){T.push({t:"sqrt"});continue}
+        if(w==="pi"||w==="Pi")T.push({t:"c",v:Math.PI,nome:"pi"});else if(w==="Ans")T.push({t:"ans"});else if(w==="Ran")T.push({t:"ran"});
+        else if(w==="int")T.push({t:"int"});else if(w==="sum")T.push({t:"sum"});else if(w==="prod")T.push({t:"prod"});
+        else if(CA_FNOMES[w])T.push({t:"f",v:CA_FNOMES[w]});else if(w==="exponentialE")T.push({t:"c",v:Math.E,nome:"e"});
+        else if(w==="%")T.push({t:"%"});else if(w==="#")T.push({t:"?"});else if(w==="angle")T.push({t:"ang"});
+        else if(w==="nPr"||w==="P")T.push({t:"P"});else if(w==="nCr"||w==="C")T.push({t:"C"});
+        else if(w==="infty")throw ERRM("infinito não é número");
+        else throw ERRS("comando desconhecido: \\"+w);continue}
+      if(/[a-zA-Zα-ωΑ-Ω√π]/.test(c)){let j=i;while(/[a-zA-Z]/.test(s[j]||""))j++;let w=s.slice(i,Math.max(j,i+1));
+        if(c==="√"){T.push({t:"sqrt"});i++;continue}if(c==="π"){T.push({t:"c",v:Math.PI,nome:"pi"});i++;continue}
+        // palavras digitadas: sqrt, pi, sin… ; o resto vira letras soltas (variáveis)
+        const pal=["sqrt","cbrt","pi","Ans","Ran","nPr","nCr"].concat(Object.keys(CA_FNOMES)).sort((a,b)=>b.length-a.length).find(p=>s.startsWith(p,i)&&!(p.length===1));
+        if(pal){i+=pal.length;if(pal==="sqrt")T.push({t:"sqrt"});else if(pal==="cbrt")T.push({t:"sqrt",idx:3});else if(pal==="pi")T.push({t:"c",v:Math.PI,nome:"pi"});else if(pal==="Ans")T.push({t:"ans"});
+          else if(pal==="Ran")T.push({t:"ran"});else if(pal==="nPr")T.push({t:"P"});else if(pal==="nCr")T.push({t:"C"});else T.push({t:"f",v:CA_FNOMES[pal]});continue}
+        i++;if(c==="e")T.push({t:"c",v:Math.E,nome:"e"});else if(c==="i")T.push({t:"i"});else if(c==="d"&&/^\s*x/.test(s.slice(i))&&T.some(t=>t.t==="int"))T.push({t:"dd"});
+        else{const V="abcdfmxy".includes(c)?c.toUpperCase():c;if(!(V in CA.vars))throw ERRS(`letra “${c}” não é variável (use A–F, M, X, Y)`);T.push({t:"v",v:V})}continue}
+      if(c==="\u2146"){T.push({t:"dd"});i++;continue}
+      if(c==="\u2039"){T.push({t:"i<"});i++;continue}if(c==="\u203A"){T.push({t:"i>"});i++;continue}
+      if(c==="\u27E8"){T.push({t:"|("});i++;continue}if(c==="\u27E9"){T.push({t:"|)"});i++;continue}
+      if("+-*/^_()!{}=|,%±".includes(c)){T.push({t:c});i++;continue}
+      if(c==="\u00B0"){T.push({t:"°"});i++;continue}if(c==="'"||c==="′"){T.push({t:"'"});i++;continue}
+      throw ERRS("símbolo não reconhecido: "+c)}
+    return T}
+  // ---------- análise sintática: monta a árvore da expressão ----------
+  function caParse(src){const T=caTokens(src);let p=0,absD=0;const info={dec:false,num:false};
+    const pk=()=>T[p],pega=t=>{if(T[p]&&T[p].t===t){p++;return true}return false},exige=(t,msg)=>{if(!pega(t))throw ERRS(msg||`falta “${t}”`)};
+    const iniPrim=k=>k&&(["n","c","v","ans","ran","i","(","{","f","frac","sqrt","int","sum","prod","|("].includes(k.t)||(k.t==="|"&&absD===0));
+    function grupo(){if(pega("{")){const e=expr();exige("}","falta fechar chave");return e}if(pega("(")){const e=expr();exige(")","falta fechar parêntese");return e}return potencia()}
+    function expr(){let a=termo();for(;;){if(pega("+"))a={o:"+",a,b:termo()};else if(pega("-"))a={o:"-",a,b:termo()};else return a}}
+    function termo(){let a=unario();for(;;){const k=pk();if(!k)return a;
+      if(k.t==="*"){p++;a={o:"*",a,b:unario()}}else if(k.t==="/"){p++;a={o:"/",a,b:unario()}}else if(k.t==="P"){p++;a={o:"P",a,b:unario()}}else if(k.t==="C"){p++;a={o:"C",a,b:unario()}}
+      else if(k.t==="ang"){p++;a={o:"ang",a,b:unario()}}
+      else if(iniPrim(k))a={o:"*",a,b:potencia()};else return a}}
+    function unario(){if(pega("-"))return {o:"neg",a:unario()};if(pega("+"))return unario();return potencia()}
+    function potencia(){let b=prim();for(;;){if(pega("^")){if(pk()&&pk().t==="{"){p++;const e=expr();exige("}");b={o:"^",a:b,b:e}}else b={o:"^",a:b,b:unario()}}
+      else if(pega("!"))b={o:"!",a:b};else if(pega("%"))b={o:"%",a:b};else if(pega("°")){b={o:"°",a:b};if(pk()&&pk().t==="n"&&T[p+1]&&T[p+1].t==="'"){const m=prim();p++;b={o:"+",a:b,b:{o:"min",a:m}};if(pk()&&pk().t==="n"&&T[p+1]&&T[p+1].t==="'"&&T[p+2]&&T[p+2].t==="'"){const s=prim();p+=2;b={o:"+",a:b,b:{o:"seg",a:s}}}}}
+      else return b}}
+    function limite(){// _{x=a} ou _{a}
+      exige("_","faltam os limites");exige("{");if(pk()&&pk().t==="v"&&T[p+1]&&T[p+1].t==="="){p+=2}const e=expr();exige("}");return e}
+    function prim(){const k=pk();if(!k)throw ERRS("a conta terminou antes da hora");p++;
+      switch(k.t){
+        case "n":if(k.dec)info.dec=true;return {o:"n",v:k.v};
+        case "c":return {o:"n",v:k.v,c:k.nome};
+        case "i":if(!CA.cmplx)throw ERRS("o i só existe no modo complexo (MODE → CMPLX)");return {o:"n",v:{re:0,im:1}};
+        case "v":return {o:"v",v:k.v};
+        case "ans":return {o:"ans"};
+        case "ran":info.num=true;return {o:"ran"};
+        case "(":{const e=expr();if(!pega(")")&&p<T.length)throw ERRS("falta fechar parêntese");return e}
+        case "{":{const e=expr();exige("}","falta fechar chave");return e}
+        case "|(":{const e=expr();exige("|)","falta fechar o módulo");return {o:"f",f:"abs",a:e}}
+        case "|":{absD++;const e=expr();absD--;exige("|","falta fechar o módulo");return {o:"f",f:"abs",a:e}}
+        case "frac":{const s0=p;
+          // derivada: \frac{ⅆ}{ⅆx}( … )|_{x=a}
+          if(T[p]&&T[p].t==="{"&&T[p+1]&&T[p+1].t==="dd"&&T[p+2]&&T[p+2].t==="}"&&T[p+3]&&T[p+3].t==="{"&&T[p+4]&&T[p+4].t==="dd"&&T[p+5]&&T[p+5].t==="v"&&T[p+6]&&T[p+6].t==="}"){
+            p+=7;info.num=true;const corpo=potencia();let em=null;if(pega("|")||pega("|)")){em=limite()}else if(pk()&&pk().t==="_")em=limite();if(!em)throw ERRS("falta o ponto da derivada: |x = …");return {o:"der",a:corpo,em}}
+          p=s0;exige("{");const a=expr();exige("}");exige("{");const b=expr();exige("}");return {o:"/",a,b}}
+        case "sqrt":{let idx=k.idx?{o:"n",v:k.idx}:null;if(pega("i<")){idx=expr();exige("i>")}
+          const a=grupo();return idx?{o:"raiz",a,n:idx}:{o:"f",f:"sqrt",a}}
+        case "f":{let base=null,pot=null;if(k.v==="log"&&pk()&&pk().t==="_"){p++;base=grupo()}
+          if(pk()&&pk().t==="^"){p++;pot=grupo()}// sen²x
+          const a=(pk()&&(pk().t==="("||pk().t==="{"))?grupo():potencia();let r=base?{o:"logb",a,b:base}:{o:"f",f:k.v,a};if(pot){if(pot.o==="neg"&&pot.a.o==="n"&&pot.a.v===1&&["sin","cos","tan"].includes(k.v))r={o:"f",f:"a"+k.v,a};else r={o:"^",a:r,b:pot}}return r}
+        case "int":{info.num=true;let a=null,b=null;for(let q=0;q<2;q++){if(pega("_")){exige("{");a=expr();exige("}")}else if(pega("^")){exige("{");b=expr();exige("}")}}
+          if(a===null||b===null)throw ERRS("a integral precisa dos dois limites");const corpo=expr();if(!pega("dd"))throw ERRS("falta o dx no fim da integral");if(!(pk()&&pk().t==="v"&&pk().v==="X"))throw ERRS("a variável da integral é x");p++;return {o:"int",a:corpo,de:a,ate:b}}
+        case "sum":case "prod":{let a=null,b=null;for(let q=0;q<2;q++){if(pk()&&pk().t==="_"){a=limite()}else if(pega("^")){exige("{");b=expr();exige("}")}}
+          if(a===null||b===null)throw ERRS("faltam os limites de "+(k.t==="sum"?"Σ":"∏"));const corpo=potencia();return {o:k.t,a:corpo,de:a,ate:b}}
+        default:throw ERRS(`“${k.t==="dd"?"dx":k.t}” fora do lugar`)}}
+    // equação (para o SOLVE): esquerda = direita
+    let e=expr(),dir=null;if(pega("="))dir=expr();if(p<T.length)throw ERRS(`sobrou “${T[p].t==="dd"?"dx":T[p].t}” na conta`);return {arv:e,dir,info}}
+  // ---------- avaliação ----------
+  function caAval(n,V){switch(n.o){
+    case "n":return n.v;case "v":return V[n.v];case "ans":return CA.ans;case "ran":return Math.round(Math.random()*1000)/1000;
+    case "+":return cAdd(caAval(n.a,V),caAval(n.b,V));case "-":return cSub(caAval(n.a,V),caAval(n.b,V));case "*":return cMul(caAval(n.a,V),caAval(n.b,V));case "/":return cDiv(caAval(n.a,V),caAval(n.b,V));
+    case "neg":return cNeg(caAval(n.a,V));case "^":return cPow(caAval(n.a,V),caAval(n.b,V));case "!":return fat(caAval(n.a,V));case "%":return cDiv(caAval(n.a,V),100);
+    case "°":{const x=caAval(n.a,V);if(!ehR(x))throw ERRM();return CA.ang==="D"?x:deRad(x*Math.PI/180)}case "min":{const x=caAval(n.a,V);return CA.ang==="D"?x/60:deRad(x/60*Math.PI/180)}case "seg":{const x=caAval(n.a,V);return CA.ang==="D"?x/3600:deRad(x/3600*Math.PI/180)}
+    case "P":return nPr(caAval(n.a,V),caAval(n.b,V));case "C":return nCr(caAval(n.a,V),caAval(n.b,V));
+    case "ang":{const r=caAval(n.a,V),t=paraRad(caAval(n.b,V));if(!CA.cmplx)throw ERRS("forma polar (∠) só no modo complexo");return CX(r*Math.cos(t),r*Math.sin(t))}
+    case "f":{const a=caAval(n.a,V);if(n.f==="sqrt")return cSqrt(a);return FN[n.f](a)}
+    case "raiz":return cRaiz(caAval(n.a,V),caAval(n.n,V));
+    case "logb":return cDiv(cLn(caAval(n.a,V)),cLn(caAval(n.b,V)));
+    case "int":{const a=caAval(n.de,V),b=caAval(n.ate,V);if(!ehR(a)||!ehR(b))throw ERRM();return caIntegral(x=>{const r=caAval(n.a,Object.assign({},V,{X:x}));if(!ehR(r))throw ERRM();return r},a,b)}
+    case "der":{const x0=caAval(n.em,V);if(!ehR(x0))throw ERRM();return caDerivada(x=>{const r=caAval(n.a,Object.assign({},V,{X:x}));if(!ehR(r))throw ERRM();return r},x0)}
+    case "sum":case "prod":{let a=caAval(n.de,V),b=caAval(n.ate,V);if(!ehR(a)||!ehR(b)||Math.abs(a-Math.round(a))>1e-9||Math.abs(b-Math.round(b))>1e-9)throw ERRM("os limites precisam ser inteiros");a=Math.round(a);b=Math.round(b);
+      if(b-a>1e6)throw ERRM("termos demais");let r=n.o==="sum"?0:1;for(let x=a;x<=b;x++){const t=caAval(n.a,Object.assign({},V,{X:x}));r=n.o==="sum"?cAdd(r,t):cMul(r,t)}return r}}
+    throw ERRS()}
+  // integral definida: Gauss–Kronrod (7–15) adaptativa
+  const GK_X=[0.991455371120813,0.949107912342759,0.864864423359769,0.741531185599394,0.586087235467691,0.405845151377397,0.207784955007898,0],
+    GK_W=[0.022935322010529,0.063092092629979,0.104790010322250,0.140653259715525,0.169004726639267,0.190350578064785,0.204432940075298,0.209482141084728],G_W=[0.129484966168870,0.279705391489277,0.381830050505119,0.417959183673469];
+  function caIntegral(f,a,b){if(a===b)return 0;let cont=0;
+    function gk(a,b){const c=(a+b)/2,h=(b-a)/2;let k=GK_W[7]*f(c),g=G_W[3]*f(c);for(let j=0;j<7;j++){const d=h*GK_X[j],s=f(c-d)+f(c+d);k+=GK_W[j]*s;if(j%2===1)g+=G_W[(j-1)/2]*s}return [k*h,Math.abs((k-g)*h)]}
+    function rec(a,b,tol,prof){cont++;if(cont>4000)throw ERRM("integral não converge");const [v,e]=gk(a,b);if(e<=tol||prof>40)return v;const m=(a+b)/2;return rec(a,m,tol/2,prof+1)+rec(m,b,tol/2,prof+1)}
+    const v=rec(a,b,1e-11*Math.max(1,Math.abs(gk(a,b)[0])),0);if(!isFinite(v))throw ERRM("integral infinita");return v}
+  function caDerivada(f,x){const h=1e-3*Math.max(1,Math.abs(x));const d=(f(x-2*h)-8*f(x-h)+8*f(x+h)-f(x+2*h))/(12*h),h2=h/2,d2=(f(x-2*h2)-8*f(x-h2)+8*f(x+h2)-f(x+2*h2))/(12*h2);
+    const r=d2+(d2-d)/15;if(!isFinite(r))throw ERRM("derivada não existe nesse ponto");return Math.abs(r)<1e-11?0:r}
+  // SOLVE: acha x com esquerda − direita = 0 (Newton, com busca de mudança de sinal se precisar)
+  function caResolver(arv,dir,x0){const g=x=>{const V=Object.assign({},CA.vars,{X:x});const r=cSub(caAval(arv,V),dir?caAval(dir,V):0);if(!ehR(r))throw ERRM();return r};
+    const tenta=x=>{for(let k=0;k<100;k++){let fx;try{fx=g(x)}catch(e){return null}if(Math.abs(fx)<1e-14)return x;const h=1e-7*Math.max(1,Math.abs(x));let d;try{d=(g(x+h)-g(x-h))/(2*h)}catch(e){return null}
+        if(!isFinite(d)||d===0)return null;let nx=x-fx/d;if(!isFinite(nx))return null;if(Math.abs(nx-x)<1e-13*Math.max(1,Math.abs(x)))return nx;x=nx}let f;try{f=g(x)}catch(e){return null}return Math.abs(f)<1e-9?x:null};
+    let r=tenta(x0);if(r===null){for(const raio of [1,10,100,1000,1e4]){const N=400;let ant=null,xa=null;for(let k=0;k<=N;k++){const x=x0-raio+2*raio*k/N;let v;try{v=g(x)}catch(e){ant=null;continue}
+        if(ant!==null&&Math.sign(v)!==Math.sign(ant)){let a=xa,b=x,fa=ant;for(let q=0;q<200;q++){const m=(a+b)/2,fm=g(m);if(Math.sign(fm)===Math.sign(fa)){a=m;fa=fm}else b=m}r=tenta((a+b)/2);if(r===null)r=(a+b)/2;break}ant=v;xa=x}if(r!==null)break}}
+    if(r===null)throw new CErr("Can't Solve","não achei solução perto do valor inicial de X; mude X e tente de novo");return {x:Math.abs(r)<1e-13?0:r,lr:g(r)}}
+  // ---------- apresentação dos números (padrão brasileiro) ----------
+  function caDec(x,tex){if(!isFinite(x))throw ERRM("resultado grande demais");if(x===0)return "0";const neg=x<0,a=Math.abs(x);let s;
+    if(CA.fix!==null&&a<1e10&&a>=1e-9){s=a.toFixed(CA.fix)}else{const e=Math.floor(Math.log10(a));
+      if(e>=10||e<-3){let m=a/Math.pow(10,e);let ms=m.toPrecision(10);if(parseFloat(ms)>=10){ms=(m/10).toPrecision(10);return caSci(neg,ms,e+1,tex)}return caSci(neg,ms,e,tex)}
+      s=a.toPrecision(10);if(s.includes("e")){s=a.toFixed(Math.max(0,9-e))}if(s.includes("."))s=s.replace(/0+$/,"").replace(/\.$/,"")}
+    s=s.replace(".",tex?"{,}":",");return (neg?"-":"")+s}
+  function caSci(neg,ms,e,tex){ms=ms.replace(/0+$/,"").replace(/\.$/,"").replace(".",tex?"{,}":",");return (neg?"-":"")+ms+(tex?`\\times10^{${e}}`:"×10^"+e)}
+  // fração contínua: x ≈ p/q com q ≤ qmax
+  function caRac(x,qmax){if(!isFinite(x))return null;const s=Math.sign(x)||1;x=Math.abs(x);let h0=0,h1=1,k0=1,k1=0,y=x;
+    for(let i=0;i<40;i++){const a=Math.floor(y),h2=a*h1+h0,k2=a*k1+k0;if(k2>qmax)break;h0=h1;h1=h2;k0=k1;k1=k2;if(Math.abs(x-h1/k1)<=1e-11*Math.max(1,x))return [s*h1,k1];const f=y-a;if(f<1e-15)break;y=1/f}
+    return null}
+  const caFr=(p,q,tex)=>{const s=p<0?"-":"";p=Math.abs(p);return q===1?s+p:tex?`${s}\\frac{${p}}{${q}}`:`${s}${p}/${q}`};
+  const caQL=[];for(let r=2;r<=1000;r++){let ok=true;for(let d=2;d*d<=r;d++)if(r%(d*d)===0){ok=false;break}if(ok)caQL.push(r)}
+  // forma exata de um real: inteiro, fração, a√r/b, (a+b√r)/d, kπ/q
+  function caExato(x){if(!isFinite(x))return null;const ax=Math.abs(x);if(ax>1e12||(ax<1e-9&&x!==0))return null;
+    if(Math.abs(x-Math.round(x))<=1e-11*Math.max(1,ax))return String(Math.round(x));
+    let r=caRac(x,9999);if(r&&Math.abs(r[0])<1e9)return caFr(r[0],r[1],true);
+    const q2=caRac(x*x,9999);if(q2&&q2[0]*q2[1]<1e7){let N=q2[0]*q2[1],k=1;for(let d=2;d*d<=N;d++)while(N%(d*d)===0){N/=d*d;k*=d}if(N>1&&N<=1000){const g=gcdN(k,q2[1]);const a=k/g,b=q2[1]/g,s=x<0?"-":"";
+      const raiz=`${a===1?"":a}\\sqrt{${N}}`;return b===1?s+raiz:`${s}\\frac{${raiz}}{${b}}`}}
+    for(const R of caQL){if(R>200)break;const sR=Math.sqrt(R);for(let d=1;d<=60;d++)for(let b=1;b<=60;b++)for(const sb of [1,-1]){const a=x*d-sb*b*sR;if(Math.abs(a-Math.round(a))<1e-10*Math.max(1,Math.abs(x))*d&&Math.abs(a)<1e5){const A=Math.round(a);if(A===0)continue;
+      const g=gcdN(gcdN(Math.abs(A),b),d);const A2=A/g,B2=b/g,D2=d/g;const num=`${A2}${sb>0?"+":"-"}${B2===1?"":B2}\\sqrt{${R}}`;return D2===1?num:`\\frac{${num}}{${D2}}`}}}
+    const qp=caRac(x/Math.PI,1000);if(qp&&Math.abs(qp[0])<=10000){const [p,q]=qp,s=p<0?"-":"",P=Math.abs(p);const n=(P===1?"":P)+"\\pi";return q===1?s+n:`${s}\\frac{${n}}{${q}}`}
+    return null}
+  function gcdN(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a}
+  // número (real ou complexo) → LaTeX; exato=true tenta a forma exata
+  function caTex(v,exato){if(ehR(v))return (exato&&caExato(v))||caDec(v,true);
+    const a=v.re,b=v.im,ta=(exato&&caExato(a))||caDec(a,true),tb0=(exato&&caExato(Math.abs(b)))||caDec(Math.abs(b),true),tb=tb0==="1"?"":tb0;
+    if(Math.abs(a)<1e-300)return (b<0?"-":"")+(tb.startsWith("\\frac")?tb+"\\,i":tb+"i");return `${ta}${b<0?"-":"+"}${tb.startsWith("\\frac")?tb+"\\,i":tb+"i"}`}
+  function caPolar(v){const r=cAbs(v),t=deRad(cArg(v));return `${caExato(r)||caDec(r,true)}\\angle ${caExato(t)||caDec(t,true)}${CA.ang==="D"?"^{\\circ}":""}`}
+  function caGMS(x){if(!ehR(x))return null;const s=x<0?"-":"";x=Math.abs(x);let g=Math.floor(x),m=Math.floor((x-g)*60),sg=((x-g)*60-m)*60;sg=Math.round(sg*100)/100;if(sg>=60){sg-=60;m++}if(m>=60){m-=60;g++}
+    return `${s}${g}^{\\circ}\\,${m}'\\,${caDec(sg,true)}''`}
+  function caEng(x){if(!ehR(x)||x===0)return null;const e=Math.floor(Math.log10(Math.abs(x))),e3=Math.floor(e/3)*3;return caDec(x/Math.pow(10,e3),true).replace(/\\times10\^\{-?\d+\}/,"")+`\\times10^{${e3}}`}
+  // calcula uma linha do visor: devolve valor e as formas de mostrar
+  function caCalc(latex,opc){opc=opc||{};const P=caParse(latex);if(P.dir&&!opc.solve)throw ERRS("o sinal = só serve no SOLVE (SHIFT CALC)");
+    const v=caAval(P.arv,Object.assign({},CA.vars,opc.vars||{}));if(typeof v==="number"&&!isFinite(v))throw ERRM("resultado grande demais");
+    const ex=caTex(v,true),dc=caTex(v,false);return {v,ex,dc,decPadrao:P.info.dec||P.info.num||ex===dc}}
+  // ---------- frações exatas (BigInt): sistemas, matrizes, vetores e equações sem arredondar ----------
+  const bAbs=a=>a<0n?-a:a,bGcd=(a,b)=>{a=bAbs(a);b=bAbs(b);while(b){[a,b]=[b,a%b]}return a};
+  function Q(n,d){n=BigInt(n);d=d===undefined?1n:BigInt(d);if(d===0n)throw ERRM("divisão por zero");if(d<0n){n=-n;d=-d}const g=bGcd(n,d)||1n;return {n:n/g,d:d/g}}
+  const QR={zero:()=>Q(0),um:()=>Q(1),soma:(a,b)=>Q(a.n*b.d+b.n*a.d,a.d*b.d),sub:(a,b)=>Q(a.n*b.d-b.n*a.d,a.d*b.d),mul:(a,b)=>Q(a.n*b.n,a.d*b.d),div:(a,b)=>{if(b.n===0n)throw ERRM("divisão por zero");return Q(a.n*b.d,a.d*b.n)},
+    neg:a=>({n:-a.n,d:a.d}),nulo:a=>a.n===0n,num:a=>Number(a.n)/Number(a.d),tex:a=>a.d===1n?String(a.n):`${a.n<0n?"-":""}\\frac{${bAbs(a.n)}}{${a.d}}`,txt:a=>a.d===1n?String(a.n):`${a.n}/${a.d}`};
+  // números decimais quando alguma entrada não é racional (√2, π…)
+  const FR={zero:()=>0,um:()=>1,soma:(a,b)=>a+b,sub:(a,b)=>a-b,mul:(a,b)=>a*b,div:(a,b)=>{if(Math.abs(b)<1e-300)throw ERRM("divisão por zero");return a/b},neg:a=>-a,nulo:a=>Math.abs(a)<1e-12,num:a=>a,
+    tex:a=>caExato(a)||caDec(a,true),txt:a=>caDec(a,false)};
+  // lê o que o professor digitou numa casinha: "3", "-2,5", "1/3", "2 1/2", ou uma conta ("√2", "pi/4", "sin(30)")
+  function qLer(s){s=String(s==null?"":s).trim().replace(/−/g,"-");if(s==="")return Q(0);
+    let m=s.match(/^([+-]?)(\d+)\s+(\d+)\/(\d+)$/);if(m){const q=Q(BigInt(m[2])*BigInt(m[4])+BigInt(m[3]),m[4]);return m[1]==="-"?QR.neg(q):q}
+    m=s.match(/^([+-]?\d+(?:[.,]\d+)?)(?:\/([+-]?\d+(?:[.,]\d+)?))?$/);if(m){const dq=t=>{const [i,f=""]=t.replace(",",".").split(".");return Q(BigInt(i+f),10n**BigInt(f.length))};return m[2]?QR.div(dq(m[1]),dq(m[2])):dq(m[1])}
+    const r=caCalc(s);if(!ehR(r.v))throw ERRM("use números reais aqui");const fr=caRac(r.v,1e6);if(fr&&Math.abs(r.v-fr[0]/fr[1])<1e-12*Math.max(1,Math.abs(r.v)))return Q(fr[0],fr[1]);return r.v}
+  // escolhe a aritmética: frações exatas se tudo for racional; senão, decimais
+  function qAnel(lista){return lista.every(x=>typeof x==="object")?QR:FR}
+  const qConv=(x,A)=>A===QR?x:(typeof x==="object"?Number(x.n)/Number(x.d):x);
+  // eliminação de Gauss–Jordan (sistemas, inversa, posto)
+  function qGauss(M,A){M=M.map(l=>l.slice());const n=M.length,c=M[0].length;let lin=0;const piv=[];
+    for(let col=0;col<c&&lin<n;col++){let k=-1,best=0;for(let i=lin;i<n;i++){if(!A.nulo(M[i][col])){const v=Math.abs(A.num(M[i][col]));if(A===QR){k=i;break}if(v>best){best=v;k=i}}}if(k<0)continue;
+      [M[lin],M[k]]=[M[k],M[lin]];const p=M[lin][col];M[lin]=M[lin].map(v=>A.div(v,p));
+      for(let i=0;i<n;i++)if(i!==lin&&!A.nulo(M[i][col])){const f=M[i][col];M[i]=M[i].map((v,j)=>A.sub(v,A.mul(f,M[lin][j])))}piv.push(col);lin++}
+    return {M,piv}}
+  function qDet(M,A){const n=M.length;M=M.map(l=>l.slice());let d=A.um();for(let col=0;col<n;col++){let k=-1,best=-1;for(let i=col;i<n;i++)if(!A.nulo(M[i][col])){const v=Math.abs(A.num(M[i][col]));if(A===QR){k=i;break}if(v>best){best=v;k=i}}
+      if(k<0)return A.zero();if(k!==col){[M[k],M[col]]=[M[col],M[k]];d=A.neg(d)}d=A.mul(d,M[col][col]);for(let i=col+1;i<n;i++){const f=A.div(M[i][col],M[col][col]);for(let j=col;j<n;j++)M[i][j]=A.sub(M[i][j],A.mul(f,M[col][j]))}}return d}
+  // sistema linear n×n: devolve {tipo:"única"|"nenhuma"|"infinitas", sol}
+  function qSistema(Mat,A){const n=Mat.length,{M,piv}=qGauss(Mat,A);
+    for(let i=0;i<n;i++)if(M[i].slice(0,n).every(v=>A.nulo(v))&&!A.nulo(M[i][n]))return {tipo:"nenhuma"};
+    if(piv.filter(c=>c<n).length<n)return {tipo:"infinitas"};const sol=Array(n);for(let i=0;i<n;i++)sol[piv[i]]=M[i][n];return {tipo:"única",sol}}
+  const qMatOp={
+    soma:(X,Y,A)=>{if(X.length!==Y.length||X[0].length!==Y[0].length)throw ERRM("as matrizes precisam ter o mesmo tamanho");return X.map((l,i)=>l.map((v,j)=>A.soma(v,Y[i][j])))},
+    sub:(X,Y,A)=>{if(X.length!==Y.length||X[0].length!==Y[0].length)throw ERRM("as matrizes precisam ter o mesmo tamanho");return X.map((l,i)=>l.map((v,j)=>A.sub(v,Y[i][j])))},
+    mul:(X,Y,A)=>{if(X[0].length!==Y.length)throw ERRM(`nº de colunas da 1ª (${X[0].length}) ≠ nº de linhas da 2ª (${Y.length})`);return X.map(l=>Y[0].map((_,j)=>l.reduce((s,v,k)=>A.soma(s,A.mul(v,Y[k][j])),A.zero())))},
+    esc:(k,X,A)=>X.map(l=>l.map(v=>A.mul(k,v))),tr:X=>X[0].map((_,j)=>X.map(l=>l[j])),
+    det:(X,A)=>{if(X.length!==X[0].length)throw ERRM("determinante só de matriz quadrada");return qDet(X,A)},
+    inv:(X,A)=>{const n=X.length;if(n!==X[0].length)throw ERRM("inversa só de matriz quadrada");if(A.nulo(qDet(X,A)))throw ERRM("det = 0: a matriz não tem inversa");
+      const {M}=qGauss(X.map((l,i)=>l.concat(Array.from({length:n},(_,j)=>i===j?A.um():A.zero()))),A);return M.map(l=>l.slice(n))}};
+  const qMatTex=(X,A)=>`\\begin{bmatrix}${X.map(l=>l.map(v=>A.tex(v)).join("&")).join("\\\\")}\\end{bmatrix}`;
+  // raiz quadrada exata de uma fração: devolve {k, r, d} com √(p/q) = k√r / d  (r livre de quadrados)
+  function qRaiz(q){let N=q.n*q.d,k=1n;const D=q.d;if(N<0n)N=-N;let r=1n,f=2n;let M=N;while(f*f<=M){while(M%(f*f)===0n){M/=f*f;k*=f}f++}
+    // M ainda pode ter fatores quadrados grandes só se N for enorme: aceita
+    r=M;const g=bGcd(k,D);return {k:k/g,r,d:D/g}}
+  // u + v√r (u, v frações) → LaTeX com um só denominador
+  function qTexRaiz(u,v,r,imag){const D=(u.d*v.d)/bGcd(u.d,v.d),A=u.n*(D/u.d),B=v.n*(D/v.d),rt=r===1n?"":`\\sqrt{${r}}`;
+    if(r===1n&&!imag)return QR.tex(Q(A+B,D));
+    if(imag){// parte real ± parte imaginária
+      const re=QR.tex(Q(A,D)),bb=Q(bAbs(B),D);const im=(bb.n===1n?"":String(bb.n))+rt;const imt=bb.d===1n?(im?im+"\\,i":"i"):`\\frac{${im||1}}{${bb.d}}i`;
+      return A===0n?(B<0n?"-":"")+imt:`${re}${B<0n?"-":"+"}${imt}`}
+    const bt=(bAbs(B)===1n?"":String(bAbs(B)))+rt;const num=A===0n?(B<0n?"-":"")+bt:`${A}${B<0n?"-":"+"}${bt}`;if(D===1n)return num;
+    if(A===0n){const g=bGcd(B,D);return `${B<0n?"-":""}\\frac{${bAbs(B/g)===1n?"":bAbs(B/g)}${rt}}{${D/g}}`}return `\\frac{${num}}{${D}}`}
+  // ---------- equações polinomiais (grau 2, 3 e 4) ----------
+  function qHorner(c,x,A){return c.reduce((s,a)=>A.soma(A.mul(s,x),a),A.zero())}
+  function qDivisores(n){n=bAbs(n);const r=[];if(n===0n)return r;if(n>10n**12n)return null;for(let d=1n;d*d<=n;d++)if(n%d===0n){r.push(d);if(d*d!==n)r.push(n/d)}return r}
+  // raízes de polinômio (coeficientes do maior grau ao termo independente)
+  function polRaizes(coef){let A=qAnel(coef);let c=coef.map(x=>qConv(x,A));if(A.nulo(c[0]))throw ERRM("o coeficiente de maior grau não pode ser zero");const R=[];
+    if(A===QR){// raízes racionais (teorema das raízes racionais), com repetição
+      for(let guarda=0;c.length>3&&guarda<4;guarda++){let L=c.reduce((m,q)=>m*q.d/bGcd(m,q.d),1n);const ci=c.map(q=>q.n*(L/q.d));while(ci.length>1&&ci[ci.length-1]===0n){ci.pop();c.pop();R.push({tex:"0",v:0})}if(c.length<=3)break;
+        const P=qDivisores(ci[ci.length-1]),Qd=qDivisores(ci[0]);if(!P||!Qd)break;let achou=null;
+        for(const p of P){for(const q of Qd){for(const s of [1n,-1n]){const x=Q(s*p,q);if(QR.nulo(qHorner(c,x,QR))){achou=x;break}}if(achou)break}if(achou)break}
+        if(!achou)break;R.push({tex:QR.tex(achou),v:QR.num(achou)});const nc=[c[0]];for(let i=1;i<c.length-1;i++)nc.push(QR.soma(c[i],QR.mul(nc[i-1],achou)));c=nc}
+      if(c.length===3){const [a,b,cc]=c,D=QR.sub(QR.mul(b,b),QR.mul(Q(4),QR.mul(a,cc))),u=QR.div(QR.neg(b),QR.mul(Q(2),a));
+        if(QR.nulo(D)){R.push({tex:QR.tex(u),v:QR.num(u)},{tex:QR.tex(u),v:QR.num(u)})}
+        else{const s=qRaiz(D.n<0n?QR.neg(D):D),v=QR.div(Q(s.k,s.d),QR.mul(Q(2),a)),vv=QR.num(v)*Math.sqrt(Number(s.r));
+          if(D.n>0n){R.push({tex:s.r===1n?QR.tex(QR.soma(u,v)):qTexRaiz(u,v,s.r),v:QR.num(u)+vv},{tex:s.r===1n?QR.tex(QR.sub(u,v)):qTexRaiz(u,QR.neg(v),s.r),v:QR.num(u)-vv})}
+          else{const va=v.n<0n?QR.neg(v):v,vn=QR.num(va)*Math.sqrt(Number(s.r));R.push({tex:qTexRaiz(u,va,s.r,true),v:{re:QR.num(u),im:vn}},{tex:qTexRaiz(u,QR.neg(va),s.r,true),v:{re:QR.num(u),im:-vn}})}}
+        c=[c[0]]}
+      else if(c.length===2){const x=QR.div(QR.neg(c[1]),c[0]);R.push({tex:QR.tex(x),v:QR.num(x)});c=[c[0]]}
+      if(c.length>1){A=FR;c=c.map(q=>QR.num(q))}else return R}
+    // o que sobrou: Durand–Kerner (todas as raízes complexas) + refinamento de Newton
+    const n=c.length-1,a=c.map(v=>v/c[0]);let z=Array.from({length:n},(_,k)=>({re:Math.cos(2*Math.PI*k/n+0.4)*0.9,im:Math.sin(2*Math.PI*k/n+0.4)*0.9}));
+    const pv=x=>a.reduce((s,ai)=>cAdd(cMul(s,x),ai),0);
+    for(let it=0;it<500;it++){let mx=0;z=z.map((zi,i)=>{let den=1;z.forEach((zj,j)=>{if(j!==i)den=cMul(den,cSub(zi,zj))});const d=cDiv(pv(zi),den);mx=Math.max(mx,cAbs(d));return cSub(zi,d)});if(mx<1e-15)break}
+    z.forEach(zi=>{let re=Re(zi),im=Im(zi);if(Math.abs(im)<1e-9*Math.max(1,Math.abs(re)))im=0;const v=im===0?re:{re,im};R.push({tex:caTex(v,true),v})});return R}
+  // ---------- estatística ----------
+  function caNums(txt){return String(txt).split(/[\s;]+/).filter(Boolean).map(t=>{const r=qLer(t);return typeof r==="object"?QR.num(r):r})}
+  function caEstat(x,y,fr){const n0=x.length;if(!n0)throw ERRM("digite os dados de x");fr=fr&&fr.length?fr:x.map(()=>1);if(fr.length!==n0)throw ERRM("a frequência precisa ter um valor para cada x");if(y&&y.length&&y.length!==n0)throw ERRM("x e y precisam ter a mesma quantidade de valores");
+    const n=fr.reduce((s,v)=>s+v,0),sx=x.reduce((s,v,i)=>s+v*fr[i],0),sx2=x.reduce((s,v,i)=>s+v*v*fr[i],0),med=sx/n,vp=Math.max(0,sx2/n-med*med);
+    const exp=[];x.forEach((v,i)=>{for(let k=0;k<Math.round(fr[i]);k++)exp.push(v)});exp.sort((a,b)=>a-b);const m=exp.length;
+    const mediana=k=>{const L=exp.slice(k[0],k[1]),t=L.length;return t%2?L[(t-1)/2]:(L[t/2-1]+L[t/2])/2};const Me=mediana([0,m]);
+    const Q1=m>1?mediana([0,Math.floor(m/2)]):exp[0],Q3=m>1?mediana([Math.ceil(m/2),m]):exp[0];
+    const cont=new Map();exp.forEach(v=>cont.set(v,(cont.get(v)||0)+1));const mx=Math.max(...cont.values()),moda=mx>1?[...cont].filter(([,c])=>c===mx).map(([v])=>v):[];
+    const r={n,sx,sx2,med,vp,sp:n>1?Math.sqrt(vp*n/(n-1)):NaN,dp:Math.sqrt(vp),va:n>1?vp*n/(n-1):NaN,min:exp[0],max:exp[m-1],Me,Q1,Q3,moda};
+    if(y&&y.length){const sy=y.reduce((s,v,i)=>s+v*fr[i],0),sy2=y.reduce((s,v,i)=>s+v*v*fr[i],0),sxy=x.reduce((s,v,i)=>s+v*y[i]*fr[i],0),my=sy/n;
+      const Sxx=sx2-sx*sx/n,Syy=sy2-sy*sy/n,Sxy=sxy-sx*sy/n;Object.assign(r,{sy,sy2,sxy,my,dpy:Math.sqrt(Math.max(0,sy2/n-my*my))});
+      if(Sxx>0){r.b=Sxy/Sxx;r.a=my-r.b*med;r.r=Syy>0?Sxy/Math.sqrt(Sxx*Syy):NaN}}
+    return r}
+  // ---------- bases ----------
+  const BASES={DEC:10,HEX:16,BIN:2,OCT:8};
+  function caBaseLer(s,b){s=String(s).trim().toUpperCase().replace(/\s/g,"");if(!s)throw ERRS("digite um número");const neg=s.startsWith("-");if(neg)s=s.slice(1);
+    const dig="0123456789ABCDEF".slice(0,b);if(!s.split("").every(c=>dig.includes(c)))throw ERRS(`“${s}” não é número na base ${b}`);let v=0n;for(const c of s)v=v*BigInt(b)+BigInt(dig.indexOf(c));return neg?-v:v}
+  function caBaseMostra(v,b){if(v<0n&&b!==10){const m=(1n<<32n)+v;if(m<0n)throw ERRM("fora do limite de 32 bits");return m.toString(b).toUpperCase()}return v.toString(b).toUpperCase()}
+  // ---------- calculadora: teclas (principal, SHIFT em laranja, ALPHA em vermelho) ----------
+  const CT=(p,s,a,c,k,ks,ka,op)=>({p,s,a,c,k,ks,ka,op}),I=t=>"i:"+t;
+  const CA_FUN=[
+    CT("SHIFT","","","sh","shift"),CT("ALPHA","","","al","alpha"),"PAD",CT("MODE","SETUP","","ctl","mode","setup"),CT("ON","","","ctl","on"),
+    CT("CALC","SOLVE","=","fn","calc","solve",I("=")),CT("∫<small>□</small>","d/dx","","fn",I("\\int_{#?}^{#?}#0\\,\\mathrm{d}x"),I("\\left.\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(#0\\right)\\right|_{x=#?}")),
+    CT("x<sup>−1</sup>","x!","","fn",I("^{-1}"),I("!"),null,true),CT("log<sub>□</sub>□","Σ","","fn",I("\\log_{#?}\\left(#0\\right)"),I("\\sum_{x=#?}^{#?}\\left(#0\\right)")),
+    CT("<span class='ckfr'><i>□</i><i>□</i></span>","","","fn",I("\\frac{#@}{#?}")),CT("√□","∛□","","fn",I("\\sqrt{#0}"),I("\\sqrt[3]{#0}")),CT("x²","x³","","fn",I("^{2}"),I("^{3}"),null,true),
+    CT("x<sup>□</sup>","<sup>□</sup>√□","","fn",I("^{#?}"),I("\\sqrt[#?]{#0}"),null,true),CT("log","10<sup>□</sup>","","fn",I("\\log\\left(#0\\right)"),I("10^{#0}")),CT("ln","e<sup>□</sup>","","fn",I("\\ln\\left(#0\\right)"),I("e^{#0}")),
+    CT("(−)","∠","A","fn",I("-"),I("\\angle "),I("A")),CT("°′″","","B","fn","grau",null,I("B")),CT("hyp","Abs","C","fn","hyp",I("\\left|#0\\right|"),I("C")),
+    CT("sin","sin<sup>−1</sup>","D","fn","sin","asin",I("D")),CT("cos","cos<sup>−1</sup>","E","fn","cos","acos",I("E")),CT("tan","tan<sup>−1</sup>","F","fn","tan","atan",I("F")),
+    CT("RCL","STO","","fn","rcl","sto"),CT("ENG","i","","fn","eng",I("i")),CT("(","%","","fn",I("\\left(#0\\right)"),I("\\%"),null,false),CT(")","","X","fn",I(")"),null,I("X")),
+    CT("S⇔D","","Y","fn","sd",null,I("Y")),CT("M+","M−","M","fn","mmais","mmenos",I("M"))];
+  const CA_NUM=[
+    CT("7","","","num",I("7")),CT("8","","","num",I("8")),CT("9","","","num",I("9")),CT("DEL","","","del","del"),CT("AC","","","del","ac"),
+    CT("4","","","num",I("4")),CT("5","","","num",I("5")),CT("6","","","num",I("6")),CT("×","nPr","","op",I("\\times"),I("\\mathrm{P}"),null,true),CT("÷","nCr","","op",I("\\div"),I("\\mathrm{C}"),null,true),
+    CT("1","","","num",I("1")),CT("2","","","num",I("2")),CT("3","","","num",I("3")),CT("+","∏","","op",I("+"),I("\\prod_{x=#?}^{#?}\\left(#0\\right)"),null,true),CT("−","","","op",I("-"),null,null,true),
+    CT("0","","","num",I("0")),CT(",","Ran#","","num",I("{,}"),I("\\mathrm{Ran\\#}")),CT("×10<sup>x</sup>","π","e","num",I("\\times10^{#?}"),I("\\pi"),I("e")),CT("Ans","","","num",I("\\mathrm{Ans}")),CT("=","≈","","igual","igual","aprox")];
+  const CS={shift:false,alpha:false,hyp:false,sto:false,mostrando:false,res:null,forma:"ex",lx:"",hist:[],hi:-1,menu:null,erro:false,aba:"hist"};
+  let caUI=false;
+  const caMf=()=>$("caMf");
+  function caLerCfg(){try{const c=JSON.parse(localStorage.getItem("lousaCalcCfg")||"{}");if(c.ang)CA.ang=c.ang;CA.cmplx=!!c.cmplx;CA.fix=c.fix===undefined?null:c.fix;if(c.vars)Object.assign(CA.vars,c.vars);if(c.ans!==undefined)CA.ans=c.ans}catch(e){}
+    try{CS.hist=JSON.parse(localStorage.getItem("lousaCalcHist")||"[]")}catch(e){CS.hist=[]}}
+  function caGravar(){try{localStorage.setItem("lousaCalcCfg",JSON.stringify({ang:CA.ang,cmplx:CA.cmplx,fix:CA.fix,vars:CA.vars,ans:CA.ans}));localStorage.setItem("lousaCalcHist",JSON.stringify(CS.hist.slice(0,100)))}catch(e){}}
+  function caTeclaHTML(t){if(t==="PAD")return `<div class="capad" role="group" aria-label="Setas"><button type="button" class="cpu" data-c="cima" aria-label="Para cima (histórico)">▲</button><button type="button" class="cpl" data-c="esq" aria-label="Para a esquerda">◀</button><span>REPLAY</span><button type="button" class="cpr" data-c="dir" aria-label="Para a direita">▶</button><button type="button" class="cpd" data-c="baixo" aria-label="Para baixo (histórico)">▼</button></div>`;
+    return `<div class="ckw"><div class="ckl"><i class="s">${t.s||""}</i><i class="a">${t.a||""}</i></div><button type="button" class="cak ${t.c}">${t.p}</button></div>`}
+  function caMontar(){caLerCfg();
+    const fun=$("caFun"),num=$("caNum");fun.innerHTML=CA_FUN.map(caTeclaHTML).join("");num.innerHTML=CA_NUM.map(caTeclaHTML).join("");
+    [...fun.querySelectorAll(".ckw")].forEach((w,i)=>{const t=CA_FUN.filter(x=>x!=="PAD")[i];w.querySelector("button").addEventListener("click",()=>caTecla(t))});
+    [...num.querySelectorAll(".ckw")].forEach((w,i)=>w.querySelector("button").addEventListener("click",()=>caTecla(CA_NUM[i])));
+    fun.querySelectorAll(".capad button").forEach(b=>b.addEventListener("click",()=>{CS.shift=CS.alpha=false;caAcao(b.dataset.c,{})}));
+    document.querySelectorAll("#caTec button").forEach(b=>b.addEventListener("mousedown",e=>e.preventDefault()));
+    $("caFechar").onclick=fecharModais;$("caQuadro").onclick=caResQuadro;
+    document.querySelectorAll(".caaba").forEach(b=>b.onclick=()=>caAba(b.dataset.a));
+    $("mCa").addEventListener("keydown",caTeclado);
+    edCarregar();ED.carregandoML.then(caCriarVisor);caInd();caAba(CS.aba)}
+  function caCriarVisor(){const box=$("caEnt");if(caMf())return;let el;
+    if(ED.ml&&window.MathfieldElement){try{MathfieldElement.decimalSeparator=","}catch(e){}el=new MathfieldElement();el.setAttribute("math-virtual-keyboard-policy","manual");box.innerHTML="";box.appendChild(el);
+      try{el.smartFence=true;el.smartMode=false;el.mathModeSpace="\\,";el.inlineShortcuts=Object.assign({},el.inlineShortcuts,{Ans:"\\mathrm{Ans}"})}catch(e){}
+      el.addEventListener("move-out",e=>{if(e.detail.direction==="upward"){e.preventDefault();caHistNav(1)}else if(e.detail.direction==="downward"){e.preventDefault();caHistNav(-1)}})}
+    else{el=document.createElement("input");el.className="cainp";el.placeholder="sem internet: digite, ex.: 2/3+sqrt(2)";box.innerHTML="";box.appendChild(el)}
+    el.id="caMf";el.setAttribute("aria-label","Visor da calculadora");setTimeout(()=>el.focus(),50)}
+  function abrirCa(aba){modo("quadro");$("mCa").classList.add("on");if(!caUI){caMontar();caUI=true}if(aba)caAba(aba);setTimeout(()=>{const m=caMf();if(m)m.focus()},80)}
+  // ---------- indicadores do visor ----------
+  function caInd(){const v=CA.vars.M;const temM=ehR(v)?v!==0:true;
+    $("caInd").innerHTML=[["S",CS.shift],["A",CS.alpha],["M",temM],["STO",CS.sto],["hyp",CS.hyp],[CA.ang,true],["ℂ",CA.cmplx],[CA.fix!==null?"FIX"+CA.fix:"",CA.fix!==null],["Math ▲",CS.hist.length>0]].map(([t,on])=>`<span class="${on?"on":""}">${t}</span>`).join("");
+    document.querySelectorAll("#caTec .sh").forEach(b=>b.classList.toggle("ativo",CS.shift));document.querySelectorAll("#caTec .al").forEach(b=>b.classList.toggle("ativo",CS.alpha))}
+  // ---------- teclas ----------
+  function caTecla(t){if(CS.erro&&!["esq","dir"].includes(t.k))caErroFecha();
+    if(CS.sto&&t.k!=="shift"){CS.sto=false;const a=t.ka&&t.ka.startsWith("i:")?t.ka.slice(2):"";if(/^[A-FMXY]$/.test(a)){caGuardar(a);caInd();return}caInd()}
+    let ac=CS.shift?t.ks:CS.alpha?t.ka:t.k;if(t.k==="shift"||t.k==="alpha")ac=t.k;else{CS.shift=false;CS.alpha=false}
+    if(ac)caAcao(ac,t);caInd();const m=caMf();if(m&&!CS.menu)m.focus()}
+  function caAcao(ac,t){const mf=caMf();if(!mf)return;
+    if(CS.menu){
+      if(CS.menu.form){const inp=document.activeElement,naForm=inp&&inp.tagName==="INPUT"&&inp.closest("#caMenu");
+        if(ac==="igual"){CS.menu.ok();return}if(ac==="ac"||ac==="on"){caMenuFecha();return}
+        if(naForm&&ac.startsWith("i:")){const t=ac.slice(2)==="{,}"?",":ac.slice(2);if(/^[-0-9,]$/.test(t)){const p=inp.selectionStart;inp.value=inp.value.slice(0,p)+t+inp.value.slice(inp.selectionEnd);inp.selectionStart=inp.selectionEnd=p+1}return}
+        if(naForm&&ac==="del"){inp.value=inp.value.slice(0,-1);return}caMenuFecha()}
+      else{if(/^i:[0-9]$/.test(ac)){const it=CS.menu.itens[+ac.slice(2)-1];if(it)it.f();return}if(ac==="ac"||ac==="on"){caMenuFecha();return}caMenuFecha()}}
+    if(ac.startsWith("i:")){let tpl=ac.slice(2);if(CS.hyp&&/^\\(sin|cos|tan)/.test(tpl)){tpl=tpl.replace(/^\\(sin|cos|tan)/,"\\$1h");CS.hyp=false}caInserir(tpl,t.op);return}
+    const trig={sin:"\\sin\\left(#0\\right)",cos:"\\cos\\left(#0\\right)",tan:"\\tan\\left(#0\\right)",asin:"\\sin^{-1}\\left(#0\\right)",acos:"\\cos^{-1}\\left(#0\\right)",atan:"\\tan^{-1}\\left(#0\\right)"};
+    if(trig[ac]){let tpl=trig[ac];if(CS.hyp){tpl=ac.startsWith("a")?`\\operatorname{ar${ac.slice(1)}h}\\left(#0\\right)`:`\\${ac}h\\left(#0\\right)`;CS.hyp=false}caInserir(tpl,false);return}
+    switch(ac){
+      case "shift":CS.shift=!CS.shift;CS.alpha=false;return;case "alpha":CS.alpha=!CS.alpha;CS.shift=false;return;
+      case "hyp":CS.hyp=!CS.hyp;return;
+      case "igual":caIgual(false);return;case "aprox":caIgual(true);return;
+      case "ac":mf.value="";caResLimpa();CS.mostrando=false;CS.hi=-1;CS.hyp=false;return;
+      case "on":mf.value="";caResLimpa();CS.mostrando=false;CS.hi=-1;CS.hyp=false;CS.sto=false;caMenuFecha();return;
+      case "del":if(CS.mostrando){caEditar(true);return}mf.tagName==="MATH-FIELD"?mf.executeCommand("deleteBackward"):mf.value=mf.value.slice(0,-1);return;
+      case "esq":case "dir":if(CS.mostrando){caEditar(ac==="esq");return}if(mf.tagName==="MATH-FIELD")mf.executeCommand(ac==="esq"?"moveToPreviousChar":"moveToNextChar");return;
+      case "cima":case "baixo":if(CS.mostrando||!mf.value){caHistNav(ac==="cima"?1:-1);return}if(mf.tagName==="MATH-FIELD"){const antes=mf.position;mf.executeCommand(ac==="cima"?"moveUp":"moveDown");if(mf.position===antes)caHistNav(ac==="cima"?1:-1)}return;
+      case "sd":if(!CS.mostrando){caIgual(true);return}if(CS.res.ex!==CS.res.dc){CS.forma=CS.forma==="ex"?"dc":"ex";caMostra()}return;
+      case "eng":if(CS.mostrando&&ehR(CS.res.v)){CS.forma=CS.forma==="eng"?"dc":"eng";caMostra()}return;
+      case "grau":if(CS.mostrando&&ehR(CS.res.v)){CS.forma=CS.forma==="gms"?(CS.res.decPadrao?"dc":"ex"):"gms";caMostra();return}caInserir("^{\\circ}",true);return;
+      case "mode":caMenuModo();return;case "setup":caMenuSetup();return;
+      case "rcl":caMenuRcl();return;case "sto":CS.sto=true;caAvisoLcd("STO: aperte a tecla da variável (A, B, C, D, E, F, X, Y ou M)");return;
+      case "mmais":case "mmenos":{const v=caValorAtual();if(v===null)return;CA.vars.M=ac==="mmais"?cAdd(CA.vars.M,v):cSub(CA.vars.M,v);caGravar();caResTexto(`\\mathrm{M${ac==="mmais"?"+":"-"}}\\quad M=${caTex(CA.vars.M,true)}`);return}
+      case "calc":caMenuCalc();return;case "solve":caMenuSolve();return}}
+  function caInserir(tpl,op){const mf=caMf();if(CS.mostrando){CS.mostrando=false;caResLimpa();mf.value=op?"\\mathrm{Ans}":"";CS.hi=-1}
+    if(mf.tagName==="MATH-FIELD"){mf.focus();try{mf.position=mf.position}catch(e){}mf.executeCommand(["insert",tpl,{insertionMode:"replaceSelection",selectionMode:"placeholder",format:"latex",focus:true}])}
+    else{const tx=tpl.replace(/\\left|\\right/g,"").replace(/#@|#0|#\?/g,"").replace(/\\times/g,"*").replace(/\\div/g,"/").replace(/\{,\}/g,",").replace(/\\mathrm\{([^}]*)\}/g,"$1").replace(/\\/g,"");const p=mf.selectionStart;mf.value=mf.value.slice(0,p)+tx+mf.value.slice(mf.selectionEnd);mf.selectionStart=mf.selectionEnd=p+tx.length}}
+  function caEditar(fim){const mf=caMf();CS.mostrando=false;caResLimpa();mf.focus();try{mf.position=fim?mf.lastOffset:0}catch(e){}}
+  // ---------- calcular ----------
+  function caIgual(aprox){const mf=caMf(),lx=mf.value;if(!lx.trim()){if(CS.mostrando&&aprox&&CS.res){CS.forma="dc";caMostra()}return}
+    if(CS.mostrando&&CS.res&&CS.res.lx===lx&&!aprox){return}
+    try{const r=caCalc(lx);CA.ans=r.v;CS.res=Object.assign({lx},r);CS.forma=aprox||r.decPadrao?"dc":"ex";CS.mostrando=true;CS.hi=-1;caMostra();caHistAdd(lx,r);caGravar()}catch(e){caErro(e)}}
+  function caValorAtual(){const mf=caMf();if(CS.mostrando&&CS.res)return CS.res.v;if(!mf.value.trim())return CA.ans;
+    try{const r=caCalc(mf.value);CA.ans=r.v;CS.res=Object.assign({lx:mf.value},r);CS.mostrando=true;caHistAdd(mf.value,r);return r.v}catch(e){caErro(e);return null}}
+  function caGuardar(V){const v=caValorAtual();if(v===null)return;CA.vars[V]=v;caGravar();caResTexto(`${caTex(v,true)}\\ \\rightarrow\\ ${V}`)}
+  function caTexForma(){const r=CS.res;if(!r)return "";switch(CS.forma){case "dc":return r.dc;case "gms":return caGMS(r.v)||r.dc;case "eng":return caEng(r.v)||r.dc;default:return r.ex}}
+  function caMostra(){caResTexto(caTexForma(),CS.res&&CS.res.ex!==CS.res.dc?(CS.forma==="ex"?"S⇔D: ver em decimal":"S⇔D: ver forma exata"):"");if(CA.cmplx&&CS.res&&!ehR(CS.res.v))$("caResDica").textContent="forma polar: ";if(CA.cmplx&&CS.res&&!ehR(CS.res.v))caTexEl($("caResDica"),"r\\angle\\theta:\\ "+caPolar(CS.res.v),false)}
+  function caResTexto(tex,dica){const r=$("caRes");r.classList.remove("err");r.innerHTML=`<div class="carv"></div><div class="cardica" id="caResDica">${dica||""}</div>`;caTexEl(r.querySelector(".carv"),tex,false,true);CS.mostrando=true}
+  function caResLimpa(){$("caRes").innerHTML="";$("caRes").classList.remove("err")}
+  function caErro(e){if(!(e instanceof CErr)){console.error(e);e=ERRM("conta impossível")}CS.erro=true;CS.mostrando=false;const r=$("caRes");r.classList.add("err");
+    r.innerHTML=`<b>${e.tipo}</b><span>${e.det?e.det:""}</span><small>[AC] apagar · [◀][▶] corrigir</small>`}
+  function caErroFecha(){CS.erro=false;caResLimpa()}
+  function caAvisoLcd(t){const r=$("caRes");r.classList.remove("err");r.innerHTML=`<span class="caav">${t}</span>`}
+  // ---------- histórico (▲ ▼ e aba) ----------
+  function caHistAdd(lx,r,rot){if(CS.hist[0]&&CS.hist[0].lx===lx&&CS.hist[0].dc===r.dc)return;CS.hist.unshift({lx,ex:r.ex,dc:r.dc,dp:r.decPadrao,v:r.v,rot:rot||""});CS.hist=CS.hist.slice(0,100);if(CS.aba==="hist")caAba("hist")}
+  function caHistNav(d){if(!CS.hist.length)return;CS.hi=Math.max(0,Math.min(CS.hist.length-1,CS.hi+d));if(CS.hi<0)CS.hi=0;const h=CS.hist[CS.hi],mf=caMf();mf.value=h.lx;
+    CS.res={lx:h.lx,ex:h.ex,dc:h.dc,v:h.v,decPadrao:h.dp};CS.forma=h.dp?"dc":"ex";CS.mostrando=true;caMostra()}
+  // ---------- menus no visor: MODE, SETUP, RCL, CALC, SOLVE ----------
+  function caMenu(tit,itens,extra){CS.menu={num:true,itens};const m=$("caMenu");m.innerHTML=`<div class="camt">${tit}<button type="button" class="camx" aria-label="Fechar menu">✕</button></div><div class="camg">${itens.map((it,i)=>`<button type="button" class="cami${it.on?" on":""}">${i+1}: ${it.t}</button>`).join("")}</div>${extra||""}`;
+    m.classList.add("on");m.querySelector(".camx").onclick=caMenuFecha;m.querySelectorAll(".cami").forEach((b,i)=>b.onclick=()=>itens[i].f())}
+  function caMenuFecha(){CS.menu=null;const m=$("caMenu");m.classList.remove("on");m.innerHTML="";const f=caMf();if(f)f.focus()}
+  function caMenuModo(){caMenu("MODE",[{t:"COMP (contas)",on:!CA.cmplx,f:()=>{CA.cmplx=false;caGravar();caMenuFecha();caInd()}},{t:"CMPLX (complexos)",on:CA.cmplx,f:()=>{CA.cmplx=true;caGravar();caMenuFecha();caInd()}},
+      {t:"STAT",f:()=>{caMenuFecha();caAba("est")}},{t:"BASE-N",f:()=>{caMenuFecha();caAba("base")}},{t:"EQN",f:()=>{caMenuFecha();caAba("eq")}},{t:"MATRIX",f:()=>{caMenuFecha();caAba("mat")}},{t:"TABLE",f:()=>{caMenuFecha();caAba("tab")}},{t:"VECTOR",f:()=>{caMenuFecha();caAba("vet")}}])}
+  function caMenuSetup(){const fx=n=>()=>{CA.fix=n;caGravar();caMenuFecha();caInd();if(CS.mostrando&&CS.res){CS.res=Object.assign(CS.res,{ex:caTex(CS.res.v,true),dc:caTex(CS.res.v,false)});caMostra()}};
+    caMenu("SETUP",[{t:"Deg (graus)",on:CA.ang==="D",f:()=>{CA.ang="D";caGravar();caMenuFecha();caInd()}},{t:"Rad (radianos)",on:CA.ang==="R",f:()=>{CA.ang="R";caGravar();caMenuFecha();caInd()}},{t:"Gra (grados)",on:CA.ang==="G",f:()=>{CA.ang="G";caGravar();caMenuFecha();caInd()}},
+      {t:"Norm (normal)",on:CA.fix===null,f:fx(null)},{t:"Fix (casas decimais)…",on:CA.fix!==null,f:()=>caMenu("Fix: quantas casas decimais?",[0,1,2,3,4,5,6,7,8].map(n=>({t:n+" casa"+(n===1?"":"s"),on:CA.fix===n,f:fx(n)})))}])}
+  function caMenuRcl(){const L=["A","B","C","D","E","F","X","Y","M"];caMenu("RCL: clique para usar a variável",L.map(V=>({t:`${V} = ${caTxt(CA.vars[V])}`,f:()=>{caMenuFecha();caInserir(V,false)}})))}
+  const caTxt=v=>{try{return caTex(v,true).replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g,"$1/$2").replace(/\\sqrt\{([^}]*)\}/g,"√$1").replace(/\{,\}/g,",").replace(/\\pi/g,"π").replace(/\\times10\^\{([^}]*)\}/g,"×10^$1").replace(/\\,|\\/g,"")}catch(e){return "?"}};
+  function caVarsUsadas(n,S){if(!n||typeof n!=="object")return S;if(n.o==="v")S.add(n.v);["a","b","de","ate","em","n"].forEach(k=>caVarsUsadas(n[k],S));return S}
+  function caMenuForm(tit,campos,ok,dica){CS.menu={form:true,ok:()=>{try{ok()}catch(e){caMenuFecha();caErro(e)}}};const m=$("caMenu");
+    m.innerHTML=`<div class="camt">${tit}<button type="button" class="camx" aria-label="Fechar">✕</button></div><div class="camf">${campos.map(c=>`<label>${c.r} <input data-v="${c.v}" value="${c.val}" inputmode="decimal" autocomplete="off"></label>`).join("")}</div><div class="camd">${dica||""}</div><button type="button" class="camok">= calcular</button>`;
+    m.classList.add("on");m.querySelector(".camx").onclick=caMenuFecha;m.querySelector(".camok").onclick=CS.menu.ok;const ins=m.querySelectorAll("input");
+    ins.forEach((inp,i)=>inp.addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter"){e.preventDefault();if(i<ins.length-1)ins[i+1].focus();else CS.menu.ok()}if(e.key==="Escape")caMenuFecha()}));if(ins[0]){ins[0].focus();ins[0].select()}}
+  const caLeVal=s=>{const r=caCalc(String(s).replace(/\./g,","));return r.v};
+  function caMenuCalc(){const mf=caMf(),lx=mf.value;if(!lx.trim())return;let P;try{P=caParse(lx)}catch(e){caErro(e);return}
+    const vs=[...caVarsUsadas(P.arv,new Set())].concat(P.dir?[...caVarsUsadas(P.dir,new Set())]:[]).filter((v,i,a)=>a.indexOf(v)===i);if(!vs.length){caIgual(false);return}
+    caMenuForm("CALC: valor de cada variável",vs.map(V=>({r:V+" =",v:V,val:caTxt(CA.vars[V])})),()=>{$("caMenu").querySelectorAll("input").forEach(i=>{CA.vars[i.dataset.v]=caLeVal(i.value)});caMenuFecha();CS.mostrando=false;caIgual(false)},"Enter passa para a próxima; na última, calcula.")}
+  function caMenuSolve(){const mf=caMf(),lx=mf.value;if(!lx.trim()){caAvisoLcd("SOLVE: escreva uma equação em X (ALPHA CALC põe o =)");return}let P;try{P=caParse(lx)}catch(e){caErro(e);return}
+    caMenuForm("SOLVE: valor inicial de X",[{r:"X =",v:"X",val:caTxt(CA.vars.X)}],()=>{const x0=caLeVal($("caMenu").querySelector("input").value);caMenuFecha();
+      const s=caResolver(P.arv,P.dir,ehR(x0)?x0:0);CA.vars.X=s.x;CA.ans=s.x;caGravar();CS.res={lx,v:s.x,ex:caTex(s.x,true),dc:caTex(s.x,false),decPadrao:true};CS.forma="dc";
+      caResTexto(`X=${caTex(s.x,false)}`,"");$("caResDica").innerHTML="";caTexEl($("caResDica"),`L-R=${caTex(Math.abs(s.lr)<1e-12?0:s.lr,false)}`,false);caHistAdd(lx,{ex:"X="+caTex(s.x,true),dc:"X="+caTex(s.x,false),decPadrao:true,v:s.x},"SOLVE")},
+      P.dir?"Procura X que deixa os dois lados iguais.":"Sem “=”: procura X que deixa a expressão igual a zero.")}
+  // ---------- teclado do computador ----------
+  function caTeclado(e){const k=e.key,mf=caMf();const alvo=e.target;
+    if(alvo&&alvo!==mf&&(alvo.tagName==="INPUT"||alvo.tagName==="TEXTAREA"||alvo.tagName==="SELECT"||alvo.tagName==="MATH-FIELD")){if(k==="Escape"&&alvo.closest(".camenu")){}e.stopPropagation();return}
+    if(k==="Escape"){if(CS.menu){caMenuFecha();e.stopPropagation();e.preventDefault();return}if(mf&&mf.value){e.stopPropagation();e.preventDefault();caAcao("ac",{});caInd();return}return}
+    if(alvo!==mf){e.stopPropagation();return}
+    if(k==="Enter"){e.preventDefault();e.stopPropagation();if(CS.menu&&CS.menu.form){CS.menu.ok();return}caIgual(e.ctrlKey||e.shiftKey);caInd();return}
+    if(CS.erro&&k.length===1)caErroFecha();
+    if(CS.mostrando&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+      if(k.length===1){const op="+-*/^!%×÷".includes(k);CS.mostrando=false;caResLimpa();CS.hi=-1;mf.value=op?"\\mathrm{Ans}":"";try{mf.position=mf.lastOffset}catch(er){}}
+      else if(k==="Backspace"||k==="ArrowLeft"||k==="ArrowRight"){e.preventDefault();caEditar(k!=="ArrowRight")}}
+    e.stopPropagation()}
+  // ---------- LaTeX → figura (MathJax) para o painel e para o quadro ----------
+  function caTexEl(el,tex,disp,grande){if(!el)return;el.setAttribute("aria-label",caTxtTex(tex));el.dataset.tex=tex;const faz=()=>{if(ED.mj&&window.MathJax&&MathJax.tex2svgPromise){MathJax.tex2svgPromise(tex,{display:!!disp}).then(n=>{if(el.dataset.tex===tex)el.replaceChildren(n)}).catch(()=>{el.textContent=caTxtTex(tex)});return}el.textContent=caTxtTex(tex)};
+    faz();if(!ED.mj)(ED.carregando||edCarregar()).then(faz)}
+  const caTxtTex=t=>t.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g,"($1)/($2)").replace(/\\sqrt\{([^{}]*)\}/g,"√($1)").replace(/\{,\}/g,",").replace(/\\pi/g,"π").replace(/\\times/g,"×").replace(/\\cdot/g,"·").replace(/\\(left|right|mathrm|,|quad|\s)/g,"").replace(/[{}]/g,"").replace(/\\/g,"");
+  async function caTexImg(tex){await edCarregar();if(!ED.mj)throw new Error("sem MathJax");const n=await MathJax.tex2svgPromise(tex,{display:true}),svg=n.querySelector("svg");
+    const box=document.createElement("div");box.style.cssText="position:fixed;left:-99999px;top:0;font-size:34px;color:#16213a";box.appendChild(n);document.body.appendChild(box);
+    const r=svg.getBoundingClientRect(),W=Math.ceil(r.width)+28,H=Math.ceil(r.height)+24;const cl=svg.cloneNode(true);cl.setAttribute("width",r.width);cl.setAttribute("height",r.height);cl.setAttribute("x",14);cl.setAttribute("y",12);cl.setAttribute("style","color:#16213a");box.remove();
+    const xml=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="100%" height="100%" fill="#fff"/>${new XMLSerializer().serializeToString(cl)}</svg>`;
+    const img=new Image();img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(xml);await img.decode();const c=document.createElement("canvas"),z=2;c.width=W*z;c.height=H*z;const x=c.getContext("2d");x.scale(z,z);x.drawImage(img,0,0);return {c,W,H}}
+  async function caPorNoQuadro(tex){let r;try{r=await caTexImg(tex)}catch(e){caAvisoLcd("Para pôr no quadro é preciso internet na primeira vez");return}
+    const img=new Image();img.onload=()=>{fecharModais();const k=Math.min(1,760/r.W),p=centro(r.W*k,r.H*k);addObj({k:"img",img,ratio:r.H/r.W,x:p.x,y:p.y,w:r.W*k,h:r.H*k});aviso("Conta colocada no quadro · arraste para posicionar")};img.src=r.c.toDataURL("image/png")}
+  function caResQuadro(){if(!CS.mostrando||!CS.res){const mf=caMf();if(mf&&mf.value.trim()){caIgual(false);if(!CS.mostrando)return}else{caAvisoLcd("Faça a conta (=) e depois ponha no quadro");return}}
+    caPorNoQuadro(`${CS.res.lx.replace(/\\mathrm\{Ans\}/g,"\\mathrm{Ans}")}=${caTexForma()}`)}
+  // ---------- painéis ao lado da calculadora ----------
+  const CA_ABAS={hist:"🕘 Histórico",eq:"🧮 Equações",mat:"▦ Matrizes",vet:"↗ Vetores",est:"📊 Estatística",tab:"📋 Tabela",base:"💻 Bases",aj:"❓ Como usar"};
+  function caAba(a){CS.aba=a;document.querySelectorAll(".caaba").forEach(b=>{const on=b.dataset.a===a;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
+    const p=$("caPan");p.innerHTML="";({hist:caPHist,eq:caPEq,mat:caPMat,vet:caPVet,est:caPEst,tab:caPTab,base:caPBase,aj:caPAj})[a](p)}
+  const caBtQ=(id,t)=>`<button type="button" class="mini" id="${id}">${t||"➕ Pôr no quadro"}</button>`;
+  function caMsg(el,e){el.innerHTML=`<div class="caerr"><b>${e.tipo||"Erro"}</b> ${e.det||e.message||""}</div>`}
+  // linha de resultado: LaTeX exato + valor decimal ao lado
+  function caLinhas(el,linhas){el.innerHTML=linhas.map((l,i)=>`<div class="carl"><span class="carlt" data-i="${i}"></span>${l.ap?`<span class="carla">≈ ${l.ap}</span>`:""}</div>`).join("");
+    el.querySelectorAll(".carlt").forEach(s=>caTexEl(s,linhas[+s.dataset.i].tex,false))}
+  const caAprox=v=>{try{return caDec(ehR(v)?v:NaN,false)}catch(e){return ""}};
+  const caApT=(tex,v)=>{if(!ehR(v))return "";const d=caDec(v,true);return d===tex?"":caDec(v,false)};
+  // ---------- histórico ----------
+  function caPHist(p){p.innerHTML=`<div class="caph"><b>Contas feitas</b><span class="rcsp"></span><button type="button" class="mini" id="caHLimpa">🗑 Limpar histórico</button></div>
+      <div class="cadica">Clique em ↩ para trazer a conta de volta ao visor, ou em ➕ para pôr no quadro. No visor, ▲ e ▼ também percorrem o histórico.</div><div class="cahl" id="caHL"></div>`;
+    const L=$("caHL");if(!CS.hist.length)L.innerHTML=`<div class="cavazio">Ainda não há contas. Faça uma na calculadora e aperte =.</div>`;
+    else{L.innerHTML=CS.hist.map((h,i)=>`<div class="cahi"><span class="caht" data-i="${i}"></span><span class="rcsp"></span><button type="button" class="mini" data-u="${i}" title="Usar de novo">↩</button><button type="button" class="mini" data-q="${i}" title="Pôr no quadro">➕</button></div>`).join("");
+      L.querySelectorAll(".caht").forEach(s=>{const h=CS.hist[+s.dataset.i];caTexEl(s,h.rot?`${h.lx}\\quad\\Rightarrow\\quad ${h.dp?h.dc:h.ex}\\ \\ (\\mathrm{${h.rot}})`:`${h.lx}=${h.dp?h.dc:h.ex}`,false)});
+      L.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const h=CS.hist[+b.dataset.u],mf=caMf();if(!mf)return;mf.value=h.lx;CS.res={lx:h.lx,ex:h.ex,dc:h.dc,v:h.v,decPadrao:h.dp};CS.forma=h.dp?"dc":"ex";CS.mostrando=true;caMostra();mf.focus()});
+      L.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const h=CS.hist[+b.dataset.q];caPorNoQuadro(h.rot?`${h.lx}\\quad\\Rightarrow\\quad ${h.dp?h.dc:h.ex}`:`${h.lx}=${h.dp?h.dc:h.ex}`)})}
+    $("caHLimpa").onclick=()=>{CS.hist=[];caGravar();caPHist(p);caInd()}}
+  // ---------- equações ----------
+  const CA_EQT=[["p2","2º grau: ax² + bx + c = 0"],["p3","3º grau: ax³ + bx² + cx + d = 0"],["p4","4º grau: ax⁴ + … + e = 0"],["s2","Sistema 2×2 (x, y)"],["s3","Sistema 3×3 (x, y, z)"],["s4","Sistema 4×4 (x, y, z, w)"],["sv","Qualquer equação (SOLVE)"]];
+  CS.eq={t:"p2",v:{}};
+  // monta o polinômio em LaTeX a partir dos coeficientes
+  function caPolTex(c,A,vr){vr=vr||"x";const n=c.length-1;let s="";c.forEach((q,i)=>{if(A.nulo(q))return;const g=n-i,neg=A===QR?q.n<0n:q<0,ab=neg?A.neg(q):q;let co=A.tex(ab);if(g>0&&co==="1")co="";
+      const pot=g===0?"":g===1?vr:`${vr}^{${g}}`;s+=(s?(neg?"-":"+"):(neg?"-":""))+co+pot});return (s||"0")+"=0"}
+  function caPEq(p){const t=CS.eq.t;p.innerHTML=`<div class="caf"><label>Tipo <select id="caEqT">${CA_EQT.map(([k,n])=>`<option value="${k}"${k===t?" selected":""}>${n}</option>`).join("")}</select></label></div>
+      <div class="cadica">Aceita inteiros, decimais com vírgula (0,5), frações (1/3) e contas (√2 → sqrt(2), pi/4). Enter resolve.</div><div id="caEqC" class="cacoef"></div>
+      <div class="cabts"><button type="button" class="pri" id="caEqOk">= Resolver</button>${caBtQ("caEqQ")}</div><div id="caEqR" class="cares2"></div>`;
+    $("caEqT").onchange=e=>{CS.eq.t=e.target.value;caPEq(p)};const C=$("caEqC");
+    const inp=(k,r)=>`<label class="caci"><span>${r}</span><input data-k="${k}" value="${CS.eq.v[t+k]!==undefined?CS.eq.v[t+k]:""}" autocomplete="off" spellcheck="false"></label>`;
+    if(t[0]==="p"){const g=+t[1],L="abcde".slice(0,g+1);C.innerHTML=`<div class="caforma" id="caEqF"></div><div class="carow">${L.split("").map(l=>inp(l,l+" =")).join("")}</div>`;
+      caTexEl($("caEqF"),L.split("").map((l,i)=>{const e=g-i;return l+(e===0?"":e===1?"x":`x^{${e}}`)}).join("+")+"=0",true)}
+    else if(t[0]==="s"){const n=+t[1],V="xyzw".slice(0,n);C.innerHTML=`<div class="casis">${Array.from({length:n},(_,i)=>`<div class="carow">${V.split("").map((v,j)=>inp(`${i}${j}`,(j?"+ ":"")+"")+`<span class="cavr">${v}</span>`).join("")}<span class="cavr">=</span>${inp(`${i}r`,"")}</div>`).join("")}</div>`}
+    else{C.innerHTML=`<label class="caci w"><span>Equação em x</span><input data-k="eq" value="${CS.eq.v.sveq||"x^2=2"}" autocomplete="off" spellcheck="false" placeholder="ex.: x^2=2  ou  cos(x)=x"></label>${inp("x0","x inicial")}
+      <div class="cadica">Use x como incógnita; ^ potência, sqrt( ) raiz, sin( ) cos( ) tan( ) no ângulo do SETUP (${CA.ang==="D"?"graus":CA.ang==="R"?"radianos":"grados"}).</div>`}
+    C.querySelectorAll("input").forEach(i=>{i.addEventListener("input",()=>{CS.eq.v[(i.dataset.k==="eq"?"sv":t)+i.dataset.k]=i.value});i.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();caEqResolver()}})});
+    $("caEqOk").onclick=caEqResolver;$("caEqQ").onclick=()=>{if(!CS.eq.tex)caEqResolver();if(CS.eq.tex)caPorNoQuadro(CS.eq.tex)};CS.eq.tex=null;const f=C.querySelector("input");if(f)f.focus()}
+  function caEqResolver(){const t=CS.eq.t,R=$("caEqR"),val=k=>(CS.eq.v[t+k]||"").trim()||"0";CS.eq.tex=null;
+    try{if(t[0]==="p"){const g=+t[1],L="abcde".slice(0,g+1).split(""),c=L.map(l=>qLer(val(l))),A=qAnel(c),cc=c.map(x=>qConv(x,A));const eq=caPolTex(cc,A);
+        const raiz=polRaizes(c),lin=[{tex:eq}];raiz.forEach((r,i)=>lin.push({tex:`x_{${i+1}}=${r.tex}`,ap:ehR(r.v)?caApT(r.tex,r.v):`${caDec(r.v.re,false)} ${r.v.im<0?"−":"+"} ${caDec(Math.abs(r.v.im),false)}i`}));
+        if(g===2){const [a,b,cq]=cc,D=A.sub(A.mul(b,b),A.mul(A===QR?Q(4):4,A.mul(a,cq))),xv=A.div(A.neg(b),A.mul(A===QR?Q(2):2,a)),yv=A.div(A.neg(D),A.mul(A===QR?Q(4):4,a));
+          const Dn=A.num(D);lin.push({tex:`\\Delta=b^2-4ac=${A.tex(D)}`,ap:""},{tex:`\\text{${Dn>0?"Δ > 0: duas raízes reais diferentes":Dn===0?"Δ = 0: duas raízes reais iguais":"Δ < 0: não há raiz real (raízes complexas)"}}`},
+            {tex:`V=\\left(${A.tex(xv)},\\ ${A.tex(yv)}\\right)\\quad\\text{(vértice: ${A.num(a)>0?"ponto de mínimo":"ponto de máximo"})}`})}
+        caLinhas(R,lin);CS.eq.tex=`\\begin{array}{l}${lin.filter(l=>!l.tex.startsWith("\\text")).map(l=>l.tex).join("\\\\")}\\end{array}`}
+      else if(t[0]==="s"){const n=+t[1],V="xyzw".slice(0,n).split("");const M=Array.from({length:n},(_,i)=>V.map((_,j)=>qLer(val(`${i}${j}`))).concat([qLer(val(`${i}r`))]));
+        const A=qAnel(M.flat()),Mc=M.map(l=>l.map(x=>qConv(x,A)));const eqs=Mc.map(l=>{let s="";l.slice(0,n).forEach((q,j)=>{if(A.nulo(q))return;const neg=A===QR?q.n<0n:q<0,ab=neg?A.neg(q):q;let co=A.tex(ab);if(co==="1")co="";s+=(s?(neg?"-":"+"):(neg?"-":""))+co+V[j]});return (s||"0")+"="+A.tex(l[n])});
+        const sis=`\\begin{cases}${eqs.join("\\\\")}\\end{cases}`,r=qSistema(Mc,A),lin=[{tex:sis}];
+        if(r.tipo==="única")r.sol.forEach((s,j)=>lin.push({tex:`${V[j]}=${A.tex(s)}`,ap:A===QR&&s.d!==1n?caDec(A.num(s),false):""}));
+        else lin.push({tex:r.tipo==="nenhuma"?"\\text{Sistema impossível (SI): não tem solução}":"\\text{Sistema possível e indeterminado (SPI): infinitas soluções}"});
+        caLinhas(R,lin);CS.eq.tex=r.tipo==="única"?`${sis}\\quad\\Rightarrow\\quad ${r.sol.map((s,j)=>`${V[j]}=${A.tex(s)}`).join(",\\ ")}`:`${sis}\\quad${lin[1].tex}`}
+      else{const eq=(CS.eq.v.sveq||"x^2=2").trim(),P=caParse(eq),x0r=caCalc(val("x0").replace(/\./g,",")).v,s=caResolver(P.arv,P.dir,ehR(x0r)?x0r:0);
+        const ex=caExato(s.x),lin=[{tex:eq.replace(/\*/g,"\\cdot ")},{tex:`x=${ex||caDec(s.x,true)}`,ap:ex?caDec(s.x,false):""},{tex:`\\text{conferência: esquerda − direita} = ${caDec(Math.abs(s.lr)<1e-300?0:s.lr,true)}`}];
+        caLinhas(R,lin);CS.eq.tex=`${lin[0].tex}\\quad\\Rightarrow\\quad ${lin[1].tex}`}}
+    catch(e){caMsg(R,e)}}
+  // ---------- matrizes ----------
+  CS.mat={A:{l:2,c:2,v:[["1","2"],["3","4"]]},B:{l:2,c:2,v:[["0","1"],["1","0"]]},k:"2"};
+  function caGrade(nome,M,maxD){return `<div class="camb"><div class="camh"><b>${nome}</b><select data-m="${nome}" data-d="l" aria-label="linhas de ${nome}">${[1,2,3,4].slice(0,maxD).map(n=>`<option${n===M.l?" selected":""}>${n}</option>`).join("")}</select>×<select data-m="${nome}" data-d="c" aria-label="colunas de ${nome}">${[1,2,3,4].slice(0,maxD).map(n=>`<option${n===M.c?" selected":""}>${n}</option>`).join("")}</select></div>
+      <div class="camg2" style="grid-template-columns:repeat(${M.c},1fr)">${Array.from({length:M.l},(_,i)=>Array.from({length:M.c},(_,j)=>`<input data-m="${nome}" data-i="${i}" data-j="${j}" value="${(M.v[i]&&M.v[i][j])||"0"}" aria-label="${nome} linha ${i+1} coluna ${j+1}" autocomplete="off">`).join("")).join("")}</div></div>`}
+  function caPMat(p){const S=CS.mat;p.innerHTML=`<div class="cadica">Digite os elementos (aceita 1/3, 0,5, √2 → sqrt(2)). Os resultados saem em fração exata.</div><div class="camats">${caGrade("A",S.A,4)}${caGrade("B",S.B,4)}</div>
+      <div class="cabts"><label class="caci"><span>k =</span><input id="caMk" value="${S.k}" autocomplete="off"></label></div>
+      <div class="cabts caops">${[["A+B","A+B"],["A−B","A-B"],["A·B","AB"],["B·A","BA"],["k·A","kA"],["A²","A2"],["det A","dA"],["det B","dB"],["Aᵀ","tA"],["Bᵀ","tB"],["A⁻¹","iA"],["B⁻¹","iB"]].map(([t,k])=>`<button type="button" class="mini" data-op="${k}">${t}</button>`).join("")}</div>
+      <div id="caMR" class="cares2"></div><div class="cabts">${caBtQ("caMQ")}<button type="button" class="mini" id="caMA">↪ Resultado vira A</button></div>`;
+    caMatLigar(p,S,"caPMat");$("caMk").oninput=e=>S.k=e.target.value;p.querySelectorAll("[data-op]").forEach(b=>b.onclick=()=>caMatOp(b.dataset.op));
+    $("caMQ").onclick=()=>{if(CS.mat.tex)caPorNoQuadro(CS.mat.tex);else caMsg($("caMR"),{tipo:"",det:"Escolha uma operação primeiro"})};
+    $("caMA").onclick=()=>{const r=CS.mat.res;if(!r||!Array.isArray(r.M)){caMsg($("caMR"),{tipo:"",det:"O último resultado não é uma matriz"});return}S.A={l:r.M.length,c:r.M[0].length,v:r.M.map(l=>l.map(x=>r.A.txt(x)))};caPMat(p)}}
+  function caMatLigar(p,S,fn){p.querySelectorAll("select[data-m]").forEach(s=>s.onchange=()=>{const M=S[s.dataset.m];M[s.dataset.d]=+s.value;M.v=Array.from({length:M.l},(_,i)=>Array.from({length:M.c},(_,j)=>(M.v[i]&&M.v[i][j])||"0"));(fn==="caPMat"?caPMat:caPVet)(p)});
+    p.querySelectorAll("input[data-m]").forEach(i=>{i.addEventListener("input",()=>{S[i.dataset.m].v[+i.dataset.i][+i.dataset.j]=i.value});i.addEventListener("focus",()=>i.select())})}
+  function caMatLer(M){return M.v.slice(0,M.l).map(l=>l.slice(0,M.c).map(qLer))}
+  function caMatOp(op){const S=CS.mat,R=$("caMR");try{let a=caMatLer(S.A),b=caMatLer(S.B),k=qLer(S.k);const A=qAnel(a.flat().concat(b.flat(),[k]));a=a.map(l=>l.map(x=>qConv(x,A)));b=b.map(l=>l.map(x=>qConv(x,A)));k=qConv(k,A);
+      const T=X=>qMatTex(X,A),O=qMatOp;let r,tex;
+      switch(op){case "A+B":r=O.soma(a,b,A);tex=`${T(a)}+${T(b)}=`;break;case "A-B":r=O.sub(a,b,A);tex=`${T(a)}-${T(b)}=`;break;case "AB":r=O.mul(a,b,A);tex=`${T(a)}\\cdot${T(b)}=`;break;case "BA":r=O.mul(b,a,A);tex=`${T(b)}\\cdot${T(a)}=`;break;
+        case "kA":r=O.esc(k,a,A);tex=`${A.tex(k)}\\cdot${T(a)}=`;break;case "A2":r=O.mul(a,a,A);tex=`${T(a)}^{2}=`;break;
+        case "dA":r=O.det(a,A);tex=`\\det${T(a)}=`;break;case "dB":r=O.det(b,A);tex=`\\det${T(b)}=`;break;case "tA":r=O.tr(a);tex=`${T(a)}^{T}=`;break;case "tB":r=O.tr(b);tex=`${T(b)}^{T}=`;break;
+        case "iA":r=O.inv(a,A);tex=`${T(a)}^{-1}=`;break;case "iB":r=O.inv(b,A);tex=`${T(b)}^{-1}=`;break}
+      tex+=Array.isArray(r)?T(r):A.tex(r);CS.mat.tex=tex;CS.mat.res={M:Array.isArray(r)?r:null,A};caLinhas(R,[{tex}])}catch(e){CS.mat.tex=null;caMsg(R,e)}}
+  // ---------- vetores ----------
+  CS.vet={A:{l:1,c:3,v:[["1","2","2"]]},B:{l:1,c:3,v:[["3","0","4"]]},k:"2"};
+  function caPVet(p){const S=CS.vet;const g=(n,M)=>`<div class="camb"><div class="camh"><b>${n}</b><select data-m="${n}" data-d="c" aria-label="dimensão de ${n}"><option value="2"${M.c===2?" selected":""}>2D</option><option value="3"${M.c===3?" selected":""}>3D</option></select></div><div class="camg2" style="grid-template-columns:repeat(${M.c},1fr)">${M.v[0].slice(0,M.c).map((x,j)=>`<input data-m="${n}" data-i="0" data-j="${j}" value="${x}" aria-label="${n} componente ${j+1}" autocomplete="off">`).join("")}</div></div>`;
+    p.innerHTML=`<div class="cadica">Vetores no plano (2D) ou no espaço (3D). O ângulo sai na unidade do SETUP (${CA.ang==="D"?"graus":CA.ang==="R"?"radianos":"grados"}).</div><div class="camats">${g("A",S.A)}${g("B",S.B)}</div>
+      <div class="cabts"><label class="caci"><span>k =</span><input id="caVk" value="${S.k}" autocomplete="off"></label></div>
+      <div class="cabts caops">${[["A+B","s"],["A−B","d"],["k·A","k"],["A·B (escalar)","e"],["A×B (vetorial)","x"],["|A|","nA"],["|B|","nB"],["ângulo(A, B)","an"],["Â (unitário)","u"]].map(([t,k])=>`<button type="button" class="mini" data-op="${k}">${t}</button>`).join("")}</div>
+      <div id="caVR" class="cares2"></div><div class="cabts">${caBtQ("caVQ")}</div>`;
+    p.querySelectorAll("select[data-m]").forEach(s=>s.onchange=()=>{const M=S[s.dataset.m];M.c=+s.value;while(M.v[0].length<3)M.v[0].push("0");caPVet(p)});
+    p.querySelectorAll("input[data-m]").forEach(i=>{i.addEventListener("input",()=>{S[i.dataset.m].v[0][+i.dataset.j]=i.value});i.addEventListener("focus",()=>i.select())});
+    $("caVk").oninput=e=>S.k=e.target.value;p.querySelectorAll("[data-op]").forEach(b=>b.onclick=()=>caVetOp(b.dataset.op));$("caVQ").onclick=()=>{if(CS.vet.tex)caPorNoQuadro(CS.vet.tex)}}
+  function caVetOp(op){const S=CS.vet,R=$("caVR");try{let a=S.A.v[0].slice(0,S.A.c).map(qLer),b=S.B.v[0].slice(0,S.B.c).map(qLer),k=qLer(S.k);const A=qAnel(a.concat(b,[k]));a=a.map(x=>qConv(x,A));b=b.map(x=>qConv(x,A));k=qConv(k,A);
+      const VT=v=>`\\left(${v.map(x=>A.tex(x)).join(",\\ ")}\\right)`,mesma=()=>{if(a.length!==b.length)throw ERRM("A e B precisam ter a mesma dimensão")},dot=(u,v)=>u.reduce((s,x,i)=>A.soma(s,A.mul(x,v[i])),A.zero());
+      const norma=v=>{const q=dot(v,v);if(A===QR){const s=qRaiz(q);return {tex:qTexRaiz(Q(0),Q(s.k,s.d),s.r),v:Math.sqrt(QR.num(q))}}const x=Math.sqrt(q);return {tex:caTex(x,true),v:x}};let tex,ap="";
+      switch(op){case "s":mesma();tex=`${VT(a)}+${VT(b)}=${VT(a.map((x,i)=>A.soma(x,b[i])))}`;break;case "d":mesma();tex=`${VT(a)}-${VT(b)}=${VT(a.map((x,i)=>A.sub(x,b[i])))}`;break;
+        case "k":tex=`${A.tex(k)}\\cdot${VT(a)}=${VT(a.map(x=>A.mul(k,x)))}`;break;case "e":mesma();tex=`${VT(a)}\\cdot${VT(b)}=${A.tex(dot(a,b))}`;break;
+        case "x":{const u=a.length===2?a.concat([A.zero()]):a,v=b.length===2?b.concat([A.zero()]):b,c=[A.sub(A.mul(u[1],v[2]),A.mul(u[2],v[1])),A.sub(A.mul(u[2],v[0]),A.mul(u[0],v[2])),A.sub(A.mul(u[0],v[1]),A.mul(u[1],v[0]))];tex=`${VT(u)}\\times${VT(v)}=${VT(c)}`;break}
+        case "nA":case "nB":{const v=op==="nA"?a:b,n=norma(v);tex=`\\left|${VT(v)}\\right|=${n.tex}`;ap=caApT(n.tex,n.v);break}
+        case "an":{mesma();const na=norma(a),nb=norma(b);if(na.v===0||nb.v===0)throw ERRM("vetor nulo não tem ângulo");let c=A.num(dot(a,b))/(na.v*nb.v);c=Math.max(-1,Math.min(1,c));const t=deRad(Math.acos(c));const tt=(caExato(t)||caDec(t,true))+(CA.ang==="D"?"^{\\circ}":CA.ang==="G"?"^{g}":"\\ \\text{rad}");
+          tex=`\\cos\\theta=\\frac{A\\cdot B}{|A|\\,|B|}=\\frac{${A.tex(dot(a,b))}}{${na.tex}\\cdot ${nb.tex}}\\ \\Rightarrow\\ \\theta=${tt}`;ap=caApT(caExato(t)||"",t);break}
+        case "u":{const n=norma(a);if(n.v===0)throw ERRM("vetor nulo não tem unitário");let comp;if(A===QR){const q=dot(a,a),s=qRaiz(q);comp=a.map(x=>{const f=QR.div(QR.mul(x,Q(s.d)),QR.mul(Q(s.k),Q(s.r)));return s.r===1n?QR.tex(QR.mul(f,Q(s.r))):qTexRaiz(Q(0),f,s.r)})}else comp=a.map(x=>caTex(x/n.v,true));
+          tex=`\\hat{A}=\\frac{A}{|A|}=\\left(${comp.join(",\\ ")}\\right)`;break}}
+      CS.vet.tex=tex;caLinhas(R,[{tex,ap}])}catch(e){CS.vet.tex=null;caMsg(R,e)}}
+  // ---------- estatística ----------
+  CS.est={x:"2 4 4 4 5 5 7 9",y:"",f:""};
+  function caPEst(p){const S=CS.est;p.innerHTML=`<div class="cadica">Separe os valores com espaço ou ponto e vírgula (a vírgula é a dos decimais: 2,5). A frequência e o y são opcionais.</div>
+      <label class="caci w"><span>x</span><textarea id="caEx" rows="2" spellcheck="false">${S.x}</textarea></label><label class="caci w"><span>frequência</span><textarea id="caEf" rows="1" spellcheck="false" placeholder="opcional: quantas vezes cada x aparece">${S.f}</textarea></label>
+      <label class="caci w"><span>y</span><textarea id="caEy" rows="1" spellcheck="false" placeholder="opcional: para regressão linear y = a + bx">${S.y}</textarea></label>
+      <div class="cabts"><button type="button" class="pri" id="caEOk">= Calcular</button>${caBtQ("caEQ")}</div><div id="caER" class="cares2"></div>`;
+    ["x","f","y"].forEach(k=>$("caE"+k).oninput=e=>S[k]=e.target.value);$("caEOk").onclick=caEstCalc;$("caEQ").onclick=()=>{if(!CS.est.tex)caEstCalc();if(CS.est.tex)caPorNoQuadro(CS.est.tex)};caEstCalc()}
+  function caEstCalc(){const S=CS.est,R=$("caER");CS.est.tex=null;try{const x=caNums(S.x),y=S.y.trim()?caNums(S.y):null,f=S.f.trim()?caNums(S.f):null,r=caEstat(x,y,f),D=v=>isFinite(v)?caDec(v,true):"\\text{—}";
+      const L=[["n",D(r.n),"quantidade de dados"],["\\sum x",D(r.sx),"soma"],["\\sum x^2",D(r.sx2),"soma dos quadrados"],["\\bar{x}",D(r.med),"média"],["Me",D(r.Me),"mediana"],["Mo",r.moda.length?r.moda.map(D).join(";\\ "):"\\text{não há}","moda"],
+        ["\\sigma_x",D(r.dp),"desvio padrão (população)"],["s_x",D(r.sp),"desvio padrão (amostra)"],["\\sigma^2",D(r.vp),"variância (população)"],["s^2",D(r.va),"variância (amostra)"],["\\min",D(r.min),"menor valor"],["Q_1",D(r.Q1),"1º quartil"],["Q_3",D(r.Q3),"3º quartil"],["\\max",D(r.max),"maior valor"],["A",D(r.max-r.min),"amplitude"]];
+      if(y){L.push(["\\bar{y}",D(r.my),"média de y"],["\\sum y",D(r.sy),""],["\\sum xy",D(r.sxy),""]);if(r.b!==undefined)L.push(["a",D(r.a),"y = a + bx"],["b",D(r.b),"inclinação"],["r",D(r.r),"correlação"],["r^2",D(r.r*r.r),"determinação"])}
+      R.innerHTML=`<table class="catb"><tbody>${L.map((l,i)=>`<tr><td class="cats" data-i="${i}"></td><td class="catv" data-v="${i}"></td><td class="catd">${l[2]}</td></tr>`).join("")}</tbody></table>${y&&r.b!==undefined?`<div class="carl"><span id="caEreg"></span></div>`:""}`;
+      R.querySelectorAll("[data-i]").forEach(td=>caTexEl(td,L[+td.dataset.i][0],false));R.querySelectorAll("[data-v]").forEach(td=>caTexEl(td,L[+td.dataset.v][1],false));
+      let reg="";if(y&&r.b!==undefined){reg=`y=${D(r.a)}${r.b<0?"":"+"}${D(r.b)}x`;caTexEl($("caEreg"),reg+`\\quad(r=${D(r.r)})`,false)}
+      const P=L.filter((l,i)=>[0,3,4,5,6,7,10,13].includes(i)||i>14).map(l=>`${l[0]}=${l[1]}`),lin=[];for(let i=0;i<P.length;i+=2)lin.push(P[i]+(P[i+1]?"&"+P[i+1]:"&"));CS.est.tex=`\\begin{array}{ll}${lin.join("\\\\")}\\end{array}`+(reg?`\\\\[4pt]${reg}`:"")}
+    catch(e){caMsg(R,e)}}
+  // ---------- tabela de valores ----------
+  CS.tab={f:"x^2",g:"",a:"-3",b:"3",p:"1"};
+  function caPTab(p){const S=CS.tab;p.innerHTML=`<div class="cadica">Escreva a função em x: ^ potência, sqrt( ) raiz, sin( ), log( ), ln( ), pi. Ex.: 2x+1, x^2-4, sin(x).</div>
+      <div class="carow"><label class="caci w"><span>f(x) =</span><input id="caTf" value="${S.f}" autocomplete="off" spellcheck="false"></label><label class="caci w"><span>g(x) =</span><input id="caTg" value="${S.g}" placeholder="opcional" autocomplete="off" spellcheck="false"></label></div>
+      <div class="carow"><label class="caci"><span>início</span><input id="caTa" value="${S.a}"></label><label class="caci"><span>fim</span><input id="caTb" value="${S.b}"></label><label class="caci"><span>passo</span><input id="caTp" value="${S.p}"></label></div>
+      <div class="cabts"><button type="button" class="pri" id="caTOk">= Gerar tabela</button>${caBtQ("caTQ")}</div><div id="caTR" class="cares2"></div>`;
+    [["f","Tf"],["g","Tg"],["a","Ta"],["b","Tb"],["p","Tp"]].forEach(([k,id])=>{$("ca"+id).oninput=e=>S[k]=e.target.value;$("ca"+id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();caTabGerar()}})});
+    $("caTOk").onclick=caTabGerar;$("caTQ").onclick=()=>{if(!CS.tab.tex)caTabGerar();if(CS.tab.tex)caPorNoQuadro(CS.tab.tex)};caTabGerar()}
+  function caTabGerar(){const S=CS.tab,R=$("caTR");CS.tab.tex=null;try{const n=s=>{const v=caCalc(String(s).replace(/\./g,",")).v;if(!ehR(v))throw ERRM("use números reais");return v};
+      const a=n(S.a),b=n(S.b),pp=n(S.p);if(pp<=0)throw ERRM("o passo precisa ser positivo");if(b<a)throw ERRM("o fim precisa ser maior que o início");const N=Math.floor((b-a)/pp+1e-9)+1;if(N>200)throw ERRM("linhas demais (máximo 200): aumente o passo");
+      const F=caParse(S.f).arv,G=S.g.trim()?caParse(S.g).arv:null,av=(T,x)=>{try{const v=caAval(T,Object.assign({},CA.vars,{X:x}));return ehR(v)?caDec(v,false):"não real"}catch(e){return "—"}};
+      const L=[];for(let i=0;i<N;i++){const x=Math.round((a+i*pp)*1e12)/1e12;L.push([caDec(x,false),av(F,x),G?av(G,x):null])}
+      R.innerHTML=`<table class="catb tab"><thead><tr><th>x</th><th>f(x)</th>${G?"<th>g(x)</th>":""}</tr></thead><tbody>${L.map(l=>`<tr><td>${l[0]}</td><td>${l[1]}</td>${G?`<td>${l[2]}</td>`:""}</tr>`).join("")}</tbody></table>`;
+      const tx=s=>s==="—"?"\\text{—}":s==="não real"?"\\text{não real}":s.replace(",","{,}").replace(/×10\^(-?\d+)/,"\\times10^{$1}");
+      const fl=caTxtLatex(S.f),gl=G?caTxtLatex(S.g):"";CS.tab.tex=`\\begin{array}{|c|c|${G?"c|":""}}\\hline x&f(x)=${fl}${G?`&g(x)=${gl}`:""}\\\\\\hline ${L.slice(0,40).map(l=>l.filter(v=>v!==null).map(tx).join("&")).join("\\\\")}\\\\\\hline\\end{array}`}
+    catch(e){caMsg(R,e)}}
+  const caTxtLatex=s=>String(s).replace(/sqrt\(([^()]*)\)/g,"\\sqrt{$1}").replace(/\*/g,"\\cdot ").replace(/\bpi\b/g,"\\pi ").replace(/\b(sin|cos|tan|ln|log)\b/g,"\\$1").replace(/\^\(([^()]*)\)/g,"^{$1}");
+  // ---------- bases ----------
+  CS.base={v:"255",b:"DEC",v2:"15",op:"and"};
+  function caPBase(p){const S=CS.base;p.innerHTML=`<div class="cadica">Conversão entre decimal, hexadecimal, binário e octal (inteiros; negativos em complemento de 2 com 32 bits, como na calculadora).</div>
+      <div class="carow"><label class="caci w"><span>número</span><input id="caBv" value="${S.v}" autocomplete="off" spellcheck="false"></label><label class="caci"><span>está em</span><select id="caBb">${Object.keys(BASES).map(k=>`<option${k===S.b?" selected":""}>${k}</option>`).join("")}</select></label></div>
+      <div id="caBR" class="cares2"></div>
+      <div class="caph"><b>Operação</b></div><div class="carow"><label class="caci"><span>operação</span><select id="caBo">${[["and","AND (e)"],["or","OR (ou)"],["xor","XOR"],["xnor","XNOR"],["not","NOT (só o 1º)"],["neg","Neg (só o 1º)"],["+","+"],["-","−"],["*","×"],["/","÷ (inteira)"]].map(([k,t])=>`<option value="${k}"${k===S.op?" selected":""}>${t}</option>`).join("")}</select></label>
+      <label class="caci w"><span>2º número (mesma base)</span><input id="caBv2" value="${S.v2}" autocomplete="off" spellcheck="false"></label></div><div id="caBR2" class="cares2"></div><div class="cabts">${caBtQ("caBQ")}</div>`;
+    const at=()=>{S.v=$("caBv").value;S.b=$("caBb").value;S.op=$("caBo").value;S.v2=$("caBv2").value;caBaseCalc()};["caBv","caBv2"].forEach(i=>$(i).oninput=at);["caBb","caBo"].forEach(i=>$(i).onchange=at);$("caBQ").onclick=()=>{if(CS.base.tex)caPorNoQuadro(CS.base.tex)};caBaseCalc()}
+  function caBaseCalc(){const S=CS.base,b=BASES[S.b],R=$("caBR"),R2=$("caBR2");const tab=v=>`<table class="catb"><tbody>${Object.entries(BASES).map(([k,bb])=>`<tr><td class="cats"><b>${k}</b></td><td class="catv mono">${caBaseMostra(v,bb)}</td></tr>`).join("")}</tbody></table>`;
+    try{const v=caBaseLer(S.v,b);R.innerHTML=tab(v);CS.base.tex=`${caBaseMostra(v,b)}_{(${b})}=${caBaseMostra(v,10)}_{(10)}=${caBaseMostra(v,16)}_{(16)}=${caBaseMostra(v,2)}_{(2)}=${caBaseMostra(v,8)}_{(8)}`;
+      try{const w=["not","neg"].includes(S.op)?0n:caBaseLer(S.v2,b),M=(1n<<32n)-1n,s32=x=>{x&=M;return x>=(1n<<31n)?x-(1n<<32n):x};let r;
+        switch(S.op){case "and":r=s32(v&w);break;case "or":r=s32(v|w);break;case "xor":r=s32(v^w);break;case "xnor":r=s32(~(v^w));break;case "not":r=s32(~v);break;case "neg":r=s32(-v);break;case "+":r=v+w;break;case "-":r=v-w;break;case "*":r=v*w;break;case "/":if(w===0n)throw ERRM("divisão por zero");r=v/w;break}
+        R2.innerHTML=`<div class="carl"><b>Resultado:</b></div>`+tab(r)}catch(e){caMsg(R2,e)}}
+    catch(e){caMsg(R,e);R2.innerHTML=""}}
+  // ---------- como usar ----------
+  function caPAj(p){p.innerHTML=`<div class="rcajuda on caaj">
+    <div class="rcajc"><h4>🚀 Primeiros passos</h4><ol><li>Clique nas teclas ou digite no teclado do computador; a conta aparece no visor como no caderno (fração em pé, raiz, potência).</li><li><b>=</b> (ou <kbd>Enter</kbd>) calcula. A resposta sai exata quando dá (½, √2, π/3).</li><li><b>S⇔D</b> troca entre a forma exata e o decimal. <b>SHIFT =</b> (≈) dá o decimal direto.</li><li><b>➕ Pôr no quadro</b> leva a conta e o resultado para a lousa.</li></ol></div>
+    <div class="rcajc"><h4>⇧ SHIFT e ALPHA</h4><ul><li>A função em <b style="color:#c77800">laranja</b>, em cima da tecla, sai com <b>SHIFT</b> antes. Ex.: SHIFT sin = sin⁻¹.</li><li>A letra em <b style="color:#c0392b">vermelho</b> sai com <b>ALPHA</b> antes: variáveis A, B, C, D, E, F, X, Y, M; ALPHA CALC põe o sinal =.</li><li><b>hyp</b> antes de sin/cos/tan dá as hiperbólicas.</li></ul></div>
+    <div class="rcajc"><h4>✏️ Corrigir</h4><ul><li><b>◀ ▶</b> andam no visor; <b>▲ ▼</b> sobem e descem na fração e, fora dela, percorrem o histórico (REPLAY).</li><li><b>DEL</b> apaga o que está antes do cursor; <b>AC</b> limpa tudo.</li><li>Depois do =, apertar + − × ÷ continua a conta a partir do <b>Ans</b> (o último resultado).</li><li>Errou e apareceu <b>Math ERROR</b> ou <b>Syntax ERROR</b>? Aparece o motivo; ◀ ou ▶ volta para corrigir.</li></ul></div>
+    <div class="rcajc"><h4>🧠 Memórias</h4><ul><li><b>SHIFT RCL</b> (STO) e depois a tecla da variável guarda o resultado. Ex.: SHIFT RCL (−) guarda em A.</li><li><b>RCL</b> mostra o valor de todas as variáveis.</li><li><b>M+</b> soma o resultado na memória M; <b>SHIFT M+</b> (M−) subtrai.</li></ul></div>
+    <div class="rcajc"><h4>🧮 CALC e SOLVE</h4><ul><li><b>CALC</b>: escreva uma expressão com variáveis (ex.: 2X²+3), aperte CALC, dê o valor de X e aperte =.</li><li><b>SOLVE</b> (SHIFT CALC): escreva uma equação em X (ALPHA CALC dá o =, ex.: X²=2), dê um valor inicial e aperte =. A calculadora acha uma solução perto dele.</li></ul></div>
+    <div class="rcajc"><h4>∫ Cálculo</h4><ul><li><b>∫□</b>: integral definida; preencha os limites e a função de x.</li><li><b>SHIFT ∫</b>: derivada num ponto.</li><li><b>SHIFT log□□</b>: somatório Σ; <b>SHIFT +</b>: produtório ∏ (com x de um inteiro a outro).</li><li>x!, nPr (SHIFT ×) e nCr (SHIFT ÷) para contagem.</li></ul></div>
+    <div class="rcajc"><h4>⚙️ MODE e SETUP</h4><ul><li><b>MODE</b>: COMP (normal), CMPLX (complexos: SHIFT ENG dá o i; SHIFT (−) dá o ∠ da forma polar) e atalhos para os painéis.</li><li><b>SHIFT MODE</b> (SETUP): ângulo em graus (D), radianos (R) ou grados (G); Fix fixa as casas decimais.</li><li><b>°′″</b> depois do = mostra o resultado em graus, minutos e segundos; <b>ENG</b> em notação de engenharia.</li></ul></div>
+    <div class="rcajc"><h4>📑 Painéis ao lado</h4><ul><li><b>Equações</b>: 2º, 3º e 4º grau (raízes exatas, Δ e vértice), sistemas 2×2 a 4×4 (SI, SPI) e qualquer equação.</li><li><b>Matrizes</b> e <b>Vetores</b>: operações com resultado em fração exata.</li><li><b>Estatística</b>: média, mediana, moda, desvios, quartis e regressão linear.</li><li><b>Tabela</b>: valores de f(x) e g(x). <b>Bases</b>: DEC, HEX, BIN, OCT.</li><li>Todos têm <b>➕ Pôr no quadro</b>.</li></ul></div>
+    <div class="rcajc"><h4>⌨️ Teclado do computador</h4><table class="rcajt"><tr><td><kbd>Enter</kbd></td><td>= calcular</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td>≈ decimal</td></tr><tr><td><kbd>/</kbd></td><td>fração</td></tr><tr><td><kbd>^</kbd></td><td>potência</td></tr><tr><td><kbd>*</kbd></td><td>vezes</td></tr><tr><td>sqrt, pi, sin…</td><td>raiz, π, seno… (digite o nome)</td></tr><tr><td><kbd>Esc</kbd></td><td>AC (limpa); com o visor vazio, fecha</td></tr><tr><td><kbd>U</kbd></td><td>abre a calculadora na lousa</td></tr></table></div></div>`}
+  $("bCa").addEventListener("click",()=>abrirCa());
+
   // ================= SETOR E: ações =================
   function desfazer(){
     const c=camada(),u=c.undo.pop();if(!u)return;if(u.tipo==="delgrp"||u.tipo==="limpou")selecionarGrupo(null);
@@ -2943,7 +3614,7 @@ body{margin:0}.edver{max-width:820px;margin:0 auto;padding:28px 32px}.edrod{colo
     return false}
   document.querySelectorAll(".esp").forEach(b=>b.addEventListener("click",()=>{S.esp=+b.dataset.e;cursor();document.querySelectorAll(".esp").forEach(x=>x.setAttribute("aria-pressed",x===b));if(S.sel&&S.sel.k==="forma"){S.sel.esp=S.esp;sujo=true}}));
   $("bUndo").addEventListener("click",desfazer);$("bLimpar").addEventListener("click",limpar);
-  $("inserir").addEventListener("change",e=>{const v=e.target.value;e.target.value="";if(!v)return;if(v==="imagem"){$("imgArq").click();return}if(v==="equacao"){abrirEq(null);return}if(v==="grafico"){abrirGraf(null);return}if(v==="tabela"){abrirTP();return}if(v==="memorex"){abrirMx();return}if(v==="regua"){abrirRc(null);return}if(v==="editor"){abrirEd(null);return}if(v==="figura"){abrirFg(null);return}inserirForma(v)});
+  $("inserir").addEventListener("change",e=>{const v=e.target.value;e.target.value="";if(!v)return;if(v==="imagem"){$("imgArq").click();return}if(v==="equacao"){abrirEq(null);return}if(v==="grafico"){abrirGraf(null);return}if(v==="tabela"){abrirTP();return}if(v==="memorex"){abrirMx();return}if(v==="regua"){abrirRc(null);return}if(v==="editor"){abrirEd(null);return}if(v==="calc"){abrirCa();return}if(v==="figura"){abrirFg(null);return}inserirForma(v)});
   $("imgArq").addEventListener("change",e=>{inserirImagem(e.target.files[0]);e.target.value=""});
   $("bExcluir").addEventListener("click",excluir);
   $("girar").addEventListener("change",e=>{const v=e.target.value;e.target.value="";e.target.blur();if(v)girarMenu(v)});
@@ -2969,7 +3640,7 @@ body{margin:0}.edver{max-width:820px;margin:0 auto;padding:28px 32px}.edrod{colo
     if(k==="escape"){fecharModais();return}
     if(document.querySelector(".modal.on"))return;
     const m={t:()=>ferramenta(S.tool==="hand"?ultimaEscrita:"hand"),g:()=>ferramenta("sel"),r:()=>ferramenta("reta"),v:()=>ferramenta("vetor"),x:()=>ferramenta("texto"),p:()=>ferramenta("pen"),h:()=>ferramenta("hl"),c:()=>ferramenta("corr"),e:()=>ferramenta("eraser"),m:()=>ferramenta("hand"),
-      a:()=>modo("aula"),q:()=>modo("quadro"),k:()=>abrirGraf(null),i:abrirTP,d:()=>abrirFg(null),o:abrirMx,j:()=>abrirRc(null),w:()=>abrirEd(null),l:limpar,n:()=>{modo("quadro");nova()},s:salvar,f:()=>$("bTela").click(),
+      a:()=>modo("aula"),q:()=>modo("quadro"),k:()=>abrirGraf(null),i:abrirTP,d:()=>abrirFg(null),o:abrirMx,j:()=>abrirRc(null),w:()=>abrirEd(null),u:()=>abrirCa(),l:limpar,n:()=>{modo("quadro");nova()},s:salvar,f:()=>$("bTela").click(),
       home:inicio,"+":()=>zoomEm(passoZoom(1)),"=":()=>zoomEm(passoZoom(1)),"-":()=>zoomEm(passoZoom(-1)),"0":()=>zoomEm(1),
       "1":()=>document.querySelectorAll(".cor")[0].click(),"2":()=>document.querySelectorAll(".cor")[1].click(),"3":()=>document.querySelectorAll(".cor")[2].click(),"4":()=>document.querySelectorAll(".cor")[3].click(),"5":()=>document.querySelectorAll(".cor")[4].click()};
     if(m[k]){e.preventDefault();m[k]()}
