@@ -282,6 +282,32 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
 .tmmini.urgente .tmmn{color:#ff8787}.tmmini.fim{animation:tmminip 0.8s 8}.tmmini.fim .tmmn{color:#ff8787}
 @keyframes tmminip{50%{background:#c92a2a}}
 @media(max-width:860px){.tmcorpo{grid-template-columns:1fr;overflow:auto}.tmbox{height:94vh}.tmrel{width:min(70vw,360px)}}
+.exbox{width:min(1200px,98vw);height:94vh;max-height:94vh;display:flex;flex-direction:column;padding:12px 16px;position:relative}
+.extopo{display:flex;align-items:center;gap:10px}.extopo h2{margin:0}.exprivado{font-size:12px;color:#2b8a3e;background:#ebfbee;border-radius:20px;padding:2px 10px}
+.exabas{display:flex;flex-wrap:wrap;gap:3px;border-bottom:1px solid #e3e8f2;padding:8px 0 6px}.exaba{border:0;background:transparent;border-radius:8px;padding:7px 12px;font:600 14px system-ui,sans-serif;cursor:pointer;color:#16213a}
+.exaba:hover{background:#eef4ff}.exaba.on{background:#1971c2;color:#fff}.exn{display:inline-block;background:#e8590c;color:#fff;border-radius:10px;font-size:11px;padding:0 6px;margin-left:3px}
+.expan{flex:1;overflow:auto;padding:8px 4px 20px}.exh{margin:14px 0 6px;font-size:18px;color:#16213a}.exdica{color:#55607a;font-size:13.5px;margin:4px 0 10px}.exvazio{color:#7a8499;padding:24px;text-align:center}
+.exg2,.exg4{display:grid;gap:10px 14px;margin-bottom:10px}.exg2{grid-template-columns:2fr 1fr}.exg4{grid-template-columns:repeat(4,1fr)}
+.exc{display:flex;flex-direction:column;gap:4px;font:600 13px system-ui,sans-serif;color:#55607a}.exc input,.exc select,.exc textarea,.extb td input,.extb td select{font:15px system-ui,sans-serif;color:#16213a;border:1.5px solid #e1e6ef;background:#f6f8fc;border-radius:9px;padding:8px 10px;width:100%;box-sizing:border-box}
+.exc input:focus,.exc select:focus,.exc textarea:focus{outline:none;border-color:#1971c2;background:#fff}.exc textarea{resize:vertical;font:14px/1.45 system-ui,sans-serif}
+.extot{background:#e7f1fc;color:#0b4f8a;border-radius:10px;padding:12px 16px;font-size:16px;margin:4px 0 10px}
+.exbts{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:8px 0}.exbts .pri,.exgt .pri{font:700 15px system-ui,sans-serif;border:0;background:#1971c2;color:#fff;border-radius:10px;padding:10px 18px;cursor:pointer}.exbts .pri.zap{background:#25a244}
+.exbts .pri:hover,.exgt .pri:hover{filter:brightness(1.08)}
+.extb{border-collapse:collapse;width:100%;font-size:14px}.extb th{background:#eef3fa;color:#55607a;text-align:left;padding:7px 8px;font-size:12.5px;position:sticky;top:0}.extb td{border-bottom:1px solid #e9edf4;padding:7px 8px;vertical-align:top}
+.extb .num{text-align:right;white-space:nowrap}.extb tfoot td{border-top:2px solid #16213a;border-bottom:0}.extb small{color:#7a8499}.exac{white-space:nowrap}.exac .mini{margin:1px}
+.extb td input,.extb td select{padding:5px 7px;font-size:14px}
+.exgrupo{border:1px solid #e3e8f2;border-radius:12px;padding:10px 12px;margin-bottom:14px;background:#fff}.exgt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.extag{display:inline-block;border-radius:8px;padding:2px 9px;font:700 12.5px system-ui,sans-serif;white-space:nowrap}.extag.ok{background:#ebfbee;color:#2b8a3e}.extag.env{background:#fff4e6;color:#c2410c}.extag.ger{background:#eef1f6;color:#55607a}
+.excorpo{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}
+.exdoc{border:1px solid #e3e8f2;border-radius:14px;padding:14px;background:#fff;box-shadow:0 2px 8px rgba(20,30,60,.06)}
+.exdh{display:flex;justify-content:space-between;align-items:flex-start;background:#1971c2;color:#fff;padding:12px 16px;border-radius:10px}.exdt{font:800 22px system-ui,sans-serif}.exdp{opacity:.85;font-size:14px}.exdn{text-align:right;font-size:13px;opacity:.9}
+.exdi{margin:12px 2px;line-height:1.7;font-size:15px}.expix{margin-top:12px;background:#ebfbee;color:#1e5e2b;border-radius:10px;padding:8px 12px}.expago{margin-top:8px;color:#2b8a3e;font-weight:700}.exfinal{margin-top:12px;color:#55607a;font-style:italic}
+.exenv textarea{min-height:250px}
+.exresumo{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 10px}.exresumo div{border:1px solid #e3e8f2;border-radius:12px;padding:8px 12px;background:#fff}.exresumo span{display:block;font-size:12.5px;color:#7a8499;font-weight:600}
+.exresumo b{font-size:22px}.exresumo b.ok{color:#2b8a3e}.exresumo b.env{color:#c2410c}
+.exaviso{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#16213a;color:#fff;border-radius:10px;padding:9px 16px;font:600 14px system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:5;max-width:90%}.exaviso.erro{background:#c92a2a}
+.exaj{display:block;position:static;max-height:none;box-shadow:none;border:0;padding:0}
+@media(max-width:900px){.exg4{grid-template-columns:1fr 1fr}.exg2{grid-template-columns:1fr}.excorpo{grid-template-columns:1fr}.exresumo{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -294,6 +320,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
       <button id="bAula" aria-pressed="true" title="Mostrar a aula (A)">Aula</button>
       <button id="bQuadro" aria-pressed="false" title="Mostrar o quadro (Q)">Quadro</button>
       <button id="bTm" title="Temporizador, cronômetro e relógio para a turma ver (Z)" aria-label="Temporizador">⏱️</button>
+      <button id="bEx" title="Extrato de aulas: lançar aulas e mandar o extrato pelo WhatsApp ou e-mail (Y)" aria-label="Extrato de aulas">🧾</button>
     </div>
     <!-- SETOR 2: ferramentas -->
     <div class="grp">
@@ -465,6 +492,14 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
   </div>
 </div></div>
 <div class="tmmini" id="tmMini" hidden role="timer" aria-label="Tempo correndo"><div class="tmmh" id="tmMh"><span class="tmmt" id="tmMt">Temporizador</span><button type="button" id="tmMp" aria-label="Pausar">⏸</button><button type="button" id="tmMa" aria-label="Abrir grande" title="Abrir grande">⤢</button><button type="button" id="tmMx" aria-label="Parar e esconder" title="Parar e esconder">✕</button></div><div class="tmmn" id="tmMn">05:00</div><div class="tmmbar"><i id="tmMb"></i></div></div>
+<div class="modal" id="mEx" role="dialog" aria-modal="true" aria-labelledby="tEx"><div class="mbox exbox">
+  <div class="extopo"><h2 id="tEx">🧾 Extrato de aulas</h2><span class="exprivado" title="Nomes e valores ficam só neste navegador">🔒 dados só neste navegador</span><span class="rcsp"></span><button type="button" class="mini" id="exFech">Fechar</button></div>
+  <div class="exabas" role="tablist" aria-label="Etapas do extrato">
+    <button type="button" class="exaba on" data-a="lan" role="tab">➕ Lançar aula</button><button type="button" class="exaba" data-a="pen" role="tab">⏳ Pendentes <span class="exn" id="exNPend" hidden></span></button><button type="button" class="exaba" data-a="ext" role="tab">📄 Extrato</button>
+    <button type="button" class="exaba" data-a="arq" role="tab">🗂️ Arquivo</button><button type="button" class="exaba" data-a="alu" role="tab">👥 Alunos</button><button type="button" class="exaba" data-a="cfg" role="tab">⚙️ Meus dados</button><button type="button" class="exaba" data-a="aj" role="tab">❓ Como usar</button></div>
+  <div class="expan" id="exPan" role="tabpanel"></div>
+  <div class="exaviso" id="exAviso" role="status" hidden></div>
+</div></div>
 <div class="modal" id="mRc" role="dialog" aria-modal="true" aria-labelledby="tRc"><div class="mbox rcbox">
   <div class="rctopo"><h2 id="tRc">📏 Régua e compasso</h2><div id="rcFerr" class="rcferr" role="toolbar" aria-label="Ferramentas de construção"></div></div>
   <div class="rcopc"><label title="Os próximos objetos saem finos e cinza, como linhas de construção"><input type="checkbox" id="rcTAux"> Traço auxiliar</label>
@@ -3687,6 +3722,185 @@ body{margin:0}.edver{max-width:820px;margin:0 auto;padding:28px 32px}.edrod{colo
   $("bTm").addEventListener("click",()=>abrirTm());
   // fechar a janela não para o tempo: o relógio pequeno aparece sobre o quadro
   new MutationObserver(()=>{if(TM.ui){if(!$("mTm").classList.contains("on")&&document.fullscreenElement===$("tmCaixa"))document.exitFullscreen();tmDesenha()}}).observe($("mTm"),{attributes:true,attributeFilter:["class"]});
+  // ================= SETOR D12: Extrato de aulas (os dados ficam só neste navegador) =================
+  const EXK="lousaExtratos";
+  const EX={alunos:[],aulas:[],extratos:[],cfg:{prof:"Prof. Jorge Basílio",pix:"",pixNome:"",contato:"",final:"Obrigado pela confiança! Qualquer dúvida, estou à disposição.",disc:["Matemática","Física","Química"],backup:""}};
+  try{const d=JSON.parse(localStorage.getItem(EXK)||"null");if(d){EX.alunos=d.alunos||[];EX.aulas=d.aulas||[];EX.extratos=d.extratos||[];Object.assign(EX.cfg,d.cfg||{})}}catch(e){}
+  const exGrava=()=>{try{localStorage.setItem(EXK,JSON.stringify({alunos:EX.alunos,aulas:EX.aulas,extratos:EX.extratos,cfg:EX.cfg}))}catch(e){aviso("Não foi possível salvar neste navegador")}};
+  const exId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const R$=v=>(+v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+  const exData=iso=>{if(!iso)return "";const [a,m,d]=iso.split("-");return `${d}/${m}/${a}`};
+  const exHojeIso=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`};
+  const exEsc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const exAluno=id=>EX.alunos.find(a=>a.id===id);
+  const exAula=id=>EX.aulas.find(a=>a.id===id);
+  const exPend=()=>EX.aulas.filter(a=>!a.ext);
+  let exAba="lan",exEdit=null,exAtual=null,exUI=false;
+  function abrirEx(aba){$("mEx").classList.add("on");if(!exUI){exMontar();exUI=true}exIr(aba||(exPend().length&&exAba==="lan"?"lan":exAba))}
+  function exMontar(){document.querySelectorAll(".exaba").forEach(b=>b.onclick=()=>exIr(b.dataset.a));$("exFech").onclick=fecharModais;
+    $("mEx").addEventListener("keydown",e=>{if(e.key!=="Escape")e.stopPropagation()})}
+  function exIr(a){exAba=a;document.querySelectorAll(".exaba").forEach(b=>{const on=b.dataset.a===a;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
+    const n=exPend().length;$("exNPend").textContent=n?n:"";$("exNPend").hidden=!n;const p=$("exPan");p.innerHTML="";({lan:exPLan,pen:exPPen,ext:exPExt,arq:exPArq,alu:exPAlu,cfg:exPCfg,aj:exPAj})[a](p);p.scrollTop=0}
+  function exMsg(t,ok){const m=$("exAviso");m.textContent=t;m.className="exaviso "+(ok===false?"erro":"ok");m.hidden=false;clearTimeout(m._t);m._t=setTimeout(()=>m.hidden=true,4000)}
+  // ---------- I) lançar aula ----------
+  function exPLan(p){const a=exEdit?exAula(exEdit):null,al=a?exAluno(a.aluno):null;
+    p.innerHTML=`<h3 class="exh">${a?"✏️ Editar aula":"➕ Lançar aula"}</h3><p class="exdica">Preencha e clique em <b>${a?"Salvar alteração":"Inserir aula"}</b>. A aula vai para <b>⏳ Pendentes</b> até entrar num extrato.</p>
+      <div class="exg2"><label class="exc wide">Nome do aluno<input id="exAl" list="exAlLista" placeholder="Digite o nome do aluno" autocomplete="off" value="${exEsc(al?al.nome:"")}"></label>
+        <datalist id="exAlLista">${EX.alunos.map(x=>`<option value="${exEsc(x.nome)}">`).join("")}</datalist></div>
+      <div class="exg4"><label class="exc">Responsável<input id="exResp" placeholder="vazio = o próprio aluno" value="${exEsc(al?al.resp:"")}"></label>
+        <label class="exc">Tratamento<select id="exTrat"><option value="Sra.">Sra.</option><option value="Sr.">Sr.</option><option value="">(nenhum)</option></select></label>
+        <label class="exc">Aluno(a)<select id="exGen"><option value="a">Aluna</option><option value="o">Aluno</option></select></label>
+        <label class="exc">WhatsApp<input id="exTel" inputmode="tel" placeholder="(67) 99999-9999" value="${exEsc(al?al.tel:"")}"></label></div>
+      <div class="exg4"><label class="exc">E-mail<input id="exMail" type="email" placeholder="opcional" value="${exEsc(al?al.email:"")}"></label>
+        <label class="exc">Data da aula<input id="exDt" type="date" value="${a?a.data:exHojeIso()}"></label>
+        <label class="exc">Disciplina<input id="exDisc" list="exDiscLista" value="${exEsc(a?a.disc:EX.cfg.disc[0]||"")}"></label><datalist id="exDiscLista">${EX.cfg.disc.map(d=>`<option value="${exEsc(d)}">`).join("")}</datalist>
+        <label class="exc">Duração (horas)<input id="exDur" type="number" min="0" step="0.5" value="${a?a.dur||"":1}"></label></div>
+      <div class="exg2"><label class="exc wide">Assunto estudado<input id="exAss" placeholder="Ex.: Equações do 2º grau" value="${exEsc(a?a.ass:"")}"></label><label class="exc">Valor da aula (R$)<input id="exVal" type="number" min="0" step="0.01" value="${a?a.valor:""}"></label></div>
+      <div class="extot">💰 Total desta aula: <b id="exTotA">${R$(a?a.valor:0)}</b></div>
+      <div class="exbts"><button type="button" class="pri" id="exIns">${a?"💾 Salvar alteração":"➕ Inserir aula"}</button>${a?`<button type="button" class="mini" id="exCanc">Cancelar</button>`:""}</div>
+      <h3 class="exh">Últimas aulas lançadas</h3><div id="exUlt"></div>`;
+    if(al){$("exTrat").value=al.trat||"";$("exGen").value=al.gen||"a"}
+    const preenche=()=>{const x=EX.alunos.find(s=>s.nome.toLowerCase()===$("exAl").value.trim().toLowerCase());if(!x)return;$("exResp").value=x.resp||"";$("exTrat").value=x.trat||"";$("exGen").value=x.gen||"a";$("exTel").value=x.tel||"";$("exMail").value=x.email||"";
+      if(!$("exVal").value){const ult=EX.aulas.filter(q=>q.aluno===x.id).sort((u,v)=>v.data.localeCompare(u.data))[0];if(ult){$("exVal").value=ult.valor;$("exDisc").value=ult.disc;$("exDur").value=ult.dur||1}}$("exTotA").textContent=R$($("exVal").value)};
+    $("exAl").addEventListener("change",preenche);$("exAl").addEventListener("input",()=>{if(EX.alunos.some(s=>s.nome===$("exAl").value))preenche()});
+    $("exVal").oninput=()=>$("exTotA").textContent=R$($("exVal").value);$("exIns").onclick=exSalvarAula;if($("exCanc"))$("exCanc").onclick=()=>{exEdit=null;exIr("lan")};
+    p.querySelectorAll("input").forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter"&&i.id!=="exAl"){e.preventDefault();exSalvarAula()}}));
+    const U=EX.aulas.slice().sort((u,v)=>(v.criada||0)-(u.criada||0)).slice(0,6);$("exUlt").innerHTML=U.length?exTabAulas(U,{acoes:true}):`<p class="exvazio">Nenhuma aula lançada ainda.</p>`;exLigaAcoes($("exUlt"));if(!a)$("exAl").focus()}
+  function exSalvarAula(){const nome=$("exAl").value.trim(),val=parseFloat(String($("exVal").value).replace(",",".")),data=$("exDt").value;
+    if(!nome){exMsg("Digite o nome do aluno",false);$("exAl").focus();return}if(!data){exMsg("Escolha a data da aula",false);return}if(!(val>=0)||$("exVal").value===""){exMsg("Digite o valor da aula",false);$("exVal").focus();return}
+    let al=EX.alunos.find(s=>s.nome.toLowerCase()===nome.toLowerCase());if(!al){al={id:exId(),nome};EX.alunos.push(al)}
+    Object.assign(al,{nome,resp:$("exResp").value.trim(),trat:$("exTrat").value,gen:$("exGen").value,tel:$("exTel").value.trim(),email:$("exMail").value.trim()});
+    const d=$("exDisc").value.trim()||"Aula";if(!EX.cfg.disc.includes(d))EX.cfg.disc.push(d);
+    const dados={aluno:al.id,data,disc:d,ass:$("exAss").value.trim(),dur:parseFloat($("exDur").value)||0,valor:Math.round(val*100)/100};
+    if(exEdit){const a=exAula(exEdit);Object.assign(a,dados);if(a.ext){const x=EX.extratos.find(e=>e.id===a.ext);if(x)exRecalc(x)}exEdit=null;exGrava();exMsg("Aula alterada");exIr(a.ext?"arq":"pen");return}
+    EX.aulas.push(Object.assign({id:exId(),criada:Date.now(),ext:null},dados));exGrava();exMsg(`Aula de ${al.nome} lançada (${exData(data)}, ${R$(dados.valor)}). Ela está em ⏳ Pendentes.`);
+    const guarda={al:nome};exIr("lan");$("exAl").value=guarda.al;$("exAl").dispatchEvent(new Event("change"));$("exAss").focus()}
+  // tabela de aulas (usada em vários lugares)
+  function exTabAulas(L,o){o=o||{};const tot=L.reduce((s,a)=>s+(+a.valor||0),0);
+    return `<table class="extb"><thead><tr>${o.marca?`<th><input type="checkbox" class="exTodos" checked aria-label="Marcar todas"></th>`:""}<th>Data</th>${o.semAluno?"":"<th>Aluno</th>"}<th>Disciplina</th><th>Assunto</th><th>Duração</th><th class="num">Valor</th>${o.acoes?"<th>Ações</th>":""}</tr></thead><tbody>
+      ${L.map(a=>{const al=exAluno(a.aluno);return `<tr>${o.marca?`<td><input type="checkbox" class="exMarca" data-id="${a.id}" checked aria-label="Incluir aula de ${exData(a.data)}"></td>`:""}<td>${exData(a.data)}</td>${o.semAluno?"":`<td>${exEsc(al?al.nome:"?")}</td>`}<td>${exEsc(a.disc)}</td><td>${exEsc(a.ass||"—")}</td><td>${a.dur?String(a.dur).replace(".",",")+" h":"—"}</td><td class="num">${R$(a.valor)}</td>
+        ${o.acoes?`<td class="exac">${a.ext?`<span class="extag ok" title="Já está num extrato">no extrato</span>`:""}<button type="button" class="mini" data-ed="${a.id}" title="Editar">✏️</button><button type="button" class="mini" data-del="${a.id}" title="Excluir">🗑️</button></td>`:""}</tr>`}).join("")}</tbody>
+      <tfoot><tr><td colspan="${(o.marca?1:0)+(o.semAluno?4:5)}" class="num"><b>Total</b></td><td class="num"><b class="exTotM">${R$(tot)}</b></td>${o.acoes?"<td></td>":""}</tr></tfoot></table>`}
+  function exLigaAcoes(el){el.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>{exEdit=b.dataset.ed;exIr("lan")});
+    el.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const a=exAula(b.dataset.del);if(!a)return;if(!confirmar(`Excluir a aula de ${exData(a.data)} (${a.disc}, ${R$(a.valor)})?`))return;
+      if(a.ext){const x=EX.extratos.find(e=>e.id===a.ext);if(x){x.aulas=x.aulas.filter(i=>i!==a.id);exRecalc(x);if(!x.aulas.length)EX.extratos=EX.extratos.filter(e=>e!==x)}}EX.aulas=EX.aulas.filter(q=>q!==a);exGrava();exIr(exAba)})}
+  const confirmar=t=>window.confirm(t);
+  // ---------- II) pendentes ----------
+  function exPPen(p){const P=exPend();if(!P.length){p.innerHTML=`<h3 class="exh">⏳ Aulas pendentes</h3><p class="exvazio">Não há aulas pendentes. Lance aulas em <b>➕ Lançar aula</b>.</p>`;return}
+    const grupos={};P.forEach(a=>(grupos[a.aluno]=grupos[a.aluno]||[]).push(a));
+    p.innerHTML=`<h3 class="exh">⏳ Aulas pendentes (ainda sem extrato)</h3><p class="exdica">Desmarque as aulas que não entram agora e clique em <b>Gerar extrato</b>.</p>`+Object.entries(grupos).map(([id,L])=>{const al=exAluno(id);L.sort((u,v)=>u.data.localeCompare(v.data));
+      return `<div class="exgrupo" data-al="${id}"><div class="exgt"><b>${exEsc(al?al.nome:"?")}</b>${al&&al.resp?` <span class="exdica">· responsável: ${exEsc((al.trat?al.trat+" ":"")+al.resp)}</span>`:""}<span class="rcsp"></span><button type="button" class="pri" data-ger="${id}">📄 Gerar extrato</button></div>${exTabAulas(L,{marca:true,semAluno:true,acoes:true})}</div>`}).join("");
+    p.querySelectorAll(".exgrupo").forEach(g=>{const atual=()=>{const ids=[...g.querySelectorAll(".exMarca:checked")].map(c=>c.dataset.id);g.querySelector(".exTotM").textContent=R$(ids.reduce((s,i)=>s+(+exAula(i).valor||0),0))};
+      g.querySelectorAll(".exMarca").forEach(c=>c.onchange=atual);g.querySelector(".exTodos").onchange=e=>{g.querySelectorAll(".exMarca").forEach(c=>c.checked=e.target.checked);atual()}});
+    p.querySelectorAll("[data-ger]").forEach(b=>b.onclick=()=>{const g=b.closest(".exgrupo"),ids=[...g.querySelectorAll(".exMarca:checked")].map(c=>c.dataset.id);if(!ids.length){exMsg("Marque pelo menos uma aula",false);return}exGerar(b.dataset.ger,ids)});exLigaAcoes(p)}
+  function exRecalc(x){const L=x.aulas.map(exAula).filter(Boolean).sort((u,v)=>u.data.localeCompare(v.data));x.total=Math.round(L.reduce((s,a)=>s+(+a.valor||0),0)*100)/100;x.ini=L.length?L[0].data:"";x.fim=L.length?L[L.length-1].data:""}
+  function exGerar(alId,ids){const x={id:exId(),aluno:alId,aulas:ids,criado:exHojeIso(),status:"gerado",hist:[]};ids.forEach(i=>exAula(i).ext=x.id);exRecalc(x);EX.extratos.push(x);exGrava();exAtual=x.id;exMsg("Extrato gerado");exIr("ext")}
+  // ---------- III) extrato: documento, mensagem e envio ----------
+  function exTexto(x){const al=exAluno(x.aluno)||{nome:"?"},L=x.aulas.map(exAula).filter(Boolean).sort((u,v)=>u.data.localeCompare(v.data)),c=EX.cfg,daA=al.gen==="o"?"do aluno":"da aluna";
+    const saud=al.resp?`Olá, ${al.trat?al.trat+" ":""}${al.resp}! 😊`:`Olá, ${al.nome.split(" ")[0]}! 😊`;
+    const per=x.ini===x.fim?` (${exData(x.ini)})`:` (${exData(x.ini)} a ${exData(x.fim)})`;
+    let t=`${saud}\n\nSegue o extrato ${al.resp?`das aulas ${daA} *${al.nome}*`:"das suas aulas"}${per}:\n\n`;
+    t+=L.map(a=>`📘 *${exData(a.data)}* · ${a.disc}${a.ass?" — "+a.ass:""}${a.dur?` (${String(a.dur).replace(".",",")} h)`:""} · ${R$(a.valor)}`).join("\n");
+    t+=`\n\n*Total: ${R$(x.total)}* (${L.length} aula${L.length>1?"s":""})`;
+    if(c.pix)t+=`\n\n💳 Pagamento via Pix\nChave: ${c.pix}${c.pixNome?`\nNome: ${c.pixNome}`:""}`;
+    if(c.final)t+=`\n\n${c.final}`;t+=`\n\n${c.prof}${c.contato?"\n"+c.contato:""}`;return t}
+  function exPExt(p){let x=EX.extratos.find(e=>e.id===exAtual);if(!x){const L=EX.extratos.slice().sort((u,v)=>(v.criado+v.id).localeCompare(u.criado+u.id));x=L[0];if(x)exAtual=x.id}
+    if(!x){p.innerHTML=`<h3 class="exh">📄 Extrato</h3><p class="exvazio">Nenhum extrato ainda. Gere um em <b>⏳ Pendentes</b>.</p>`;return}
+    const al=exAluno(x.aluno)||{nome:"?"},L=x.aulas.map(exAula).filter(Boolean).sort((u,v)=>u.data.localeCompare(v.data)),st=exStatus(x);
+    p.innerHTML=`<div class="exgt"><h3 class="exh" style="margin:0">📄 Extrato de ${exEsc(al.nome)}</h3><span class="extag ${st.c}">${st.t}</span><span class="rcsp"></span>
+        <button type="button" class="mini" id="exPago">${x.pago?"↩ Desmarcar pago":"✅ Marcar como pago"}</button></div>
+      <div class="excorpo"><div class="exdoc" id="exDoc">${exDocHTML(x)}</div>
+        <div class="exenv"><label class="exc">Mensagem (dá para mexer antes de enviar)<textarea id="exTxt" rows="14" spellcheck="true">${exEsc(exTexto(x))}</textarea></label>
+          <div class="exg2"><label class="exc">WhatsApp<input id="exTel2" inputmode="tel" value="${exEsc(al.tel||"")}" placeholder="vazio = escolher o contato no zap"></label><label class="exc">E-mail<input id="exMail2" type="email" value="${exEsc(al.email||"")}" placeholder="e-mail do responsável"></label></div>
+          <div class="exbts"><button type="button" class="pri zap" id="exZap">🟢 Enviar pelo WhatsApp</button><button type="button" class="pri" id="exEm">✉️ Enviar por e-mail</button></div>
+          <div class="exbts"><button type="button" class="mini" id="exCop">📋 Copiar mensagem</button><button type="button" class="mini" id="exImg">🖼️ Baixar imagem</button>${navigator.canShare?`<button type="button" class="mini" id="exShare">📤 Compartilhar imagem</button>`:""}<button type="button" class="mini" id="exImp">🖨️ Imprimir / PDF</button></div>
+          <p class="exdica">No WhatsApp a mensagem vai pronta. Para mandar também a imagem do extrato, baixe a imagem e anexe na conversa (no celular, “Compartilhar imagem” manda direto).</p></div></div>`;
+    const salvaContato=()=>{al.tel=$("exTel2").value.trim();al.email=$("exMail2").value.trim();exGrava()};$("exTel2").onchange=salvaContato;$("exMail2").onchange=salvaContato;
+    const marcaEnv=como=>{x.status="enviado";x.hist.push({quando:new Date().toISOString(),como});exGrava();const s=exStatus(x),t=p.querySelector(".exgt .extag");t.className="extag "+s.c;t.textContent=s.t};
+    $("exZap").onclick=()=>{salvaContato();let n=$("exTel2").value.replace(/\D/g,"");if(n.length===10||n.length===11)n="55"+n;const u=`https://wa.me/${n}?text=${encodeURIComponent($("exTxt").value)}`;window.open(u,"_blank","noopener");marcaEnv("WhatsApp")};
+    $("exEm").onclick=()=>{salvaContato();const assunto=`Extrato de aulas — ${al.nome}`,corpo=$("exTxt").value.replace(/\*/g,"");location.href=`mailto:${encodeURIComponent($("exMail2").value.trim())}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;marcaEnv("e-mail")};
+    $("exCop").onclick=async()=>{try{await navigator.clipboard.writeText($("exTxt").value);exMsg("Mensagem copiada: é só colar no WhatsApp ou no e-mail")}catch(e){$("exTxt").select();document.execCommand("copy");exMsg("Mensagem copiada")}};
+    $("exImg").onclick=()=>{const c=exImagem(x),a=document.createElement("a");a.download=`Extrato_${al.nome.replace(/\s+/g,"_")}_${x.fim||x.criado}.png`;a.href=c.toDataURL("image/png");a.click()};
+    if($("exShare"))$("exShare").onclick=()=>exImagem(x).toBlob(async b=>{const f=new File([b],`Extrato_${al.nome.replace(/\s+/g,"_")}.png`,{type:"image/png"});try{if(navigator.canShare({files:[f]})){await navigator.share({files:[f],text:$("exTxt").value});marcaEnv("compartilhado")}else exMsg("Este aparelho não compartilha imagens; use Baixar imagem",false)}catch(e){}});
+    $("exImp").onclick=()=>exImprimir(x);$("exPago").onclick=()=>{x.pago=x.pago?null:exHojeIso();exGrava();exIr("ext")}}
+  function exStatus(x){return x.pago?{t:`✅ Pago em ${exData(x.pago)}`,c:"ok"}:x.status==="enviado"?{t:"📨 Enviado · aguardando pagamento",c:"env"}:{t:"📝 Gerado · ainda não enviado",c:"ger"}}
+  function exDocHTML(x){const al=exAluno(x.aluno)||{nome:"?"},L=x.aulas.map(exAula).filter(Boolean).sort((u,v)=>u.data.localeCompare(v.data)),c=EX.cfg;
+    return `<div class="exdh"><div><div class="exdt">Extrato de aulas</div><div class="exdp">${exEsc(c.prof)}</div></div><div class="exdn">Nº ${exEsc(x.id.slice(-6).toUpperCase())}<br>${exData(x.criado)}</div></div>
+      <div class="exdi"><div><b>${al.gen==="o"?"Aluno":"Aluna"}:</b> ${exEsc(al.nome)}</div>${al.resp?`<div><b>Responsável:</b> ${exEsc((al.trat?al.trat+" ":"")+al.resp)}</div>`:""}<div><b>Período:</b> ${exData(x.ini)}${x.ini!==x.fim?" a "+exData(x.fim):""}</div></div>
+      <table class="extb doc"><thead><tr><th>Data</th><th>Disciplina</th><th>Assunto</th><th>Duração</th><th class="num">Valor</th></tr></thead><tbody>${L.map(a=>`<tr><td>${exData(a.data)}</td><td>${exEsc(a.disc)}</td><td>${exEsc(a.ass||"—")}</td><td>${a.dur?String(a.dur).replace(".",",")+" h":"—"}</td><td class="num">${R$(a.valor)}</td></tr>`).join("")}</tbody>
+      <tfoot><tr><td colspan="4" class="num"><b>Total (${L.length} aula${L.length>1?"s":""})</b></td><td class="num"><b>${R$(x.total)}</b></td></tr></tfoot></table>
+      ${c.pix?`<div class="expix">💳 <b>Pix:</b> ${exEsc(c.pix)}${c.pixNome?` · ${exEsc(c.pixNome)}`:""}</div>`:""}${x.pago?`<div class="expago">✅ Pago em ${exData(x.pago)}</div>`:""}${c.final?`<div class="exfinal">${exEsc(c.final)}</div>`:""}`}
+  // imagem do extrato (para anexar no WhatsApp)
+  function exImagem(x){const al=exAluno(x.aluno)||{nome:"?"},L=x.aulas.map(exAula).filter(Boolean).sort((u,v)=>u.data.localeCompare(v.data)),c=EX.cfg,W=900,lh=34;
+    const F='"Segoe UI",system-ui,Arial,sans-serif',me=document.createElement("canvas").getContext("2d");
+    const quebra=(t,w,f)=>{me.font=f;const p=String(t).split(" "),o=[];let l="";p.forEach(q=>{const n=l?l+" "+q:q;if(me.measureText(n).width>w&&l){o.push(l);l=q}else l=n});o.push(l);return o};
+    const col=[30,140,330,700,800],fl="15px "+F,linhas=L.map(a=>quebra(a.ass||"—",355,fl));
+    const H=200+(al.resp?26:0)+linhas.reduce((s,q)=>s+Math.max(1,q.length)*20+14,0)+60+(c.pix?44:0)+(x.pago?36:0)+(c.final?quebra(c.final,W-60,"italic 15px "+F).length*22+20:0)+30;
+    const cv=document.createElement("canvas"),z=2;cv.width=W*z;cv.height=H*z;const g=cv.getContext("2d");g.scale(z,z);g.fillStyle="#fff";g.fillRect(0,0,W,H);
+    const T=(t,x0,y,f,cor,al2)=>{g.font=f;g.fillStyle=cor||"#16213a";g.textAlign=al2||"left";g.fillText(t,x0,y)};
+    g.fillStyle="#1971c2";g.fillRect(0,0,W,86);T("Extrato de aulas",30,42,"800 28px "+F,"#fff");T(c.prof,30,70,"600 16px "+F,"#dbe9fb");T("Nº "+x.id.slice(-6).toUpperCase(),W-30,42,"600 15px "+F,"#fff","right");T(exData(x.criado),W-30,66,"15px "+F,"#dbe9fb","right");
+    let y=120;T(`${al.gen==="o"?"Aluno":"Aluna"}: ${al.nome}`,30,y,"700 18px "+F);y+=26;if(al.resp){T(`Responsável: ${(al.trat?al.trat+" ":"")+al.resp}`,30,y,"17px "+F);y+=26}
+    T(`Período: ${exData(x.ini)}${x.ini!==x.fim?" a "+exData(x.fim):""}`,30,y,"17px "+F,"#55607a");y+=24;
+    g.fillStyle="#eef3fa";g.fillRect(20,y,W-40,lh);["Data","Disciplina","Assunto","Duração","Valor"].forEach((h,i)=>T(h,i===4?W-30:col[i],y+22,"700 14px "+F,"#55607a",i===4?"right":"left"));y+=lh;
+    L.forEach((a,k)=>{const q=linhas[k],h=Math.max(1,q.length)*20+14;if(k%2){g.fillStyle="#f8fafc";g.fillRect(20,y,W-40,h)}T(exData(a.data),col[0],y+23,fl);T(a.disc,col[1],y+23,fl);q.forEach((l,i)=>T(l,col[2],y+23+i*20,fl));
+      T(a.dur?String(a.dur).replace(".",",")+" h":"—",col[3],y+23,fl);T(R$(a.valor),W-30,y+23,fl,"#16213a","right");y+=h});
+    g.strokeStyle="#16213a";g.lineWidth=1.5;g.beginPath();g.moveTo(20,y+4);g.lineTo(W-20,y+4);g.stroke();y+=36;T(`Total (${L.length} aula${L.length>1?"s":""})`,W-240,y,"700 18px "+F,"#16213a","right");T(R$(x.total),W-30,y,"800 22px "+F,"#2b8a3e","right");y+=24;
+    if(c.pix){y+=14;g.fillStyle="#ebfbee";g.beginPath();g.roundRect?g.roundRect(20,y,W-40,36,10):g.rect(20,y,W-40,36);g.fill();T(`Pix: ${c.pix}${c.pixNome?"  ·  "+c.pixNome:""}`,36,y+24,"600 16px "+F,"#1e5e2b");y+=40}
+    if(x.pago){T(`✅ Pago em ${exData(x.pago)}`,30,y+26,"700 17px "+F,"#2b8a3e");y+=36}
+    if(c.final){y+=24;quebra(c.final,W-60,"italic 15px "+F).forEach(l=>{T(l,30,y,"italic 15px "+F,"#55607a");y+=22})}
+    return cv}
+  function exImprimir(x){const w=window.open("","_blank");if(!w){exMsg("Libere as janelas (pop-up) para imprimir",false);return}const al=exAluno(x.aluno)||{nome:""};
+    w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Extrato de aulas — ${exEsc(al.nome)}</title><style>${EX_CSS_DOC}</style></head><body><div class="exdoc">${exDocHTML(x)}</div><script>setTimeout(()=>print(),300)<\/script></body></html>`);w.document.close()}
+  const EX_CSS_DOC=`body{font:15px "Segoe UI",system-ui,Arial,sans-serif;color:#16213a;margin:24px}.exdh{display:flex;justify-content:space-between;align-items:flex-start;background:#1971c2;color:#fff;padding:14px 18px;border-radius:12px}.exdt{font:800 24px inherit}.exdp{opacity:.85}.exdn{text-align:right;font-size:14px}
+    .exdi{margin:14px 2px;line-height:1.7}.extb{border-collapse:collapse;width:100%}.extb th{background:#eef3fa;color:#55607a;text-align:left;padding:6px 8px;font-size:13px}.extb td{border-bottom:1px solid #e3e8f2;padding:6px 8px}.extb .num{text-align:right}.extb tfoot td{border-top:2px solid #16213a;border-bottom:0;font-size:16px}
+    .expix{margin-top:14px;background:#ebfbee;color:#1e5e2b;border-radius:10px;padding:8px 12px}.expago{margin-top:10px;color:#2b8a3e;font-weight:700}.exfinal{margin-top:14px;color:#55607a;font-style:italic}`;
+  // ---------- IV) arquivo ----------
+  function exPArq(p){const filtro=p.dataset.f||"";const L=EX.extratos.slice().sort((u,v)=>(v.fim||v.criado).localeCompare(u.fim||u.criado)||(v.id).localeCompare(u.id));
+    const tot=k=>L.filter(k).reduce((s,x)=>s+x.total,0);
+    p.innerHTML=`<h3 class="exh">🗂️ Extratos gerados — do mais recente ao mais antigo</h3>
+      <div class="exresumo"><div><span>Recebido</span><b class="ok">${R$(tot(x=>x.pago))}</b></div><div><span>A receber</span><b class="env">${R$(tot(x=>!x.pago))}</b></div><div><span>Extratos</span><b>${L.length}</b></div><div><span>Aulas pendentes</span><b>${exPend().length}</b></div></div>
+      <div class="exbts"><label class="exc">Mostrar<select id="exFil"><option value="">todos</option><option value="ap">a receber</option><option value="pg">pagos</option></select></label><label class="exc">Aluno<select id="exFilA"><option value="">todos</option>${EX.alunos.slice().sort((u,v)=>u.nome.localeCompare(v.nome)).map(a=>`<option value="${a.id}">${exEsc(a.nome)}</option>`).join("")}</select></label></div>
+      <div id="exArqL"></div>`;
+    const lista=()=>{const f=$("exFil").value,fa=$("exFilA").value,M=L.filter(x=>(!f||(f==="pg"?x.pago:!x.pago))&&(!fa||x.aluno===fa));
+      $("exArqL").innerHTML=M.length?`<table class="extb"><thead><tr><th>Aluno / responsável</th><th>Período</th><th>Aulas</th><th>Disciplinas</th><th class="num">Total</th><th>Status</th><th>Ações</th></tr></thead><tbody>${M.map(x=>{const al=exAluno(x.aluno)||{nome:"?"},A=x.aulas.map(exAula).filter(Boolean),s=exStatus(x);
+        return `<tr><td><b>${exEsc(al.nome)}</b>${al.resp?`<br><small>${exEsc((al.trat?al.trat+" ":"")+al.resp)}</small>`:""}</td><td>${exData(x.ini)}${x.ini!==x.fim?"<br>a "+exData(x.fim):""}</td><td>${A.length}</td><td>${exEsc([...new Set(A.map(a=>a.disc))].join(", "))}<br><small>${exEsc(A.map(a=>a.ass).filter(Boolean).slice(0,3).join("; "))}</small></td><td class="num"><b>${R$(x.total)}</b></td><td><span class="extag ${s.c}">${s.t}</span></td>
+          <td class="exac"><button type="button" class="mini" data-ab="${x.id}" title="Abrir, reenviar">📨 Abrir / reenviar</button><button type="button" class="mini" data-pg="${x.id}" title="${x.pago?"Desmarcar pago":"Marcar como pago"}">${x.pago?"↩":"✅"}</button><button type="button" class="mini" data-ex="${x.id}" title="Desfazer o extrato (as aulas voltam para Pendentes)">🗑️</button></td></tr>`}).join("")}</tbody></table>`:`<p class="exvazio">Nenhum extrato aqui.</p>`;
+      $("exArqL").querySelectorAll("[data-ab]").forEach(b=>b.onclick=()=>{exAtual=b.dataset.ab;exIr("ext")});
+      $("exArqL").querySelectorAll("[data-pg]").forEach(b=>b.onclick=()=>{const x=EX.extratos.find(e=>e.id===b.dataset.pg);x.pago=x.pago?null:exHojeIso();exGrava();exPArq(p)});
+      $("exArqL").querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{const x=EX.extratos.find(e=>e.id===b.dataset.ex);const al=exAluno(x.aluno)||{nome:""};
+        if(!confirmar(`Desfazer o extrato de ${al.nome} (${R$(x.total)})?\nAs aulas voltam para ⏳ Pendentes (não são apagadas).`))return;x.aulas.forEach(i=>{const a=exAula(i);if(a)a.ext=null});EX.extratos=EX.extratos.filter(e=>e!==x);exGrava();exPArq(p)})};
+    $("exFil").onchange=lista;$("exFilA").onchange=lista;lista()}
+  // ---------- alunos ----------
+  function exPAlu(p){const L=EX.alunos.slice().sort((u,v)=>u.nome.localeCompare(v.nome));
+    p.innerHTML=`<h3 class="exh">👥 Alunos</h3><p class="exdica">Os dados se preenchem sozinhos ao lançar uma aula. Corrija aqui o que precisar.</p>${L.length?`<table class="extb"><thead><tr><th>Nome</th><th>Aluno(a)</th><th>Tratamento</th><th>Responsável</th><th>WhatsApp</th><th>E-mail</th><th>Aulas</th><th></th></tr></thead><tbody>${L.map(a=>`<tr data-id="${a.id}"><td><input data-k="nome" value="${exEsc(a.nome)}"></td>
+      <td><select data-k="gen"><option value="a"${a.gen!=="o"?" selected":""}>Aluna</option><option value="o"${a.gen==="o"?" selected":""}>Aluno</option></select></td><td><select data-k="trat"><option${a.trat==="Sra."?" selected":""}>Sra.</option><option${a.trat==="Sr."?" selected":""}>Sr.</option><option value=""${!a.trat?" selected":""}>(nenhum)</option></select></td>
+      <td><input data-k="resp" value="${exEsc(a.resp||"")}"></td><td><input data-k="tel" value="${exEsc(a.tel||"")}" inputmode="tel"></td><td><input data-k="email" value="${exEsc(a.email||"")}" type="email"></td><td>${EX.aulas.filter(q=>q.aluno===a.id).length}</td>
+      <td><button type="button" class="mini" data-x="${a.id}" title="Excluir aluno">🗑️</button></td></tr>`).join("")}</tbody></table>`:`<p class="exvazio">Nenhum aluno ainda.</p>`}`;
+    p.querySelectorAll("tr[data-id] [data-k]").forEach(i=>i.onchange=()=>{const a=exAluno(i.closest("tr").dataset.id);a[i.dataset.k]=i.value.trim();exGrava();exMsg("Aluno atualizado")});
+    p.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{const a=exAluno(b.dataset.x),n=EX.aulas.filter(q=>q.aluno===a.id).length;if(n){exMsg(`${a.nome} tem ${n} aula(s) lançada(s): exclua as aulas antes`,false);return}if(confirmar(`Excluir ${a.nome}?`)){EX.alunos=EX.alunos.filter(x=>x!==a);exGrava();exPAlu(p)}})}
+  // ---------- meus dados, cópia de segurança ----------
+  function exPCfg(p){const c=EX.cfg;p.innerHTML=`<h3 class="exh">⚙️ Meus dados (aparecem no extrato)</h3>
+      <div class="exg2"><label class="exc wide">Nome do professor<input data-c="prof" value="${exEsc(c.prof)}"></label><label class="exc wide">Contato (aparece no fim da mensagem)<input data-c="contato" value="${exEsc(c.contato)}" placeholder="ex.: (67) 99999-9999 · matematicojorge@gmail.com"></label></div>
+      <div class="exg2"><label class="exc wide">Chave Pix<input data-c="pix" value="${exEsc(c.pix)}" placeholder="CPF, e-mail, telefone ou chave aleatória"></label><label class="exc wide">Nome de quem recebe o Pix<input data-c="pixNome" value="${exEsc(c.pixNome)}"></label></div>
+      <label class="exc wide">Mensagem final<textarea data-c="final" rows="2">${exEsc(c.final)}</textarea></label>
+      <label class="exc wide">Disciplinas (uma por linha)<textarea id="exDiscs" rows="3">${exEsc(c.disc.join("\n"))}</textarea></label>
+      <h3 class="exh">💾 Cópia de segurança</h3><p class="exdica">Tudo fica guardado <b>só neste navegador</b> (nada vai para o GitHub). Se limpar o navegador ou trocar de computador, os dados somem: baixe uma cópia de vez em quando. ${c.backup?`Última cópia: <b>${exData(c.backup)}</b>.`:"<b>Você ainda não fez nenhuma cópia.</b>"}</p>
+      <div class="exbts"><button type="button" class="pri" id="exBk">💾 Baixar cópia de segurança</button><button type="button" class="mini" id="exRest">📂 Restaurar cópia</button><button type="button" class="mini" id="exCsv">📊 Baixar planilha (CSV)</button><input type="file" id="exArqIn" accept=".json,application/json" hidden></div>`;
+    p.querySelectorAll("[data-c]").forEach(i=>i.onchange=()=>{c[i.dataset.c]=i.value.trim();exGrava();exMsg("Salvo")});$("exDiscs").onchange=e=>{c.disc=e.target.value.split("\n").map(s=>s.trim()).filter(Boolean);exGrava();exMsg("Salvo")};
+    const baixa=(nome,txt,tipo)=>{const a=document.createElement("a");a.download=nome;a.href=URL.createObjectURL(new Blob([txt],{type:tipo}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+    $("exBk").onclick=()=>{c.backup=exHojeIso();exGrava();baixa(`extratos_aulas_${exHojeIso()}.json`,JSON.stringify({app:"lousa-extratos",versao:1,alunos:EX.alunos,aulas:EX.aulas,extratos:EX.extratos,cfg:EX.cfg},null,1),"application/json");exPCfg(p)};
+    $("exRest").onclick=()=>$("exArqIn").click();$("exArqIn").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{let d;try{d=JSON.parse(t)}catch(er){exMsg("Arquivo inválido",false);return}if(d.app!=="lousa-extratos"){exMsg("Esse arquivo não é uma cópia do extrato de aulas",false);return}
+      if(!confirmar(`Restaurar a cópia com ${d.alunos.length} aluno(s), ${d.aulas.length} aula(s) e ${d.extratos.length} extrato(s)?\nO que está agora neste navegador será substituído.`))return;EX.alunos=d.alunos;EX.aulas=d.aulas;EX.extratos=d.extratos;Object.assign(EX.cfg,d.cfg);exGrava();exMsg("Cópia restaurada");exPCfg(p)})};
+    $("exCsv").onclick=()=>{const q=s=>`"${String(s==null?"":s).replace(/"/g,'""')}"`;const L=[["Data","Aluno","Responsável","Disciplina","Assunto","Duração (h)","Valor (R$)","Extrato","Status"].map(q).join(";")];
+      EX.aulas.slice().sort((u,v)=>u.data.localeCompare(v.data)).forEach(a=>{const al=exAluno(a.aluno)||{},x=a.ext&&EX.extratos.find(e=>e.id===a.ext);L.push([exData(a.data),al.nome,al.resp,a.disc,a.ass,String(a.dur||"").replace(".",","),(+a.valor).toFixed(2).replace(".",","),x?x.id.slice(-6).toUpperCase():"",x?(x.pago?"pago":"a receber"):"pendente"].map(q).join(";"))});
+      baixa(`aulas_${exHojeIso()}.csv`,"\uFEFF"+L.join("\r\n"),"text/csv")}}
+  function exPAj(p){p.innerHTML=`<div class="rcajuda on exaj">
+    <div class="rcajc"><h4>🚀 O caminho de sempre</h4><ol><li><b>➕ Lançar aula</b>: depois de cada aula, digite o aluno, a data, o assunto e o valor, e clique em Inserir aula.</li><li>No fim do mês (ou quando quiser), abra <b>⏳ Pendentes</b>, confira as aulas de cada aluno e clique em <b>📄 Gerar extrato</b>.</li><li>Em <b>📄 Extrato</b>, clique em <b>🟢 Enviar pelo WhatsApp</b> ou <b>✉️ Enviar por e-mail</b>. A mensagem vai pronta, com as aulas, o total e o Pix.</li><li>Quando o responsável pagar, clique em <b>✅ Marcar como pago</b>.</li></ol></div>
+    <div class="rcajc"><h4>📱 WhatsApp</h4><ul><li>Com o número do responsável cadastrado, abre direto a conversa dele com o texto escrito; é só apertar enviar.</li><li>Sem número, o WhatsApp pede para escolher o contato.</li><li>Para mandar a imagem do extrato junto, use <b>🖼️ Baixar imagem</b> e anexe na conversa. No celular, <b>📤 Compartilhar imagem</b> manda direto.</li></ul></div>
+    <div class="rcajc"><h4>🗂️ Arquivo</h4><ul><li>Todos os extratos, do mais recente ao mais antigo, com o total <b>recebido</b> e <b>a receber</b>.</li><li><b>📨 Abrir / reenviar</b> mostra o extrato de novo para mandar outra vez.</li><li><b>🗑️</b> desfaz o extrato: as aulas voltam para Pendentes (não somem).</li><li>Para corrigir uma aula, use ✏️ na lista de aulas: o extrato se atualiza sozinho.</li></ul></div>
+    <div class="rcajc"><h4>⚙️ Meus dados</h4><ul><li>Coloque seu nome, a chave Pix e a mensagem final uma vez; eles entram em todos os extratos.</li><li>A mensagem do extrato pode ser editada antes de enviar, sem mudar o modelo.</li></ul></div>
+    <div class="rcajc"><h4>🔒 Seus dados</h4><ul><li>Nomes, telefones e valores ficam <b>só neste navegador</b>: não vão para o GitHub nem para a internet.</li><li>Por isso, baixe a <b>💾 cópia de segurança</b> de vez em quando. Ela também serve para levar os dados para outro computador (📂 Restaurar cópia).</li><li><b>📊 Planilha (CSV)</b> abre no Excel com todas as aulas.</li><li>Abra o extrato com a tecla <kbd>Y</kbd> ou pelo botão 🧾.</li></ul></div></div>`}
+  $("bEx").addEventListener("click",()=>abrirEx());
   // ================= SETOR E: ações =================
   function desfazer(){
     const c=camada(),u=c.undo.pop();if(!u)return;if(u.tipo==="delgrp"||u.tipo==="limpou")selecionarGrupo(null);
@@ -3811,7 +4025,7 @@ body{margin:0}.edver{max-width:820px;margin:0 auto;padding:28px 32px}.edrod{colo
     if(k==="escape"){fecharModais();return}
     if(document.querySelector(".modal.on"))return;
     const m={t:()=>ferramenta(S.tool==="hand"?ultimaEscrita:"hand"),g:()=>ferramenta("sel"),r:()=>ferramenta("reta"),v:()=>ferramenta("vetor"),x:()=>ferramenta("texto"),p:()=>ferramenta("pen"),h:()=>ferramenta("hl"),c:()=>ferramenta("corr"),e:()=>ferramenta("eraser"),m:()=>ferramenta("hand"),
-      a:()=>modo("aula"),q:()=>modo("quadro"),k:()=>abrirGraf(null),i:abrirTP,d:()=>abrirFg(null),o:abrirMx,j:()=>abrirRc(null),w:()=>abrirEd(null),u:()=>abrirCa(),b:()=>abrirCal(),z:()=>abrirTm(),l:limpar,n:()=>{modo("quadro");nova()},s:salvar,f:()=>$("bTela").click(),
+      a:()=>modo("aula"),q:()=>modo("quadro"),k:()=>abrirGraf(null),i:abrirTP,d:()=>abrirFg(null),o:abrirMx,j:()=>abrirRc(null),w:()=>abrirEd(null),u:()=>abrirCa(),b:()=>abrirCal(),z:()=>abrirTm(),y:()=>abrirEx(),l:limpar,n:()=>{modo("quadro");nova()},s:salvar,f:()=>$("bTela").click(),
       home:inicio,"+":()=>zoomEm(passoZoom(1)),"=":()=>zoomEm(passoZoom(1)),"-":()=>zoomEm(passoZoom(-1)),"0":()=>zoomEm(1),
       "1":()=>document.querySelectorAll(".cor")[0].click(),"2":()=>document.querySelectorAll(".cor")[1].click(),"3":()=>document.querySelectorAll(".cor")[2].click(),"4":()=>document.querySelectorAll(".cor")[3].click(),"5":()=>document.querySelectorAll(".cor")[4].click()};
     if(m[k]){e.preventDefault();m[k]()}
