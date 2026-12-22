@@ -337,6 +337,9 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
 .gvconta.pula{animation:gvpula .9s ease}@keyframes gvpula{from{transform:scale(1.4);opacity:0}30%{opacity:1}to{transform:scale(.9);opacity:.85}}
 @media(max-width:800px){.gvgrid,.gvfim{grid-template-columns:1fr}}
 .gvbarra[hidden],.gvconta[hidden],.gvcam[hidden]{display:none!important}
+.qnav{display:none;position:absolute;right:3px;top:8px;bottom:8px;width:26px;flex-direction:column;align-items:center;gap:3px;z-index:3;opacity:.55;transition:opacity .2s}.quadro .qnav{display:flex}.qnav:hover{opacity:1}
+.qnav button{width:26px;height:26px;border:1px solid #c9d4ea;background:#fff;color:#2451c7;border-radius:7px;cursor:pointer;font:700 13px system-ui,sans-serif;padding:0;box-shadow:0 1px 3px rgba(0,0,0,.1)}.qnav button:hover{background:#eef4ff}.qnav button:active{background:#2451c7;color:#fff}
+.qtrilho{flex:1;width:12px;border-radius:6px;background:rgba(36,81,199,.10);position:relative;cursor:pointer}.qpega{position:absolute;left:0;right:0;border-radius:6px;background:rgba(36,81,199,.55);min-height:28px;cursor:grab}.qpega:hover{background:rgba(36,81,199,.8)}
 </style>
 </head>
 <body>
@@ -421,6 +424,8 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     <iframe id="fr" title="Aula"></iframe>
     <div class="vazio" id="vazio"><div><b>Escolha uma aula no menu acima</b>ou clique em “Quadro” para escrever numa folha.</div></div>
     <canvas id="cv"></canvas>
+    <div class="qnav" id="qNav" aria-label="Rolagem da folha"><button type="button" data-r="topo" title="Ir para o alto da folha">⤒</button><button type="button" data-r="sobe" title="Subir (Page Up) · segure para ir mais rápido">▲</button>
+      <div class="qtrilho" id="qTrilho" title="Arraste para ir a qualquer parte da folha"><div class="qpega" id="qPega"></div></div><button type="button" data-r="desce" title="Descer (Page Down) · segure para ir mais rápido">▼</button><button type="button" data-r="fim" title="Ir para o fim do que já foi escrito (End)">⤓</button></div>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -535,7 +540,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
   <div id="gvPan" class="gvpan"></div>
 </div></div>
 <div class="gvbarra" id="gvBarra" hidden role="toolbar" aria-label="Gravação"><span class="gvdot" id="gvB">REC</span><span class="gvt" id="gvT">00:00:00</span><span class="gvvu2" aria-hidden="true"><i id="gvV"></i></span>
-  <button type="button" id="gvP" title="Pausar (Alt+P)">⏸</button><button type="button" id="gvM" title="Desligar/ligar o microfone">🎤</button><button type="button" id="gvC" title="Mostrar/esconder a câmera">📷</button><button type="button" id="gvS" class="gvstop" title="Parar e ver o vídeo (Alt+S)">■ Parar</button><button type="button" id="gvMin" title="Diminuir/aumentar a barra">–</button></div>
+  <button type="button" id="gvP" title="Pausar (Alt+P)">⏸</button><button type="button" id="gvM" title="Desligar/ligar o microfone">🎤</button><button type="button" id="gvC" title="Mostrar/esconder a câmera">📷</button><button type="button" id="gvF" title="Tela cheia: a lousa ocupa o vídeo inteiro (F)">⛶</button><button type="button" id="gvS" class="gvstop" title="Parar e ver o vídeo (Alt+S)">■ Parar</button><button type="button" id="gvMin" title="Diminuir/aumentar a barra">–</button></div>
 <div class="gvcam" id="gvCamBox" hidden data-t="m" title="Arraste para mudar de lugar · clique duplo muda o tamanho"><video id="gvCamV" autoplay muted playsinline></video></div>
 <div class="gvconta" id="gvConta3" hidden aria-live="assertive">3</div>
 <div class="modal" id="mRc" role="dialog" aria-modal="true" aria-labelledby="tRc"><div class="mbox rcbox">
@@ -794,7 +799,8 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
   function giroKnob(c,cx,top){c.beginPath();c.moveTo(cx,top);c.lineTo(cx,top-24);c.stroke();c.beginPath();c.arc(cx,top-30,8,0,7);c.fillStyle="#fff";c.fill();c.lineWidth=2.5;c.stroke()}
   function selecao(c,o,ox,oy){
     const b=caixa(o);c.save();transf(c,o,ox,oy);c.strokeStyle="#2451c7";c.lineWidth=1.5;c.setLineDash([6,4]);c.strokeRect(b.x-ox-6,b.y-oy-6,b.w+12,b.h+12);c.setLineDash([]);
-    c.fillStyle="#2451c7";c.fillRect(o.x+o.w-ox-8,o.y+o.h-oy-8,16,16);giroKnob(c,b.x+b.w/2-ox,b.y-oy-6);c.restore();
+    c.strokeStyle="#2451c7";c.lineWidth=2;alcasDe(o).forEach(([k,x,y])=>{const t=k.length===2?14:11;c.fillStyle=k==="se"?"#2451c7":"#fff";c.fillRect(x-ox-t/2,y-oy-t/2,t,t);c.strokeRect(x-ox-t/2,y-oy-t/2,t,t)});
+    c.strokeStyle="#2451c7";c.lineWidth=1.5;giroKnob(c,b.x+b.w/2-ox,b.y-oy-6);c.restore();
   }
   function selecaoGrupo(c,ox,oy){const b=caixaGrupo(S.grp);if(!b)return;c.save();c.strokeStyle="#2451c7";c.lineWidth=1.5;c.setLineDash([6,4]);c.strokeRect(b.x-ox-8,b.y-oy-8,b.w+16,b.h+16);c.setLineDash([]);giroKnob(c,b.x+b.w/2-ox,b.y-oy-8);c.restore()}
   function limites(cam){let x0=1e9,x1=-1e9,y1=0;const add=(x,y)=>{if(x<x0)x0=x;if(x>x1)x1=x;if(y>y1)y1=y};
@@ -815,7 +821,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     ctx.setTransform(dpr,0,0,dpr,0,0);
     if(S.modo==="quadro"){ // barra de posição (mostra onde você está na folha)
       const vh=VH(),total=Math.max(fimConteudo(camada())+vh,oy+vh);
-      if(total>vh+2){ctx.fillStyle="rgba(36,81,199,.35)";ctx.fillRect(W-7,oy/total*H,5,Math.max(30,H*vh/total))}
+      qNavAtualiza(oy,vh,total);
       if(Math.abs(ox)>2){ctx.fillStyle="rgba(36,81,199,.75)";ctx.font="600 12px system-ui,sans-serif";ctx.textAlign="right";
         ctx.fillText((ox>0?"→ ":"← ")+"folha deslocada para o lado · Home volta ao início",W-14,H-10);ctx.textAlign="left"}
     }
@@ -832,7 +838,10 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
   const centroObj=o=>{const b=caixa(o);return [b.x+b.w/2,b.y+b.h/2]};
   function local(o,p,c0){const c=c0||centroObj(o),r=-(o.rot||0),dx=p[0]-c[0],dy=p[1]-c[1];let x=dx*Math.cos(r)-dy*Math.sin(r),y=dx*Math.sin(r)+dy*Math.cos(r);if(o.fx)x=-x;if(o.fy)y=-y;return [c[0]+x,c[1]+y]}
   const dentro=(o,p)=>{const q=local(o,p),b=caixa(o),m=8;return q[0]>=b.x-m&&q[0]<=b.x+b.w+m&&q[1]>=b.y-m&&q[1]<=b.y+b.h+m};
-  const naAlca=(o,p)=>{const q=local(o,p);return Math.abs(q[0]-(o.x+o.w))<14&&Math.abs(q[1]-(o.y+o.h))<14};
+  // alças de tamanho: 4 cantos e 4 lados (texto: só os cantos, que mudam o tamanho da letra)
+  function alcasDe(o){const b=caixa(o),x0=b.x,y0=b.y,x1=b.x+b.w,y1=b.y+b.h,xm=(x0+x1)/2,ym=(y0+y1)/2;const L=[["nw",x0,y0],["ne",x1,y0],["sw",x0,y1],["se",x1,y1]];if(o.k!=="texto"&&!(o.k==="forma"&&o.t==="reta"))L.push(["n",xm,y0],["s",xm,y1],["w",x0,ym],["e",x1,ym]);return L}
+  const qualAlca=(o,p)=>{const q=local(o,p),t=13/S.z,a=alcasDe(o).find(([,x,y])=>Math.abs(q[0]-x)<t&&Math.abs(q[1]-y)<t);return a?a[0]:null};
+  const ALCA_CUR={nw:"nwse-resize",se:"nwse-resize",ne:"nesw-resize",sw:"nesw-resize",n:"ns-resize",s:"ns-resize",e:"ew-resize",w:"ew-resize"};
   const noGiro=(o,p)=>{const q=local(o,p),b=caixa(o);return Math.hypot(q[0]-(b.x+b.w/2),q[1]-(b.y-36))<16};
   function caixaGrupo(g){if(!g)return null;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const add=(x,y)=>{if(x<x0)x0=x;if(y<y0)y0=y;if(x>x1)x1=x;if(y>y1)y1=y};
     g.strokes.forEach(s=>s.pts.forEach(q=>add(q[0],q[1])));g.objs.forEach(o=>{const b=caixa(o);add(b.x,b.y);add(b.x+b.w,b.y+b.h)});return x0>x1?null:{x:x0,y:y0,w:x1-x0,h:y1-y0}}
@@ -882,7 +891,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
       }
       if(S.sel){
         if(noGiro(S.sel,p)){const c=centroObj(S.sel);arrasto={tipo:"girar",o:S.sel,c,a0:Math.atan2(p[1]-c[1],p[0]-c[0]),f:foto({strokes:[],objs:[S.sel]})};return}
-        if(naAlca(S.sel,p)){arrasto={tipo:"redim",o:S.sel,c0:centroObj(S.sel),antes:{x:S.sel.x,y:S.sel.y,w:S.sel.w,h:S.sel.h,tam:S.sel.tam}};return}
+        {const h=qualAlca(S.sel,p);if(h){arrasto={tipo:"redim",h,o:S.sel,c0:centroObj(S.sel),antes:{x:S.sel.x,y:S.sel.y,w:S.sel.w,h:S.sel.h,tam:S.sel.tam,ratio:S.sel.ratio}};return}}
       }
       const o=[...cam.objs].reverse().find(o=>dentro(o,p));
       if(o){selecionar(o);arrasto={tipo:"mover",o,p0:p,antes:{x:o.x,y:o.y,w:o.w,h:o.h,tam:o.tam}};return}
@@ -905,11 +914,17 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
       if(a.tipo==="moverG"){const dx=p[0]-a.p0[0],dy=p[1]-a.p0[1];aplicar(a.f,q=>[q[0]+dx,q[1]+dy],0);return}
       if(a.tipo==="girarG"||a.tipo==="girar"){const t=passo15(Math.atan2(p[1]-a.c[1],p[0]-a.c[0])-a.a0,e.shiftKey);aplicar(a.f,girarPt(a.c,t),t);return}
       if(a.tipo==="mover"){o.x=a.antes.x+p[0]-a.p0[0];o.y=a.antes.y+p[1]-a.p0[1]}
-      else{const q=local(o,p,a.c0);
-        if(o.k==="texto"){const k=Math.max(.2,(q[0]-o.x)/a.antes.w);o.tam=Math.max(10,Math.round(a.antes.tam*k));medirTexto(o)}
-        else{o.w=q[0]-o.x;o.h=q[1]-o.y;if(o.k==="img"){o.w=Math.max(20,o.w);o.h=o.w*o.ratio}}}
+      else{const q=local(o,p,a.c0),A=a.antes,h=a.h||"se";
+        if(o.k==="texto"){const k=Math.max(.2,(h.includes("w")?A.x+A.w-q[0]:q[0]-A.x)/A.w);o.tam=Math.max(10,Math.round(A.tam*k));medirTexto(o);o.x=h.includes("w")?A.x+A.w-o.w:A.x;o.y=h.includes("n")?A.y+A.h-o.h:A.y}
+        else{let x0=A.x,y0=A.y,x1=A.x+A.w,y1=A.y+A.h;if(h.includes("e"))x1=q[0];if(h.includes("w"))x0=q[0];if(h.includes("s"))y1=q[1];if(h.includes("n"))y0=q[1];
+          // cantos: figura (imagem) mantém a proporção; Shift solta. Lados: estica só um sentido.
+          const canto=h.length===2,prop=o.k==="img"?!e.shiftKey:e.shiftKey;
+          if(canto&&prop&&A.w&&A.h){const r=Math.abs(A.h/A.w);let w=Math.abs(x1-x0),hh=Math.abs(y1-y0);if(hh>w*r)w=hh/r;else hh=w*r;if(h.includes("w"))x0=x1-w;else x1=x0+w;if(h.includes("n"))y0=y1-hh;else y1=y0+hh}
+          if(o.k==="img"){const mn=20/S.z;if(x1-x0<mn){if(h.includes("w"))x0=x1-mn;else x1=x0+mn}if(y1-y0<mn){if(h.includes("n"))y0=y1-mn;else y1=y0+mn}}
+          o.x=x0;o.y=y0;o.w=x1-x0;o.h=y1-y0;if(o.k==="img")o.ratio=o.h/o.w}}
       sujo=true;return;
     }
+    if(!arrasto&&!atual&&!erasing&&S.sel&&(S.tool==="hand"||S.tool==="sel")&&camada().objs.includes(S.sel)){const h=qualAlca(S.sel,ponto(e)),cur=h?ALCA_CUR[h]:"";if(h||cv.dataset.alca){cv.style.cursor=cur;cv.dataset.alca=h?"1":""}}
     if(erasing){apagar(ponto(e));return}
     if(!atual)return;
     if(atual.tool==="reta"||atual.tool==="vetor"){let q=ponto(e);if(e.shiftKey){const a0=atual.pts[0],a=Math.atan2(q[1]-a0[1],q[0]-a0[0]),d=Math.hypot(q[0]-a0[0],q[1]-a0[1]),st=Math.PI/12,ar=Math.round(a/st)*st;q=[a0[0]+d*Math.cos(ar),a0[1]+d*Math.sin(ar),q[2]]}atual.pts[1]=q;sujo=true;return}
@@ -921,7 +936,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
       if(a.tipo==="laco"){fecharLaco(a);sujo=true;return}
       if(a.tipo==="moverG"||a.tipo==="girarG"||a.tipo==="girar"){camada().undo.push({tipo:"estado",f:a.f});sujo=true;return}
       if(a.tipo!=="rolar"){const o=a.o;if(o.k!=="img"&&o.t!=="reta"){const b=caixa(o);Object.assign(o,b)}
-        if(a.antes.x!==o.x||a.antes.y!==o.y||a.antes.w!==o.w||a.antes.h!==o.h)camada().undo.push({tipo:"mover",o,antes:a.antes})}
+        if(a.antes.ratio===undefined)delete a.antes.ratio;if(a.antes.x!==o.x||a.antes.y!==o.y||a.antes.w!==o.w||a.antes.h!==o.h)camada().undo.push({tipo:"mover",o,antes:a.antes})}
       if(a.tipo==="redim"||a.tipo==="mover"){if(a.o.tam===undefined)delete a.antes.tam}
       sujo=true;return}
     if(erasing){if(erasing.length)camada().undo.push({tipo:"apagou",itens:erasing});erasing=null;return}
@@ -939,11 +954,26 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     if(e.ctrlKey){const r=cv.getBoundingClientRect();zoomEm(S.z*Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top);return} // Ctrl + rodinha = zoom no ponto do mouse
     if(S.modo==="quadro"){const c=camada();
       if(e.shiftKey)c.qx=(c.qx||0)+(e.deltaY||e.deltaX)/S.z; // Shift + rodinha = andar para os lados
-      else{c.qx=(c.qx||0)+e.deltaX/S.z;c.qy=Math.max(0,c.qy+e.deltaY/S.z)}
+      else{const f=Math.abs(e.deltaY)>=40&&e.deltaMode===0?2.2:e.deltaMode===1?40:1;c.qx=(c.qx||0)+e.deltaX/S.z;c.qy=Math.max(0,c.qy+e.deltaY*f/S.z)}
       sujo=true;return}
     try{fr.contentWindow.scrollBy(e.deltaX/S.z,e.deltaY/S.z)}catch(x){}
   },{passive:false});
 
+  // ---------- rolagem da folha: barra lateral que arrasta + botões (segurar acelera) ----------
+  let qTotal=1,qVh=1;
+  function qNavAtualiza(oy,vh,total){qTotal=total;qVh=vh;const tr=$("qTrilho");if(!tr)return;const H=tr.clientHeight||1,h=Math.max(28,H*vh/total),y=Math.min(H-h,oy/total*H);$("qPega").style.top=y+"px";$("qPega").style.height=h+"px"}
+  function qVai(qy){const c=camada();c.qy=Math.max(0,qy);sujo=true}
+  function qFim(){const c=camada();qVai(Math.max(0,fimConteudo(c)-VH()*.55))}
+  (()=>{let rep=null;const para=()=>{clearTimeout(rep);rep=null};
+    document.querySelectorAll("#qNav button").forEach(b=>{const r=b.dataset.r;
+      b.addEventListener("pointerdown",e=>{e.preventDefault();if(r==="topo"){qVai(0);return}if(r==="fim"){qFim();return}
+        let passo=VH()*.45,n=0;const vai=()=>{qVai(camada().qy+(r==="desce"?passo:-passo));n++;passo=Math.min(VH()*1.1,passo*1.12);rep=setTimeout(vai,n===1?380:140)};vai()});
+      ["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,para))});
+    const tr=$("qTrilho"),pg=$("qPega");let d=null;
+    pg.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();d={y:e.clientY,q:camada().qy};pg.setPointerCapture(e.pointerId);pg.style.cursor="grabbing"});
+    pg.addEventListener("pointermove",e=>{if(!d)return;const H=tr.clientHeight||1;qVai(d.q+(e.clientY-d.y)*qTotal/H)});
+    pg.addEventListener("pointerup",()=>{d=null;pg.style.cursor=""});
+    tr.addEventListener("pointerdown",e=>{if(e.target!==tr)return;const r=tr.getBoundingClientRect();qVai((e.clientY-r.top)/r.height*qTotal-qVh/2)})})();
   // --- inserir figuras ---
   function centro(w,hh){const [ox,oy]=off();return {x:Math.round(ox+(VW()-w)/2),y:Math.round(oy+(VH()-hh)/2)}}
   function addObj(o){const c=camada();c.objs.push(o);c.undo.push({tipo:"obj",o});ferramenta("hand");selecionar(o);sujo=true}
@@ -951,7 +981,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     modo("quadro");
     const tam={reta:[260,0],ret:[260,160],tri:[240,200],trir:[240,180],circ:[200,200],eixos:[360,300],los:[200,240],trap:[280,170],paral:[280,160],pent:[220,210],hex:[230,200],cubo:[220,220],para:[300,200],pir:[240,240],cil:[180,240],cone:[200,240],esf:[220,220]}[t];
     const c=centro(tam[0],tam[1]);addObj({k:"forma",t,x:c.x,y:c.y,w:tam[0],h:tam[1],cor:S.cor,esp:S.esp,fill:S.fill});
-    aviso("Arraste para mover · quadradinho azul para mudar o tamanho");
+    aviso("Arraste para mover · quadradinhos azuis (cantos e lados) mudam o tamanho");
   }
   function inserirImagem(blob){
     if(!blob||!blob.type.startsWith("image/"))return;
@@ -4086,10 +4116,11 @@ body{margin:0}.edver{max-width:820px;margin:0 auto;padding:28px 32px}.edrod{colo
     </div><div>
       <h3>3. Opções</h3><label class="gvck"><input type="checkbox" id="gvSom"${c.somAba?" checked":""}> Gravar também o som da lousa (alarme do temporizador, vídeos)</label>
       <label class="gvck"><input type="checkbox" id="gvConta"${c.conta?" checked":""}> Contagem 3, 2, 1 antes de começar</label>
-      <div class="gvlin"><label>Qualidade <select id="gvQual"><option value="720">Padrão (720p): arquivo menor</option><option value="1080">Alta (1080p): letras mais nítidas</option></select></label></div>
+      <div class="gvlin"><label>Qualidade <select id="gvQual"><option value="720">Padrão: arquivo menor</option><option value="1080">Alta: letras mais nítidas (arquivo maior)</option></select></label></div>
       ${disco?`<label class="gvck"><input type="checkbox" id="gvDisco"${c.disco?" checked":""}> Gravar direto num arquivo do computador (recomendado para aulas com mais de 30 min)</label>`:""}
       <h3>Como vai ser</h3><ol class="gvpassos"><li>Clique em <b>● Começar a gravar</b>.</li><li>O navegador pergunta o que compartilhar: escolha <b>esta guia</b> (a lousa)${c.somAba?" e deixe marcado <b>compartilhar áudio</b>":""}.</li><li>Dê a aula normalmente. A barrinha <b>● REC</b> no canto de baixo, à esquerda, mostra o tempo e tem pausar, parar, mudo e câmera.</li><li>No fim, aperte <b>■ Parar</b>: o vídeo aparece para você assistir e baixar.</li></ol>
-      <p class="gvdica">Atalhos durante a gravação: <kbd>Alt</kbd>+<kbd>P</kbd> pausa/continua · <kbd>Alt</kbd>+<kbd>S</kbd> para.</p>
+      <p class="gvdica">Atalhos durante a gravação: <kbd>Alt</kbd>+<kbd>P</kbd> pausa/continua · <kbd>Alt</kbd>+<kbd>S</kbd> para · <kbd>F</kbd> tela cheia.</p>
+      <h3>Compartilhar no Meet</h3><p class="gvdica">Para a lousa aparecer inteira para os alunos: aperte <b>⛶</b> (ou a tecla <kbd>F</kbd>) para a <b>tela cheia</b> e, no Meet, apresente <b>a janela</b> ou <b>a tela inteira</b>. Apresentando só "a guia", o Chrome mostra a faixa "Compartilhando esta guia" e a lousa fica menor.</p>
     </div></div>
     <div class="gvbts"><button type="button" class="gvrec" id="gvIni">● Começar a gravar</button><button type="button" class="mini" id="gvCanc">Cancelar</button></div>`;
     $("gvCamTam").value=c.camTam;$("gvQual").value=c.qual;
@@ -4112,7 +4143,7 @@ body{margin:0}.edver{max-width:820px;margin:0 auto;padding:28px 32px}.edrod{colo
   function gvCameraFecha(){if(GV.camS){GV.camS.getTracks().forEach(t=>t.stop());GV.camS=null}$("gvCamBox").hidden=true;$("gvCamV").srcObject=null}
   // ---------- 2) gravar ----------
   async function gvComecar(){const c=GV.cfg,alt=c.qual==="1080"?1080:720;GV.erro="";GV.iniciando=true;
-    try{GV.tela=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:30,max:30},height:{ideal:alt},displaySurface:"browser"},audio:c.somAba?{suppressLocalAudioPlayback:false}:false,preferCurrentTab:true,selfBrowserSurface:"include",surfaceSwitching:"exclude",systemAudio:"exclude"})}
+    try{GV.tela=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:30,max:30},displaySurface:"browser"},audio:c.somAba?{suppressLocalAudioPlayback:false}:false,preferCurrentTab:true,selfBrowserSurface:"include",surfaceSwitching:"exclude",systemAudio:"exclude"})}
     catch(e){GV.iniciando=false;aviso(e&&e.name==="NotAllowedError"?"Gravação cancelada: é preciso escolher a guia da lousa":"Não foi possível compartilhar a tela");return}
     try{GV.micS=await gvMicStream()}catch(e){GV.micS=null;aviso("Sem microfone: o vídeo vai sair sem a sua voz")}
     gvMedidorFecha();
@@ -4126,7 +4157,8 @@ body{margin:0}.edver{max-width:820px;margin:0 auto;padding:28px 32px}.edrod{colo
     GV.tela.getVideoTracks()[0].addEventListener("ended",()=>{if(GV.rec&&GV.rec.state!=="inactive")gvParar()});
     fecharModais();const vai=()=>{try{GV.rec=new MediaRecorder(stream,{mimeType:GV.tipo||undefined,videoBitsPerSecond:c.qual==="1080"?3000000:1800000,audioBitsPerSecond:128000})}catch(e){GV.rec=new MediaRecorder(stream)}
       GV.partes=[];GV.bytes=0;GV.rec.ondataavailable=ev=>{if(!ev.data||!ev.data.size)return;GV.bytes+=ev.data.size;if(GV.grav)GV.grav.write(ev.data).catch(()=>{});else GV.partes.push(ev.data)};
-      GV.rec.onstop=gvTerminou;GV.rec.start(1000);GV.iniciando=false;GV.t0=Date.now();GV.acum=0;GV.pausado=false;GV.mudo=false;gvBarra(true);GV.laco=setInterval(gvBarraAtualiza,250)};
+      GV.rec.onstop=gvTerminou;GV.rec.start(1000);GV.iniciando=false;
+      if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>aviso("Dica: aperte ⛶ na barrinha (ou a tecla F) para a lousa ocupar o vídeo inteiro"));GV.t0=Date.now();GV.acum=0;GV.pausado=false;GV.mudo=false;gvBarra(true);GV.laco=setInterval(gvBarraAtualiza,250)};
     if(c.conta)gvContagem(vai);else vai()}
   function gvContagem(fim){const o=$("gvConta3");o.hidden=false;let n=3;const passo=()=>{if(n===0){o.hidden=true;fim();return}o.textContent=n;o.classList.remove("pula");void o.offsetWidth;o.classList.add("pula");n--;setTimeout(passo,1000)};passo()}
   const gvDur=()=>GV.acum+(GV.pausado||!GV.t0?0:Date.now()-GV.t0);
@@ -4159,7 +4191,7 @@ body{margin:0}.edver{max-width:820px;margin:0 auto;padding:28px 32px}.edrod{colo
   // ---------- ligações ----------
   $("bGv").addEventListener("click",abrirGv);$("gvFech").onclick=()=>{const v=$("gvVid");if(v)v.pause();gvMedidorFecha();fecharModais()};
   $("gvP").onclick=gvPausar;$("gvS").onclick=gvParar;$("gvM").onclick=gvMudo;$("gvC").onclick=()=>{if(GV.camS)gvCameraFecha();else gvCamera();setTimeout(gvBarraAtualiza,300)};
-  $("gvMin").onclick=()=>$("gvBarra").classList.toggle("mini");
+  $("gvMin").onclick=()=>$("gvBarra").classList.toggle("mini");$("gvF").onclick=()=>$("bTela").click();
   document.addEventListener("keydown",e=>{if(!GV.rec||!e.altKey)return;const k=e.key.toLowerCase();if(k==="p"){e.preventDefault();e.stopImmediatePropagation();gvPausar()}else if(k==="s"){e.preventDefault();e.stopImmediatePropagation();gvParar()}},true);
   // círculo da câmera: arrastar e trocar de tamanho com clique duplo
   (()=>{const b=$("gvCamBox");let d=null;b.addEventListener("pointerdown",e=>{d={x:e.clientX,y:e.clientY,l:b.offsetLeft,t:b.offsetTop};b.setPointerCapture(e.pointerId)});
@@ -4293,7 +4325,7 @@ body{margin:0}.edver{max-width:820px;margin:0 auto;padding:28px 32px}.edrod{colo
     if(document.querySelector(".modal.on"))return;
     const m={t:()=>ferramenta(S.tool==="hand"?ultimaEscrita:"hand"),g:()=>ferramenta("sel"),r:()=>ferramenta("reta"),v:()=>ferramenta("vetor"),x:()=>ferramenta("texto"),p:()=>ferramenta("pen"),h:()=>ferramenta("hl"),c:()=>ferramenta("corr"),e:()=>ferramenta("eraser"),m:()=>ferramenta("hand"),
       a:()=>modo("aula"),q:()=>modo("quadro"),k:()=>abrirGraf(null),i:abrirTP,d:()=>abrirFg(null),o:abrirMx,j:()=>abrirRc(null),w:()=>abrirEd(null),u:()=>abrirCa(),b:()=>abrirCal(),z:()=>abrirTm(),y:()=>abrirEx(),l:limpar,n:()=>{modo("quadro");nova()},s:salvar,f:()=>$("bTela").click(),
-      home:inicio,"+":()=>zoomEm(passoZoom(1)),"=":()=>zoomEm(passoZoom(1)),"-":()=>zoomEm(passoZoom(-1)),"0":()=>zoomEm(1),
+      home:inicio,pagedown:()=>{if(S.modo==="quadro")qVai(camada().qy+VH()*.85)},pageup:()=>{if(S.modo==="quadro")qVai(camada().qy-VH()*.85)},end:()=>{if(S.modo==="quadro")qFim()},"+":()=>zoomEm(passoZoom(1)),"=":()=>zoomEm(passoZoom(1)),"-":()=>zoomEm(passoZoom(-1)),"0":()=>zoomEm(1),
       "1":()=>document.querySelectorAll(".cor")[0].click(),"2":()=>document.querySelectorAll(".cor")[1].click(),"3":()=>document.querySelectorAll(".cor")[2].click(),"4":()=>document.querySelectorAll(".cor")[3].click(),"5":()=>document.querySelectorAll(".cor")[4].click()};
     if(m[k]){e.preventDefault();m[k]()}
   }
