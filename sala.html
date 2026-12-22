@@ -308,6 +308,35 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
 .exaviso{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#16213a;color:#fff;border-radius:10px;padding:9px 16px;font:600 14px system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:5;max-width:90%}.exaviso.erro{background:#c92a2a}
 .exaj{display:block;position:static;max-height:none;box-shadow:none;border:0;padding:0}
 @media(max-width:900px){.exg4{grid-template-columns:1fr 1fr}.exg2{grid-template-columns:1fr}.excorpo{grid-template-columns:1fr}.exresumo{grid-template-columns:1fr 1fr}}
+.rcmenu{position:absolute;z-index:8;background:#fff;border:1px solid #d6dcea;border-radius:12px;box-shadow:0 12px 30px rgba(20,30,60,.22);padding:6px;min-width:230px;display:flex;flex-direction:column;gap:1px;font:14px system-ui,sans-serif}
+.rcmenu>button{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;background:transparent;text-align:left;padding:6px 10px;border-radius:7px;cursor:pointer;color:#16213a;font:14px system-ui,sans-serif}.rcmenu>button:hover{background:#eef4ff}
+.rcmenu>button.perigo{color:#c92a2a}.rcmenu>button.perigo:hover{background:#fff0f0}.rcmenu kbd{font-size:11px;color:#7a8499}.rcmenu hr{border:0;border-top:1px solid #eef1f6;margin:4px 0}
+.rcmt{font:700 12.5px system-ui,sans-serif;color:#55607a;padding:4px 10px 6px;border-bottom:1px solid #eef1f6;margin-bottom:3px}
+.rcmr{display:flex;align-items:center;gap:4px;padding:4px 10px;flex-wrap:wrap}.rcmr span{width:70px;font-size:12.5px;color:#55607a}.rcmr button{border:1px solid #d6dcea;background:#fff;border-radius:6px;padding:2px 7px;cursor:pointer;font:13px system-ui,sans-serif;color:#16213a}.rcmr button:hover{border-color:#1971c2}
+.rcmr .rcmc{width:20px;height:20px;border-radius:50%;padding:0;border:2px solid #fff;box-shadow:0 0 0 1px #c5cde0}
+.rcren{position:absolute;z-index:9;width:120px;font:italic bold 17px system-ui,sans-serif;border:2px solid #1971c2;border-radius:7px;padding:3px 7px;background:#fff;color:#16213a;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.gvbox{width:min(1000px,96vw);max-height:92vh;display:flex;flex-direction:column;padding:14px 18px}.gvtopo{display:flex;align-items:center}.gvtopo h2{margin:0}
+.gvpan{overflow:auto;padding:6px 2px}.gvpan h3{margin:14px 0 6px;font-size:16px;color:#16213a}.gvgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}
+.gvlin{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}.gvlin select{font:14px system-ui,sans-serif;border:1.5px solid #d6dcea;border-radius:8px;padding:6px;max-width:100%}
+.gvvu{height:10px;border-radius:5px;background:#eef1f6;overflow:hidden;margin:6px 0}.gvvu i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2f9e44,#94d82d,#f08c00);transition:width .06s}
+.gvdica{color:#55607a;font-size:13px;margin:4px 0}.gvck{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;margin:7px 0;cursor:pointer}.gvck input{margin-top:3px;width:17px;height:17px}
+.gvpassos{margin:4px 0;padding-left:20px;font-size:14px;line-height:1.55}.gvbts{display:flex;gap:10px;align-items:center;margin:14px 0 4px;flex-wrap:wrap}
+.gvrec{font:800 17px system-ui,sans-serif;border:0;background:#e03131;color:#fff;border-radius:12px;padding:12px 22px;cursor:pointer;box-shadow:0 4px 12px rgba(224,49,49,.3)}.gvrec:hover{filter:brightness(1.07)}.gvrec.azul{background:#1971c2;box-shadow:0 4px 12px rgba(25,113,194,.3)}
+.gvaviso{background:#fff4e6;border:1px solid #ffc078;color:#7c3a00;border-radius:10px;padding:12px 14px;font-size:15px}
+.gvfim{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;align-items:start}.gvfim video{width:100%;border-radius:12px;background:#000;max-height:60vh}.gvinfo{font-size:14.5px}.gvok{background:#ebfbee;color:#1e5e2b;border-radius:10px;padding:8px 12px}
+.gvnome{display:flex;flex-direction:column;gap:4px;font:600 13px system-ui,sans-serif;color:#55607a}.gvnome input{font:15px system-ui,sans-serif;border:1.5px solid #d6dcea;border-radius:8px;padding:7px 9px}
+.gvdicas{font-size:13.5px;line-height:1.5;padding-left:18px}.gvfim details summary{cursor:pointer;font-weight:700;color:#1971c2;margin-top:8px}
+.gvbarra{position:fixed;left:12px;bottom:12px;z-index:70;display:flex;align-items:center;gap:5px;background:rgba(22,33,58,.92);color:#fff;border-radius:22px;padding:4px 6px 4px 10px;box-shadow:0 6px 18px rgba(0,0,0,.3);font:700 13px system-ui,sans-serif}
+.gvdot{display:flex;align-items:center;gap:5px;color:#ff8787}.gvdot:before{content:"";width:10px;height:10px;border-radius:50%;background:#e03131;animation:gvpisca 1.2s infinite}.gvdot.pausa{color:#ffd43b}.gvdot.pausa:before{background:#f08c00;animation:none}
+@keyframes gvpisca{50%{opacity:.25}}.gvt{font-variant-numeric:tabular-nums;min-width:62px}.gvvu2{width:5px;height:18px;background:rgba(255,255,255,.15);border-radius:3px;display:flex;align-items:flex-end;overflow:hidden}.gvvu2 i{display:block;width:100%;height:0;background:#69db7c}
+.gvbarra button{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:14px;min-width:30px;height:28px;cursor:pointer;font:700 13px system-ui,sans-serif;padding:0 8px}.gvbarra button:hover{background:rgba(255,255,255,.24)}.gvbarra button.off{opacity:.45}
+.gvbarra .gvstop{background:#e03131}.gvbarra.mini .gvvu2,.gvbarra.mini #gvM,.gvbarra.mini #gvC,.gvbarra.mini #gvP{display:none}.gvbarra.mini{opacity:.75;padding:2px 4px 2px 8px}
+.gvcam{position:fixed;right:20px;top:190px;z-index:65;border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:move;touch-action:none;background:#16213a}
+.gvcam[data-t="p"]{width:130px;height:130px}.gvcam[data-t="m"]{width:190px;height:190px}.gvcam[data-t="g"]{width:270px;height:270px}.gvcam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);pointer-events:none}
+.gvconta{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(22,33,58,.35);color:#fff;font:900 180px system-ui,sans-serif;text-shadow:0 6px 30px rgba(0,0,0,.4);pointer-events:none}
+.gvconta.pula{animation:gvpula .9s ease}@keyframes gvpula{from{transform:scale(1.4);opacity:0}30%{opacity:1}to{transform:scale(.9);opacity:.85}}
+@media(max-width:800px){.gvgrid,.gvfim{grid-template-columns:1fr}}
+.gvbarra[hidden],.gvconta[hidden],.gvcam[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -321,6 +350,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
       <button id="bQuadro" aria-pressed="false" title="Mostrar o quadro (Q)">Quadro</button>
       <button id="bTm" title="Temporizador, cronômetro e relógio para a turma ver (Z)" aria-label="Temporizador">⏱️</button>
       <button id="bEx" title="Extrato de aulas: lançar aulas e mandar o extrato pelo WhatsApp ou e-mail (Y)" aria-label="Extrato de aulas">🧾</button>
+      <button id="bGv" title="Gravar aula: grava a lousa com a sua voz (e a câmera, se quiser) para mandar aos alunos ou pôr no YouTube" aria-label="Gravar aula">🎬</button>
     </div>
     <!-- SETOR 2: ferramentas -->
     <div class="grp">
@@ -500,11 +530,19 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
   <div class="expan" id="exPan" role="tabpanel"></div>
   <div class="exaviso" id="exAviso" role="status" hidden></div>
 </div></div>
+<div class="modal" id="mGv" role="dialog" aria-modal="true" aria-labelledby="tGv"><div class="mbox gvbox">
+  <div class="gvtopo"><h2 id="tGv">🎬 Gravar aula</h2><span class="rcsp"></span><button type="button" class="mini" id="gvFech">Fechar</button></div>
+  <div id="gvPan" class="gvpan"></div>
+</div></div>
+<div class="gvbarra" id="gvBarra" hidden role="toolbar" aria-label="Gravação"><span class="gvdot" id="gvB">REC</span><span class="gvt" id="gvT">00:00:00</span><span class="gvvu2" aria-hidden="true"><i id="gvV"></i></span>
+  <button type="button" id="gvP" title="Pausar (Alt+P)">⏸</button><button type="button" id="gvM" title="Desligar/ligar o microfone">🎤</button><button type="button" id="gvC" title="Mostrar/esconder a câmera">📷</button><button type="button" id="gvS" class="gvstop" title="Parar e ver o vídeo (Alt+S)">■ Parar</button><button type="button" id="gvMin" title="Diminuir/aumentar a barra">–</button></div>
+<div class="gvcam" id="gvCamBox" hidden data-t="m" title="Arraste para mudar de lugar · clique duplo muda o tamanho"><video id="gvCamV" autoplay muted playsinline></video></div>
+<div class="gvconta" id="gvConta3" hidden aria-live="assertive">3</div>
 <div class="modal" id="mRc" role="dialog" aria-modal="true" aria-labelledby="tRc"><div class="mbox rcbox">
   <div class="rctopo"><h2 id="tRc">📏 Régua e compasso</h2><div id="rcFerr" class="rcferr" role="toolbar" aria-label="Ferramentas de construção"></div></div>
   <div class="rcopc"><label title="Os próximos objetos saem finos e cinza, como linhas de construção"><input type="checkbox" id="rcTAux"> Traço auxiliar</label>
     <label title="Circunferências auxiliares aparecem como arcos de compasso"><input type="checkbox" id="rcTArcos"> Arcos de compasso</label>
-    <label><input type="checkbox" id="rcTNomes"> Nomes dos pontos</label><label><input type="checkbox" id="rcTMalha"> Malha</label>
+    <label title="Mostra ou esconde todos os rótulos (cada um também pode ser escondido pelo botão direito)"><input type="checkbox" id="rcTNomes"> Rótulos</label><label><input type="checkbox" id="rcTMalha"> Malha</label>
     <label title="Esconde as linhas de construção e deixa só o resultado"><input type="checkbox" id="rcTEsc"> Esconder auxiliares</label>
     <span id="rcCores" aria-label="Cor"></span><span class="rcsp"></span>
     <button type="button" class="mini" id="rcAjB" title="Como usar o Régua e compasso">❓ Como usar</button><button type="button" class="mini" id="rcDesf" title="Desfazer (Ctrl+Z)">↶ Desfazer</button><button type="button" class="mini" id="rcLimpar">🧹 Limpar</button>
@@ -2339,11 +2377,12 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
   const rcLimpo=()=>RC.objs.map(o=>{const c={...o};delete c.g;if(c.regra)c.regra=JSON.parse(JSON.stringify(c.regra));return c});
   function rcGuardar(){RC.hist.push(JSON.stringify({objs:rcLimpo(),seq:rcSeq}));if(RC.hist.length>80)RC.hist.shift()}
   function rcDesfazer(){if(RC.guia&&!RC.hist.length){rcPassoAnt();return}const h=RC.hist.pop();if(!h){rcAviso("Nada para desfazer");return}const d=JSON.parse(h);RC.objs=d.objs;rcSeq=d.seq;RC.sel=[];rcCalc();if(RC.guia)RC.objs.forEach(o=>{if(o.base)RC.basePos[o.base]=o.kind==="livre"?{x:o.x,y:o.y}:{s:o.s}});rcDesenhar()}
-  function rcNovo(o){o.id=++rcSeq;if(o.passo===undefined)o.passo=RC.passoAtual;if(o.aux===undefined)o.aux=RC.aux;if(!o.cor)o.cor=RC.cor;RC.objs.push(o);rcCalc();return o.id}
+  function rcNovo(o){o.id=++rcSeq;if(o.passo===undefined)o.passo=RC.passoAtual;if(o.aux===undefined)o.aux=RC.aux;if(!o.cor)o.cor=RC.cor;
+    if(!o.nome&&!RC.guia&&!RC.fr&&RC_ROTULAVEL.includes(o.t)){o.nome=rcNomeObj(o);if(o.aux)o.rotOculto=true}RC.objs.push(o);rcCalc();return o.id}
   function rcApagar(id){const mata=new Set([id]);let mud=true;while(mud){mud=false;RC.objs.forEach(o=>{if(!mata.has(o.id)&&rcDeps(o).some(d=>mata.has(d))){mata.add(o.id);mud=true}})}
     RC.objs=RC.objs.filter(o=>!mata.has(o.id));rcCalc()}
   // ---------- busca sob o mouse ----------
-  const rcVis=o=>!o.oculto&&!(RC.semAux&&o.aux)&&o.g;
+  const rcVis=o=>!o.oculto&&!o.esc&&!(RC.semAux&&o.aux)&&o.g;
   function rcDistLin(g,x,y){const a=g.dx*g.dx+g.dy*g.dy;let t=((x-g.px)*g.dx+(y-g.py)*g.dy)/a;t=Math.max(g.t0,Math.min(g.t1,t));return Math.hypot(g.px+t*g.dx-x,g.py+t*g.dy-y)}
   const rcDistObj=(o,x,y)=>rcEhCirc(o)?Math.abs(Math.hypot(x-o.g.cx,y-o.g.cy)-o.g.r):rcDistLin(o.g,x,y);
   function rcAchaPonto(x,y,raio=11){let m=null,md=raio;for(let i=RC.objs.length-1;i>=0;i--){const o=RC.objs[i];if(o.t!=="pt"||!rcVis(o))continue;const d=Math.hypot(o.g.x-x,o.g.y-y);if(d<md){md=d;m=o}}return m}
@@ -2364,23 +2403,23 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     if(!corta(-g.dx,g.px-m)||!corta(g.dx,Mx-g.px)||!corta(-g.dy,g.py-m)||!corta(g.dy,My-g.py))return null;if(!isFinite(t0)||!isFinite(t1))return null;
     return [g.px+t0*g.dx,g.py+t0*g.dy,g.px+t1*g.dx,g.py+t1*g.dy]}
   function rcEstilo(o){const novo=RC.guia&&o.passo===RC.passo-1&&RC.passo>0;
-    if(o.aux)return {cor:novo?RC_NOVO:RC_AUX,lw:novo?1.9:1.3};return {cor:novo?RC_NOVO:o.cor,lw:novo?3.1:2.5}}
+    if(o.aux)return {cor:novo?RC_NOVO:(o.corUser?o.cor:RC_AUX),lw:novo?1.9:(o.esp||1.3)};return {cor:novo?RC_NOVO:o.cor,lw:novo?3.1:(o.esp||2.5)}}
   function rcRender(c,W,H,exp){
     if(!exp){c.fillStyle="#fff";c.fillRect(0,0,W,H);if(RC.malha){c.strokeStyle="#eef1f6";c.lineWidth=1;for(let x=0;x<W;x+=25){c.beginPath();c.moveTo(x+.5,0);c.lineTo(x+.5,H);c.stroke()}for(let y=0;y<H;y+=25){c.beginPath();c.moveTo(0,y+.5);c.lineTo(W,y+.5);c.stroke()}}}
+    if(!exp)rcDesenhaSel(c,W,H);
     const V=RC.objs.filter(rcVis),P=id=>rcPt(id);c.lineCap="round";c.lineJoin="round";
     // polígonos
     V.filter(o=>o.t==="pol").forEach(o=>{const ps=o.pts.map(P);c.beginPath();ps.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));c.closePath();c.save();c.globalAlpha=o.fill===undefined?.13:o.fill;c.fillStyle=o.cor;c.fill();c.restore();
-      const e=rcEstilo(o);c.strokeStyle=e.cor;c.lineWidth=e.lw;c.setLineDash([]);c.stroke()});
+      const e=rcEstilo(o);c.strokeStyle=e.cor;c.lineWidth=e.lw;c.setLineDash(rcDash(o,[]));c.stroke();c.setLineDash([])});
     if(RC.fr)rcFrDesenhar(c);
     // circunferências (estilo compasso: arcos firmes onde há pontos, o resto bem claro)
     V.filter(rcEhCirc).forEach(o=>{const g=o.g,e=rcEstilo(o);c.strokeStyle=e.cor;
-      if(o.aux&&RC.arcos){const angs=[];RC.objs.forEach(q=>{if(q.t!=="pt"||!q.g||!rcVis(q))return;if((q.kind==="int"&&(q.a===o.id||q.b===o.id))||(q.kind==="sobre"&&q.on===o.id)||q.id===o.p)angs.push(Math.atan2(q.g.y-g.cy,q.g.x-g.cx))});
+      if(o.aux&&RC.arcos&&!o.tr){const angs=[];RC.objs.forEach(q=>{if(q.t!=="pt"||!q.g||!rcVis(q))return;if((q.kind==="int"&&(q.a===o.id||q.b===o.id))||(q.kind==="sobre"&&q.on===o.id)||q.id===o.p)angs.push(Math.atan2(q.g.y-g.cy,q.g.x-g.cx))});
         c.save();c.globalAlpha=.28;c.lineWidth=1;c.setLineDash([3,5]);c.beginPath();c.arc(g.cx,g.cy,g.r,0,7);c.stroke();c.restore();c.setLineDash([]);c.lineWidth=e.lw+.4;
         const da=Math.min(.42,26/Math.max(g.r,1)+.12);if(!angs.length){c.beginPath();c.arc(g.cx,g.cy,g.r,0,7);c.stroke()}else angs.forEach(a=>{c.beginPath();c.arc(g.cx,g.cy,g.r,a-da,a+da);c.stroke()})}
-      else{c.lineWidth=e.lw;c.setLineDash(o.aux?[6,5]:[]);c.beginPath();c.arc(g.cx,g.cy,g.r,0,7);c.stroke();c.setLineDash([])}});
+      else{c.lineWidth=e.lw;c.setLineDash(rcDash(o,o.aux?[6,5]:[]));c.beginPath();c.arc(g.cx,g.cy,g.r,0,7);c.stroke();c.setLineDash([])}});
     // retas, semirretas, segmentos
-    V.filter(rcEhLin).forEach(o=>{const s=rcClip(o.g,W,H);if(!s)return;const e=rcEstilo(o);c.strokeStyle=e.cor;c.lineWidth=e.lw;c.setLineDash(o.aux&&o.t!=="seg"?[7,5]:[]);c.beginPath();c.moveTo(s[0],s[1]);c.lineTo(s[2],s[3]);c.stroke();c.setLineDash([]);
-      if(o.rot&&o.t==="seg"){const mx=o.g.px+o.g.dx/2,my=o.g.py+o.g.dy/2,L=Math.hypot(o.g.dx,o.g.dy),nx=-o.g.dy/L,ny=o.g.dx/L;c.fillStyle=e.cor;c.font=`italic bold 17px ${FGF}`;c.textAlign="center";c.textBaseline="middle";c.fillText(o.rot,mx+nx*14,my+ny*14);c.textAlign="left";c.textBaseline="alphabetic"}});
+    V.filter(rcEhLin).forEach(o=>{const s=rcClip(o.g,W,H);if(!s)return;const e=rcEstilo(o);c.strokeStyle=e.cor;c.lineWidth=e.lw;c.setLineDash(rcDash(o,o.aux&&o.t!=="seg"?[7,5]:[]));c.beginPath();c.moveTo(s[0],s[1]);c.lineTo(s[2],s[3]);c.stroke();c.setLineDash([])});
     // marcas e medidas
     V.forEach(o=>{if(o.t==="reto"){const v=P(o.v),a=P(o.a),b=P(o.b),u=n=>{const d=Math.hypot(n.x-v.x,n.y-v.y)||1;return {x:(n.x-v.x)/d,y:(n.y-v.y)/d}},ua=u(a),ub=u(b),k=11;
         c.strokeStyle=o.cor||RC_NOVO;c.lineWidth=1.6;c.beginPath();c.moveTo(v.x+ua.x*k,v.y+ua.y*k);c.lineTo(v.x+(ua.x+ub.x)*k,v.y+(ua.y+ub.y)*k);c.lineTo(v.x+ub.x*k,v.y+ub.y*k);c.stroke();c.fillStyle=o.cor||RC_NOVO;c.beginPath();c.arc(v.x+(ua.x+ub.x)*k*.5,v.y+(ua.y+ub.y)*k*.5,1.6,0,7);c.fill()}
@@ -2393,9 +2432,9 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     // pontos e nomes
     V.filter(o=>o.t==="pt").forEach(o=>{const g=o.g,novo=RC.guia&&o.passo===RC.passo-1&&RC.passo>0,mov=o.kind!=="int";
       if(o.aux&&!novo&&!o.nome){c.fillStyle=RC_AUX;c.beginPath();c.arc(g.x,g.y,2.6,0,7);c.fill();return}
-      c.fillStyle=novo?RC_NOVO:(mov?"#1971c2":"#16213a");c.strokeStyle="#fff";c.lineWidth=1.6;c.beginPath();c.arc(g.x,g.y,mov?5:4.2,0,7);c.fill();c.stroke();
-      if(o.kind==="sobre"){c.fillStyle="#fff";c.beginPath();c.arc(g.x,g.y,1.8,0,7);c.fill()}
-      if(RC.nomes&&o.nome){c.font=`bold 16px ${FGF}`;c.lineWidth=3.5;c.strokeStyle="rgba(255,255,255,.9)";c.strokeText(o.nome,g.x+7,g.y-8);c.fillStyle=novo?RC_NOVO:"#16213a";c.fillText(o.nome,g.x+7,g.y-8)}});
+      const rp=(mov?5:4.2)*(o.esp?o.esp/2.5:1);c.fillStyle=novo?RC_NOVO:o.corUser?o.cor:(mov?"#1971c2":"#16213a");c.strokeStyle="#fff";c.lineWidth=1.6;c.beginPath();c.arc(g.x,g.y,rp,0,7);c.fill();c.stroke();
+      if(o.kind==="sobre"){c.fillStyle="#fff";c.beginPath();c.arc(g.x,g.y,1.8,0,7);c.fill()}});
+    rcRotulos(c,exp);
     if(exp)return;
     // pré-visualização da ferramenta
     const m=RC.mouse;if(!m)return;const sel=RC.sel.map(P).filter(Boolean);c.setLineDash([5,5]);c.strokeStyle="#1971c2";c.lineWidth=1.4;
@@ -2408,12 +2447,13 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     c.setLineDash([]);
     // destaque do que está sob o mouse
     const hp=rcAchaPonto(m.x,m.y);if(hp){c.strokeStyle="#1971c2";c.lineWidth=2;c.beginPath();c.arc(hp.g.x,hp.g.y,9,0,7);c.stroke()}
-    else if(t!=="mover"){const q=rcPegaPonto(m.x,m.y,false);if(q===null){const cs=rcAchaCurvas(m.x,m.y,14);for(let i=0;i<cs.length;i++)for(let j=i+1;j<cs.length;j++)rcInter(cs[i],cs[j]).forEach(p=>{if(Math.hypot(p.x-m.x,p.y-m.y)<13&&rcDentro(cs[i],p.ta)&&rcDentro(cs[j],p.tb)){c.strokeStyle=RC_NOVO;c.lineWidth=2;c.beginPath();c.arc(p.x,p.y,8,0,7);c.stroke()}})}}
+    else if(!["mover","sel","girar"].includes(t)){const q=rcPegaPonto(m.x,m.y,false);if(q===null){const cs=rcAchaCurvas(m.x,m.y,14);for(let i=0;i<cs.length;i++)for(let j=i+1;j<cs.length;j++)rcInter(cs[i],cs[j]).forEach(p=>{if(Math.hypot(p.x-m.x,p.y-m.y)<13&&rcDentro(cs[i],p.ta)&&rcDentro(cs[j],p.tb)){c.strokeStyle=RC_NOVO;c.lineWidth=2;c.beginPath();c.arc(p.x,p.y,8,0,7);c.stroke()}})}}
     if(["apagar","inter","perp","par"].includes(t)){const o=hp||rcAchaCurvas(m.x,m.y,8)[0];if(o&&o!==hp&&o.g){c.save();c.strokeStyle=t==="apagar"?"#e03131":"#1971c2";c.globalAlpha=.35;c.lineWidth=8;
       if(rcEhCirc(o)){c.beginPath();c.arc(o.g.cx,o.g.cy,o.g.r,0,7);c.stroke()}else{const s=rcClip(o.g,W,H);if(s){c.beginPath();c.moveTo(s[0],s[1]);c.lineTo(s[2],s[3]);c.stroke()}}c.restore()}}}
   function rcDesenhar(){const cv=$("rcCv"),c=cv.getContext("2d"),d=window.devicePixelRatio||1;c.setTransform(d,0,0,d,0,0);rcRender(c,RC.W,RC.H,false);rcStatus()}
   // ---------- ferramentas ----------
-  const RC_FERR=[["mover","✋","Mover","Arraste os pontos azuis: a construção inteira se ajusta (geometria dinâmica)."],["ponto","•","Ponto","Clique para criar um ponto. Perto de um cruzamento, ele vira ponto de interseção; sobre uma linha, fica preso nela."],
+  const RC_FERR=[["sel","➚","Selecionar","Clique para selecionar (Shift soma), arraste no vazio para selecionar em caixa. Botão direito: cor, linha, espessura, rótulo, copiar, colar, girar, excluir."],
+    ["mover","✋","Mover","Arraste um ponto azul (a construção se ajusta), uma linha (a figura inteira vai junto, com os rótulos) ou um rótulo (só ele muda de lugar)."],["girar","↻","Girar","Clique na figura e arraste em volta dela para girar (Shift: de 15° em 15°)."],["ponto","•","Ponto","Clique para criar um ponto. Perto de um cruzamento, ele vira ponto de interseção; sobre uma linha, fica preso nela."],
     ["seg","⟋","Segmento","Clique em dois pontos."],["reta","↔","Reta","Clique em dois pontos."],["semi","→","Semirreta","Clique na origem e depois em outro ponto."],
     ["circ","◯","Circunferência","Clique no centro (ponta-seca) e depois num ponto por onde ela passa."],["comp","🧭","Compasso","Transporte de medida: clique em dois pontos (a abertura) e depois no novo centro."],
     ["inter","✕","Interseção","Clique em duas linhas (retas ou circunferências) para marcar onde se cruzam."],["perp","⊥","Perpendicular","Clique numa reta (ou segmento) e depois no ponto por onde passa a perpendicular."],["par","∥","Paralela","Clique numa reta (ou segmento) e depois no ponto por onde passa a paralela."],
@@ -2426,7 +2466,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     else if(n&&(RC.tool==="perp"||RC.tool==="par"))t="Agora clique no ponto por onde ela passa.";
     else if(n&&RC.tool==="inter")t="Clique na segunda linha.";
     $("rcDica").textContent=t}
-  function rcFerramenta(t){RC.tool=t;RC.sel=[];document.querySelectorAll("#rcFerr button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));$("rcCv").style.cursor=t==="mover"?"grab":"crosshair";rcDesenhar()}
+  function rcFerramenta(t,manter){RC.tool=t;RC.sel=[];if(!manter&&t!=="sel")RC.selO=new Set();rcMenuFecha();document.querySelectorAll("#rcFerr button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));$("rcCv").style.cursor=t==="sel"?"default":t==="mover"?"grab":t==="girar"?"alias":"crosshair";rcDesenhar()}
   function rcClique(x,y){const t=RC.tool,need={seg:2,reta:2,semi:2,circ:2,dist:2,comp:3,angm:3};
     if(t==="ponto"){rcGuardar();rcPegaPonto(x,y);rcDesenhar();return}
     if(t==="apagar"){const o=rcAchaPonto(x,y)||rcAchaCurvas(x,y,8)[0]||RC.objs.slice().reverse().find(o=>o.t==="pol"&&rcVis(o)&&rcNoPol(o,x,y));if(o){rcGuardar();rcApagar(o.id)}rcDesenhar();return}
@@ -2447,23 +2487,141 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
   let rcTT;function rcAviso(t){const e=$("rcMsg");e.textContent=t;e.classList.add("on");clearTimeout(rcTT);rcTT=setTimeout(()=>e.classList.remove("on"),2600)}
   // ---------- mouse / caneta ----------
   function rcXY(e){const r=$("rcCv").getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+  // ---------- rótulos de todos os objetos ----------
+  const RC_SUBS="₀₁₂₃₄₅₆₇₈₉",rcSub=s=>String(s).replace(/_\{?(\d+)\}?/g,(m,d)=>[...d].map(c=>RC_SUBS[c]).join(""));
+  const RC_MED=["dist","angm","razao","reto","arcang"],RC_ROTULAVEL=["seg","reta","semi","par","perp","circ","pol"];
+  function rcNomeObj(o){const us=new Set(RC.objs.map(q=>q.nome).filter(Boolean));
+    if(o.t==="pol"){const n=(o.pts||[]).map(i=>RC.map[i]&&RC.map[i].nome||"").join("");if(n&&!us.has(n))return n}
+    const base=o.t==="seg"?"abcdefghijklmnopq".split(""):o.t==="circ"?["λ"]:o.t==="pol"?["P"]:["r","s","t","u","v","w"];
+    if(o.t==="circ"||o.t==="pol"){for(let k=1;;k++){const n=base[0]+"_"+k;if(!us.has(n))return n}}
+    for(let k=0;;k++){const n=base[k%base.length]+(k>=base.length?"_"+Math.floor(k/base.length):"");if(!us.has(n))return n}}
+  const rcTxtRot=o=>o.nome||(o.t==="seg"?o.rot:"")||"";
+  function rcAncora(o){const g=o.g;if(!g)return null;
+    if(o.t==="pt")return {x:g.x,y:g.y,dx:8,dy:-10,al:"left"};
+    if(rcEhLin(o)){const L=Math.hypot(g.dx,g.dy)||1,t=(o.t==="par"||o.t==="perp")?55/L:.5,nx=-g.dy/L,ny=g.dx/L;return {x:g.px+t*g.dx,y:g.py+t*g.dy,dx:nx*16,dy:ny*16,al:"center"}}
+    if(rcEhCirc(o)){const a=-Math.PI/4;return {x:g.cx+g.r*Math.cos(a),y:g.cy+g.r*Math.sin(a),dx:13,dy:-9,al:"left"}}
+    if(o.t==="pol"){const ps=o.pts.map(rcPt).filter(Boolean);if(!ps.length)return null;return {x:ps.reduce((s,p)=>s+p.x,0)/ps.length,y:ps.reduce((s,p)=>s+p.y,0)/ps.length,dx:0,dy:0,al:"center"}}
+    return null}
+  function rcRotulos(c,exp){if(!exp)RC.rotBox=[];if(!RC.nomes)return;
+    RC.objs.filter(rcVis).forEach(o=>{const txt=rcTxtRot(o);if(!txt||o.rotOculto)return;if(o.t!=="pt"&&!RC_ROTULAVEL.includes(o.t))return;const a=rcAncora(o);if(!a)return;
+      const lo=o.lo||{dx:a.dx,dy:a.dy},x=a.x+lo.dx,y=a.y+lo.dy,t=rcSub(txt),novo=RC.guia&&o.passo===RC.passo-1&&RC.passo>0;
+      c.font=o.t==="pt"?`bold 16px ${FGF}`:o.t==="pol"?`italic bold 15px ${FGF}`:`italic bold 17px ${FGF}`;c.textAlign=a.al;c.textBaseline="middle";
+      c.lineWidth=3.5;c.strokeStyle="rgba(255,255,255,.92)";c.strokeText(t,x,y);c.fillStyle=novo?RC_NOVO:o.t==="pt"?(o.corUser?o.cor:"#16213a"):rcEstilo(o).cor;c.fillText(t,x,y);
+      if(!exp){const w=c.measureText(t).width;RC.rotBox.push({id:o.id,x:a.al==="center"?x-w/2:x,y:y-11,w,h:22})}
+      c.textAlign="left";c.textBaseline="alphabetic"})}
+  // ---------- estilos (cor, linha, espessura) ----------
+  const rcDash=(o,pad)=>o.tr==="d"?[11,7]:o.tr==="p"?[2,6]:o.tr==="s"?[]:pad;
+  // ---------- seleção, grupos e transformações ----------
+  RC.selO=new Set();RC.clip=null;RC.colou=0;
+  function rcAchaRot(p){const b=(RC.rotBox||[]).slice().reverse().find(b=>p.x>=b.x-4&&p.x<=b.x+b.w+4&&p.y>=b.y-2&&p.y<=b.y+b.h+2);return b?RC.map[b.id]:null}
+  function rcAchaObj(p){return rcAchaPonto(p.x,p.y,12)||rcAchaCurvas(p.x,p.y,8)[0]||RC.objs.filter(o=>RC_MED.includes(o.t)&&rcVis(o)&&o.t==="dist").find(o=>{const a=rcPt(o.a),b=rcPt(o.b);return a&&b&&rcDistLin({px:a.x,py:a.y,dx:b.x-a.x,dy:b.y-a.y,t0:0,t1:1},p.x,p.y)<6})||RC.objs.slice().reverse().find(o=>o.t==="pol"&&rcVis(o)&&rcNoPol(o,p.x,p.y))||null}
+  // figura = tudo o que está ligado ao objeto (as medidas não ligam figuras diferentes)
+  function rcComp(ids){const adj={},liga=(a,b)=>{(adj[a]=adj[a]||new Set()).add(b);(adj[b]=adj[b]||new Set()).add(a)};
+    RC.objs.forEach(o=>{if(RC_MED.includes(o.t))return;rcDeps(o).forEach(d=>liga(o.id,d))});const vis=new Set(),st=[...ids];
+    while(st.length){const i=st.pop();if(vis.has(i))continue;vis.add(i);(adj[i]||[]).forEach(j=>{if(!vis.has(j))st.push(j)})}return vis}
+  function rcFecho(ids){const s=new Set(),st=[...ids];while(st.length){const i=st.pop();if(s.has(i))continue;s.add(i);const o=RC.map[i];if(o)rcDeps(o).forEach(d=>st.push(d))}return s}
+  function rcTransf(comp,f,dTheta){RC.objs.forEach(o=>{if(!comp.has(o.id)||o.t!=="pt")return;
+      if(o.kind==="livre"){const q=f({x:o.x,y:o.y});o.x=q.x;o.y=q.y;if(o.base&&(RC.guia||RC.fr))RC.basePos[o.base]={x:o.x,y:o.y}}
+      else if(o.kind==="sobre"&&dTheta){const b=RC.map[o.on];if(b&&rcEhCirc(b)&&comp.has(b.id))o.s+=dTheta}
+      if(o.regra&&o.regra.prev){const q=f(o.regra.prev);o.regra.prev={x:q.x,y:q.y}}});rcCalc()}
+  const rcMove=(comp,dx,dy)=>rcTransf(comp,p=>({x:p.x+dx,y:p.y+dy}),0);
+  function rcCentro(comp){const L=RC.objs.filter(o=>comp.has(o.id)&&o.t==="pt"&&o.g);if(!L.length)return null;const xs=L.map(o=>o.g.x),ys=L.map(o=>o.g.y);return {x:(Math.min(...xs)+Math.max(...xs))/2,y:(Math.min(...ys)+Math.max(...ys))/2}}
+  function rcGira(comp,c,phi){const co=Math.cos(phi),si=Math.sin(phi);rcTransf(comp,p=>({x:c.x+(p.x-c.x)*co-(p.y-c.y)*si,y:c.y+(p.x-c.x)*si+(p.y-c.y)*co}),phi)}
+  function rcGiraSel(graus){const ids=[...RC.selO];if(!ids.length)return;const comp=rcComp(ids);if(!RC.objs.some(o=>comp.has(o.id)&&o.kind==="livre")){rcAviso("Essa figura não tem pontos livres para girar");return}
+    const c=rcCentro(comp);rcGuardar();rcGira(comp,c,graus*Math.PI/180);rcDesenhar()}
+  function rcExcluirSel(){const ids=[...RC.selO];if(!ids.length)return;rcGuardar();ids.forEach(i=>{if(RC.objs.some(o=>o.id===i))rcApagar(i)});RC.selO=new Set();rcDesenhar();rcAviso("Excluído · Ctrl+Z desfaz")}
+  function rcCopiar(){const ids=[...RC.selO];if(!ids.length){rcAviso("Selecione algo para copiar");return}const F=rcFecho(ids);RC.clip=JSON.parse(JSON.stringify(RC.objs.filter(o=>F.has(o.id)).map(o=>{const c={...o};delete c.g;return c})));RC.colou=0;rcAviso(`Copiado (${F.size} objeto${F.size>1?"s":""}) · Ctrl+V cola`)}
+  function rcColar(){if(!RC.clip||!RC.clip.length){rcAviso("Nada copiado ainda");return}rcGuardar();RC.colou++;const off=28*RC.colou,mapa={},novos=[];
+    RC.clip.forEach(o=>mapa[o.id]=++rcSeq);
+    RC.clip.forEach(o0=>{const o=JSON.parse(JSON.stringify(o0));o.id=mapa[o0.id];["a","b","c","d","at","p","l","on","v"].forEach(k=>{if(typeof o[k]==="number"&&mapa[o[k]])o[k]=mapa[o[k]]});if(o.r)o.r=o.r.map(i=>mapa[i]||i);if(o.pts)o.pts=o.pts.map(i=>mapa[i]||i);
+      if(o.t==="pt"&&o.kind==="livre"){o.x+=off;o.y+=off}if(o.regra&&o.regra.prev){o.regra.prev.x+=off;o.regra.prev.y+=off}delete o.base;o.passo=-1;novos.push(o)});
+    novos.forEach(o=>{if(o.t==="pt"){o.nome=rcNomeLivre();RC.objs.push(o)}});rcCalc();novos.forEach(o=>{if(o.t!=="pt"){if(o.nome&&RC_ROTULAVEL.includes(o.t))o.nome=rcNomeObj(o);RC.objs.push(o)}});rcCalc();
+    RC.selO=new Set(novos.filter(o=>!RC_MED.includes(o.t)).map(o=>o.id));if(RC.tool!=="sel")rcFerramenta("sel",true);rcDesenhar();rcAviso("Colado · arraste para posicionar")}
+  // ---------- renomear ----------
+  function rcRenomear(o){if(!o)return;rcMenuFecha();const a=rcAncora(o);if(!a)return;const lo=o.lo||{dx:a.dx,dy:a.dy},inp=document.createElement("input");inp.className="rcren";inp.value=rcTxtRot(o);inp.setAttribute("aria-label","Novo nome");
+    inp.style.left=Math.max(4,Math.min(RC.W-130,a.x+lo.dx-20))+"px";inp.style.top=Math.max(4,Math.min(RC.H-34,a.y+lo.dy-15))+"px";$("rcArea").appendChild(inp);inp.focus();inp.select();
+    let feito=false;const ok=salva=>{if(feito)return;feito=true;if(salva){const v=inp.value.trim();if(v&&v!==rcTxtRot(o)){rcGuardar();o.nome=v;if(o.t==="seg")delete o.rot;o.rotOculto=false}}inp.remove();rcDesenhar()};
+    inp.addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter")ok(true);if(e.key==="Escape")ok(false)});inp.addEventListener("blur",()=>ok(true))}
+  // ---------- menu do botão direito ----------
+  const RC_TIPO={pt:"Ponto",seg:"Segmento",reta:"Reta",semi:"Semirreta",par:"Paralela",perp:"Perpendicular",circ:"Circunferência",pol:"Polígono",dist:"Distância",angm:"Ângulo",reto:"Ângulo reto",arcang:"Ângulo",razao:"Razão"};
+  const RC_CORES_M=["#16213a","#1971c2","#e03131","#2f9e44","#e8590c","#7048e8","#c2255c","#0c8599","#868e96"];
+  function rcMenu(p,o){rcMenuFecha();const m=document.createElement("div");m.className="rcmenu";m.id="rcMenu";m.setAttribute("role","menu");const sel=[...RC.selO].map(i=>RC.map[i]).filter(Boolean),um=sel.length===1?sel[0]:null;
+    if(sel.length){const temRot=sel.some(q=>q.t==="pt"||RC_ROTULAVEL.includes(q.t)),rotVis=sel.some(q=>!q.rotOculto);
+      m.innerHTML=`<div class="rcmt">${um?`${RC_TIPO[um.t]||"Objeto"} ${um.nome?rcSub(um.nome):""}`:`${sel.length} objetos selecionados`}</div>
+        ${um&&temRot?`<button type="button" data-a="ren">✏️ Renomear <kbd>clique duplo</kbd></button>`:""}${temRot?`<button type="button" data-a="rot">🏷️ ${rotVis?"Esconder":"Mostrar"} rótulo</button>`:""}
+        <div class="rcmr"><span>Cor</span>${RC_CORES_M.map(c=>`<button type="button" class="rcmc" data-cor="${c}" style="background:${c}" aria-label="cor ${c}"></button>`).join("")}</div>
+        <div class="rcmr"><span>Linha</span><button type="button" data-tr="s" title="contínua">━━</button><button type="button" data-tr="d" title="tracejada">╍╍</button><button type="button" data-tr="p" title="pontilhada">┈┈</button></div>
+        <div class="rcmr"><span>Espessura</span><button type="button" data-esp="1.5">fina</button><button type="button" data-esp="2.5">média</button><button type="button" data-esp="4.5">grossa</button></div>
+        <div class="rcmr"><span>Girar</span><button type="button" data-gi="-90" title="90° no sentido anti-horário">↺ 90°</button><button type="button" data-gi="90" title="90° no sentido horário">↻ 90°</button><button type="button" data-gi="180">180°</button></div>
+        <hr><button type="button" data-a="cop">📋 Copiar <kbd>Ctrl+C</kbd></button><button type="button" data-a="col">📥 Colar <kbd>Ctrl+V</kbd></button><button type="button" data-a="dup">⧉ Duplicar <kbd>Ctrl+D</kbd></button>
+        <button type="button" data-a="esc">🙈 Esconder objeto</button><button type="button" data-a="del" class="perigo">🗑️ Excluir <kbd>Del</kbd></button>`}
+    else m.innerHTML=`<div class="rcmt">Construção</div><button type="button" data-a="col">📥 Colar <kbd>Ctrl+V</kbd></button><button type="button" data-a="tudo">⬚ Selecionar tudo <kbd>Ctrl+A</kbd></button><button type="button" data-a="mos">👁️ Mostrar objetos escondidos</button>`;
+    $("rcArea").appendChild(m);const w=m.offsetWidth,h=m.offsetHeight;m.style.left=Math.max(4,Math.min(RC.W-w-4,p.x+4))+"px";m.style.top=Math.max(4,Math.min(RC.H-h-4,p.y+4))+"px";
+    const muda=f=>{rcGuardar();sel.forEach(f);rcDesenhar()};
+    m.querySelectorAll("[data-cor]").forEach(b=>b.onclick=()=>muda(q=>{q.cor=b.dataset.cor;q.corUser=true}));
+    m.querySelectorAll("[data-tr]").forEach(b=>b.onclick=()=>muda(q=>q.tr=b.dataset.tr));m.querySelectorAll("[data-esp]").forEach(b=>b.onclick=()=>muda(q=>q.esp=+b.dataset.esp));
+    m.querySelectorAll("[data-gi]").forEach(b=>b.onclick=()=>rcGiraSel(+b.dataset.gi));
+    m.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const a=b.dataset.a;
+      if(a==="ren"){rcRenomear(um);return}if(a==="rot"){const v=sel.some(q=>!q.rotOculto);muda(q=>q.rotOculto=v);rcMenuFecha();return}
+      rcMenuFecha();if(a==="cop")rcCopiar();if(a==="col")rcColar();if(a==="dup"){rcCopiar();rcColar()}if(a==="del")rcExcluirSel();
+      if(a==="esc"){rcGuardar();sel.forEach(q=>q.esc=true);RC.selO=new Set();rcDesenhar();rcAviso("Escondido · botão direito no vazio → Mostrar objetos escondidos")}
+      if(a==="tudo"){RC.selO=new Set(RC.objs.filter(rcVis).map(q=>q.id));if(RC.tool!=="sel")rcFerramenta("sel",true);rcDesenhar()}
+      if(a==="mos"){const n=RC.objs.filter(q=>q.esc).length;if(n){rcGuardar();RC.objs.forEach(q=>delete q.esc);rcDesenhar()}rcAviso(n?`${n} objeto(s) de volta`:"Não há objetos escondidos")}})}
+  function rcMenuFecha(){const m=$("rcMenu");if(m)m.remove()}
+  // seleciona o que estiver dentro da caixa
+  function rcSelCaixa(b){const x0=Math.min(b.x0,b.x1),x1=Math.max(b.x0,b.x1),y0=Math.min(b.y0,b.y1),y1=Math.max(b.y0,b.y1),dentro=p=>p&&p.x>=x0&&p.x<=x1&&p.y>=y0&&p.y<=y1;
+    RC.objs.filter(rcVis).forEach(o=>{if(o.t==="pt"){if(dentro(o.g))RC.selO.add(o.id);return}if(RC_MED.includes(o.t))return;const pts=[...rcFecho([o.id])].map(i=>RC.map[i]).filter(q=>q&&q.t==="pt");if(pts.length&&pts.every(q=>dentro(q.g)))RC.selO.add(o.id)})}
+  function rcDesenhaSel(c,W,H){if(!RC.selO.size&&!RC.caixa&&!(RC.drag&&RC.drag.gira))return;c.save();c.strokeStyle="rgba(25,113,194,.32)";c.lineWidth=10;c.lineCap="round";c.lineJoin="round";
+    RC.objs.filter(o=>RC.selO.has(o.id)&&rcVis(o)).forEach(o=>{const g=o.g;c.beginPath();
+      if(rcEhCirc(o))c.arc(g.cx,g.cy,g.r,0,7);else if(rcEhLin(o)){const s=rcClip(g,W,H);if(s){c.moveTo(s[0],s[1]);c.lineTo(s[2],s[3])}}
+      else if(o.t==="pol"){o.pts.map(rcPt).forEach((p,i)=>p&&(i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y)));c.closePath()}else if(o.t==="pt")c.arc(g.x,g.y,10,0,7);
+      else if(o.t==="dist"){const a=rcPt(o.a),b=rcPt(o.b);c.moveTo(a.x,a.y);c.lineTo(b.x,b.y)}c.stroke()});
+    if(RC.caixa){const b=RC.caixa;c.strokeStyle="#1971c2";c.lineWidth=1.2;c.setLineDash([5,4]);c.fillStyle="rgba(25,113,194,.07)";c.fillRect(Math.min(b.x0,b.x1),Math.min(b.y0,b.y1),Math.abs(b.x1-b.x0),Math.abs(b.y1-b.y0));c.strokeRect(Math.min(b.x0,b.x1),Math.min(b.y0,b.y1),Math.abs(b.x1-b.x0),Math.abs(b.y1-b.y0));c.setLineDash([])}
+    if(RC.drag&&RC.drag.gira){const d=RC.drag,k=d.c;c.strokeStyle="#e8590c";c.lineWidth=2;c.beginPath();c.moveTo(k.x-7,k.y);c.lineTo(k.x+7,k.y);c.moveTo(k.x,k.y-7);c.lineTo(k.x,k.y+7);c.stroke();
+      const gr=Math.round(-d.tot*180/Math.PI);c.font=`bold 15px ${FGF}`;c.fillStyle="#e8590c";c.fillText(`${gr>0?"↺":gr<0?"↻":""} ${Math.abs(gr)}°`,k.x+10,k.y-10)}
+    c.restore()}
+  // ---------- mouse / caneta: mover, selecionar, girar ----------
   function rcLigarEventos(){const cv=$("rcCv");
-    cv.addEventListener("pointerdown",e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);const p=rcXY(e);RC.mouse=p;
-      if(RC.tool==="mover"){const o=rcAchaPonto(p.x,p.y,13);if(o&&o.kind!=="int"){rcGuardar();RC.drag=o;cv.style.cursor="grabbing"}else if(o)rcAviso("Ponto de interseção: mova os objetos que o definem");return}
+    cv.addEventListener("contextmenu",e=>{e.preventDefault();const p=rcXY(e);const o=rcAchaRot(p)||rcAchaObj(p);if(o&&!RC.selO.has(o.id))RC.selO=new Set([o.id]);if(!o)RC.selO=new Set();RC.sel=[];rcDesenhar();rcMenu(p,o)});
+    cv.addEventListener("dblclick",e=>{if(!["mover","sel"].includes(RC.tool))return;const p=rcXY(e),o=rcAchaRot(p)||rcAchaObj(p);if(o&&(o.t==="pt"||RC_ROTULAVEL.includes(o.t)))rcRenomear(o)});
+    cv.addEventListener("pointerdown",e=>{if(e.button===2)return;e.preventDefault();rcMenuFecha();cv.setPointerCapture(e.pointerId);const p=rcXY(e);RC.mouse=p;const t=RC.tool;
+      if(t==="mover"){const r=rcAchaRot(p);if(r){rcGuardar();const a=rcAncora(r);RC.drag={rot:r,p0:p,lo0:r.lo||{dx:a.dx,dy:a.dy}};cv.style.cursor="grabbing";return}
+        const o=rcAchaPonto(p.x,p.y,13);if(o&&o.kind!=="int"){rcGuardar();RC.drag=o;cv.style.cursor="grabbing";return}
+        const f=o||rcAchaObj(p);if(f){const comp=rcComp([f.id]);if(!RC.objs.some(q=>comp.has(q.id)&&q.kind==="livre")){rcAviso("Essa figura só se move pelos objetos que a definem");return}
+          rcGuardar();RC.drag={grupo:comp,last:p};cv.style.cursor="grabbing"}return}
+      if(t==="sel"){const o=rcAchaRot(p)||rcAchaObj(p);
+        if(o){if(e.shiftKey||e.ctrlKey){RC.selO.has(o.id)?RC.selO.delete(o.id):RC.selO.add(o.id)}else if(!RC.selO.has(o.id))RC.selO=new Set([o.id]);
+          RC.drag={sel:true,comp:rcComp([...RC.selO]),last:p,p0:p,moveu:false}}
+        else{if(!e.shiftKey)RC.selO=new Set();RC.caixa={x0:p.x,y0:p.y,x1:p.x,y1:p.y}}rcDesenhar();return}
+      if(t==="girar"){const o=rcAchaPonto(p.x,p.y,13)||rcAchaObj(p);if(!o){rcAviso("Clique numa figura e arraste em volta para girar");return}const comp=rcComp([o.id]);
+        if(!RC.objs.some(q=>comp.has(q.id)&&q.kind==="livre")){rcAviso("Essa figura não tem pontos livres para girar");return}const c=rcCentro(comp);rcGuardar();
+        RC.drag={gira:true,comp,c,a0:Math.atan2(p.y-c.y,p.x-c.x),tot:0};RC.selO=new Set([o.id]);rcDesenhar();return}
       rcClique(p.x,p.y)});
     cv.addEventListener("pointermove",e=>{const p=rcXY(e);RC.mouse=p;const o=RC.drag;
-      if(o){if(o.kind==="livre"){o.x=p.x;o.y=p.y}else if(o.kind==="sobre"){const b=RC.map[o.on];if(b&&b.g){if(rcEhCirc(b))o.s=Math.atan2(p.y-b.g.cy,p.x-b.g.cx);else{const g=b.g;let s=((p.x-g.px)*g.dx+(p.y-g.py)*g.dy)/(g.dx*g.dx+g.dy*g.dy);o.s=Math.max(g.t0,Math.min(g.t1,s))}}}rcCalc()}
+      if(o&&o.rot){o.rot.lo={dx:o.lo0.dx+p.x-o.p0.x,dy:o.lo0.dy+p.y-o.p0.y}}
+      else if(o&&o.grupo){rcMove(o.grupo,p.x-o.last.x,p.y-o.last.y);o.last=p}
+      else if(o&&o.sel){if(!o.moveu&&Math.hypot(p.x-o.p0.x,p.y-o.p0.y)>3){if(RC.objs.some(q=>o.comp.has(q.id)&&q.kind==="livre")){rcGuardar();o.moveu=true}}if(o.moveu){rcMove(o.comp,p.x-o.last.x,p.y-o.last.y);o.last=p}}
+      else if(o&&o.gira){let a=Math.atan2(p.y-o.c.y,p.x-o.c.x)-o.a0;while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;if(e.shiftKey)a=Math.round(a/(Math.PI/12))*(Math.PI/12);const d=a-o.tot;if(Math.abs(d)>1e-9){rcGira(o.comp,o.c,d);o.tot=a}}
+      else if(o&&o.t==="pt"){if(o.kind==="livre"){o.x=p.x;o.y=p.y}else if(o.kind==="sobre"){const b=RC.map[o.on];if(b&&b.g){if(rcEhCirc(b))o.s=Math.atan2(p.y-b.g.cy,p.x-b.g.cx);else{const g=b.g;let s=((p.x-g.px)*g.dx+(p.y-g.py)*g.dy)/(g.dx*g.dx+g.dy*g.dy);o.s=Math.max(g.t0,Math.min(g.t1,s))}}}rcCalc()}
+      else if(RC.caixa){RC.caixa.x1=p.x;RC.caixa.y1=p.y}
+      else if(!o){const t=RC.tool;cv.style.cursor=t==="mover"?(rcAchaRot(p)?"move":rcAchaPonto(p.x,p.y,13)?"grab":rcAchaObj(p)?"move":"default"):t==="sel"?(rcAchaRot(p)||rcAchaObj(p)?"pointer":"default"):t==="girar"?(rcAchaObj(p)?"alias":"default"):"crosshair"}
       rcDesenhar()});
-    const fim=()=>{const o=RC.drag;if(o){if((RC.guia||RC.fr)&&o.base)RC.basePos[o.base]=o.kind==="livre"?{x:o.x,y:o.y}:{s:o.s};RC.drag=null;$("rcCv").style.cursor=RC.tool==="mover"?"grab":"crosshair";rcDesenhar()}};
-    cv.addEventListener("pointerup",fim);cv.addEventListener("pointercancel",fim);cv.addEventListener("pointerleave",()=>{if(!RC.drag){RC.mouse=null;rcDesenhar()}});
-    document.addEventListener("keydown",e=>{if(!$("mRc").classList.contains("on"))return;if(e.target&&["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName))return;const k=e.key.toLowerCase();
-      if((e.ctrlKey||e.metaKey)&&k==="z"){e.preventDefault();e.stopImmediatePropagation();rcDesfazer();return}
-      if(k==="escape"&&$("rcAjuda").classList.contains("on")){e.preventDefault();e.stopImmediatePropagation();rcAjuda(false);return}
-      if(k==="escape"&&RC.sel.length){e.preventDefault();e.stopImmediatePropagation();RC.sel=[];rcDesenhar();return}
-      if(k==="delete"||k==="backspace"){e.preventDefault();e.stopImmediatePropagation();return}
-      if(RC.fr&&(k==="arrowright"||k==="arrowleft")){e.preventDefault();e.stopImmediatePropagation();rcFrNivel(k==="arrowright"?1:-1);return}
-      if(RC.guia&&(k==="arrowright"||k==="pagedown"||k===" ")){e.preventDefault();e.stopImmediatePropagation();rcPassoProx();return}
-      if(RC.guia&&(k==="arrowleft"||k==="pageup")){e.preventDefault();e.stopImmediatePropagation();rcPassoAnt();return}},true)}
+    const fim=()=>{const o=RC.drag;if(RC.caixa){rcSelCaixa(RC.caixa);RC.caixa=null}
+      if(o){if(o.t==="pt"&&(RC.guia||RC.fr)&&o.base)RC.basePos[o.base]=o.kind==="livre"?{x:o.x,y:o.y}:{s:o.s};RC.drag=null}
+      $("rcCv").style.cursor=RC.tool==="sel"?"default":RC.tool==="mover"?"grab":RC.tool==="girar"?"alias":"crosshair";rcDesenhar()};
+    cv.addEventListener("pointerup",fim);cv.addEventListener("pointercancel",fim);cv.addEventListener("pointerleave",()=>{if(!RC.drag&&!RC.caixa){RC.mouse=null;rcDesenhar()}});
+    document.addEventListener("pointerdown",e=>{const m=$("rcMenu");if(m&&!m.contains(e.target))rcMenuFecha()},true);
+    document.addEventListener("keydown",e=>{if(!$("mRc").classList.contains("on"))return;if(e.target&&["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName))return;const k=e.key.toLowerCase(),ctl=e.ctrlKey||e.metaKey,para=()=>{e.preventDefault();e.stopImmediatePropagation()};
+      if(k==="escape"&&$("rcMenu")){para();rcMenuFecha();return}
+      if(ctl&&k==="z"){para();rcDesfazer();return}
+      if(ctl&&k==="c"){para();rcCopiar();return}if(ctl&&k==="v"){para();rcColar();return}if(ctl&&k==="d"){para();if(RC.selO.size){rcCopiar();rcColar()}return}
+      if(ctl&&k==="a"){para();RC.selO=new Set(RC.objs.filter(rcVis).map(q=>q.id));if(RC.tool!=="sel")rcFerramenta("sel",true);rcDesenhar();return}
+      if(k==="escape"&&$("rcAjuda").classList.contains("on")){para();rcAjuda(false);return}
+      if(k==="escape"&&(RC.sel.length||RC.selO.size)){para();RC.sel=[];RC.selO=new Set();rcDesenhar();return}
+      if(k==="delete"||k==="backspace"){para();if(RC.selO.size)rcExcluirSel();return}
+      if(RC.fr&&(k==="arrowright"||k==="arrowleft")){para();rcFrNivel(k==="arrowright"?1:-1);return}
+      if(RC.guia&&(k==="arrowright"||k==="pagedown"||k===" ")){para();rcPassoProx();return}
+      if(RC.guia&&(k==="arrowleft"||k==="pageup")){para();rcPassoAnt();return}},true)}
   function rcTamanho(){const a=$("rcArea"),cv=$("rcCv"),d=window.devicePixelRatio||1,W=Math.max(300,a.clientWidth),H=Math.max(240,a.clientHeight);
     const dx=(W-RC.W)/2,dy=(H-RC.H)/2;if(RC.W&&(Math.abs(dx)>.5||Math.abs(dy)>.5)&&RC.objs.length){RC.objs.forEach(o=>{if(o.kind==="livre"){o.x+=dx;o.y+=dy}});Object.values(RC.basePos).forEach(b=>{if(b.x!==undefined){b.x+=dx;b.y+=dy}})}
     RC.W=W;RC.H=H;cv.width=W*d;cv.height=H*d;cv.style.width=W+"px";cv.style.height=H+"px";rcCalc()}
@@ -2718,16 +2876,18 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     const tg=(id,ch,fn)=>{const el=$(id);el.checked=RC[ch];el.addEventListener("change",()=>{RC[ch]=el.checked;if(fn)fn();rcDesenhar()})};
     tg("rcTAux","aux");tg("rcTArcos","arcos");tg("rcTNomes","nomes");tg("rcTMalha","malha");tg("rcTEsc","semAux");
     $("rcDesf").addEventListener("click",rcDesfazer);$("rcAjB").addEventListener("click",()=>rcAjuda());
-    $("rcLimpar").addEventListener("click",()=>{if(!RC.objs.length)return;rcGuardar();RC.objs=[];RC.guia=null;RC.fr=null;RC.sel=[];rcCalc();rcPainel();rcDesenhar();rcAviso("Tela limpa · Ctrl+Z desfaz")});
+    $("rcLimpar").addEventListener("click",()=>{if(!RC.objs.length)return;rcGuardar();RC.objs=[];RC.guia=null;RC.fr=null;RC.sel=[];RC.selO=new Set();rcCalc();rcPainel();rcDesenhar();rcAviso("Tela limpa · Ctrl+Z desfaz")});
     $("rcFechar").addEventListener("click",fecharModais);$("rcIns").addEventListener("click",rcInserir);
     rcLigarEventos();window.addEventListener("resize",()=>{if($("mRc").classList.contains("on")){rcTamanho();rcDesenhar()}})}
   function rcLivre(){if(RC.guia||RC.fr){RC.guia=null;RC.fr=null;if(RC.backup){RC.objs=RC.backup.objs;rcSeq=RC.backup.seq;RC.backup=null}else{RC.objs=[];rcSeq=0}RC.hist=[]}
     RC.objs.forEach(o=>o.passo=-1);rcCalc();rcPainel();rcFerramenta("ponto");rcAviso("Construção livre: escolha uma ferramenta na barra de cima")}
   const RC_AJUDA=()=>`<h3>❓ Como usar o Régua e compasso <button type="button" class="pri" id="rcAjF">✕ Voltar à construção</button></h3>
     <div class="rcajgrid">
-    <div class="rcajc"><h4>🚀 Primeiros passos</h4><ol><li>Escolha uma ferramenta na barra de cima (o balão no canto da tela diz o que fazer).</li><li>Clique na tela para marcar os pontos.</li><li>Use <b>✋ Mover</b> para arrastar os pontos azuis: a construção inteira acompanha.</li><li>Errou? <kbd>Ctrl</kbd>+<kbd>Z</kbd> ou ↶ Desfazer. Mudou de ideia no meio? <kbd>Esc</kbd>.</li><li>Pronto? <b>➕ Inserir no quadro</b>.</li></ol></div>
+    <div class="rcajc"><h4>🚀 Primeiros passos</h4><ol><li>Escolha uma ferramenta na barra de cima (o balão no canto da tela diz o que fazer).</li><li>Clique na tela para marcar os pontos.</li><li>Use <b>✋ Mover</b> para arrastar os pontos azuis (a construção inteira acompanha) ou a figura inteira pela linha.</li><li>Errou? <kbd>Ctrl</kbd>+<kbd>Z</kbd> ou ↶ Desfazer. Mudou de ideia no meio? <kbd>Esc</kbd>.</li><li>Pronto? <b>➕ Inserir no quadro</b>.</li></ol></div>
     <div class="rcajc"><h4>🎯 Os pontos</h4><ul><li><b style="color:#1971c2">● Azul</b>: ponto livre; pode ser arrastado.</li><li><b style="color:#1971c2">◉ Azul com centro branco</b>: preso numa linha; desliza sobre ela.</li><li><b>● Preto</b>: interseção; só muda quando as linhas que o definem mudam.</li><li>Clicando perto de um cruzamento, o ponto vira <b>interseção</b> sozinho (aparece um círculo laranja avisando).</li></ul></div>
     <div class="rcajc"><h4>🧰 Ferramentas</h4><table class="rcajt">${RC_FERR.map(f=>`<tr><td>${f[1]} ${f[2]}</td><td>${f[3]}</td></tr>`).join("")}</table></div>
+    <div class="rcajc"><h4>🏷️ Rótulos</h4><ul><li>Todo objeto nasce com nome: pontos A, B, C…; segmentos a, b, c…; retas r, s, t…; circunferências λ₁, λ₂…; polígonos pelos vértices (ABC).</li><li><b>Clique duplo</b> no rótulo (ou botão direito → Renomear) troca o nome. Escreva <code>r_1</code> para sair r₁.</li><li>Botão direito → <b>Esconder rótulo</b>; a caixa <b>Rótulos</b> liga e desliga todos.</li><li>Com <b>✋ Mover</b>, arraste o rótulo para tirá-lo de cima de uma linha.</li><li>Linhas feitas com <b>Traço auxiliar</b> ganham nome, mas o rótulo nasce escondido.</li></ul></div>
+    <div class="rcajc"><h4>➚ Selecionar, ✋ Mover e ↻ Girar</h4><ul><li><b>✋ Mover</b>: ponto azul = só o ponto; linha, circunferência ou miolo do polígono = a figura inteira com os rótulos; rótulo = só o rótulo.</li><li><b>➚ Selecionar</b>: clique (Shift soma), ou arraste no vazio para pegar vários. Arrastar o que está selecionado move tudo junto.</li><li><b>Botão direito</b>: cor, linha (contínua, tracejada, pontilhada), espessura, girar 90°/180°, copiar, colar, duplicar, esconder, excluir.</li><li><b>↻ Girar</b>: clique na figura e arraste em volta; com <kbd>Shift</kbd>, de 15° em 15°.</li><li>Teclas: <kbd>Ctrl</kbd>+<kbd>C</kbd> copia, <kbd>Ctrl</kbd>+<kbd>V</kbd> cola, <kbd>Ctrl</kbd>+<kbd>D</kbd> duplica, <kbd>Ctrl</kbd>+<kbd>A</kbd> seleciona tudo, <kbd>Del</kbd> exclui.</li></ul></div>
     <div class="rcajc"><h4>🧭 Compasso de verdade</h4><ul><li><b>◯ Circunferência</b>: ponta-seca no centro e abertura até um ponto.</li><li><b>🧭 Compasso</b>: pega uma medida (dois pontos) e leva para outro centro — é o transporte de segmento de Euclides.</li><li>Com <b>Arcos de compasso</b> ligado, as circunferências auxiliares aparecem só como os arquinhos que o compasso deixaria no papel.</li></ul></div>
     <div class="rcajc"><h4>📚 Roteiros passo a passo</h4><ul><li>Escolha uma construção na lista da esquerda.</li><li><b>Próximo passo ▶ / ◀ Passo anterior</b> (ou as setas <kbd>→</kbd> <kbd>←</kbd>). O que acabou de ser traçado aparece em <b style="color:#e8590c">laranja</b>.</li><li>Cada passo diz <b>o que fazer</b> e <b>por quê</b>.</li><li>Arraste os pontos azuis em qualquer passo para ver a propriedade valendo sempre.</li><li><b>⏭ Tudo</b> mostra a construção pronta; <b>↺ Recomeçar</b> volta ao início; <b>Sair do roteiro</b> mantém o desenho para você continuar livre.</li></ul></div>
     <div class="rcajc"><h4>🔁 Construções recursivas (fractais)</h4><ul><li>A mesma regra de construção é repetida dentro de cada peça.</li><li>Mude o <b>nível</b> com os botões, a barrinha ou as setas <kbd>→</kbd> <kbd>←</kbd>.</li><li>O painel mostra a matemática de cada nível: quantas peças, áreas, perímetros, dimensão fractal.</li><li>Arraste os vértices azuis: o fractal inteiro se refaz.</li></ul></div>
@@ -2885,6 +3045,9 @@ Resposta: $S = \\{2,\\ 3\\}$`;
   // a paleta escreve onde o professor estava: na folha (padrão) ou no campo LaTeX
   function edAlvo(a){ED.alvoPal=a;$("edTxt").classList.toggle("ativo",a==="ta")}
   function edPalInserir(tpl){const mf=edAtivo();
+    // cores: na folha viram estilo (o MathLive guarda como \textcolor); com algo selecionado, pinta a seleção; sem seleção, pinta o que vier a seguir
+    const cor=/^\\color\{([^}]+)\}\{#0\}$/.exec(tpl);
+    if(cor&&ED.alvoPal!=="ta"&&mf){edHistReg();mf.focus();mf.applyStyle({color:cor[1]});edFolhaMudou(true);edAviso(mf.selectionIsCollapsed?"O que você digitar agora sai nessa cor":"Cor aplicada");return}
     if(ED.alvoPal!=="ta"&&mf){edHistReg();mf.focus();mf.executeCommand(["insert",tpl,{insertionMode:"replaceSelection",selectionMode:"placeholder",format:"latex",mode:"math",focus:true}]);edFolhaMudou(true);return}
     let s=tpl;const k=s.indexOf("#0");s=k>=0?s.slice(0,k)+"§"+s.slice(k+2):s+"§";s=s.replace(/#0|#\?/g,"");edInserir(s);edFolhaDeTexto()}
   function edCampo(lx){const mf=new MathfieldElement();mf.setAttribute("math-virtual-keyboard-policy","manual");try{mf.smartMode=false;mf.decimalSeparator=",";mf.mathModeSpace="\\ "}catch(e){}
@@ -3901,6 +4064,108 @@ body{margin:0}.edver{max-width:820px;margin:0 auto;padding:28px 32px}.edrod{colo
     <div class="rcajc"><h4>⚙️ Meus dados</h4><ul><li>Coloque seu nome, a chave Pix e a mensagem final uma vez; eles entram em todos os extratos.</li><li>A mensagem do extrato pode ser editada antes de enviar, sem mudar o modelo.</li></ul></div>
     <div class="rcajc"><h4>🔒 Seus dados</h4><ul><li>Nomes, telefones e valores ficam <b>só neste navegador</b>: não vão para o GitHub nem para a internet.</li><li>Por isso, baixe a <b>💾 cópia de segurança</b> de vez em quando. Ela também serve para levar os dados para outro computador (📂 Restaurar cópia).</li><li><b>📊 Planilha (CSV)</b> abre no Excel com todas as aulas.</li><li>Abra o extrato com a tecla <kbd>Y</kbd> ou pelo botão 🧾.</li></ul></div></div>`}
   $("bEx").addEventListener("click",()=>abrirEx());
+  // ================= SETOR D13: Gravar aula (tela da lousa + microfone + câmera) =================
+  const GV={cfg:{mic:"",cam:false,camId:"",camTam:"m",somAba:true,qual:"720",disco:false,conta:true},tela:null,micS:null,camS:null,mix:null,rec:null,partes:[],arq:null,grav:null,
+    t0:0,acum:0,pausado:false,mudo:false,laco:null,blob:null,tipo:"",ext:"webm",bytes:0,medidor:null,erro:""};
+  try{Object.assign(GV.cfg,JSON.parse(localStorage.getItem("lousaGvCfg")||"{}"))}catch(e){}
+  const gvGrava=()=>{try{localStorage.setItem("lousaGvCfg",JSON.stringify(GV.cfg))}catch(e){}};
+  const gvPode=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia&&window.MediaRecorder);
+  const gvTempo=ms=>{const s=Math.floor(ms/1000);return `${String(Math.floor(s/3600)).padStart(2,"0")}:${String(Math.floor(s%3600/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`};
+  const gvMB=b=>(b/1048576).toLocaleString("pt-BR",{maximumFractionDigits:1})+" MB";
+  function gvFormato(){const L=["video/mp4;codecs=avc1.42E01F,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];for(const t of L)if(MediaRecorder.isTypeSupported(t))return t;return ""}
+  function abrirGv(){if(GV.rec){gvBarraMax();return}$("mGv").classList.add("on");gvTelaPreparo()}
+  // ---------- 1) preparar ----------
+  function gvTelaPreparo(){const P=$("gvPan");if(!gvPode()){P.innerHTML=`<div class="gvaviso">Este navegador não permite gravar a tela. Use o <b>Google Chrome</b> ou o <b>Microsoft Edge</b> num computador (no celular a gravação de tela do navegador não funciona).</div>`;return}
+    const c=GV.cfg,disco=!!window.showSaveFilePicker;
+    P.innerHTML=`<div class="gvgrid"><div>
+      <h3>1. Microfone</h3><div class="gvlin"><select id="gvMic" aria-label="Microfone"><option value="">Microfone padrão</option></select><button type="button" class="mini" id="gvTesta">🎤 Testar microfone</button></div>
+      <div class="gvvu" aria-hidden="true"><i id="gvVu"></i></div><p class="gvdica" id="gvMicDica">Clique em <b>Testar microfone</b> e fale: a barra verde tem que mexer.</p>
+      <h3>2. Câmera (opcional)</h3><label class="gvck"><input type="checkbox" id="gvCam"${c.cam?" checked":""}> Mostrar minha câmera num círculo no canto da tela</label>
+      <div class="gvlin"><select id="gvCamId" aria-label="Câmera"><option value="">Câmera padrão</option></select><select id="gvCamTam" aria-label="Tamanho do círculo"><option value="p">círculo pequeno</option><option value="m">círculo médio</option><option value="g">círculo grande</option></select></div>
+      <p class="gvdica">O círculo aparece na lousa e entra no vídeo. Dá para arrastá-lo para qualquer canto.</p>
+    </div><div>
+      <h3>3. Opções</h3><label class="gvck"><input type="checkbox" id="gvSom"${c.somAba?" checked":""}> Gravar também o som da lousa (alarme do temporizador, vídeos)</label>
+      <label class="gvck"><input type="checkbox" id="gvConta"${c.conta?" checked":""}> Contagem 3, 2, 1 antes de começar</label>
+      <div class="gvlin"><label>Qualidade <select id="gvQual"><option value="720">Padrão (720p): arquivo menor</option><option value="1080">Alta (1080p): letras mais nítidas</option></select></label></div>
+      ${disco?`<label class="gvck"><input type="checkbox" id="gvDisco"${c.disco?" checked":""}> Gravar direto num arquivo do computador (recomendado para aulas com mais de 30 min)</label>`:""}
+      <h3>Como vai ser</h3><ol class="gvpassos"><li>Clique em <b>● Começar a gravar</b>.</li><li>O navegador pergunta o que compartilhar: escolha <b>esta guia</b> (a lousa)${c.somAba?" e deixe marcado <b>compartilhar áudio</b>":""}.</li><li>Dê a aula normalmente. A barrinha <b>● REC</b> no canto de baixo, à esquerda, mostra o tempo e tem pausar, parar, mudo e câmera.</li><li>No fim, aperte <b>■ Parar</b>: o vídeo aparece para você assistir e baixar.</li></ol>
+      <p class="gvdica">Atalhos durante a gravação: <kbd>Alt</kbd>+<kbd>P</kbd> pausa/continua · <kbd>Alt</kbd>+<kbd>S</kbd> para.</p>
+    </div></div>
+    <div class="gvbts"><button type="button" class="gvrec" id="gvIni">● Começar a gravar</button><button type="button" class="mini" id="gvCanc">Cancelar</button></div>`;
+    $("gvCamTam").value=c.camTam;$("gvQual").value=c.qual;
+    const salva=()=>{c.mic=$("gvMic").value;c.cam=$("gvCam").checked;c.camId=$("gvCamId").value;c.camTam=$("gvCamTam").value;c.somAba=$("gvSom").checked;c.conta=$("gvConta").checked;c.qual=$("gvQual").value;if($("gvDisco"))c.disco=$("gvDisco").checked;gvGrava()};
+    ["gvMic","gvCam","gvCamId","gvCamTam","gvSom","gvConta","gvQual","gvDisco"].forEach(i=>{if($(i))$(i).addEventListener("change",()=>{salva();if(i==="gvMic"&&GV.medidor)gvTestaMic();if(i.startsWith("gvCam")){if($("gvCam").checked)gvCamera();else gvCameraFecha()}})});
+    $("gvTesta").onclick=gvTestaMic;$("gvIni").onclick=()=>{salva();gvComecar()};$("gvCanc").onclick=()=>{gvMedidorFecha();if(!GV.rec)gvCameraFecha();fecharModais()};
+    gvListaDisp();if(c.cam)gvCamera()}
+  async function gvListaDisp(){try{const L=await navigator.mediaDevices.enumerateDevices();const op=(k,sel)=>L.filter(d=>d.kind===k).map((d,i)=>`<option value="${d.deviceId}"${d.deviceId===sel?" selected":""}>${(d.label||(k==="audioinput"?"Microfone ":"Câmera ")+(i+1)).replace(/</g,"&lt;")}</option>`).join("");
+      if($("gvMic"))$("gvMic").innerHTML=`<option value="">Microfone padrão</option>`+op("audioinput",GV.cfg.mic);if($("gvCamId"))$("gvCamId").innerHTML=`<option value="">Câmera padrão</option>`+op("videoinput",GV.cfg.camId)}catch(e){}}
+  async function gvMicStream(){const id=GV.cfg.mic;return navigator.mediaDevices.getUserMedia({audio:{deviceId:id?{exact:id}:undefined,echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}
+  // medidor de volume (no preparo e na barra de gravação)
+  function gvMedidor(stream,barra){gvMedidorFecha();try{const ctx=new (window.AudioContext||window.webkitAudioContext)(),src=ctx.createMediaStreamSource(stream),an=ctx.createAnalyser();an.fftSize=512;src.connect(an);const d=new Uint8Array(an.fftSize);
+      const loop=()=>{an.getByteTimeDomainData(d);let m=0;for(const v of d)m=Math.max(m,Math.abs(v-128));const el=$(barra);if(el)el.style.width=Math.min(100,m/90*100)+"%";GV.medidor.raf=requestAnimationFrame(loop)};GV.medidor={ctx,raf:0,s:stream};loop()}catch(e){}}
+  function gvMedidorFecha(){if(GV.medidor){cancelAnimationFrame(GV.medidor.raf);try{GV.medidor.ctx.close()}catch(e){}if(GV.medidor.s&&GV.medidor.s!==GV.micS)GV.medidor.s.getTracks().forEach(t=>t.stop());GV.medidor=null}}
+  async function gvTestaMic(){try{const s=await gvMicStream();gvMedidor(s,"gvVu");$("gvMicDica").innerHTML="Fale alguma coisa: a barra verde tem que mexer. Se não mexer, escolha outro microfone na lista.";gvListaDisp()}
+    catch(e){$("gvMicDica").innerHTML=`<b style="color:#c92a2a">O microfone não foi liberado.</b> Clique no cadeado ao lado do endereço do site e permita o microfone.`}}
+  // ---------- câmera no círculo ----------
+  async function gvCamera(){try{gvCameraFecha();const id=GV.cfg.camId;GV.camS=await navigator.mediaDevices.getUserMedia({video:{deviceId:id?{exact:id}:undefined,width:{ideal:640},height:{ideal:480}}});
+      const b=$("gvCamBox"),v=$("gvCamV");v.srcObject=GV.camS;b.hidden=false;b.dataset.t=GV.cfg.camTam;gvListaDisp()}catch(e){aviso("A câmera não foi liberada");if($("gvCam"))$("gvCam").checked=false;GV.cfg.cam=false;gvGrava()}}
+  function gvCameraFecha(){if(GV.camS){GV.camS.getTracks().forEach(t=>t.stop());GV.camS=null}$("gvCamBox").hidden=true;$("gvCamV").srcObject=null}
+  // ---------- 2) gravar ----------
+  async function gvComecar(){const c=GV.cfg,alt=c.qual==="1080"?1080:720;GV.erro="";
+    try{GV.tela=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:30,max:30},height:{ideal:alt},displaySurface:"browser"},audio:c.somAba?{suppressLocalAudioPlayback:false}:false,preferCurrentTab:true,selfBrowserSurface:"include",surfaceSwitching:"exclude",systemAudio:"exclude"})}
+    catch(e){aviso(e&&e.name==="NotAllowedError"?"Gravação cancelada: é preciso escolher a guia da lousa":"Não foi possível compartilhar a tela");return}
+    try{GV.micS=await gvMicStream()}catch(e){GV.micS=null;aviso("Sem microfone: o vídeo vai sair sem a sua voz")}
+    gvMedidorFecha();
+    // mistura microfone + som da guia numa faixa só
+    const ctx=new (window.AudioContext||window.webkitAudioContext)(),dest=ctx.createMediaStreamDestination();GV.mix={ctx,dest};
+    if(GV.micS){const g=ctx.createGain();ctx.createMediaStreamSource(GV.micS).connect(g).connect(dest);GV.mix.ganhoMic=g;const an=ctx.createAnalyser();an.fftSize=512;ctx.createMediaStreamSource(GV.micS).connect(an);GV.mix.an=an}
+    if(GV.tela.getAudioTracks().length)ctx.createMediaStreamSource(new MediaStream(GV.tela.getAudioTracks())).connect(dest);
+    const faixas=[...GV.tela.getVideoTracks(),...dest.stream.getAudioTracks()],stream=new MediaStream(faixas);
+    GV.tipo=gvFormato();GV.ext=GV.tipo.startsWith("video/mp4")?"mp4":"webm";
+    if(c.disco&&window.showSaveFilePicker){try{const h=await window.showSaveFilePicker({suggestedName:gvNomePadrao()+"."+GV.ext,types:[{description:"Vídeo",accept:{[GV.ext==="mp4"?"video/mp4":"video/webm"]:["."+GV.ext]}}]});GV.arq=h;GV.grav=await h.createWritable()}catch(e){GV.arq=null;GV.grav=null}}
+    GV.tela.getVideoTracks()[0].addEventListener("ended",()=>{if(GV.rec&&GV.rec.state!=="inactive")gvParar()});
+    fecharModais();const vai=()=>{try{GV.rec=new MediaRecorder(stream,{mimeType:GV.tipo||undefined,videoBitsPerSecond:c.qual==="1080"?3000000:1800000,audioBitsPerSecond:128000})}catch(e){GV.rec=new MediaRecorder(stream)}
+      GV.partes=[];GV.bytes=0;GV.rec.ondataavailable=ev=>{if(!ev.data||!ev.data.size)return;GV.bytes+=ev.data.size;if(GV.grav)GV.grav.write(ev.data).catch(()=>{});else GV.partes.push(ev.data)};
+      GV.rec.onstop=gvTerminou;GV.rec.start(1000);GV.t0=Date.now();GV.acum=0;GV.pausado=false;GV.mudo=false;gvBarra(true);GV.laco=setInterval(gvBarraAtualiza,250)};
+    if(c.conta)gvContagem(vai);else vai()}
+  function gvContagem(fim){const o=$("gvConta3");o.hidden=false;let n=3;const passo=()=>{if(n===0){o.hidden=true;fim();return}o.textContent=n;o.classList.remove("pula");void o.offsetWidth;o.classList.add("pula");n--;setTimeout(passo,1000)};passo()}
+  const gvDur=()=>GV.acum+(GV.pausado||!GV.t0?0:Date.now()-GV.t0);
+  function gvPausar(){if(!GV.rec)return;if(GV.rec.state==="recording"){GV.rec.pause();GV.acum+=Date.now()-GV.t0;GV.pausado=true}else if(GV.rec.state==="paused"){GV.rec.resume();GV.t0=Date.now();GV.pausado=false}gvBarraAtualiza()}
+  function gvMudo(){GV.mudo=!GV.mudo;if(GV.mix&&GV.mix.ganhoMic)GV.mix.ganhoMic.gain.value=GV.mudo?0:1;gvBarraAtualiza()}
+  function gvParar(){if(GV.rec&&GV.rec.state!=="inactive"){if(GV.rec.state==="paused")GV.acum+=0;else GV.acum+=Date.now()-GV.t0;GV.pausado=true;GV.rec.stop()}}
+  async function gvTerminou(){clearInterval(GV.laco);gvBarra(false);const dur=GV.acum;[GV.tela,GV.micS].forEach(s=>s&&s.getTracks().forEach(t=>t.stop()));GV.tela=GV.micS=null;if(GV.mix){try{GV.mix.ctx.close()}catch(e){}GV.mix=null}
+    let blob=null;if(GV.grav){try{await GV.grav.close()}catch(e){}try{blob=await GV.arq.getFile()}catch(e){}}else blob=new Blob(GV.partes,{type:(GV.tipo||"video/webm").split(";")[0]});
+    GV.partes=[];GV.rec=null;GV.blob=blob;GV.dur=dur;$("mGv").classList.add("on");gvTelaFim()}
+  // barra de gravação (fica no alto da tela; entra no vídeo, por isso é pequena)
+  function gvBarra(on){const b=$("gvBarra");b.hidden=!on;b.classList.remove("mini");if(on)gvBarraAtualiza()}
+  function gvBarraMax(){$("gvBarra").classList.remove("mini")}
+  function gvBarraAtualiza(){if(!GV.rec)return;$("gvT").textContent=gvTempo(gvDur());$("gvB").classList.toggle("pausa",GV.pausado);$("gvB").textContent=GV.pausado?"PAUSA":"REC";
+    $("gvP").textContent=GV.pausado?"▶":"⏸";$("gvP").title=GV.pausado?"Continuar (Alt+P)":"Pausar (Alt+P)";$("gvM").textContent=GV.mudo?"🔇":"🎤";$("gvM").classList.toggle("off",GV.mudo);$("gvC").classList.toggle("off",!GV.camS);
+    if(GV.mix&&GV.mix.an){const d=new Uint8Array(GV.mix.an.fftSize);GV.mix.an.getByteTimeDomainData(d);let m=0;for(const v of d)m=Math.max(m,Math.abs(v-128));$("gvV").style.height=(GV.mudo?0:Math.min(100,m/80*100))+"%"}}
+  // ---------- 3) depois de gravar ----------
+  function gvNomePadrao(){const t=new Date();return `Aula ${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")} ${String(t.getHours()).padStart(2,"0")}h${String(t.getMinutes()).padStart(2,"0")}`}
+  function gvTelaFim(){const P=$("gvPan"),b=GV.blob;if(!b||!b.size){P.innerHTML=`<div class="gvaviso">A gravação ficou vazia. Tente de novo e escolha a guia da lousa quando o navegador perguntar.</div><div class="gvbts"><button type="button" class="gvrec" id="gvDeNovo">● Gravar de novo</button></div>`;$("gvDeNovo").onclick=gvTelaPreparo;return}
+    if(GV.url)URL.revokeObjectURL(GV.url);GV.url=URL.createObjectURL(b);const salvo=!!GV.arq;
+    P.innerHTML=`<div class="gvfim"><video id="gvVid" src="${GV.url}" controls playsinline></video><div>
+      <h3>✅ Aula gravada</h3><p class="gvinfo">Duração: <b>${gvTempo(GV.dur)}</b> · Tamanho: <b>${gvMB(b.size)}</b> · Formato: <b>${GV.ext.toUpperCase()}</b></p>
+      ${salvo?`<p class="gvok">O vídeo já está salvo no seu computador: <b>${(GV.arq.name||"").replace(/</g,"&lt;")}</b>.</p>`:`<label class="gvnome">Nome do arquivo<input id="gvNome" value="${gvNomePadrao()}"></label><div class="gvbts"><button type="button" class="gvrec azul" id="gvBaixa">💾 Baixar o vídeo</button></div>`}
+      <div class="gvbts"><button type="button" class="mini" id="gvDeNovo">● Gravar outra</button><button type="button" class="mini" id="gvFecha2">Fechar</button></div>
+      <details open><summary>Como mandar para os alunos</summary><ul class="gvdicas">
+        <li><b>YouTube:</b> entre no YouTube Studio (studio.youtube.com) → <b>Criar → Enviar vídeos</b> → escolha o arquivo. Para só os alunos verem, use a visibilidade <b>Não listado</b> e mande o link.</li>
+        <li><b>WhatsApp:</b> vídeos curtos vão direto. Para aulas longas, mande pelo <b>Google Drive</b> (envie o arquivo e compartilhe o link) ou como documento.</li>
+        <li><b>Google Classroom:</b> anexe o vídeo do Drive ou o link do YouTube na atividade.</li>${GV.ext==="webm"?`<li>O arquivo é <b>WEBM</b>: o YouTube e o Drive aceitam. Se algum aparelho não abrir, o Chrome mais novo grava em MP4.</li>`:""}</ul></details></div></div>`;
+    if($("gvBaixa"))$("gvBaixa").onclick=()=>{const n=($("gvNome").value.trim()||gvNomePadrao()).replace(/[\\/:*?"<>|]+/g,"-"),a=document.createElement("a");a.href=GV.url;a.download=n+"."+GV.ext;document.body.appendChild(a);a.click();a.remove();aviso("Vídeo baixado: procure na pasta Downloads")};
+    $("gvDeNovo").onclick=()=>{const v=$("gvVid");if(v)v.pause();gvTelaPreparo()};$("gvFecha2").onclick=()=>{const v=$("gvVid");if(v)v.pause();if(!GV.cfg.cam)gvCameraFecha();fecharModais()}}
+  // ---------- ligações ----------
+  $("bGv").addEventListener("click",abrirGv);$("gvFech").onclick=()=>{const v=$("gvVid");if(v)v.pause();gvMedidorFecha();fecharModais()};
+  $("gvP").onclick=gvPausar;$("gvS").onclick=gvParar;$("gvM").onclick=gvMudo;$("gvC").onclick=()=>{if(GV.camS)gvCameraFecha();else gvCamera();setTimeout(gvBarraAtualiza,300)};
+  $("gvMin").onclick=()=>$("gvBarra").classList.toggle("mini");
+  document.addEventListener("keydown",e=>{if(!GV.rec||!e.altKey)return;const k=e.key.toLowerCase();if(k==="p"){e.preventDefault();e.stopImmediatePropagation();gvPausar()}else if(k==="s"){e.preventDefault();e.stopImmediatePropagation();gvParar()}},true);
+  // círculo da câmera: arrastar e trocar de tamanho com clique duplo
+  (()=>{const b=$("gvCamBox");let d=null;b.addEventListener("pointerdown",e=>{d={x:e.clientX,y:e.clientY,l:b.offsetLeft,t:b.offsetTop};b.setPointerCapture(e.pointerId)});
+    b.addEventListener("pointermove",e=>{if(!d)return;b.style.left=Math.max(0,Math.min(innerWidth-b.offsetWidth,d.l+e.clientX-d.x))+"px";b.style.top=Math.max(0,Math.min(innerHeight-b.offsetHeight,d.t+e.clientY-d.y))+"px";b.style.right="auto";b.style.bottom="auto"});
+    b.addEventListener("pointerup",()=>d=null);b.addEventListener("dblclick",()=>{const o=["p","m","g"],i=(o.indexOf(b.dataset.t)+1)%3;b.dataset.t=o[i];GV.cfg.camTam=o[i];gvGrava()})})();
+  window.addEventListener("beforeunload",e=>{if(GV.rec&&GV.rec.state!=="inactive"){e.preventDefault();e.returnValue=""}});
   // ================= SETOR E: ações =================
   function desfazer(){
     const c=camada(),u=c.undo.pop();if(!u)return;if(u.tipo==="delgrp"||u.tipo==="limpou")selecionarGrupo(null);
