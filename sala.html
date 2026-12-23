@@ -324,6 +324,10 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
 .rcprott table{border-collapse:collapse;width:100%}.rcprott th,.rcprott td{padding:4px 8px;border-bottom:1px solid #f0f2f7;text-align:left;vertical-align:top}.rcprott th{background:#f7f9fc;position:sticky;top:37px}
 .rcprott tr[data-k]{cursor:pointer}.rcprott tr[data-k]:hover{background:#eef4ff}.rcprott tr.on{background:#fff0e3;font-weight:600}.rcprott tr.fut{color:#9aa3b8}
 .rcprot[hidden],.rcprott[hidden]{display:none!important}#rcProtB.on{background:#1971c2;color:#fff}
+.grn{width:64px}#mGr select{font:inherit}
+.rczoom{position:absolute;right:10px;top:8px;display:flex;gap:3px;z-index:3;background:rgba(255,255,255,.9);border:1px solid #d6dcea;border-radius:9px;padding:3px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.rczoom button{border:1px solid #d6dcea;background:#fff;border-radius:6px;min-width:30px;height:28px;padding:0 8px;cursor:pointer;font:600 14px system-ui,sans-serif;color:#16213a}.rczoom button:hover{background:#eef4ff}
+.rcdica{max-width:calc(100% - 330px)!important}
 .rcmenu{position:absolute;z-index:8;background:#fff;border:1px solid #d6dcea;border-radius:12px;box-shadow:0 12px 30px rgba(20,30,60,.22);padding:6px;min-width:230px;display:flex;flex-direction:column;gap:1px;font:14px system-ui,sans-serif}
 .rcmenu>button{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;background:transparent;text-align:left;padding:6px 10px;border-radius:7px;cursor:pointer;color:#16213a;font:14px system-ui,sans-serif}.rcmenu>button:hover{background:#eef4ff}
 .rcmenu>button.perigo{color:#c92a2a}.rcmenu>button.perigo:hover{background:#fff0f0}.rcmenu kbd{font-size:11px;color:#7a8499}.rcmenu hr{border:0;border-top:1px solid #eef1f6;margin:4px 0}
@@ -568,7 +572,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     <span id="rcCores" aria-label="Cor"></span><span class="rcsp"></span>
     <button type="button" class="mini" id="rcProtB" title="Mostrar a construção passo a passo, na ordem em que foi feita (protocolo de construção)">📜 Passos</button><button type="button" class="mini" id="rcAjB" title="Como usar o Régua e compasso">❓ Como usar</button><button type="button" class="mini" id="rcDesf" title="Desfazer (Ctrl+Z)" aria-label="Desfazer">↶</button><button type="button" class="mini" id="rcRef" title="Refazer (Ctrl+Y)" aria-label="Refazer">↷</button><button type="button" class="mini" id="rcLimpar">🧹 Limpar</button>
     <button type="button" class="pri" id="rcIns">➕ Inserir no quadro</button><button type="button" class="mini" id="rcFechar">Fechar</button></div>
-  <div class="rccorpo"><nav id="rcGuias" aria-label="Construções"></nav><div class="rcarea" id="rcArea"><canvas id="rcCv"></canvas><div id="rcDica" class="rcdica"></div><div id="rcMsg" class="rcmsg" role="status"></div><div id="rcPasso" class="rcpasso"></div><div id="rcProt" class="rcprot" hidden><button type="button" data-p="ini" title="Primeiro passo (Home)">⏮</button><button type="button" data-p="ant" title="Passo anterior (←)">◀</button><b id="rcPN">0 / 0</b><button type="button" data-p="prox" title="Próximo passo (→)">▶</button><button type="button" data-p="fim" title="Último passo (End)">⏭</button><button type="button" data-p="play" id="rcPPl" title="Mostra os passos um a um, sozinho">⏵ Reproduzir</button><select id="rcPVel" aria-label="Velocidade"><option value="2200">devagar</option><option value="1200" selected>normal</option><option value="600">rápido</option></select><span id="rcPD" class="rcpd"></span><button type="button" data-p="tab" title="Tabela com a definição de cada passo">📋 Protocolo</button><button type="button" data-p="x" title="Fechar a barra de passos">✕</button></div><div id="rcProtT" class="rcprott" hidden></div><div id="rcAjuda" class="rcajuda" role="region" aria-label="Como usar"></div></div></div>
+  <div class="rccorpo"><nav id="rcGuias" aria-label="Construções"></nav><div class="rcarea" id="rcArea"><canvas id="rcCv"></canvas><div id="rcDica" class="rcdica"></div><div id="rcZoom" class="rczoom" role="group" aria-label="Zoom"><button type="button" data-z="-" title="Afastar (tecla −)">−</button><button type="button" data-z="1" id="rcZv" title="Voltar ao tamanho normal (tecla 0)">100%</button><button type="button" data-z="+" title="Aproximar (tecla +)">+</button><button type="button" data-z="fit" title="Enquadrar: ajusta o zoom para caber a construção inteira">⤢ Enquadrar</button></div><div id="rcMsg" class="rcmsg" role="status"></div><div id="rcPasso" class="rcpasso"></div><div id="rcProt" class="rcprot" hidden><button type="button" data-p="ini" title="Primeiro passo (Home)">⏮</button><button type="button" data-p="ant" title="Passo anterior (←)">◀</button><b id="rcPN">0 / 0</b><button type="button" data-p="prox" title="Próximo passo (→)">▶</button><button type="button" data-p="fim" title="Último passo (End)">⏭</button><button type="button" data-p="play" id="rcPPl" title="Mostra os passos um a um, sozinho">⏵ Reproduzir</button><select id="rcPVel" aria-label="Velocidade"><option value="2200">devagar</option><option value="1200" selected>normal</option><option value="600">rápido</option></select><span id="rcPD" class="rcpd"></span><button type="button" data-p="tab" title="Tabela com a definição de cada passo">📋 Protocolo</button><button type="button" data-p="x" title="Fechar a barra de passos">✕</button></div><div id="rcProtT" class="rcprott" hidden></div><div id="rcAjuda" class="rcajuda" role="region" aria-label="Como usar"></div></div></div>
 </div></div>
 <div class="modal" id="mMx" role="dialog" aria-modal="true" aria-labelledby="tMx"><div class="mbox mxbox">
   <div class="mxtopo"><h2 id="tMx">🧠 Memorex</h2><input type="search" id="mxBusca" placeholder="Buscar: bhaskara, cone, log, Snell, empuxo, pH, Clapeyron…" aria-label="Buscar no Memorex">
@@ -634,11 +638,26 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
       <li>A legenda mostra x₀, f(x₀), a inclinação <b>f′(x₀)</b> e a equação da tangente.</li>
       <li><b>▶ percorrer</b> faz o ponto correr a curva sozinho.</li></ul>
       <button type="button" class="mini grex" data-ex="sen(x)" data-jan2="-6.283185307179586,6.283185307179586">▶ experimentar: sen(x)</button></details>
-    <details><summary>8. 🎯 Adivinhar (jogo)</summary><ul>
+    <details><summary>8. 📋 Resolver: raízes e interseções</summary><ul>
+      <li>Marque <b>📋 resolver</b>: o gráfico ganha uma caixa com as soluções de cada f(x) = 0 e os pontos onde as funções se cruzam (f(x) = g(x)), com 4 casas.</li>
+      <li>Vale para qualquer função, não só polinômios: a lousa procura onde o gráfico troca de sinal e afina o valor por bissecção.</li>
+      <li>Só aparecem as soluções que estão dentro da janela (x de … a …).</li></ul>
+      <button type="button" class="mini grex" data-ex="x^2 - 4x + 1" data-op="sol">▶ experimentar: x² − 4x + 1 = 0</button></details>
+    <details><summary>9. ▦ Área entre curvas</summary><ul>
+      <li>Marque <b>▦ área entre</b>, escolha as duas funções (ou uma função e <b>o eixo x</b>) e os limites de x.</li>
+      <li><b>↔ usar as interseções</b> coloca como limites os pontos onde as curvas se cruzam.</li>
+      <li>A região fica pintada e aparece o valor da área. Se as curvas se trocam de posição no intervalo, aparece também a integral com sinal.</li></ul>
+      <button type="button" class="mini grex" data-ex="x^2 - 4x + 1" data-ex2="x + 1" data-op="area">▶ experimentar: entre x² − 4x + 1 e x + 1</button></details>
+    <details><summary>10. 🎯 Método de Newton</summary><ul>
+      <li>Marque <b>método de Newton</b> e escolha o ponto de partida x₀.</li>
+      <li>Cada passo traça a tangente no ponto da curva e vê onde ela corta o eixo x: x₁ = x₀ − f(x₀) ÷ f′(x₀), e assim por diante.</li>
+      <li><b>▶ próximo passo</b> mostra um passo por vez; <b>↺</b> volta ao começo. Se a derivada der zero, o método para.</li></ul>
+      <button type="button" class="mini grex" data-ex="x^2 - 2" data-op="newt" data-x0="1">▶ experimentar: √2 como raiz de x² − 2</button></details>
+    <details><summary>11. 🎯 Adivinhar (jogo)</summary><ul>
       <li>Clique na aba <b>🎯 Adivinhar</b>, escolha o <b>Nível</b> e <b>🎲 Novo desafio</b>.</li>
       <li>O aluno digita o palpite em f(x) e clica em <b>✔ Conferir</b> (ou Enter). Errou: o palpite aparece azul tracejado sobre a curva preta. Acertou: “🎉 Perfeito!”.</li>
       <li><b>👁 Mostrar resposta</b> revela a função. <b>Plotar</b> volta ao modo normal.</li></ul></details>
-    <details><summary>9. Atalhos</summary>
+    <details><summary>12. Atalhos</summary>
       <table class="grtab"><tr><th>Tecla</th><th>Faz</th></tr><tr><td>K</td><td>abre o plotador (no Quadro)</td></tr><tr><td>Enter</td><td>no Adivinhar: confere</td></tr>
       <tr><td>Ctrl + Enter</td><td>insere no quadro</td></tr><tr><td>Esc</td><td>fecha a janela</td></tr><tr><td>F</td><td>tela cheia (com a janela fechada)</td></tr></table></details>
   </div>
@@ -679,6 +698,20 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     <label><input type="checkbox" id="gr_tang"> reta tangente a f em x₀ =</label>
     <input type="range" id="gr_tx" min="0" max="1000" value="500"><span id="gr_txv" class="grval"></span>
     <button type="button" class="mini" id="gr_tplay" title="Percorrer a curva">▶ percorrer</button>
+  </div>
+  <div class="grjan grtg">
+    <label title="Escreve no gráfico as raízes de cada função e os pontos onde as funções se cruzam"><input type="checkbox" id="gr_sol"> 📋 resolver: escrever as raízes e as interseções</label>
+  </div>
+  <div class="grjan grtg">
+    <label><input type="checkbox" id="gr_area"> ▦ área entre</label><select id="gr_aF" aria-label="Primeira função"></select><span>e</span><select id="gr_aG" aria-label="Segunda função"></select>
+    <span>de x = <input type="text" id="gr_aa" class="grn"> até <input type="text" id="gr_ab" class="grn"></span>
+    <button type="button" class="mini" id="gr_aInt" title="Usa como limites os dois primeiros pontos onde as curvas se cruzam">↔ usar as interseções</button>
+  </div>
+  <div class="grjan grtg">
+    <label title="Aproxima uma raiz de f pela reta tangente, passo a passo"><input type="checkbox" id="gr_newt"> 🎯 método de Newton em f a partir de x₀ =</label><input type="text" id="gr_nx0" class="grn">
+    <span>passos:</span><select id="gr_nn" aria-label="Número de passos"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select>
+    <button type="button" class="mini" id="gr_nMais" title="Mostra mais um passo do método">▶ próximo passo</button><button type="button" class="mini" id="gr_nZero" title="Volta para o primeiro passo">↺</button>
+    <span id="gr_nMsg" class="grval"></span>
   </div>
   <div class="grprev"><canvas id="grCv"></canvas></div>
   <div class="acts"><button id="grCanc">Cancelar</button><button id="grOk" class="pri">Inserir no quadro</button></div>
@@ -1156,6 +1189,14 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     for(let a=0;a<fs.length;a++)for(let b=a+1;b<fs.length;b++){const A=fs[a],B=fs[b];if(!A.fn||!B.fn)continue;
       raizes(x=>A.fn(x)-B.fn(x)).forEach(x=>{const y=A.fn(x);if(isFinite(y))pts.push({x,y,cor:"#16213a"})})}
     const uni=[];pts.forEach(q=>{if(q.y<J.y0||q.y>J.y1)return;if(!uni.some(u=>Math.abs(u.x-q.x)<dx*2&&Math.abs(u.y-q.y)<tolY*5))uni.push(q)});return uni.slice(0,24)}
+  // raízes de g em [a, b] por troca de sinal + bissecção (pula saltos de descontinuidade)
+  function grRaizes(g,a,b,N){N=N||2400;const r=[],dx=(b-a)/N;let xa=a,ga=g(xa);
+    for(let k=1;k<=N;k++){const xb=a+k*dx,gb=g(xb);if(isFinite(ga)&&isFinite(gb)){if(ga===0)r.push(xa);else if((ga<0)!==(gb<0)&&gb!==0){let lo=xa,hi=xb,gl=ga;for(let it=0;it<70;it++){const m=(lo+hi)/2,gm=g(m);if(!isFinite(gm))break;if((gl<0)===(gm<0)){lo=m;gl=gm}else hi=m}
+        const z=(lo+hi)/2;if(Math.abs(g(z))<1e-6*Math.max(1,Math.abs(ga),Math.abs(gb))||Math.abs(g(z))<1e-9)r.push(z)}}xa=xb;ga=gb}
+    const u=[];r.forEach(z=>{if(!u.some(q=>Math.abs(q-z)<dx*1.5))u.push(Math.abs(z-Math.round(z))<1e-9?Math.round(z):z)});return u}
+  const grNumX=v=>grNum(Math.abs(v-Math.round(v))<1e-7?Math.round(v):v,4);
+  function grInters(cfg){grAplicarPar(cfg);const fs=grFuncoes(cfg),F=fs.find(q=>q.i===+cfg.aF&&q.fn),G=+cfg.aG>=0?fs.find(q=>q.i===+cfg.aG&&q.fn):null;if(!F||(+cfg.aG>=0&&!G))return [];
+    return grRaizes(G?x=>F.fn(x)-G.fn(x):F.fn,cfg.x0,cfg.x1)}
   function grAutoY(cfg,fs){const v=[];fs.forEach(F=>{if(!F.fn)return;for(let k=0;k<=400;k++){const x=cfg.x0+(cfg.x1-cfg.x0)*k/400,y=F.fn(x);if(isFinite(y))v.push(y)}});
     if(!v.length)return [-5,5];v.sort((a,b)=>a-b);let lo=v[Math.floor(v.length*.03)],hi=v[Math.ceil(v.length*.97)-1];
     const P=grNotaveis(fs,{x0:cfg.x0,x1:cfg.x1,y0:lo-1,y1:hi+1}).map(q=>q.y);
@@ -1201,8 +1242,34 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
       for(let k=0;k<=N;k++){const x=J.x0+(J.x1-J.x0)*k/N,y=F.fn(x),q=F.qual?F.qual(x):0;if(!isFinite(y)||q!==pq){on=false;py=null}pq=q;if(!isFinite(y))continue;
         const Py=Y(y);if(py!==null&&Math.abs(Py-py)>ph*1.5)on=false;
         const Pc=Math.max(-5*ph,Math.min(6*ph,Py));if(on)c.lineTo(X(x),Pc);else{c.moveTo(X(x),Pc);on=true}py=Py}c.stroke();c.setLineDash([])};
+    // área entre curvas (regra de Simpson) e resolver (raízes e interseções)
+    const infoS=[],infoN=[];let infoA=null;const cl=y=>Math.max(J.y0-(J.y1-J.y0),Math.min(J.y1+(J.y1-J.y0),y));
+    if(!alvo&&cfg.area){const F=fs.find(q=>q.i===+cfg.aF&&q.fn),G=+cfg.aG>=0?fs.find(q=>q.i===+cfg.aG&&q.fn):null;let a=+cfg.aa,b=+cfg.ab;
+      if(F&&(+cfg.aG<0||G)&&isFinite(a)&&isFinite(b)&&a!==b){if(a>b){const t=a;a=b;b=t}const g=G?G.fn:()=>0,NS=2000,h=(b-a)/NS;let S=0,Sa=0;
+        for(let k=0;k<=NS;k++){const x=a+k*h,d=F.fn(x)-g(x);if(!isFinite(d))continue;const w=(k===0||k===NS)?1:(k%2?4:2);S+=w*d;Sa+=w*Math.abs(d)}S*=h/3;Sa*=h/3;
+        const M2=Math.max(200,Math.round(Math.abs(X(b)-X(a))));c.save();c.globalAlpha=.25;c.fillStyle=F.cor;c.beginPath();
+        for(let k=0;k<=M2;k++){const x=a+(b-a)*k/M2,y=F.fn(x),py=isFinite(y)?Y(cl(y)):Y(0);k?c.lineTo(X(x),py):c.moveTo(X(x),py)}
+        for(let k=M2;k>=0;k--){const x=a+(b-a)*k/M2,y=g(x);c.lineTo(X(x),isFinite(y)?Y(cl(y)):Y(0))}c.closePath();c.fill();c.restore();
+        c.save();c.strokeStyle="#2f9e44";c.lineWidth=1.3;c.setLineDash([5,4]);[a,b].forEach(x=>{c.beginPath();c.moveTo(X(x),m.t);c.lineTo(X(x),m.t+ph);c.stroke()});c.restore();
+        infoA=[`Área entre ${F.nome} e ${G?G.nome:"o eixo x"}, de x = ${grNumX(a)} a x = ${grNumX(b)}: ${grNum(Sa,4)}`];
+        if(Math.abs(S-Sa)>1e-6*Math.max(1,Sa))infoA.push(`∫ (${F.nome}${G?" − "+G.nome:""}) dx, com sinal = ${grNum(S,4)}`)}}
+    if(!alvo&&cfg.sol){const ok=fs.filter(F=>F.fn),pts=[];
+      ok.forEach(F=>{const r=grRaizes(F.fn,J.x0,J.x1);r.forEach(x=>pts.push([x,0]));infoS.push(r.length?`${F.nome}(x) = 0  ⇒  x = ${r.slice(0,6).map(grNumX).join("  ou  x = ")}${r.length>6?" …":""}`:`${F.nome}(x) = 0: nenhuma raiz entre ${grNumX(J.x0)} e ${grNumX(J.x1)}`)});
+      for(let i=0;i<ok.length;i++)for(let j=i+1;j<ok.length;j++){const A=ok[i],B=ok[j],r=grRaizes(x=>A.fn(x)-B.fn(x),J.x0,J.x1);r.forEach(x=>pts.push([x,A.fn(x)]));
+        infoS.push(r.length?`${A.nome}(x) = ${B.nome}(x)  ⇒  ${r.slice(0,4).map(x=>`(${grNumX(x)}; ${grNumX(A.fn(x))})`).join("  e  ")}${r.length>4?" …":""}`:`${A.nome} e ${B.nome} não se cruzam nesta janela`)}
+      if(!cfg.notaveis)pts.forEach(([x,y])=>{if(!isFinite(y))return;c.beginPath();c.arc(X(x),Y(y),4.5,0,7);c.fillStyle="#fff";c.fill();c.strokeStyle="#16213a";c.lineWidth=2;c.stroke()})}
     if(alvo)curva(alvo,4.5,false);
     fs.forEach(F=>{if(F.fn)curva(F,cfg.esp||2.6,!!alvo)});
+    // método de Newton: x(n+1) = x(n) − f(x(n)) / f′(x(n))
+    const F1=fs.find(F=>F.fn);
+    if(!alvo&&cfg.newt&&F1){const sub=k=>String(k).split("").map(d=>"₀₁₂₃₄₅₆₇₈₉"[d]).join(""),f=F1.fn;let x=+cfg.nx0,feitos=0;infoN.push(`Newton em ${F1.nome}: x${sub(0)} = ${grNumX(x)}`);
+      c.save();for(let k=0;k<cfg.nn;k++){const y=f(x),h=Math.max(1e-6,Math.abs(x)*1e-6),d=(f(x+h)-f(x-h))/(2*h);if(!isFinite(y)||!isFinite(d)){infoN.push("a função não está definida aqui: o método para");break}
+        if(Math.abs(d)<1e-12){infoN.push(`${F1.nome}′(x${sub(k)}) = 0: a tangente não corta o eixo x, o método para`);break}const x1=x-y/d;
+        c.setLineDash([4,4]);c.strokeStyle="#c2255c";c.lineWidth=1.3;c.beginPath();c.moveTo(X(x),Y(0));c.lineTo(X(x),Y(cl(y)));c.stroke();c.setLineDash([]);
+        c.lineWidth=2.2;c.globalAlpha=k===cfg.nn-1?1:.55;c.beginPath();c.moveTo(X(x),Y(cl(y)));c.lineTo(X(x1),Y(0));c.stroke();c.globalAlpha=1;
+        c.fillStyle="#c2255c";c.beginPath();c.arc(X(x),Y(cl(y)),4,0,7);c.fill();c.beginPath();c.arc(X(x),Y(0),3.5,0,7);c.fill();c.font="bold 13px system-ui,sans-serif";c.textAlign="center";c.fillText("x"+sub(k),X(x),Y(0)+(y>0?17:-8));c.textAlign="left";
+        infoN.push(`x${sub(k+1)} = x${sub(k)} − ${F1.nome}(x${sub(k)}) ÷ ${F1.nome}′(x${sub(k)}) = ${grNum(x1,6)}`);x=x1;feitos++}
+      c.fillStyle="#c2255c";c.beginPath();c.arc(X(x),Y(0),5,0,7);c.fill();c.restore();if(isFinite(f(x)))infoN.push(`${F1.nome}(x${sub(feitos)}) = ${grNum(f(x),6)}`)}
     // bolinhas abertas/fechadas nas emendas das sentenças
     todas.forEach(F=>{if(!F.pecas)return;F.pecas.forEach(P=>{[[P.lo,P.loI],[P.hi,P.hiI]].forEach(([b,inc])=>{if(!b)return;const xb=b(0);if(!isFinite(xb)||xb<J.x0||xb>J.x1)return;const yb=P.fn(xb);if(!isFinite(yb))return;
       c.beginPath();c.arc(X(xb),Y(yb),5,0,7);c.fillStyle=inc?F.cor:"#fff";c.fill();c.lineWidth=2;c.strokeStyle=F.cor;c.stroke()})})});
@@ -1224,10 +1291,13 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
       if(infoT)infoT.forEach(t=>linhas.push({t,cor:"#7b2cbf"}));
       if(linhas.length){const w=Math.max(...linhas.map(l=>c.measureText(l.t).width)),bx=m.l+pw-w-20,alt=linhas.length*21+8;c.fillStyle="rgba(255,255,255,.92)";c.strokeStyle="#d5ddeb";c.lineWidth=1;c.fillRect(bx-6,m.t+4,w+18,alt);c.strokeRect(bx-6,m.t+4,w+18,alt);
         let y=m.t+20;linhas.forEach(l=>{c.fillStyle=l.cor;c.fillText(l.t,bx+2,y);y+=21})}}
+    const extraL=[...infoS.map(t=>({t,cor:"#16213a"})),...(infoA||[]).map(t=>({t,cor:"#2f7d32"})),...infoN.map(t=>({t,cor:"#c2255c"}))];
+    if(extraL.length&&!alvo){c.font="bold 14px system-ui,sans-serif";const w=Math.max(...extraL.map(l=>c.measureText(l.t).width)),alt=extraL.length*19+8,bx=m.l+8,by=m.t+ph-alt-6;
+      c.fillStyle="rgba(255,255,255,.93)";c.strokeStyle="#d5ddeb";c.lineWidth=1;c.fillRect(bx,by,w+16,alt);c.strokeRect(bx,by,w+16,alt);let y=by+18;extraL.forEach(l=>{c.fillStyle=l.cor;c.fillText(l.t,bx+8,y);y+=19})}
     c.strokeStyle="#c9d5ec";c.lineWidth=1;c.strokeRect(.5,.5,Wd-1,Hd-1);c.restore();return {fs,J}}
   const GR_TAM={p:[440,330],m:[600,450],g:[800,600]};
   let grAlvo=null,grCfg=null,grTimer,grFoco=null,grAnim=null,grAdv=null;
-  const grPadrao=()=>({fs:[{txt:""}],x0:-10,x1:10,y0:-10,y1:10,autoY:true,igual:false,grade:true,nums:true,legenda:true,notaveis:false,pi:false,tang:false,tx:.6,par:{},tam:"m",esp:2.6});
+  const grPadrao=()=>({fs:[{txt:""}],x0:-10,x1:10,y0:-10,y1:10,autoY:true,igual:false,grade:true,nums:true,legenda:true,notaveis:false,pi:false,tang:false,tx:.6,par:{},tam:"m",esp:2.6,sol:false,area:false,aF:0,aG:-1,aa:0,ab:1,newt:false,nx0:1,nn:4});
   function grParam(){const usados=grFuncoes(grCfg).usados||[],box=$("grPar");grCfg.par=grCfg.par||{};
     usados.forEach(k=>{if(!grCfg.par[k])grCfg.par[k]={v:1,min:-5,max:5}});
     const atuais=[...box.querySelectorAll("[data-p]")].map(d=>d.dataset.p).join("");if(atuais===usados.join(""))return;
@@ -1251,11 +1321,15 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
       const bx=d.querySelector("button");if(bx)bx.addEventListener("click",()=>{grCfg.fs.splice(i,1);grMontar();grPrevia()});box.appendChild(d)});
     $("grMais").disabled=grCfg.fs.length>=4||!!grAdv;
     ["x0","x1","y0","y1"].forEach(k=>$("gr_"+k).value=grNum(grCfg[k],4));
-    ["autoY","igual","grade","nums","legenda","notaveis","pi","tang"].forEach(k=>$("gr_"+k).checked=!!grCfg[k]);$("gr_tam").value=grCfg.tam;$("gr_tx").value=Math.round(grCfg.tx*1000);
+    ["autoY","igual","grade","nums","legenda","notaveis","pi","tang","sol","area","newt"].forEach(k=>$("gr_"+k).checked=!!grCfg[k]);$("gr_tam").value=grCfg.tam;
+    {const op=(ex)=>grCfg.fs.map((f,i)=>`<option value="${i}">${GR_NOMES[i]}</option>`).join("")+(ex?`<option value="-1">o eixo x</option>`:"");$("gr_aF").innerHTML=op(false);$("gr_aG").innerHTML=op(true);
+      if(grCfg.aF>=grCfg.fs.length)grCfg.aF=0;if(grCfg.aG>=grCfg.fs.length)grCfg.aG=-1;$("gr_aF").value=grCfg.aF;$("gr_aG").value=grCfg.aG;
+      $("gr_aa").value=grNum(grCfg.aa,4);$("gr_ab").value=grNum(grCfg.ab,4);$("gr_nx0").value=grNum(grCfg.nx0,4);$("gr_nn").value=grCfg.nn}$("gr_tx").value=Math.round(grCfg.tx*1000);
     $("gr_y0").disabled=$("gr_y1").disabled=grCfg.autoY||grCfg.igual;grParam()}
   function grLer(){const n=id=>parseFloat($(id).value.replace("−","-").replace(",","."));
     const x0=n("gr_x0"),x1=n("gr_x1"),y0=n("gr_y0"),y1=n("gr_y1");if(isFinite(x0)&&isFinite(x1)&&x1>x0){grCfg.x0=x0;grCfg.x1=x1}if(isFinite(y0)&&isFinite(y1)&&y1>y0){grCfg.y0=y0;grCfg.y1=y1}
-    ["autoY","igual","grade","nums","legenda","notaveis","pi","tang"].forEach(k=>grCfg[k]=$("gr_"+k).checked);grCfg.tam=$("gr_tam").value;grCfg.tx=$("gr_tx").value/1000;
+    ["autoY","igual","grade","nums","legenda","notaveis","pi","tang","sol","area","newt"].forEach(k=>grCfg[k]=$("gr_"+k).checked);
+    grCfg.aF=+$("gr_aF").value||0;grCfg.aG=+$("gr_aG").value;if(!isFinite(grCfg.aG))grCfg.aG=-1;{const a=n("gr_aa"),b=n("gr_ab"),z=n("gr_nx0");if(isFinite(a))grCfg.aa=a;if(isFinite(b))grCfg.ab=b;if(isFinite(z))grCfg.nx0=z}grCfg.nn=+$("gr_nn").value||1;grCfg.tam=$("gr_tam").value;grCfg.tx=$("gr_tx").value/1000;
     $("gr_y0").disabled=$("gr_y1").disabled=grCfg.autoY||grCfg.igual}
   function grDesenhaJa(){grLer();const cv2=$("grCv"),[Wd,Hd]=GR_TAM[grCfg.tam],k=Math.min(1,(cv2.parentElement.clientWidth-6)/Wd);
     cv2.style.width=Wd*k+"px";cv2.style.height=Hd*k+"px";const d=(window.devicePixelRatio||1)*k;if(cv2.width!==Math.round(Wd*d)){cv2.width=Wd*d;cv2.height=Hd*d}const c=cv2.getContext("2d");
@@ -1287,7 +1361,9 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
   $("grAbaH").addEventListener("click",()=>grAjuda(true));
   $("grAbaA").addEventListener("click",()=>{grAjuda(false);if(!grAdv){grModoAdv(true);grNovoDesafio()}});
   $("grAbaP").addEventListener("click",()=>{grAjuda(false);if(grAdv){grAdv=null;grModoAdv(false);grCfg=grPadrao();grMontar();grPrevia()}});
-  document.querySelectorAll("#grAjuda .grex").forEach(b=>b.addEventListener("click",()=>{grAdv=null;grModoAdv(false);grCfg=grPadrao();grCfg.fs=[{txt:b.dataset.ex}];
+  document.querySelectorAll("#grAjuda .grex").forEach(b=>b.addEventListener("click",()=>{grAdv=null;grModoAdv(false);grCfg=grPadrao();grCfg.fs=[{txt:b.dataset.ex}];if(b.dataset.ex2)grCfg.fs.push({txt:b.dataset.ex2});
+    {const op=b.dataset.op;if(op==="sol"){grCfg.sol=true;grCfg.notaveis=true}if(op==="area"){grCfg.aF=0;grCfg.aG=b.dataset.ex2?1:-1;const r=grInters(grCfg);if(r.length>=2){grCfg.aa=r[0];grCfg.ab=r[1]}grCfg.area=true}
+      if(op==="newt"){grCfg.newt=true;grCfg.nx0=+(b.dataset.x0||1);grCfg.nn=4;grCfg.x0=-1;grCfg.x1=3}}
     if(b.dataset.jan2){const [a,z]=b.dataset.jan2.split(",").map(Number);grCfg.x0=a;grCfg.x1=z;grCfg.pi=Math.abs(z-6.2832)<.01}
     if(/sen\(x\)$/.test(b.dataset.ex))grCfg.tang=true;if(b.dataset.ex==="x^2 - 4x + 3")grCfg.notaveis=true;grMontar();grAjuda(false)}));
   $("grNovo").addEventListener("click",grNovoDesafio);
@@ -1300,7 +1376,12 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     b.addEventListener("pointerdown",e=>e.preventDefault());b.addEventListener("click",()=>{const inp=grFoco||$("grFs").querySelector("input");if(!inp)return;const a=inp.selectionStart,z=inp.selectionEnd;inp.value=inp.value.slice(0,a)+v+inp.value.slice(z);inp.setSelectionRange(a+v.length,a+v.length);inp.focus();inp.dispatchEvent(new Event("input"))});$("grKb").appendChild(b)});
   $("grMais").addEventListener("click",()=>{if(grCfg.fs.length<4){grCfg.fs.push({txt:""});grMontar();grPrevia();const ins=$("grFs").querySelectorAll("input");ins[ins.length-1].focus()}});
   ["gr_x0","gr_x1","gr_y0","gr_y1"].forEach(id=>$(id).addEventListener("input",grPrevia));
-  ["gr_autoY","gr_igual","gr_grade","gr_nums","gr_legenda","gr_notaveis","gr_tam","gr_pi","gr_tang"].forEach(id=>$(id).addEventListener("change",grPrevia));
+  ["gr_autoY","gr_igual","gr_grade","gr_nums","gr_legenda","gr_notaveis","gr_tam","gr_pi","gr_tang","gr_sol","gr_area","gr_newt","gr_aF","gr_aG","gr_nn"].forEach(id=>$(id).addEventListener("change",grPrevia));
+  ["gr_aa","gr_ab"].forEach(id=>$(id).addEventListener("input",()=>{$("gr_area").checked=true;grPrevia()}));$("gr_nx0").addEventListener("input",()=>{$("gr_newt").checked=true;grPrevia()});
+  $("gr_aInt").addEventListener("click",()=>{grLer();const r=grInters(grCfg);if(r.length<2){$("gr_nMsg").textContent="";alert(r.length?"As curvas só se cruzam uma vez nesta janela: digite os limites.":"As curvas não se cruzam nesta janela: digite os limites ou aumente a janela.");return}
+    grCfg.aa=r[0];grCfg.ab=r[1];grCfg.area=true;$("gr_area").checked=true;$("gr_aa").value=grNum(r[0],4);$("gr_ab").value=grNum(r[1],4);grPrevia()});
+  $("gr_nMais").addEventListener("click",()=>{$("gr_newt").checked=true;$("gr_nn").value=Math.min(8,(+$("gr_nn").value||1)+1);grPrevia()});
+  $("gr_nZero").addEventListener("click",()=>{$("gr_newt").checked=true;$("gr_nn").value=1;grPrevia()});
   $("gr_tx").addEventListener("input",()=>{if(!$("gr_tang").checked){$("gr_tang").checked=true}grDesenhaJa()});
   $("gr_tplay").addEventListener("click",e=>{$("gr_tang").checked=true;grAnimar(()=>{let v=+$("gr_tx").value+3;if(v>1000)v=0;$("gr_tx").value=v},e.currentTarget)});
   document.querySelectorAll("#mGr [data-jan]").forEach(b=>b.addEventListener("click",()=>{const [a,z]=b.dataset.jan.split(",").map(Number);grCfg.x0=a;grCfg.x1=z;grCfg.pi=!!b.dataset.pi;
@@ -1693,6 +1774,11 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
       else if(op.c)anel(op.c[0],op.c[1],cr,op.lw||2,op.cheio);
       else if(op.circ){const O=P(op.circ[0]),r=op.circ[1]*fit.s;if(op.a){c.save();c.globalAlpha=op.a;c.fillStyle=cr;c.beginPath();c.arc(O[0],O[1],r,0,7);c.fill();c.restore()}
         c.strokeStyle=cr;c.lineWidth=op.lw||2.4;c.setLineDash(op.tr?[7,6]:[]);c.beginPath();c.arc(O[0],O[1],r,0,7);c.stroke();c.setLineDash([])}
+      else if(op.ang){const [Vw,t1,t2,r]=op.ang,O=P(Vw);c.save();if(op.a){c.globalAlpha=op.a;c.fillStyle=cr;c.beginPath();c.moveTo(O[0],O[1]);c.arc(O[0],O[1],r,-fR(t1),-fR(t2),true);c.closePath();c.fill();c.globalAlpha=1}
+        c.strokeStyle=cr;c.lineWidth=op.lw||2;c.setLineDash([]);c.beginPath();c.arc(O[0],O[1],r,-fR(t1),-fR(t2),true);c.stroke();c.restore();if(txt){const m=fR((t1+t2)/2),rr=r+(op.d||14);fTexto(c,txt,O[0]+Math.cos(m)*rr,O[1]-Math.sin(m)*rr+7,18,cr,"c")}}
+      else if(op.ca){const [Cw,Rw,t1,t2]=op.ca,O=P(Cw),r=Rw*fit.s;c.save();c.strokeStyle=cr;c.lineWidth=op.lw||2.4;c.setLineDash(op.tr?[7,6]:[]);c.beginPath();c.arc(O[0],O[1],r,-fR(t1),-fR(t2),true);c.stroke();c.restore()}
+      else if(op.tk){const [a,b,n]=op.tk,A=P(a),B=P(b),m=[(A[0]+B[0])/2,(A[1]+B[1])/2],d=[B[0]-A[0],B[1]-A[1]],l=Math.hypot(d[0],d[1])||1,u=[d[0]/l,d[1]/l],nn=[-u[1],u[0]];c.save();c.strokeStyle=cr;c.lineWidth=2.2;
+        for(let i=0;i<n;i++){const o=(i-(n-1)/2)*6;c.beginPath();c.moveTo(m[0]+u[0]*o-nn[0]*8,m[1]+u[1]*o-nn[1]*8);c.lineTo(m[0]+u[0]*o+nn[0]*8,m[1]+u[1]*o+nn[1]*8);c.stroke()}c.restore()}
       else if(op.arc)H.arco(P(op.arc[0]),P(op.arc[1]),P(op.arc[2]),op.arc[3],cr,txt)};
     T.el.forEach(e=>{if(!H.on(e.k)||!S.el||!S.el[e.k])return;S.el[e.k].forEach(op=>run(e.k,e.cor,op))})}
   // vértices nomeados ao redor de um centro
@@ -1864,17 +1950,261 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
             tg:V.flatMap((P,i)=>[{s:[P,T[i]],t:L[i],cor:cores[i],ref:O,lw:3},{s:[P,T[(i+3)%4]],t:L[i],cor:cores[i],ref:O,lw:3},{p:T[i],t:"",cor:FGC.esc}])}}},
       f:()=>[["Segmentos tangentes",["de um ponto externo, os dois segmentos tangentes são iguais"]],["Teorema de Pitot",["AB + CD = AD + BC","(x + y) + (z + w) = (w + x) + (y + z)"]],["Área",["A = p · r   (p = semiperímetro)"]]]}
   });
+  // ===== ensino fundamental: ângulos, paralelas, Tales, Pitágoras, relações métricas, leis dos senos e cossenos, circunferência =====
+  const fR=g=>g*Math.PI/180,fPc=(g,r,C)=>[(C?C[0]:0)+r*Math.cos(fR(g)),(C?C[1]:0)+r*Math.sin(fR(g)),0],fG=v=>Math.round(v),fN=(v,d=1)=>{const s=(+v.toFixed(d)).toString().replace(".",",");return s};
+  const fInt=(P1,P2,Q1,Q2)=>{const d1=v3.s(P2,P1),d2=v3.s(Q2,Q1),den=d1[0]*d2[1]-d1[1]*d2[0];if(Math.abs(den)<1e-12)return P1;const t=((Q1[0]-P1[0])*d2[1]-(Q1[1]-P1[1])*d2[0])/den;return v3.a(P1,v3.k(d1,t))};
+  const fLC=(P,d,R)=>{const b=2*(P[0]*d[0]+P[1]*d[1]),a=d[0]*d[0]+d[1]*d[1],c=P[0]*P[0]+P[1]*P[1]-R*R,D=Math.sqrt(Math.max(0,b*b-4*a*c));return [(-b-D)/(2*a),(-b+D)/(2*a)].map(t=>v3.a(P,v3.k(d,t)))};
+  const fAng=P=>Math.atan2(P[1],P[0])*180/Math.PI,fM360=g=>((g%360)+360)%360,fLen=(P,Q)=>Math.hypot(Q[0]-P[0],Q[1]-P[1]);
+  const fLinha=(P,Q,a,b)=>[v3.a(P,v3.k(v3.s(Q,P),a)),v3.a(P,v3.k(v3.s(Q,P),b))];
+  Object.assign(FG_TIPOS,{
+    fa_tipos:{nome:"Ângulos: agudo, reto, obtuso e raso",g:"p",grp:"f",opts:[["at","Tipo",[["ag","agudo"],["re","reto"],["ob","obtuso"],["ra","raso"]]]],par:[["k","abertura",0,1,0.5]],
+      el:[E("lad","lados (semirretas OA e OB)","",1,FGC.esc),E("ang","medida do ângulo","α",1,FGC.ang),E("vb","nomes O, A, B","",1,FGC.esc),E("bis","bissetriz (divide ao meio)","",0,FGC.apb)],
+      cena:c=>{const a=fAngTipo(c),O=[0,0,0],A=[2.4,0,0],B=fPc(a,2.4);return {d2:true,corpos:[],extra:[[-2.6,-.5,0],[2.7,2.6,0]],ref:[0,-1,0],
+        el:{lad:[{s:[O,A],t:"",lw:2.8},{s:[O,B],t:"",lw:2.8},{p:O,t:""}],ang:a===90?[{r:[O,A,B],tam:22},{L:fPc(45,.62),dy:6}]:[{ang:[O,0,a,40],a:.18}],
+          vb:[{L:O,t:"O",dx:a===180?0:-10,dy:24},{L:fPc(0,2.4),t:"A",dx:10,dy:22},{L:B,t:"B",dx:a>160?-6:10,dy:a>160?-12:-6}],bis:[{s:[O,fPc(a/2,2)],t:"",lw:1.8,tr:true},{ang:[O,0,a/2,64],t:"",lw:1.4},{ang:[O,a/2,a,68],t:"",lw:1.4}]}}},
+      f:c=>{const a=fAngTipo(c),nm={ag:"agudo",re:"reto",ob:"obtuso",ra:"raso"}[c.at];return [["Este ângulo",[`α = ${fG(a)}°  →  ângulo ${nm}`]],["Classificação",["agudo: 0° < α < 90°","reto: α = 90°","obtuso: 90° < α < 180°","raso: α = 180°  (lados opostos)","volta completa: 360°"]],["Bissetriz",["divide o ângulo em dois iguais: {α|2} = "+fN(a/2)+"°"]]]}},
+    fa_pares:{nome:"Ângulos complementares, suplementares e replementares",g:"p",grp:"f",opts:[["pt","Par",[["comp","complementares (soma 90°)"],["sup","suplementares (soma 180°)"],["rep","replementares (soma 360°)"]]]],par:[["k","medida de α",0,1,0.4]],
+      el:[E("lad","lados","",1,FGC.esc),E("a","ângulo α","α",1,FGC.ang),E("b","ângulo β","β",1,FGC.apb),E("tot","soma (ângulo reto / raso / volta)","",1,FGC.esc),E("vb","nomes O, A, B, C","",0,FGC.esc)],
+      cena:c=>{const [a,T]=fParAng(c),O=[0,0,0],A=[2.4,0,0],C=fPc(a,2.4),B=fPc(T,2.4);return {d2:true,corpos:[],extra:T===90?[[-.6,-.6,0],[2.8,2.7,0]]:T===180?[[-2.8,-.6,0],[2.8,2.7,0]]:[[-2.7,-2.7,0],[2.7,2.7,0]],ref:[0,-3,0],
+        el:{lad:[{s:[O,A],t:"",lw:2.8},{s:[O,C],t:"",lw:2.6},...(T<360?[{s:[O,B],t:"",lw:2.8}]:[]),{p:O,t:""}],a:[{ang:[O,0,a,38],a:.22}],b:[{ang:[O,a,T,54],a:.16}],
+          tot:T===90?[{r:[O,A,B],tam:16}]:T===180?[{s:[[-2.4,0,0],A],t:"",lw:1.2,tr:true}]:[{ca:[O,2.4,0,360],lw:1.2,tr:true}],
+          vb:[{L:O,t:"O",dx:-10,dy:22},{L:A,t:"A",dx:10,dy:22},{L:C,t:"C",dx:10,dy:-6},...(T<360?[{L:B,t:"B",dx:-12,dy:-8}]:[])]}}},
+      f:c=>{const [a,T]=fParAng(c),b=T-a,nm={comp:["Complementares","90°","complemento"],sup:["Suplementares","180°","suplemento"],rep:["Replementares","360°","replemento"]}[c.pt];
+        return [[nm[0],[`α + β = ${nm[1]}`,`β = ${nm[1]} − α = ${nm[1]} − ${fG(a)}° = ${fG(b)}°`,`${nm[2]} de x:  ${nm[1]} − x`]],["Os três pares",["complementares: α + β = 90°","suplementares: α + β = 180°","replementares: α + β = 360°"]],["Dica para os problemas",["“o complemento de x” = 90° − x","“o suplemento de x” = 180° − x","“o replemento de x” = 360° − x"]]]}},
+    fa_opv:{nome:"Ângulos opostos pelo vértice",g:"p",grp:"f",par:[["k","inclinação da reta",0,1,0.45]],
+      el:[E("ret","retas r e s","",1,FGC.esc),E("a","α e α′ (opostos)","α",1,FGC.ang),E("b","β e β′ (opostos)","β",1,FGC.apb),E("nm","nomes das retas","",1,FGC.esc)],
+      cena:c=>{const t=25+c.k*60,O=[0,0,0],L=2.6;return {d2:true,corpos:[],extra:[[-2.8,-2.2,0],[2.8,2.2,0]],ref:[0,-3,0],
+        el:{ret:[{s:[[-L,0,0],[L,0,0]],t:"",lw:2.6},{s:[fPc(t+180,L),fPc(t,L)],t:"",lw:2.6},{p:O,t:""}],a:[{ang:[O,0,t,38],a:.22},{ang:[O,180,180+t,38],a:.22,t:"α′"}],b:[{ang:[O,t,180,48],a:.15},{ang:[O,180+t,360,48],a:.15,t:"β′"}],
+          nm:[{L:[L,0,0],t:"r",dx:-4,dy:-10},{L:fPc(t,L),t:"s",dx:12,dy:6}]}}},
+      f:c=>{const t=25+c.k*60;return [["Opostos pelo vértice",["α = α′   e   β = β′",`aqui: α = α′ = ${fG(t)}°,  β = β′ = ${fG(180-t)}°`]],["Adjacentes",["α + β = 180°  (suplementares)"]],["Volta completa",["α + β + α′ + β′ = 360°"]]]}},
+    fa_paral:{nome:"Retas paralelas cortadas por uma transversal",g:"p",grp:"f",opts:[["dp","Destacar",[["todos","agudos × obtusos"],["corr","correspondentes"],["ai","alternos internos"],["ae","alternos externos"],["ci","colaterais internos"],["ce","colaterais externos"]]]],par:[["k","inclinação da transversal",0,1,0.4]],
+      el:[E("ret","paralelas r e s","",1,FGC.esc),E("t","transversal t","",1,FGC.al),E("num","ângulos numerados 1 a 8","",1,FGC.esc),E("dest","par destacado","",1,FGC.ang)],
+      cena:c=>{const th=35+c.k*45,u=1/Math.tan(fR(th)),Pt=[u*1.3,1.3,0],Q=[-u*1.3,-1.3,0],X=3.2;const reg=[[0,th],[th,180],[180,180+th],[180+th,360]];
+        const angs=[];[Pt,Q].forEach((V,j)=>reg.forEach(([a1,a2],i)=>angs.push({V,a1,a2,n:j*4+i+1})));const par=fParPar(c.dp);
+        const corA=n=>[1,3,5,7].includes(n)?FGC.ang:FGC.apb;
+        return {d2:true,corpos:[],extra:[[-X,-2.2,0],[X,2.2,0]],ref:[0,-3,0],
+          el:{ret:[{s:[[-X,1.3,0],[X,1.3,0]],t:"",lw:2.6},{s:[[-X,-1.3,0],[X,-1.3,0]],t:"",lw:2.6},{L:[X,1.3,0],t:"r",dx:-6,dy:-10},{L:[X,-1.3,0],t:"s",dx:-6,dy:-10},{L:[-X+.4,1.3,0],t:"r ∥ s",dx:0,dy:-12,al:""}],
+            t:[{s:fLinha(Q,Pt,-.45,1.45),t:"",lw:2.4},{L:fLinha(Q,Pt,0,1.45)[1],t:"t",dx:12,dy:4}],
+            num:angs.map(q=>({ang:[q.V,q.a1,q.a2,30],t:String(q.n),cor:c.dp==="todos"?corA(q.n):"#5b6680",lw:1.4,a:c.dp==="todos"?.14:0,d:12})),
+            dest:c.dp==="todos"?[]:angs.filter(q=>par.flat().includes(q.n)).map(q=>({ang:[q.V,q.a1,q.a2,36],t:"",cor:par[0].includes(q.n)?FGC.ang:FGC.ap,a:.32,lw:2.4}))}}},
+      f:c=>{const th=35+c.k*45,ag=fG(th),ob=180-fG(th),txt={todos:["agudos (1, 3, 5, 7) = "+ag+"°","obtusos (2, 4, 6, 8) = "+ob+"°","agudo + obtuso = 180°"],corr:["correspondentes são iguais:","1 = 5   ·   2 = 6   ·   3 = 7   ·   4 = 8"],
+          ai:["alternos internos são iguais:","3 = 5   ·   4 = 6"],ae:["alternos externos são iguais:","1 = 7   ·   2 = 8"],ci:["colaterais internos são suplementares:","3 + 6 = 180°   ·   4 + 5 = 180°"],ce:["colaterais externos são suplementares:","1 + 8 = 180°   ·   2 + 7 = 180°"]}[c.dp];
+        return [["Destaque",txt],["Resumo (r ∥ s)",["correspondentes: iguais","alternos (internos ou externos): iguais","colaterais (internos ou externos): somam 180°","opostos pelo vértice: iguais"]],["Neste desenho",["ângulos agudos = "+ag+"°   ·   obtusos = "+ob+"°"]]]}},
+    ft_tales:{nome:"Teorema de Tales (feixe de paralelas)",g:"p",grp:"f",par:[["k","posição da reta do meio",0.25,0.75,0.42],["w","abertura das transversais",0,1,0.5]],
+      el:[E("ret","paralelas r₁, r₂, r₃","",1,FGC.esc),E("tr","transversais t₁ e t₂","",1,FGC.al),E("vb","pontos A, B, C e A′, B′, C′","",1,FGC.esc),E("ab","AB","a",1,FGC.ang),E("bc","BC","b",1,FGC.apb),E("ab2","A′B′","a′",1,FGC.ang),E("bc2","B′C′","b′",1,FGC.apb)],
+      cena:c=>{const yA=1.7,yC=-1.5,yB=yA+(yC-yA)*c.k,A=[-1.7,yA,0],Cc=[-1.0,yC,0],A2=[.9,yA,0],C2=[.9+.6+2.0*c.w,yC,0],B=v3.m(A,Cc,c.k),B2=v3.m(A2,C2,c.k),X0=-3,X1=3.9;
+        return {d2:true,corpos:[],extra:[[X0,yC-.5,0],[X1,yA+.5,0]],ref:[.2,0,0],
+          el:{ret:[yA,yB,yC].flatMap((y,i)=>[{s:[[X0,y,0],[X1,y,0]],t:"",lw:2.2},{L:[X1,y,0],t:["r_1","r_2","r_3"][i],dx:-6,dy:-10}]),tr:[{s:fLinha(A,Cc,-.25,1.25),t:"",lw:2.2},{s:fLinha(A2,C2,-.25,1.25),t:"",lw:2.2},{L:fLinha(A,Cc,0,-.25)[1],t:"t_1",dx:-10,dy:-4},{L:fLinha(A2,C2,0,-.25)[1],t:"t_2",dx:12,dy:-2}],
+            vb:[[A,"A"],[B,"B"],[Cc,"C"],[A2,"A'"],[B2,"B'"],[C2,"C'"]].map(([P,n],i)=>({p:P,t:n,dx:i<3?-10:12,dy:-8,al:i<3?"d":""})),
+            ab:[{s:[A,B],ref:[3,0,0],lw:4,d:18}],bc:[{s:[B,Cc],ref:[3,0,0],lw:4,d:18}],ab2:[{s:[A2,B2],ref:[-3,0,0],lw:4,d:18}],bc2:[{s:[B2,C2],ref:[-3,0,0],lw:4,d:18}]}}},
+      f:c=>{const yA=1.7,yC=-1.5,A=[-1.7,yA],Cc=[-1.0,yC],A2=[.9,yA],C2=[.9+.6+2.0*c.w,yC],r=c.k/(1-c.k);
+        return [["Teorema de Tales",["r₁ ∥ r₂ ∥ r₃  ⇒  segmentos proporcionais:","{AB|BC} = {A'B'|B'C'}   ou   {a|b} = {a'|b'}","{AB|A'B'} = {BC|B'C'} = {AC|A'C'}"]],["Neste desenho",[`{a|b} = {a'|b'} ≈ ${fN(r,2)}`]],["Como usar",["monte a proporção e faça o produto dos meios pelos extremos:","a · b′ = a′ · b"]]]}},
+    ft_tri:{nome:"Tales no triângulo e semelhança",g:"p",grp:"f",par:[["k","posição da paralela (AD/AB)",0.2,0.8,0.45],["t","topo (posição)",0.15,0.85,0.4]],
+      el:[E("vb","vértices","",1,FGC.esc),E("de","paralela DE ∥ BC","",1,FGC.al),E("seg","segmentos AD, DB, AE, EC","",1,FGC.ang),E("sem","triângulos semelhantes (ADE ~ ABC)","",0,FGC.ap),E("bas","bases DE e BC","",0,FGC.ab)],
+      cena:c=>{const B=[0,0,0],Cc=[5,0,0],A=[5*c.t,3.4,0],D=v3.m(A,B,c.k),Ee=v3.m(A,Cc,c.k),G=[(5+5*c.t)/3,1.1,0];return {d2:true,corpos:[{t:"pol2",V:[A,B,Cc],cor:FGC.esc,fill:.05}],ref:G,
+        el:{vb:[{L:A,t:"A",dy:-12},{L:B,t:"B",dx:-14,dy:14},{L:Cc,t:"C",dx:14,dy:14},{L:D,t:"D",dx:-14,dy:4},{L:Ee,t:"E",dx:14,dy:4}],de:[{s:[D,Ee],t:"",lw:2.6}],
+          seg:[{s:[A,D],t:"x",ref:G,cor:FGC.ang,lw:3.4},{s:[D,B],t:"y",ref:G,cor:FGC.apb,lw:3.4},{s:[A,Ee],t:"z",ref:G,cor:FGC.ang,lw:3.4},{s:[Ee,Cc],t:"w",ref:G,cor:FGC.apb,lw:3.4}],
+          sem:[{f:[A,D,Ee],a:.3}],bas:[{s:[D,Ee],t:"DE",ref:A,d:-14,cor:FGC.ab},{s:[B,Cc],t:"BC",ref:A,cor:FGC.ab}]}}},
+      f:()=>[["Paralela a um lado (Tales)",["DE ∥ BC  ⇒  {AD|DB} = {AE|EC}   ({x|y} = {z|w})"]],["Semelhança (ΔADE ~ ΔABC)",["{AD|AB} = {AE|AC} = {DE|BC} = k","razão das áreas = k²"]],["Base média",["se D e E são pontos médios:","DE ∥ BC   e   DE = {BC|2}"]]]},
+    ft_bis:{nome:"Teorema da bissetriz interna",g:"p",grp:"f",par:[["t","topo (posição)",0.1,0.9,0.35],["h","altura",0.5,1.4,0.9]],
+      el:[E("vb","vértices","",1,FGC.esc),E("lad","lados b e c","",1,FGC.ab),E("bis","bissetriz AD","",1,FGC.ap),E("mn","segmentos m e n","",1,FGC.ang),E("ang","ângulos iguais em A","",1,FGC.apb)],
+      cena:c=>{const Cc=[0,0,0],B=[5,0,0],A=[5*c.t,3.3*c.h,0],b=fLen(A,Cc),cc=fLen(A,B),D=v3.m(Cc,B,b/(b+cc)),G=[(5+5*c.t)/3,1,0];return {d2:true,corpos:[{t:"pol2",V:[A,B,Cc],cor:FGC.esc,fill:.05}],ref:G,
+        el:{vb:[{L:A,t:"A",dy:-12},{L:B,t:"B",dx:14,dy:14},{L:Cc,t:"C",dx:-14,dy:14},{L:D,t:"D",dy:26}],lad:[{s:[A,Cc],t:"b",ref:B,lw:3},{s:[A,B],t:"c",ref:Cc,lw:3}],bis:[{s:[A,D],t:"",lw:2.6}],
+          mn:[{s:[Cc,D],t:"m",ref:A,d:-16,lw:3.4},{s:[D,B],t:"n",ref:A,d:-16,lw:3.4,cor:FGC.apb}],ang:[{arc:[A,Cc,D,34],t:""},{arc:[A,D,B,40],t:""}]}}},
+      f:()=>[["Bissetriz interna",["{b|m} = {c|n}","a bissetriz divide o lado oposto em partes proporcionais aos lados adjacentes"]],["Também vale",["m + n = a  (lado BC)","m = {a · b|b + c}   ·   n = {a · c|b + c}"]]]},
+    ft_basemedia:{nome:"Base média do triângulo e do trapézio",g:"p",grp:"f",opts:[["bm","Figura",[["tri","triângulo"],["trap","trapézio"]]]],par:[["t","formato",0.15,0.85,0.4]],
+      el:[E("vb","vértices","",1,FGC.esc),E("mn","base média MN","MN",1,FGC.ap),E("pm","pontos médios (marcas iguais)","",1,FGC.ang),E("bases","bases","",1,FGC.ab)],
+      cena:c=>{if(c.bm==="tri"){const B=[0,0,0],Cc=[5,0,0],A=[5*c.t,3.2,0],M=v3.m(A,Cc),N=v3.m(A,B),G=[(5+5*c.t)/3,1,0];return {d2:true,corpos:[{t:"pol2",V:[A,B,Cc],cor:FGC.esc,fill:.06}],ref:G,
+          el:{vb:[{L:A,t:"A",dy:-12},{L:B,t:"B",dx:-14,dy:14},{L:Cc,t:"C",dx:14,dy:14},{L:M,t:"M",dx:14,dy:4},{L:N,t:"N",dx:-14,dy:4}],mn:[{s:[N,M],ref:A,d:-14,lw:3}],pm:[{tk:[A,M,1]},{tk:[M,Cc,1]},{tk:[A,N,2]},{tk:[N,B,2]}],bases:[{s:[B,Cc],t:"BC",ref:A,cor:FGC.ab}]}}}
+        const D=[0,0,0],Cc=[5.4,0,0],A=[1.2+1.2*c.t,2.8,0],B=[A[0]+2.2,2.8,0],M=v3.m(A,D),N=v3.m(B,Cc);return {d2:true,corpos:[{t:"pol2",V:[A,B,Cc,D],cor:FGC.esc,fill:.06}],ref:[2.7,1.4,0],
+          el:{vb:[{L:A,t:"A",dx:-6,dy:-10},{L:B,t:"B",dx:6,dy:-10},{L:Cc,t:"C",dx:14,dy:14},{L:D,t:"D",dx:-14,dy:14},{L:M,t:"M",dx:-16,dy:4},{L:N,t:"N",dx:16,dy:4}],mn:[{s:[M,N],ref:[2.7,3,0],d:-14,lw:3}],pm:[{tk:[A,M,1]},{tk:[M,D,1]},{tk:[B,N,2]},{tk:[N,Cc,2]}],
+            bases:[{s:[A,B],t:"AB",ref:[2.7,0,0],cor:FGC.ab},{s:[D,Cc],t:"CD",ref:[2.7,3,0],cor:FGC.ab}]}}},
+      f:c=>c.bm==="tri"?[["Base média do triângulo",["M e N são pontos médios: AM = MC e AN = NB","MN ∥ BC","MN = {BC|2}"]]]:[["Base média do trapézio",["M e N são pontos médios dos lados não paralelos","MN ∥ AB ∥ CD","MN = {AB + CD|2}"]]]},
+    fp_pit:{nome:"Teorema de Pitágoras",g:"p",grp:"f",par:[["h","cateto vertical",0.45,1.3,0.75]],
+      el:[E("vb","vértices","",1,FGC.esc),E("lad","lados a, b, c","",1,FGC.ab),E("ret","ângulo reto","",1,FGC.esc),E("q","quadrados sobre os lados","",1,FGC.ap),E("hip","hipotenusa destacada","",1,FGC.dia)],
+      cena:c=>{const A=[0,0,0],B=[3,0,0],Cc=[0,3*c.h*1.33,0],v=v3.s(Cc,B),nB=[-v[1],v[0],0],out=v3.d(nB,v3.s(A,B))>0?v3.k(nB,-1):nB,Q1=v3.a(B,out),Q2=v3.a(Cc,out),G=[1,Cc[1]/3,0];
+        return {d2:true,corpos:[{t:"pol2",V:[A,B,Cc],cor:FGC.esc,fill:.1}],extra:[Q1,Q2,[0,-3,0],[-Cc[1],0,0]],ref:G,
+          el:{vb:[{L:A,t:"A",dx:-12,dy:16},{L:B,t:"B",dx:12,dy:16},{L:Cc,t:"C",dx:-12,dy:-6}],ret:[{r:[A,B,Cc],tam:14}],
+            lad:[{s:[A,B],t:"c",ref:Cc,d:16,lw:0.01},{s:[A,Cc],t:"b",ref:B,d:16,lw:0.01},{s:[B,Cc],t:"a",ref:A,d:16,lw:0.01}],hip:[{s:[B,Cc],t:"",lw:3.6}],
+            q:[{f:[A,B,[3,-3,0],[0,-3,0]],a:.14,cor:FGC.ab},{L:[1.5,-1.5,0],t:"c²",dy:8,cor:FGC.ab},{f:[A,Cc,[-Cc[1],Cc[1],0],[-Cc[1],0,0]],a:.14,cor:FGC.apb},{L:[-Cc[1]/2,Cc[1]/2,0],t:"b²",dy:8,cor:FGC.apb},
+              {f:[B,Cc,Q2,Q1],a:.14,cor:FGC.dia},{L:v3.m(v3.m(B,Q2),v3.m(Cc,Q1)),t:"a²",dy:8,cor:FGC.dia}]}}},
+      f:()=>[["Teorema de Pitágoras",["a² = b² + c²","a = hipotenusa (oposta ao ângulo reto)","b, c = catetos"]],["Com os quadrados",["área do quadrado maior = soma das áreas dos menores"]],["Ternos pitagóricos",["3, 4, 5   ·   5, 12, 13   ·   8, 15, 17   ·   7, 24, 25","múltiplos também valem: 6, 8, 10   ·   9, 12, 15"]],["Casos famosos",["diagonal do quadrado: d = ℓ√[2]","altura do equilátero: h = {ℓ√[3]|2}"]]]},
+    fp_rel:{nome:"Relações métricas no triângulo retângulo",g:"p",grp:"f",opts:[["pos","Posição",[["hip","hipotenusa na base"],["cat","cateto na base"]]]],par:[["k","pé da altura (posição)",0.2,0.8,0.36]],
+      el:[E("vb","vértices A, B, C e o pé D","",1,FGC.esc),E("lad","lados a, b, c","",1,FGC.ab),E("h","altura h","h",1,FGC.alt),E("mn","projeções m e n","",1,FGC.ang),E("ret","ângulos retos","",1,FGC.esc),E("sem","triângulos semelhantes","",0,FGC.ap)],
+      cena:c=>fRotS(c.pos==="cat",(()=>{const a=5,m=a*c.k,h=Math.sqrt(m*(a-m)),Cc=[0,0,0],B=[a,0,0],D=[m,0,0],A=[m,h,0],G=[a/2,h/3,0];return {d2:true,corpos:[{t:"pol2",V:[A,B,Cc],cor:FGC.esc,fill:.08}],extra:[[0,-.8,0]],ref:G,
+        el:{vb:[{L:A,t:"A",dy:-12},{L:B,t:"B",dx:14,dy:14},{L:Cc,t:"C",dx:-14,dy:14},{L:D,t:"D",dy:24}],lad:[{s:[A,Cc],t:"b",ref:B,d:16,lw:0.01},{s:[A,B],t:"c",ref:Cc,d:16,lw:0.01},{s:[[0,-.55,0],[a,-.55,0]],t:"a",ref:A,lw:1.6},{s:[[0,-.4,0],[0,-.7,0]],t:"",lw:1.6},{s:[[a,-.4,0],[a,-.7,0]],t:"",lw:1.6}],
+          h:[{s:[A,D],ref:B,d:12,lw:2.6}],mn:[{s:[Cc,D],t:"m",ref:A,d:-16,lw:3.4},{s:[D,B],t:"n",ref:A,d:-16,lw:3.4,cor:FGC.apb}],ret:[{r:[A,B,Cc],tam:13},{r:[D,B,A],tam:10}],
+          sem:[{f:[A,Cc,D],a:.22,cor:FGC.ang},{f:[A,D,B],a:.22,cor:FGC.apb}]}}})()),
+      f:()=>[["Relações métricas",["a = m + n","h² = m · n","b² = a · m","c² = a · n","b · c = a · h  ⇒  h = {b · c|a}","{1|h²} = {1|b²} + {1|c²}"]],["Pitágoras",["a² = b² + c²"]],["De onde vêm",["os triângulos ABC, DAC e DBA são semelhantes (ângulos iguais)"]]]},
+    fl_leis:{nome:"Lei dos senos e lei dos cossenos",g:"p",grp:"f",opts:[["lei","Lei",[["cos","lei dos cossenos"],["sen","lei dos senos"]]]],par:[["t","topo (posição)",0.1,0.9,0.35],["h","altura",0.5,1.5,0.95]],
+      el:[E("vb","vértices","",1,FGC.esc),E("lad","lados a, b, c","",1,FGC.ab),E("ang","ângulos α, β, γ","",1,FGC.ang),E("dest","lado a e ângulo α (opostos)","",1,FGC.dia),E("circ","circunferência circunscrita (R)","",0,FGC.ap)],
+      cena:c=>{const B=[0,0,0],Cc=[5,0,0],A=[5*c.t,3.3*c.h,0],sq=q=>q[0]*q[0]+q[1]*q[1],d=2*(A[0]*(B[1]-Cc[1])+B[0]*(Cc[1]-A[1])+Cc[0]*(A[1]-B[1])),O=[(sq(A)*(B[1]-Cc[1])+sq(B)*(Cc[1]-A[1])+sq(Cc)*(A[1]-B[1]))/d,(sq(A)*(Cc[0]-B[0])+sq(B)*(A[0]-Cc[0])+sq(Cc)*(B[0]-A[0]))/d,0],R=fLen(O,A),G=[(5+5*c.t)/3,A[1]/3,0];
+        const ver=c.el&&c.el.circ&&c.el.circ.on;return {d2:true,corpos:[{t:"pol2",V:[A,B,Cc],cor:FGC.esc,fill:.07}],extra:ver?[[O[0]-R,O[1]-R,0],[O[0]+R,O[1]+R,0]]:[],ref:G,
+          el:{vb:[{L:A,t:"A",dy:-12},{L:B,t:"B",dx:-14,dy:14},{L:Cc,t:"C",dx:14,dy:14}],lad:[{s:[B,Cc],t:"a",ref:A,lw:0.01},{s:[A,Cc],t:"b",ref:B,lw:0.01},{s:[A,B],t:"c",ref:Cc,lw:0.01}],
+            ang:[{arc:[A,B,Cc,30],t:"α"},{arc:[B,Cc,A,30],t:"β"},{arc:[Cc,A,B,30],t:"γ"}],dest:[{s:[B,Cc],t:"",lw:4.2},{ang:[A,...fAngInt(A,B,Cc),30],t:"",a:.3,lw:2.6}],
+            circ:[{circ:[O,R]},{p:O,t:"O",dx:12,dy:16,al:""},{s:[O,A],t:"R",ref:B,lw:1.8}]}}},
+      f:c=>{const nt=["Ângulos notáveis",["sen 30° = {1|2}   ·   cos 30° = {√[3]|2}","sen 45° = cos 45° = {√[2]|2}","sen 60° = {√[3]|2}   ·   cos 60° = {1|2}","cos 120° = −{1|2}   ·   sen 120° = {√[3]|2}"]];
+        return c.lei==="sen"?[["Lei dos senos",["{a|sen α} = {b|sen β} = {c|sen γ} = 2R","R = raio da circunferência circunscrita"]],["Quando usar",["dois ângulos e um lado","dois lados e o ângulo oposto a um deles"]],nt]
+          :[["Lei dos cossenos",["a² = b² + c² − 2bc · cos α","b² = a² + c² − 2ac · cos β","c² = a² + b² − 2ab · cos γ"]],["Para achar o ângulo",["cos α = {b² + c² − a²|2bc}"]],["Quando usar",["os três lados","dois lados e o ângulo entre eles"]],nt]}},
+    fc_seg:{nome:"Segmentos: consecutivos e ponto médio",g:"p",grp:"f",par:[["k","posição de C",0.15,0.85,0.35]],
+      el:[E("ret","reta suporte","",1,FGC.esc),E("vb","pontos A, C, M, B","",1,FGC.esc),E("cons","AC e CB (consecutivos)","",1,FGC.ang),E("m","ponto médio M (marcas iguais)","",1,FGC.ap),E("ab","medida total AB","",1,FGC.ab)],
+      cena:c=>{const A=[0,0,0],B=[6,0,0],Cc=[6*c.k,0,0],M=[3,0,0];return {d2:true,corpos:[],extra:[[-.8,-1.4,0],[6.8,1.2,0]],ref:[3,-5,0],
+        el:{ret:[{s:[[-.8,0,0],[6.8,0,0]],t:"",lw:1.6}],vb:[[A,"A"],[Cc,"C"],[B,"B"]].map(([P,n])=>({p:P,t:n,dx:0,dy:24,al:"c"})),cons:[{s:[[0,.45,0],[Cc[0],.45,0]],t:"x",ref:[3,-5,0],lw:2.6},{s:[[Cc[0],.65,0],[6,.65,0]],t:"y",ref:[3,-5,0],lw:2.6,cor:FGC.apb}],
+          m:[{p:M,t:"M",dx:0,dy:24,al:"c"},{tk:[A,M,2]},{tk:[M,B,2]}],ab:[{s:[[0,-1,0],[6,-1,0]],t:"AB",ref:[3,5,0],lw:1.6},{s:[[0,-.85,0],[0,-1.15,0]],t:"",lw:1.6},{s:[[6,-.85,0],[6,-1.15,0]],t:"",lw:1.6}]}}},
+      f:()=>[["Segmentos consecutivos e colineares",["AC + CB = AB   (x + y = AB)"]],["Ponto médio",["AM = MB = {AB|2}","segmentos com a mesma marca são congruentes (mesma medida)"]],["Como montar a equação",["se AC = 2x + 1, CB = x + 5 e AB = 18:","(2x + 1) + (x + 5) = 18  ⇒  x = 4"]]]},
+    fc_circ:{nome:"Circunferência: raio, corda, diâmetro, secante e tangente",g:"p",grp:"f",par:[],
+      el:[E("O","centro O","O",1,FGC.esc),E("R","raio","R",1,FGC.rai),E("D","diâmetro","D = 2R",0,FGC.dia),E("cor","corda AB","",1,FGC.ab),E("arc","arco AB","",0,FGC.ang),E("sec","reta secante","s",1,FGC.al),E("tg","reta tangente (⊥ ao raio)","t",1,FGC.ap),E("ext","reta exterior","e",0,FGC.apb)],
+      cena:()=>{const O=[0,0,0],R=2,A=fPc(125,R),B=fPc(175,R),T=fPc(-15,R),u=[Math.cos(fR(75)),Math.sin(fR(75)),0],t1=v3.a(T,v3.k(u,-1.7)),t2=v3.a(T,v3.k(u,1.7));
+        return {d2:true,corpos:[{t:"circ2",C:O,R,cor:FGC.esc,fill:.05}],extra:[[-3.2,-2.9,0],[3.4,2.7,0]],ref:[0,0,0],
+          el:{O:[{p:O,dx:-10,dy:-8}],R:[{s:[O,fPc(95,R)],ref:fPc(10,1)}],D:[{s:[fPc(200,R),fPc(20,R)],ref:fPc(110,1),d:14}],cor:[{s:[A,B],t:"corda",ref:O,d:-16},{p:A,t:"A",dx:-6,dy:-8},{p:B,t:"B",dx:-14,dy:4}],arc:[{ca:[O,R,125,175],lw:4.5},{L:fPc(150,R+.55),t:"arco AB",dy:6}],
+            sec:[{s:[[-3.2,-.5,0],[2.6,-2.3,0]],ref:[3,3,0],lw:2.2,d:12}],tg:[{s:[t1,t2],ref:O,lw:2.2},{s:[O,T],t:"",lw:1.4,tr:true},{r:[T,t2,O],tam:10},{p:T,t:"T",dx:-12,dy:16}],ext:[{s:[[-3,2.55,0],[2.2,2.55,0]],ref:O,lw:2}]}}},
+      f:()=>[["Elementos",["raio: R   ·   diâmetro: D = 2R","corda: segmento com as duas pontas na circunferência","o diâmetro é a maior corda"]],["Comprimento e área",["C = 2πR","A = πR²"]],["Reta e circunferência (d = distância do centro à reta)",["secante: d < R  (2 pontos em comum)","tangente: d = R  (1 ponto)","exterior: d > R  (nenhum ponto)","a tangente é perpendicular ao raio em T"]]]},
+    fc_ang:{nome:"Ângulos na circunferência",g:"p",grp:"f",opts:[["ca","Ângulo",[["cent","central"],["insc","inscrito (e central)"],["mesmo","inscritos no mesmo arco"],["semi","inscrito na semicircunferência"],["segm","de segmento (tangente e corda)"],["exin","excêntrico interior"],["exex","excêntrico exterior (duas secantes)"],["tgsec","excêntrico exterior (tangente e secante)"],["duastg","excêntrico exterior (duas tangentes)"],["quad","quadrilátero inscrito"]]]],par:[["k","tamanho do arco",0,1,0.45]],
+      el:[E("O","centro O","O",1,FGC.esc),E("ang","ângulo α","α",1,FGC.ang),E("arc","arcos que ele enxerga","",1,FGC.apb),E("lin","lados do ângulo (cordas, secantes, tangente)","",1,FGC.al),E("cen","ângulo central para comparar","",1,FGC.ap),E("vb","nomes dos pontos","",1,FGC.esc)],
+      cena:c=>fCircAng(c),f:c=>fCircAngF(c)},
+    fc_pot:{nome:"Relações métricas na circunferência (cordas, secantes, tangente)",g:"p",grp:"f",opts:[["pp","Caso",[["cordas","duas cordas"],["sec","duas secantes"],["tg","secante e tangente"]]]],par:[["k","posição do ponto P",0,1,0.5]],
+      el:[E("vb","nomes dos pontos","",1,FGC.esc),E("s1","primeiro par (PA e PB)","",1,FGC.ang),E("s2","segundo par (PC e PD)","",1,FGC.apb),E("O","centro","",0,FGC.esc)],
+      cena:c=>fPot(c),
+      f:c=>c.pp==="cordas"?[["Duas cordas que se cortam em P",["PA · PB = PC · PD"]],["Lembrete",["produto dos dois pedaços de uma corda = produto dos pedaços da outra"]]]
+        :c.pp==="sec"?[["Duas secantes a partir de P",["PA · PB = PC · PD","(parte de fora) · (secante inteira), nas duas"]]]
+        :[["Secante e tangente a partir de P",["PT² = PA · PB","(tangente)² = (parte de fora) · (secante inteira)"]]]}
+  });
+  function fRotS(on,S){if(!on)return S;const ref=S.el&&S.el.vb?null:null;const A=S.corpos[0].V,Cc=A[2],Ap=A[0],t=-Math.atan2(Ap[1]-Cc[1],Ap[0]-Cc[0]),co=Math.cos(t),si=Math.sin(t);
+    const rot=v=>[Cc[0]+(v[0]-Cc[0])*co-(v[1]-Cc[1])*si,Cc[1]-((v[0]-Cc[0])*si+(v[1]-Cc[1])*co),v[2]];const ehP=v=>Array.isArray(v)&&v.length===3&&v.every(n=>typeof n==="number");
+    const anda=o=>{if(Array.isArray(o))return ehP(o)?rot(o):o.map(anda);if(o&&typeof o==="object"){const r={};for(const k in o)r[k]=anda(o[k]);return r}return o};return anda(S)}
+  function fAngInt(V,P,Q){const t1=fAng(v3.s(P,V)),t2=fAng(v3.s(Q,V)),d=fM360(t2-t1);return d<=180?[t1,t1+d]:[t2,t2+360-d]}
+  function fAngTipo(c){return c.at==="re"?90:c.at==="ra"?180:c.at==="ob"?95+c.k*80:10+c.k*75}
+  function fParAng(c){const T=c.pt==="comp"?90:c.pt==="sup"?180:360,lo=T===360?30:8,hi=T===360?320:T-8;return [lo+(hi-lo)*c.k,T]}
+  function fParPar(dp){return {corr:[[1,5],[2,6]],ai:[[3,5],[4,6]],ae:[[1,7],[2,8]],ci:[[3,6],[4,5]],ce:[[1,8],[2,7]]}[dp]||[[],[]]}
+  function fCircAng(c){const O=[0,0,0],R=2,k=c.k,base={corpos:[{t:"circ2",C:O,R,cor:FGC.esc,fill:.05}],d2:true,extra:[[-2.3,-2.3,0],[2.3,2.3,0]],ref:[0,0,0]},el={O:[{p:O,dx:-12,dy:-6}]};
+    if(c.ca==="cent"||c.ca==="insc"){const phi=40+k*120,A=fPc(-phi/2,R),B=fPc(phi/2,R),V=fPc(180,R);el.arc=[{ca:[O,R,-phi/2,phi/2],lw:4.5},{L:fPc(0,R+.42),t:"arco AB",al:"",dx:-4,dy:6}];
+      el.vb=[{p:A,t:"A",dx:12,dy:16,al:""},{p:B,t:"B",dx:12,dy:-6,al:""}];
+      if(c.ca==="cent"){el.lin=[{s:[O,A],t:"",lw:2.4},{s:[O,B],t:"",lw:2.4}];el.ang=[{ang:[O,-phi/2,phi/2,34],a:.2}]}
+      else{el.lin=[{s:[V,A],t:"",lw:2.4},{s:[V,B],t:"",lw:2.4}];el.ang=[{arc:[V,A,B,46],t:undefined}];el.vb.push({p:V,t:"V",dx:-14,dy:4});el.cen=[{s:[O,A],t:"",lw:1.4,tr:true},{s:[O,B],t:"",lw:1.4,tr:true},{ang:[O,-phi/2,phi/2,26],t:"2α",lw:1.4}]}}
+    else if(c.ca==="semi"){const A=[-R,0,0],B=[R,0,0],V=fPc(25+k*130,R);el.lin=[{s:[A,B],t:"",lw:2},{s:[V,A],t:"",lw:2.4},{s:[V,B],t:"",lw:2.4}];el.ang=[{r:[V,A,B],tam:14}];el.arc=[{ca:[O,R,180,360],lw:4.5}];
+      el.vb=[{p:A,t:"A",dx:-14,dy:4},{p:B,t:"B",dx:14,dy:4,al:""},{p:V,t:"V",dx:0,dy:-12,al:"c"}]}
+    else if(c.ca==="segm"){const phi=40+k*120,A=fPc(-90,R),B=fPc(-90+phi,R),T1=[-2.6,-R,0],T2=[2.6,-R,0];el.lin=[{s:[T1,T2],t:"",lw:2.4},{s:[A,B],t:"",lw:2.4},{L:T2,t:"t",dx:-6,dy:-10}];
+      el.ang=[{arc:[A,T2,B,40],t:undefined}];el.arc=[{ca:[O,R,-90,-90+phi],lw:4.5}];el.vb=[{p:A,t:"A",dx:0,dy:24,al:"c"},{p:B,t:"B",dx:14,dy:4,al:""}];el.cen=[{s:[O,A],t:"",lw:1.4,tr:true},{s:[O,B],t:"",lw:1.4,tr:true},{ang:[O,-90,-90+phi,24],t:"2α",lw:1.4}];
+      base.extra=[[-2.7,-2.4,0],[2.7,2.3,0]]}
+    else if(c.ca==="exin"){const p1=40+k*80,p2=60,A=fPc(180-p1/2,R),B=fPc(180+p1/2,R),Cc=fPc(-p2/2,R),D=fPc(p2/2,R),P=fInt(A,Cc,B,D);
+      el.lin=[{s:[A,Cc],t:"",lw:2.4},{s:[B,D],t:"",lw:2.4}];el.ang=[{arc:[P,A,B,30],t:undefined}];el.arc=[{ca:[O,R,180-p1/2,180+p1/2],lw:4.5},{ca:[O,R,-p2/2,p2/2],lw:4.5}];
+      el.vb=[{p:A,t:"A",dx:-12,dy:-4},{p:B,t:"B",dx:-12,dy:14},{p:Cc,t:"C",dx:12,dy:16,al:""},{p:D,t:"D",dx:12,dy:-4,al:""},{p:P,t:"P",dx:4,dy:-10,al:""}];el.O=[]}
+    else if(c.ca==="mesmo"){const phi=40+k*100,A=fPc(-phi/2,R),B=fPc(phi/2,R),Vs=[150,190,230].map(g=>fPc(g,R)),cs=[FGC.ang,FGC.ap,FGC.al];el.arc=[{ca:[O,R,-phi/2,phi/2],lw:4.5},{L:fPc(0,R+.42),t:"arco AB",al:"",dx:-4,dy:6}];
+      el.lin=Vs.flatMap((V,i)=>[{s:[V,A],t:"",lw:2,cor:cs[i]},{s:[V,B],t:"",lw:2,cor:cs[i]}]);el.ang=Vs.map((V,i)=>({arc:[V,A,B,34],cor:cs[i]}));el.vb=[{p:A,t:"A",dx:12,dy:16,al:""},{p:B,t:"B",dx:12,dy:-6,al:""}].concat(Vs.map((V,i)=>({p:V,t:"V_"+(i+1),dx:-14,dy:4})));
+      el.cen=[{ang:[O,-phi/2,phi/2,24],t:"2α",lw:1.4},{s:[O,A],t:"",lw:1.2,tr:true},{s:[O,B],t:"",lw:1.2,tr:true}]}
+    else if(c.ca==="quad"){const V=[200,300+k*30,20,110-k*20].map(g=>fPc(g,R)),[A,B,Cc,D]=V;el.lin=[{f:V,a:.07},...V.map((P,i)=>({s:[P,V[(i+1)%4]],t:"",lw:2.4}))];
+      el.ang=[{arc:[A,B,D,30],t:"α"},{arc:[Cc,D,B,30],t:"β"}];el.vb=V.map((P,i)=>{const d=v3.n(P);return {p:P,t:"ABCD"[i],dx:d[0]*16,dy:-d[1]*16+5,al:"c"}});el.cen=[{s:[A,Cc],t:"",lw:1.2,tr:true},{s:[B,D],t:"",lw:1.2,tr:true}];el.arc=[]}
+    else if(c.ca==="tgsec"||c.ca==="duastg"){const P=[-4.2-k*1.2,0,0],d=fLen(O,P),bt=Math.acos(R/d),T1=[R*Math.cos(Math.PI-bt),R*Math.sin(Math.PI-bt),0],T2=[T1[0],-T1[1],0];
+      if(c.ca==="duastg"){el.lin=[{s:[P,v3.a(P,v3.k(v3.s(T1,P),1.25))],t:"",lw:2.4},{s:[P,v3.a(P,v3.k(v3.s(T2,P),1.25))],t:"",lw:2.4},{r:[T1,P,O],tam:9},{r:[T2,P,O],tam:9}];el.ang=[{arc:[P,T1,T2,46]}];
+        el.arc=[{ca:[O,R,fAng(T1),360-fAng(T1)],lw:4.5},{ca:[O,R,-fAng(T1),fAng(T1)],lw:2,tr:true}];el.vb=[{p:T1,t:"A",dx:-4,dy:-10},{p:T2,t:"B",dx:-4,dy:22},{p:P,t:"P",dx:-12,dy:4}];el.cen=[{s:[O,T1],t:"",lw:1.2,tr:true},{s:[O,T2],t:"",lw:1.2,tr:true}]}
+      else{const u=v3.n(v3.s(fPc(-35,R),P)),[C1,A1]=fLC(P,u,R);el.lin=[{s:[P,v3.a(P,v3.k(v3.s(T1,P),1.25))],t:"",lw:2.4},{s:[P,A1],t:"",lw:2.4},{r:[T1,P,O],tam:9}];el.ang=[{arc:[P,T1,A1,46]}];
+        el.arc=[{ca:[O,R,fAng(A1),fAng(T1)],lw:4.5},{ca:[O,R,fAng(T1),fM360(fAng(C1))],lw:4.5}];el.vb=[{p:T1,t:"T",dx:-4,dy:-10},{p:A1,t:"A",dx:12,dy:16,al:""},{p:C1,t:"C",dx:-4,dy:22},{p:P,t:"P",dx:-12,dy:4}];el.cen=[{s:[O,T1],t:"",lw:1.2,tr:true}]}
+      base.extra=[[P[0]-.3,-2.3,0],[2.3,2.3,0]]}
+    else{const dl=6+k*14,P=[-4.2,0,0],u1=[Math.cos(fR(dl)),Math.sin(fR(dl)),0],u2=[Math.cos(fR(-dl)),Math.sin(fR(-dl)),0],[C1,A1]=fLC(P,u1,R),[D1,B1]=fLC(P,u2,R);
+      el.lin=[{s:[P,A1],t:"",lw:2.4},{s:[P,B1],t:"",lw:2.4}];el.ang=[{arc:[P,A1,B1,46],t:undefined}];el.arc=[{ca:[O,R,fAng(B1),fAng(A1)],lw:4.5},{ca:[O,R,fAng(C1),fM360(fAng(D1))],lw:4.5}];
+      el.vb=[{p:A1,t:"A",dx:6,dy:-8,al:""},{p:B1,t:"B",dx:6,dy:18,al:""},{p:C1,t:"C",dx:-4,dy:-10},{p:D1,t:"D",dx:-4,dy:20},{p:P,t:"P",dx:-12,dy:4}];base.extra=[[-4.5,-2.3,0],[2.3,2.3,0]]}
+    return Object.assign(base,{el})}
+  function fCircAngF(c){const k=c.k;
+    if(c.ca==="cent"){const phi=fG(40+k*120);return [["Ângulo central",["vértice no centro O","α = arco AB",`aqui: arco AB = ${phi}°  ⇒  α = ${phi}°`]]]}
+    if(c.ca==="insc"){const phi=fG(40+k*120);return [["Ângulo inscrito",["vértice V na circunferência","α = {arco AB|2}",`aqui: arco AB = ${phi}°  ⇒  α = ${fN(phi/2)}°`]],["Comparando",["o inscrito vale a metade do central que enxerga o mesmo arco","inscritos no mesmo arco são iguais"]]]}
+    if(c.ca==="semi")return [["Inscrito na semicircunferência",["AB é diâmetro (arco de 180°)","α = {180°|2} = 90°","todo triângulo inscrito com um lado no diâmetro é retângulo"]]];
+    if(c.ca==="segm"){const phi=fG(40+k*120);return [["Ângulo de segmento",["formado por uma tangente e uma corda, com vértice na circunferência","α = {arco AB|2}",`aqui: arco AB = ${phi}°  ⇒  α = ${fN(phi/2)}°`]]]}
+    if(c.ca==="exin"){const p1=fG(40+k*80);return [["Excêntrico interior",["vértice P dentro da circunferência","α = {arco AB + arco CD|2}",`aqui: {${p1}° + 60°|2} = ${fN((p1+60)/2)}°`]]]}
+    if(c.ca==="mesmo"){const phi=fG(40+k*100);return [["Inscritos no mesmo arco",["todos os ângulos inscritos que enxergam o mesmo arco são iguais","α = {arco AB|2}",`aqui: {${phi}°|2} = ${fN(phi/2)}°`]]]}
+    if(c.ca==="quad")return [["Quadrilátero inscrito",["ângulos opostos são suplementares","α + β = 180°   (Â + Ĉ = 180°  e  B̂ + D̂ = 180°)"]],["Por quê",["2α + 2β = 360° (os dois arcos formam a volta)  ⇒  α + β = 180°"]]];
+    if(c.ca==="duastg"||c.ca==="tgsec"){const R=2,P=[-4.2-k*1.2,0,0],d=fLen([0,0,0],P),bt=Math.acos(R/d),aT=180-bt*180/Math.PI;
+      if(c.ca==="duastg"){const menor=2*(180-aT),maior=360-menor;return [["Duas tangentes",["α = {arco maior − arco menor|2}","= 180° − arco menor",`aqui: {${fG(maior)}° − ${fG(menor)}°|2} = ${fN((maior-menor)/2)}°`]],["Também",["PA = PB (segmentos tangentes iguais)"]]]}
+      const u=v3.n(v3.s(fPc(-35,R),P)),[C1,A1]=fLC(P,u,R),far=fM360(aT-fAng(A1)),near=fM360(fAng(C1))-aT;return [["Tangente e secante",["α = {arco TA − arco TC|2}",`aqui: {${fG(far)}° − ${fG(near)}°|2} = ${fN((far-near)/2)}°`]],["Relação métrica (mesma figura)",["PT² = PC · PA"]]]}
+    const dl=6+k*14,R=2,P=[-4.2,0,0],[C1,A1]=fLC(P,[Math.cos(fR(dl)),Math.sin(fR(dl)),0],R),AB=2*fAng(A1),CD=360-2*fM360(fAng(C1));
+    return [["Excêntrico exterior",["vértice P fora da circunferência","α = {arco AB − arco CD|2}",`aqui: {${fG(AB)}° − ${fG(CD)}°|2} = ${fN((AB-CD)/2)}°`]],["Vale também",["para duas tangentes ou uma tangente e uma secante"]]]}
+  function fPot(c){const O=[0,0,0],R=2,k=c.k,el={O:[{p:O,dx:-10,dy:-6}]},base={d2:true,corpos:[{t:"circ2",C:O,R,cor:FGC.esc,fill:.05}],ref:[0,0,0]};
+    if(c.pp==="cordas"){const P=[-.9+1.4*k,.2,0],u1=[Math.cos(fR(25)),Math.sin(fR(25)),0],u2=[Math.cos(fR(115)),Math.sin(fR(115)),0],[A,B]=fLC(P,u1,R),[Cc,D]=fLC(P,u2,R);
+      el.s1=[{s:[P,A],t:"",lw:3.6},{s:[P,B],t:"",lw:3.6,cor:FGC.ap}];el.s2=[{s:[P,Cc],t:"",lw:3.6},{s:[P,D],t:"",lw:3.6,cor:FGC.al}];
+      el.vb=[[A,"A"],[B,"B"],[Cc,"C"],[D,"D"]].map(([Q,n])=>{const d=v3.n(Q);return {p:Q,t:n,dx:d[0]*16,dy:-d[1]*16+5,al:"c"}}).concat([{p:P,t:"P",dx:8,dy:-8,al:""}]);base.extra=[[-2.3,-2.3,0],[2.3,2.3,0]]}
+    else{const P=[2.9+1.2*k,.3,0],T=null;const u1=v3.n(v3.s(fPc(150,R),P)),[B,A]=fLC(P,u1,R);
+      el.s1=[{s:[P,A],t:"",lw:2.4},{s:[P,B],t:"",lw:4.2,cor:FGC.ap}];el.vb=[{p:A,t:"A",dx:-12,dy:-4},{p:B,t:"B",dx:2,dy:-10,al:""},{p:P,t:"P",dx:14,dy:4,al:""}];
+      if(c.pp==="sec"){const u2=v3.n(v3.s(fPc(235,R),P)),[Cc,D]=fLC(P,u2,R);el.s2=[{s:[P,D],t:"",lw:2.4},{s:[P,Cc],t:"",lw:4.2,cor:FGC.al}];el.vb.push({p:D,t:"D",dx:-12,dy:14},{p:Cc,t:"C",dx:2,dy:20,al:""})}
+      else{const d=fLen(O,P),bt=Math.acos(R/d),th=Math.atan2(P[1],P[0])-bt,Tt=[R*Math.cos(th),R*Math.sin(th),0];el.s2=[{s:[P,Tt],t:"",lw:4.2},{r:[Tt,P,O],tam:9},{s:[O,Tt],t:"",lw:1.2,tr:true}];el.vb.push({p:Tt,t:"T",dx:4,dy:20,al:""})}
+      base.extra=[[-2.3,-2.3,0],[P[0]+.4,2.3,0]]}
+    return Object.assign(base,{el})}
+  // ===== modelos de exercício (lei dos senos, lei dos cossenos, Pitágoras, relações métricas) =====
+  const fTx=(c,k,pad)=>(c.el&&c.el[k]&&c.el[k].txt)||pad,fQ=t=>/^[\wÀ-ÿα-ωΑ-Ω,.]+$/.test(t)?t+"²":"("+t+")²";
+  const fGc=(A,B,C)=>[(A[0]+B[0]+C[0])/3,(A[1]+B[1]+C[1])/3,0];
+  const fCirc3=(A,B,C)=>{const sq=q=>q[0]*q[0]+q[1]*q[1],d=2*(A[0]*(B[1]-C[1])+B[0]*(C[1]-A[1])+C[0]*(A[1]-B[1]));const O=[(sq(A)*(B[1]-C[1])+sq(B)*(C[1]-A[1])+sq(C)*(A[1]-B[1]))/d,(sq(A)*(C[0]-B[0])+sq(B)*(A[0]-C[0])+sq(C)*(B[0]-A[0]))/d,0];return [O,fLen(O,A)]};
+  const fBlob=(C,rx,ry,n)=>{const V=[];for(let k=0;k<n;k++){const t=k/n*2*Math.PI,w=1+.07*Math.sin(3*t+.7)+.05*Math.cos(5*t);V.push([C[0]+rx*w*Math.cos(t),C[1]+ry*w*Math.sin(t),0])}return V};
+  const AGUA="#74c0fc",FM_REM=["Lembrete",["sen 30° = {1|2}  ·  sen 45° = {√[2]|2}  ·  sen 60° = {√[3]|2}","cos 30° = {√[3]|2}  ·  cos 45° = {√[2]|2}  ·  cos 60° = {1|2}","sen(180° − x) = sen x   ·   cos 120° = −{1|2}"]];
+  Object.assign(FG_TIPOS,{
+    fm_lal:{nome:"Modelo · dois lados e o ângulo entre eles (lei dos cossenos)",g:"p",grp:"f",par:[["t","ângulo do vértice B",0,1,0.25],["k","lado AB ÷ lado BC",0.4,1.2,0.65]],
+      el:[E("vb","vértices","",1,FGC.esc),E("l1","lado AB","5",1,FGC.ab),E("l2","lado BC","8",1,FGC.apb),E("a1","ângulo B (entre os lados)","60°",1,FGC.ang),E("x","lado procurado AC","x",1,FGC.dia)],
+      cena:c=>{const th=40+c.t*100,B=[0,0,0],Cc=[5,0,0],A=fPc(th,5*c.k),G=fGc(A,B,Cc);return {d2:true,corpos:[{t:"pol2",V:[A,B,Cc],cor:FGC.esc,fill:.07}],ref:G,
+        el:{vb:[{L:A,t:"A",dy:-12},{L:B,t:"B",dx:-14,dy:14},{L:Cc,t:"C",dx:14,dy:14}],l1:[{s:[B,A],ref:G,lw:3}],l2:[{s:[B,Cc],ref:G,lw:3}],a1:[{arc:[B,Cc,A,34]}],x:[{s:[A,Cc],ref:G,lw:4.2}]}}},
+      f:c=>{const a=fTx(c,"l1","5"),b=fTx(c,"l2","8"),g=fTx(c,"a1","60°"),x=fTx(c,"x","x");return [["Lei dos cossenos",["o ângulo dado fica entre os dois lados conhecidos",`${fQ(x)} = ${fQ(a)} + ${fQ(b)} − 2 · ${a} · ${b} · cos ${g}`]],["Depois",["resolva e tire a raiz (só a positiva: é uma medida)"]],FM_REM]}},
+    fm_iso:{nome:"Modelo · isósceles: lados iguais e ângulo do vértice (lei dos cossenos)",g:"p",grp:"f",par:[["k","ângulo do vértice A",0,1,0.2]],
+      el:[E("vb","vértices","",1,FGC.esc),E("l","lados iguais AB = AC","10",1,FGC.ab),E("a1","ângulo do vértice A","30°",1,FGC.ang),E("x","base BC (procurada)","x",1,FGC.dia),E("h","altura (outro caminho)","h",0,FGC.alt)],
+      cena:c=>{const ph=24+c.k*126,s=Math.sin(fR(ph/2)),co=Math.cos(fR(ph/2)),A=[0,4*co,0],B=[-4*s,0,0],Cc=[4*s,0,0],G=fGc(A,B,Cc);return {d2:true,corpos:[{t:"pol2",V:[A,B,Cc],cor:FGC.esc,fill:.07}],ref:G,
+        el:{vb:[{L:A,t:"A",dy:-12},{L:B,t:"B",dx:-14,dy:14},{L:Cc,t:"C",dx:14,dy:14}],l:[{s:[A,B],ref:G,lw:3},{s:[A,Cc],ref:G,lw:3},{tk:[A,B,1]},{tk:[A,Cc,1]}],a1:[{arc:[A,B,Cc,30]}],x:[{s:[B,Cc],ref:G,lw:4.2}],
+          h:[{s:[A,[0,0,0]],ref:Cc,d:12,lw:2,tr:true},{r:[[0,0,0],Cc,A],tam:10}]}}},
+      f:c=>{const l=fTx(c,"l","10"),g=fTx(c,"a1","30°"),x=fTx(c,"x","x");return [["Lei dos cossenos",[`${fQ(x)} = ${fQ(l)} + ${fQ(l)} − 2 · ${l} · ${l} · cos ${g}`]],["Ângulos da base",["iguais: {180° − Â|2}"]],["Outro caminho (altura)",["a altura divide a base ao meio","{x|2} = "+l+" · sen({Â|2})"]],FM_REM]}},
+    fm_lll:{nome:"Modelo · três lados → um ângulo (lei dos cossenos)",g:"p",grp:"f",par:[["t","topo (posição)",0.1,0.9,0.3],["h","altura",0.5,1.4,0.85]],
+      el:[E("vb","vértices","",1,FGC.esc),E("la","lado a = BC","7",1,FGC.ab),E("lb","lado b = AC","5",1,FGC.apb),E("lc","lado c = AB","8",1,FGC.al),E("a1","ângulo procurado (em A)","α",1,FGC.dia)],
+      cena:c=>{const B=[0,0,0],Cc=[5,0,0],A=[5*c.t,3.3*c.h,0],G=fGc(A,B,Cc);return {d2:true,corpos:[{t:"pol2",V:[A,B,Cc],cor:FGC.esc,fill:.07}],ref:G,
+        el:{vb:[{L:A,t:"A",dy:-12},{L:B,t:"B",dx:-14,dy:14},{L:Cc,t:"C",dx:14,dy:14}],la:[{s:[B,Cc],ref:G,lw:3}],lb:[{s:[A,Cc],ref:G,lw:3}],lc:[{s:[A,B],ref:G,lw:3}],a1:[{ang:[A,...fAngInt(A,B,Cc),30],a:.25}]}}},
+      f:c=>{const a=fTx(c,"la","7"),b=fTx(c,"lb","5"),cc=fTx(c,"lc","8"),al=fTx(c,"a1","α");return [["Lei dos cossenos (para o ângulo)",[`${fQ(a)} = ${fQ(b)} + ${fQ(cc)} − 2 · ${b} · ${cc} · cos ${al}`,`cos ${al} = {${fQ(b)} + ${fQ(cc)} − ${fQ(a)}|2 · ${b} · ${cc}}`]],["O sinal do cosseno diz o tipo",["cos > 0: agudo   ·   cos = 0: reto   ·   cos < 0: obtuso"]],FM_REM]}},
+    fm_aal:{nome:"Modelo · dois ângulos e um lado (lei dos senos)",g:"p",grp:"f",par:[["t","topo (posição)",0.1,0.9,0.3],["h","altura",0.5,1.4,0.8]],
+      el:[E("vb","vértices","",1,FGC.esc),E("a1","ângulo B","45°",1,FGC.ang),E("a2","ângulo C","30°",1,FGC.apb),E("l1","lado conhecido AB (oposto a C)","10",1,FGC.ab),E("x","lado procurado AC (oposto a B)","x",1,FGC.dia),E("a3","3º ângulo (A)","",0,FGC.al)],
+      cena:c=>{const B=[0,0,0],Cc=[5,0,0],A=[5*c.t,3.3*c.h,0],G=fGc(A,B,Cc);return {d2:true,corpos:[{t:"pol2",V:[A,B,Cc],cor:FGC.esc,fill:.07}],ref:G,
+        el:{vb:[{L:A,t:"A",dy:-12},{L:B,t:"B",dx:-14,dy:14},{L:Cc,t:"C",dx:14,dy:14}],a1:[{arc:[B,Cc,A,32]}],a2:[{arc:[Cc,A,B,32]}],a3:[{arc:[A,B,Cc,28],t:"Â"}],l1:[{s:[A,B],ref:G,lw:3}],x:[{s:[A,Cc],ref:G,lw:4.2}]}}},
+      f:c=>{const b=fTx(c,"a1","45°"),cc=fTx(c,"a2","30°"),l=fTx(c,"l1","10"),x=fTx(c,"x","x");return [["Lei dos senos (lado ÷ seno do ângulo oposto)",[`{${x}|sen ${b}} = {${l}|sen ${cc}}`]],["Se precisar do 3º ângulo",["Â = 180° − (B̂ + Ĉ)"]],["Para isolar x",["multiplique cruzado e divida pelo seno"]],FM_REM]}},
+    fm_raio:{nome:"Modelo · lado e ângulo oposto → raio da circunscrita (lei dos senos)",g:"p",grp:"f",par:[["t","topo (posição)",0.1,0.9,0.4],["h","altura",0.5,1.4,0.95]],
+      el:[E("vb","vértices","",1,FGC.esc),E("l1","lado BC","10",1,FGC.ab),E("a1","ângulo oposto A","60°",1,FGC.ang),E("circ","circunferência circunscrita","",1,FGC.ap),E("R","raio","R",1,FGC.dia)],
+      cena:c=>{const B=[0,0,0],Cc=[5,0,0],A=[5*c.t,3.3*c.h,0],G=fGc(A,B,Cc),[O,R]=fCirc3(A,B,Cc);return {d2:true,corpos:[{t:"pol2",V:[A,B,Cc],cor:FGC.esc,fill:.07}],extra:[[O[0]-R,O[1]-R,0],[O[0]+R,O[1]+R,0]],ref:G,
+        el:{vb:[{L:A,t:"A",dy:-12},{L:B,t:"B",dx:-14,dy:14},{L:Cc,t:"C",dx:14,dy:14}],l1:[{s:[B,Cc],ref:A,lw:4}],a1:[{arc:[A,B,Cc,30]}],circ:[{circ:[O,R]},{p:O,t:"O",dx:12,dy:16,al:""}],R:[{s:[O,Cc],ref:B,lw:2.4}]}}},
+      f:c=>{const l=fTx(c,"l1","10"),a=fTx(c,"a1","60°");return [["Lei dos senos com o raio",[`{${l}|sen ${a}} = 2R`,`R = {${l}|2 · sen ${a}}`]],FM_REM]}},
+    fm_dist:{nome:"Modelo · distância inacessível (lago, rio, ilha)",g:"p",grp:"f",opts:[["cen","Cenário",[["lago","lago (A e B nas margens)"],["rio","rio (ponte AB)"],["ilha","ilha vista da praia"]]]],par:[],
+      el:[E("vb","pontos","",1,FGC.esc),E("cen","cenário (água)","",1,AGUA),E("l1","distância medida","d",1,FGC.ab),E("a1","1º ângulo medido","α",1,FGC.ang),E("a2","2º ângulo medido","β",1,FGC.apb),E("x","distância procurada","x",1,FGC.dia)],
+      cena:c=>{let A,B,Cc,el={};
+        if(c.cen==="lago"){A=[0,0,0];B=[3.6,.5,0];Cc=[1.4,-3,0];const M=v3.m(A,B);el={cen:[{f:fBlob(M,1.95,1.05,48),a:.35}],vb:[{L:A,t:"A",dx:-14,dy:6},{L:B,t:"B",dx:14,dy:6},{L:Cc,t:"C",dy:24}],
+          l1:[{s:[A,Cc],ref:B,lw:3}],a1:[{arc:[A,B,Cc,30]}],a2:[{arc:[Cc,A,B,34]}],x:[{s:[A,B],ref:Cc,lw:3.6,tr:true}]}}
+        else if(c.cen==="rio"){B=[0,0,0];Cc=[3.4,0,0];A=[0,2.9,0];el={cen:[{f:[[-1.2,.35,0],[4.6,.35,0],[4.6,2.55,0],[-1.2,2.55,0]],a:.3},{s:[[-1.2,.35,0],[4.6,.35,0]],t:"",lw:1.4,cor:AGUA},{s:[[-1.2,2.55,0],[4.6,2.55,0]],t:"",lw:1.4,cor:AGUA}],
+          vb:[{L:A,t:"A",dx:-14,dy:-4},{L:B,t:"B",dx:-14,dy:14},{L:Cc,t:"P",dx:14,dy:14}],l1:[{s:[B,Cc],ref:A,lw:3}],a1:[{arc:[Cc,A,B,34]}],a2:[{arc:[A,B,Cc,30]}],x:[{s:[A,B],ref:Cc,lw:3.6,tr:true}]}}
+        else{A=[0,0,0];Cc=[2.4,0,0];B=[3.6,2.8,0];el={cen:[{f:[[-1,.15,0],[5,.15,0],[5,3.6,0],[-1,3.6,0]],a:.22},{f:fBlob(B,.55,.32,24),a:.9,cor:"#b08968"},{s:[[-1,.15,0],[5,.15,0]],t:"",lw:1.4,cor:AGUA}],
+          vb:[{L:A,t:"C",dx:-12,dy:16},{L:Cc,t:"D",dx:6,dy:20},{L:B,t:"B",dx:22,dy:-20,al:"c"}],l1:[{s:[A,Cc],ref:B,lw:3}],a1:[{arc:[A,Cc,B,34]}],a2:[{arc:[Cc,B,A,24]}],x:[{s:[Cc,B],ref:A,lw:3.6,tr:true}]}}
+        return {d2:true,corpos:[{t:"pol2",V:[A,B,Cc],cor:FGC.esc,fill:.04}],extra:c.cen==="lago"?fBlob(v3.m(A,B),2,1.1,12):c.cen==="rio"?[[-1.2,0,0],[4.6,2.9,0]]:[[-1,0,0],[5,3.6,0]],ref:fGc(A,B,Cc),el}},
+      f:c=>{const d=fTx(c,"l1","d"),a=fTx(c,"a1","α"),b=fTx(c,"a2","β"),x=fTx(c,"x","x");
+        const op=c.cen==="lago"?["o ângulo oposto a x é o do observador (em C)","o ângulo oposto a d é o do ponto B",`B̂ = 180° − (${a} + ${b})`,`{${x}|sen ${b}} = {${d}|sen B̂}`]
+          :c.cen==="rio"?["x (a ponte) fica oposta ao ângulo medido em P","d fica oposta ao ângulo medido em A",`{${x}|sen ${a}} = {${d}|sen ${b}}`]
+          :["o ângulo em D é externo à praia (obtuso)",`B̂ = 180° − (${a} + ${b})`,`{${x}|sen ${a}} = {${d}|sen B̂}`];
+        return [["Monte o triângulo",["1) marque a distância medida e os dois ângulos","2) ache o 3º ângulo: a soma é 180°","3) lei dos senos: lado ÷ seno do ângulo oposto"]],["Neste cenário",op],FM_REM]}},
+    fm_cev:{nome:"Modelo · triângulo com ceviana (dois triângulos)",g:"p",grp:"f",par:[["k","posição de P sobre AC",0.2,0.8,0.55],["t","topo (posição)",0.2,0.8,0.5]],
+      el:[E("vb","vértices A, B, C, P","",1,FGC.esc),E("cev","segmento BP","z",1,FGC.dia),E("a1","ângulo A","30°",1,FGC.ang),E("a2","ângulo PBC","45°",1,FGC.apb),E("a3","ângulo C","",0,FGC.al),E("l1","lado BC","2",1,FGC.ab),E("iso","lados iguais AB = AC","",1,FGC.esc),E("tri","triângulo menor PBC","",0,FGC.ap)],
+      cena:c=>{const B=[0,0,0],Cc=[3,0,0],A=[3*c.t,5,0],P=v3.m(A,Cc,c.k),G=fGc(A,B,Cc);return {d2:true,corpos:[{t:"pol2",V:[A,B,Cc],cor:FGC.esc,fill:.06}],ref:G,
+        el:{vb:[{L:A,t:"A",dy:-12},{L:B,t:"B",dx:-14,dy:14},{L:Cc,t:"C",dx:14,dy:14},{L:P,t:"P",dx:14,dy:4}],cev:[{s:[B,P],ref:Cc,lw:3.4}],a1:[{arc:[A,B,Cc,34]}],a2:[{arc:[B,Cc,P,36]}],a3:[{arc:[Cc,P,B,28],t:"Ĉ"}],
+          l1:[{s:[B,Cc],ref:A,lw:3}],iso:[{tk:[A,B,1]},{tk:[A,Cc,1]}],tri:[{f:[P,B,Cc],a:.22}]}}},
+      f:c=>{const a=fTx(c,"a1","30°"),b=fTx(c,"a2","45°"),l=fTx(c,"l1","2"),z=fTx(c,"cev","z");return [["Estratégia",["divida em dois triângulos: ABC e PBC","1) no ΔABC isósceles: B̂ = Ĉ = {180° − "+a+"|2}","2) no ΔPBC: P̂ = 180° − ("+b+" + Ĉ)",`3) lei dos senos no ΔPBC: {${z}|sen Ĉ} = {${l}|sen P̂}`]],FM_REM]}},
+    fm_ret:{nome:"Modelo · Pitágoras no retângulo (diagonal)",g:"p",grp:"f",par:[["h","altura ÷ largura",0.3,1.2,0.55]],
+      el:[E("vb","vértices","",0,FGC.esc),E("b","largura","b",1,FGC.ab),E("h","altura","h",1,FGC.alt),E("d","diagonal","d",1,FGC.dia),E("ret","ângulo reto","",1,FGC.esc),E("tri","triângulo retângulo destacado","",1,FGC.ap)],
+      cena:c=>{const w=4,h=4*c.h,A=[0,0,0],B=[w,0,0],Cc=[w,h,0],D=[0,h,0],G=[w/2,h/2,0];return {d2:true,corpos:[{t:"pol2",V:[A,B,Cc,D],cor:FGC.esc,fill:.05}],ref:G,
+        el:{vb:[{L:A,t:"A",dx:-12,dy:16},{L:B,t:"B",dx:12,dy:16},{L:Cc,t:"C",dx:12,dy:-6},{L:D,t:"D",dx:-12,dy:-6}],b:[{s:[A,B],ref:Cc,lw:3}],h:[{s:[B,Cc],ref:A,lw:3}],d:[{s:[A,Cc],ref:B,lw:3.6}],ret:[{r:[B,A,Cc],tam:13}],tri:[{f:[A,B,Cc],a:.18}]}}},
+      f:c=>{const b=fTx(c,"b","b"),h=fTx(c,"h","h"),d=fTx(c,"d","d");return [["Pitágoras no triângulo ABC",[`${fQ(d)} = ${fQ(b)} + ${fQ(h)}`]],["Quadrado de lado ℓ",["d = ℓ√[2]"]],["Exemplo: o portão",["largura 1,20 m e ripa (diagonal) 1,36 m","1,36² = 1,20² + h²  ⇒  h = 0,64 m"]]]}},
+    fm_esc:{nome:"Modelo · escada apoiada na parede (Pitágoras)",g:"p",grp:"f",par:[["k","inclinação da escada",0,1,0.55]],
+      el:[E("cen","parede e chão","",1,"#868e96"),E("e","escada","e",1,FGC.dia),E("h","altura na parede","h",1,FGC.alt),E("d","distância ao pé da parede","d",1,FGC.ab),E("ret","ângulo reto","",1,FGC.esc),E("ang","ângulo com o chão","α",0,FGC.ang)],
+      cena:c=>{const th=40+c.k*35,L=4.4,P=[L*Math.cos(fR(th)),0,0],T=[0,L*Math.sin(fR(th)),0],O=[0,0,0];return {d2:true,corpos:[],extra:[[-.8,-.5,0],[P[0]+.8,4.6,0]],ref:[2,1.4,0],
+        el:{cen:[{s:[[0,0,0],[0,4.6,0]],t:"",lw:5},{s:[[-.8,0,0],[P[0]+.8,0,0]],t:"",lw:5},{f:[[-.8,0,0],[0,0,0],[0,4.6,0],[-.8,4.6,0]],a:.15}],e:[{s:[P,T],ref:O,lw:4.4}],h:[{s:[O,T],ref:P,d:-18,lw:2.4,tr:true}],d:[{s:[O,P],ref:T,d:-18,lw:2.4,tr:true}],ret:[{r:[O,P,T],tam:13}],ang:[{arc:[P,O,T,34]}]}}},
+      f:c=>{const e=fTx(c,"e","e"),h=fTx(c,"h","h"),d=fTx(c,"d","d");return [["Pitágoras",[`${fQ(e)} = ${fQ(h)} + ${fQ(d)}`,"a escada é a hipotenusa (oposta ao ângulo reto)"]],["Com o ângulo α",["h = e · sen α","d = e · cos α"]]]}}
+  });
   // ---------- janela ----------
   let fgCfg=null,fgAlvo=null,fgT;
   function fgPadrao(tipo){const T=FG_TIPOS[tipo],c={tipo,n:4,az:28,el3:20,formulas:true,el:{},tt:"esc",qt:"rect"};if(tipo==="poligono"||T.n6)c.n=6;
-    (T.par||[]).forEach(([k,,,,v])=>c[k]=v);T.el.forEach(e=>c.el[e.k]={on:!!e.on,txt:e.rot});return c}
+    (T.par||[]).forEach(([k,,,,v])=>c[k]=v);(T.opts||[]).forEach(([k,,L])=>c[k]=L[0][0]);T.el.forEach(e=>c.el[e.k]={on:!!e.on,txt:e.rot});return c}
   function fgMontar(){const T=FG_TIPOS[fgCfg.tipo];$("fgTipo").value=fgCfg.tipo;
     let h="";if(T.n){const ops=T.nmax?[3,4,5,6,7,8,9,10,12]:[3,4,5,6,8];h+=`<label>Base / lados <select id="fg_n">${ops.map(v=>`<option value="${v}"${v==fgCfg.n?" selected":""}>${v} lados${FG_BASE[v]&&!T.nmax?" ("+FG_BASE[v]+")":""}</option>`).join("")}</select></label>`}
     if(T.tri)h+=`<label>Tipo <select id="fg_tt">${[["esc","escaleno"],["iso","isósceles"],["equi","equilátero"],["ret","retângulo"]].map(([v,t])=>`<option value="${v}"${v===fgCfg.tt?" selected":""}>${t}</option>`).join("")}</select></label>`;
     if(T.quad)h+=`<label>Tipo <select id="fg_qt">${[["quad","quadrado"],["rect","retângulo"],["los","losango"],["par","paralelogramo"],["trap","trapézio"]].map(([v,t])=>`<option value="${v}"${v===fgCfg.qt?" selected":""}>${t}</option>`).join("")}</select></label>`;
+    (T.opts||[]).forEach(([k,nome,L])=>{h+=`<label>${nome} <select data-o="${k}">${L.map(([v,t])=>`<option value="${v}"${v===fgCfg[k]?" selected":""}>${t}</option>`).join("")}</select></label>`});
     (T.par||[]).forEach(([k,nome,mi,ma])=>{h+=`<label class="fgsl">${nome} <input type="range" data-k="${k}" min="${mi}" max="${ma}" step="${(ma-mi)/100}" value="${fgCfg[k]}"></label>`});
     if(T.g==="e"&&fgCfg.tipo!=="esfera"||fgCfg.tipo==="esfera")h+=`<label class="fgsl">girar <input type="range" id="fg_az" min="-80" max="80" value="${fgCfg.az}"></label><label class="fgsl">inclinar <input type="range" id="fg_el" min="5" max="50" value="${fgCfg.el3}"></label>`;
-    $("fgPar").innerHTML=T.g==="e"||T.par.length||T.n||T.tri||T.quad?h:"";
+    $("fgPar").innerHTML=T.g==="e"||T.par.length||T.n||T.tri||T.quad||T.opts?h:"";
+    $("fgPar").querySelectorAll("select[data-o]").forEach(sl=>sl.addEventListener("change",()=>{fgCfg[sl.dataset.o]=sl.value;fgPrev()}));
     $("fgEl").innerHTML=T.el.map(e=>`<label class="fgel"><input type="checkbox" data-k="${e.k}"${fgCfg.el[e.k].on?" checked":""}><i style="background:${e.cor}"></i><span>${e.nome}</span>${e.rot!==""?`<input type="text" data-r="${e.k}" value="${(fgCfg.el[e.k].txt||"").replace(/"/g,"&quot;")}" title="Rótulo: troque por um valor, ex.: H = 4 cm">`:""}</label>`).join("");
     $("fg_form").checked=fgCfg.formulas;
     $("fgPar").querySelectorAll("input[type=range][data-k]").forEach(i=>i.addEventListener("input",()=>{fgCfg[i.dataset.k]=+i.value;fgPrev()}));
@@ -1886,7 +2216,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     cv2.style.width=W*k+"px";cv2.style.height=H*k+"px";cv2.width=W*d;cv2.height=H*d;fgDesenhar(cv2.getContext("2d"),fgCfg,d)},30)}
   function abrirFg(o){fgAlvo=o;modo("quadro");fgCfg=o?JSON.parse(JSON.stringify(o.fig)):fgCfg&&!o?fgCfg:fgPadrao("piramide");$("fgOk").textContent=o?"Salvar":"Inserir no quadro";$("mFg").classList.add("on");fgMontar()}
   {const og=(rot,f)=>`<optgroup label="${rot}">${Object.entries(FG_TIPOS).filter(([,t])=>f(t)).map(([k,t])=>`<option value="${k}">${t.nome}</option>`).join("")}</optgroup>`;
-    $("fgTipo").innerHTML=og("Espaciais",t=>t.g==="e"&&!t.grp)+og("Planas",t=>t.g==="p"&&!t.grp)+og("Inscritos e circunscritos · sólidos",t=>t.g==="e"&&t.grp==="i")+og("Inscritos e circunscritos · planos",t=>t.g==="p"&&t.grp==="i")}
+    $("fgTipo").innerHTML=og("Espaciais",t=>t.g==="e"&&!t.grp)+og("Planas",t=>t.g==="p"&&!t.grp)+og("Ensino fundamental · ângulos, Tales, Pitágoras, circunferência",t=>t.grp==="f")+og("Inscritos e circunscritos · sólidos",t=>t.g==="e"&&t.grp==="i")+og("Inscritos e circunscritos · planos",t=>t.g==="p"&&t.grp==="i")}
   $("fgTipo").addEventListener("change",e=>{fgCfg=fgPadrao(e.target.value);fgMontar()});
   $("fg_form").addEventListener("change",e=>{fgCfg.formulas=e.target.checked;fgPrev()});
   $("fgPadrao").addEventListener("click",()=>{fgCfg=fgPadrao(fgCfg.tipo);fgMontar()});
@@ -2410,8 +2740,8 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
   function rcCalcBase(){RC.map={};RC.objs.forEach(o=>{RC.map[o.id]=o;o.g=rcCalc1(o)})}
   function rcCalc1(o){const M=RC.map;
     if(o.t==="pt"&&o.kind==="fn")return rcFnPt(o);
-    if(["med","bis","tgl","vet","trl","trc","arco","loc"].includes(o.t))return rcCalcX(o);
-    if(o.t==="circ"&&o.rv!==undefined){const C=rcPt(o.c);return C&&o.rv>0?{cx:C.x,cy:C.y,r:o.rv*RCU}:null}
+    if(["med","bis","tgl","vet","trl","trc","arco","loc","num","polr"].includes(o.t))return rcCalcX(o);
+    if(o.t==="circ"&&(o.rv!==undefined||o.rvN!==undefined)){const C=rcPt(o.c),rv=o.rvN!==undefined?rcNumV(o.rvN):o.rv;return C&&rv>0?{cx:C.x,cy:C.y,r:rv*RCU}:null}
     if(o.t==="pt"){if(o.kind==="livre")return {x:o.x,y:o.y};
       if(o.kind==="sobre"){const b=M[o.on];if(!b||!b.g)return null;if(rcEhCirc(b))return {x:b.g.cx+b.g.r*Math.cos(o.s),y:b.g.cy+b.g.r*Math.sin(o.s)};return {x:b.g.px+o.s*b.g.dx,y:b.g.py+o.s*b.g.dy}}
       if(o.kind==="int"){const a=M[o.a],b=M[o.b];if(!a||!b||!a.g||!b.g)return null;const p=rcEscolhe(o,rcInter(a,b));return p?{x:p.x,y:p.y}:null}}
@@ -2421,7 +2751,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     if(o.t==="circ"){const C=rcPt(o.c);if(!C)return null;let r;if(o.p!==undefined){const P=rcPt(o.p);if(!P)return null;r=rcD(C,P)}else{const a=rcPt(o.r[0]),b=rcPt(o.r[1]);if(!a||!b)return null;r=rcD(a,b)}
       return r>1e-9?{cx:C.x,cy:C.y,r}:null}
     const ids=rcDeps(o);return ids.every(i=>M[i]&&M[i].g)?{ok:1}:null}
-  function rcDeps(o){const r=[];["a","b","c","d","at","p","l","on","v"].forEach(k=>{if(o[k]!==undefined&&!(o.t==="pt"&&o.kind==="int"&&false))r.push(o[k])});if(o.r)r.push(...o.r);if(o.pts)r.push(...o.pts);if(o.args)r.push(...o.args);if(o.tf&&o.tf.args)r.push(...o.tf.args);if(o.q!==undefined)r.push(o.q);if(o.src!==undefined)r.push(o.src);
+  function rcDeps(o){const r=[];["a","b","c","d","at","p","l","on","v"].forEach(k=>{if(o[k]!==undefined&&!(o.t==="pt"&&o.kind==="int"&&false))r.push(o[k])});if(o.r)r.push(...o.r);if(o.pts)r.push(...o.pts);if(o.args)r.push(...o.args);if(o.tf&&o.tf.args)r.push(...o.tf.args);if(o.q!==undefined)r.push(o.q);if(o.src!==undefined)r.push(o.src);["kN","rvN"].forEach(k=>{if(o[k]!==undefined)r.push(o[k])});if(o.tf&&o.tf.kN!==undefined)r.push(o.tf.kN);
     if(o.t==="pt"&&o.kind==="livre")return [];return r.filter(x=>typeof x==="number")}
   // ---------- histórico ----------
   const rcLimpo=()=>RC.objs.map(o=>{const c={...o};delete c.g;if(c.regra)c.regra=JSON.parse(JSON.stringify(c.regra));return c});
@@ -2449,14 +2779,16 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     {const q=rcSnap({x,y});x=q.x;y=q.y}
     return rcNovo({t:"pt",kind:"livre",x,y,nome:rcNomeLivre(),aux:false,cor:"#1971c2"})}
   // ---------- desenho ----------
-  function rcClip(g,W,H){let t0=g.t0,t1=g.t1;const m=-20,Mx=W+20,My=H+20;
+  function rcClip(g,W,H){let t0=g.t0,t1=g.t1;const V=rcVista(W,H),mx0=V.x0-20,my0=V.y0-20,Mx=V.x1+20,My=V.y1+20;
     const corta=(p,q)=>{if(Math.abs(p)<1e-12)return q>=0;const r=q/p;if(p<0){if(r>t1)return false;if(r>t0)t0=r}else{if(r<t0)return false;if(r<t1)t1=r}return true};
-    if(!corta(-g.dx,g.px-m)||!corta(g.dx,Mx-g.px)||!corta(-g.dy,g.py-m)||!corta(g.dy,My-g.py))return null;if(!isFinite(t0)||!isFinite(t1))return null;
+    if(!corta(-g.dx,g.px-mx0)||!corta(g.dx,Mx-g.px)||!corta(-g.dy,g.py-my0)||!corta(g.dy,My-g.py))return null;if(!isFinite(t0)||!isFinite(t1))return null;
     return [g.px+t0*g.dx,g.py+t0*g.dy,g.px+t1*g.dx,g.py+t1*g.dy]}
   function rcEstilo(o){const novo=rcNovoP(o);
     if(o.aux)return {cor:novo?RC_NOVO:(o.corUser?o.cor:RC_AUX),lw:novo?1.9:(o.esp||1.3)};return {cor:novo?RC_NOVO:o.cor,lw:novo?3.1:(o.esp||2.5)}}
   function rcRender(c,W,H,exp){
-    if(!exp){c.fillStyle="#fff";c.fillRect(0,0,W,H);if(RC.malha){c.lineWidth=1;for(let x=0;x<W;x+=20){c.strokeStyle=x%40?"#f2f4f9":"#e1e6f0";c.beginPath();c.moveTo(x+.5,0);c.lineTo(x+.5,H);c.stroke()}for(let y=0;y<H;y+=20){c.strokeStyle=y%40?"#f2f4f9":"#e1e6f0";c.beginPath();c.moveTo(0,y+.5);c.lineTo(W,y+.5);c.stroke()}}}
+    if(!exp){const V=rcVista(W,H);c.fillStyle="#fff";c.fillRect(V.x0,V.y0,V.x1-V.x0,V.y1-V.y0);if(RC.malha){c.lineWidth=1/RC.vz;const md=v=>((v%40)+40)%40;
+      for(let x=Math.floor(V.x0/20)*20;x<V.x1;x+=20){c.strokeStyle=md(x)?"#f2f4f9":"#e1e6f0";c.beginPath();c.moveTo(x,V.y0);c.lineTo(x,V.y1);c.stroke()}
+      for(let y=Math.floor(V.y0/20)*20;y<V.y1;y+=20){c.strokeStyle=md(y)?"#f2f4f9":"#e1e6f0";c.beginPath();c.moveTo(V.x0,y);c.lineTo(V.x1,y);c.stroke()}}}
     if(!exp)rcDesenhaSel(c,W,H);
     const V=RC.objs.filter(rcVis),P=id=>rcPt(id);c.lineCap="round";c.lineJoin="round";
     // polígonos
@@ -2506,7 +2838,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     else if(!["mover","sel","girar"].includes(t)){const q=rcPegaPonto(m.x,m.y,false);if(q===null){const cs=rcAchaCurvas(m.x,m.y,14);for(let i=0;i<cs.length;i++)for(let j=i+1;j<cs.length;j++)rcInter(cs[i],cs[j]).forEach(p=>{if(Math.hypot(p.x-m.x,p.y-m.y)<13&&rcDentro(cs[i],p.ta)&&rcDentro(cs[j],p.tb)){c.strokeStyle=RC_NOVO;c.lineWidth=2;c.beginPath();c.arc(p.x,p.y,8,0,7);c.stroke()}})}}
     if(RC_PICK.includes(t)){const o=hp||rcAchaCurvas(m.x,m.y,8)[0];if(o&&o!==hp&&o.g){c.save();c.strokeStyle=t==="apagar"?"#e03131":"#1971c2";c.globalAlpha=.35;c.lineWidth=8;
       if(rcEhCirc(o)){c.beginPath();c.arc(o.g.cx,o.g.cy,o.g.r,0,7);c.stroke()}else{const s=rcClip(o.g,W,H);if(s){c.beginPath();c.moveTo(s[0],s[1]);c.lineTo(s[2],s[3]);c.stroke()}}c.restore()}}}
-  function rcDesenhar(){const cv=$("rcCv"),c=cv.getContext("2d"),d=window.devicePixelRatio||1;c.setTransform(d,0,0,d,0,0);rcRender(c,RC.W,RC.H,false);rcStatus()}
+  function rcDesenhar(){const cv=$("rcCv"),c=cv.getContext("2d"),d=window.devicePixelRatio||1;c.setTransform(d,0,0,d,0,0);c.fillStyle="#fff";c.fillRect(0,0,RC.W,RC.H);c.setTransform(d*RC.vz,0,0,d*RC.vz,d*RC.vx,d*RC.vy);rcRender(c,RC.W,RC.H,false);rcStatus()}
   // ---------- ferramentas ----------
   const RC_FERR=[["sel","➚","Selecionar","Clique para selecionar (Shift soma), arraste no vazio para selecionar em caixa. Botão direito: cor, linha, espessura, rótulo, copiar, colar, girar, excluir."],
     ["mover","✋","Mover","Arraste um ponto azul (a construção se ajusta), uma linha (a figura inteira vai junto, com os rótulos) ou um rótulo (só ele muda de lugar)."],["girar","↻","Girar","Clique na figura e arraste em volta dela para girar (Shift: de 15° em 15°)."],["ponto","•","Ponto","Clique para criar um ponto. Perto de um cruzamento, ele vira ponto de interseção; sobre uma linha, fica preso nela."],
@@ -2542,20 +2874,33 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
   function rcNoPol(o,x,y){const ps=o.pts.map(rcPt);let d=false;for(let i=0,j=ps.length-1;i<ps.length;j=i++){const a=ps[i],b=ps[j];if((a.y>y)!==(b.y>y)&&x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x)d=!d}return d}
   let rcTT;function rcAviso(t){const e=$("rcMsg");e.textContent=t;e.classList.add("on");clearTimeout(rcTT);rcTT=setTimeout(()=>e.classList.remove("on"),2600)}
   // ---------- mouse / caneta ----------
-  function rcXY(e){const r=$("rcCv").getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+  function rcXY(e){const r=$("rcCv").getBoundingClientRect();return {x:(e.clientX-r.left-RC.vx)/RC.vz,y:(e.clientY-r.top-RC.vy)/RC.vz}}
+  RC.vz=1;RC.vx=0;RC.vy=0;
+  const rcVista=(W,H)=>({x0:-RC.vx/RC.vz,y0:-RC.vy/RC.vz,x1:(W-RC.vx)/RC.vz,y1:(H-RC.vy)/RC.vz});
+  const rcTela=p=>({x:p.x*RC.vz+RC.vx,y:p.y*RC.vz+RC.vy});
+  function rcZoomEm(f,sx,sy){const z0=RC.vz,z=Math.max(.25,Math.min(6,z0*f));if(sx===undefined){sx=RC.W/2;sy=RC.H/2}const wx=(sx-RC.vx)/z0,wy=(sy-RC.vy)/z0;RC.vz=z;RC.vx=sx-wx*z;RC.vy=sy-wy*z;rcZoomRot();rcDesenhar()}
+  function rcZoomRot(){const b=$("rcZv");if(b)b.textContent=Math.round(RC.vz*100)+"%"}
+  function rcVistaReset(){RC.vz=1;RC.vx=0;RC.vy=0;rcZoomRot()}
+  function rcEnquadra(){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const ad=(x,y)=>{if(!isFinite(x)||!isFinite(y))return;x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)};
+    RC.objs.filter(o=>!o.oculto&&!o.esc&&o.g&&!(RC.semAux&&o.aux)).forEach(o=>{const g=o.g;if(o.t==="pt")ad(g.x,g.y);else if(rcEhCirc(o)&&!o.aux){ad(g.cx-g.r,g.cy-g.r);ad(g.cx+g.r,g.cy+g.r)}else if(o.t==="arco"){ad(g.cx-g.r,g.cy-g.r);ad(g.cx+g.r,g.cy+g.r)}
+      else if(o.t==="polr")g.vs.forEach(q=>ad(q.x,q.y));else if(o.t==="loc")g.pts.forEach(q=>q&&ad(q.x,q.y));else if(o.t==="num"){ad(o.x-30,o.y-30);ad(o.x+RC_NUMW,o.y+20)}});
+    if(x1<x0){rcVistaReset();rcDesenhar();return}const pas=$("rcPasso"),bar=$("rcProt");let baixo=0;if(pas&&pas.classList.contains("on"))baixo=pas.offsetHeight+16;if(bar&&!bar.hidden)baixo=Math.max(baixo,bar.offsetHeight+16);
+    const topo=40,AW=RC.W-40,AH=Math.max(120,RC.H-baixo-topo-10),bw=Math.max(40,x1-x0),bh=Math.max(40,y1-y0);RC.vz=Math.max(.25,Math.min(4,Math.min(AW/bw,AH/bh)));
+    RC.vx=RC.W/2-(x0+x1)/2*RC.vz;RC.vy=topo+AH/2-(y0+y1)/2*RC.vz;rcZoomRot();rcDesenhar()}
   // ---------- rótulos de todos os objetos ----------
   const RC_SUBS="₀₁₂₃₄₅₆₇₈₉",rcSub=s=>String(s).replace(/_\{?(\d+)\}?/g,(m,d)=>[...d].map(c=>RC_SUBS[c]).join(""));
-  const RC_MED=["dist","angm","razao","reto","arcang","area","per"],RC_ROTULAVEL=["seg","reta","semi","par","perp","circ","pol","med","bis","tgl","vet","trl","trc"];
+  const RC_MED=["dist","angm","razao","reto","arcang","area","per"],RC_ROTULAVEL=["seg","reta","semi","par","perp","circ","pol","med","bis","tgl","vet","trl","trc","polr"];
   function rcNomeObj(o){const us=new Set(RC.objs.map(q=>q.nome).filter(Boolean));
     if(o.t==="pol"){const n=(o.pts||[]).map(i=>RC.map[i]&&RC.map[i].nome||"").join("");if(n&&!us.has(n))return n}
-    const base=o.t==="seg"?"abcdefghijklmnopq".split(""):o.t==="vet"?["u","v","w"]:rcEhCirc(o)?["λ"]:o.t==="pol"?["P"]:["r","s","t","u","v","w"];
-    if(rcEhCirc(o)||o.t==="pol"){for(let k=1;;k++){const n=base[0]+"_"+k;if(!us.has(n))return n}}
+    const base=o.t==="seg"?"abcdefghijklmnopq".split(""):o.t==="vet"?["u","v","w"]:rcEhCirc(o)?["λ"]:o.t==="pol"||o.t==="polr"?["P"]:["r","s","t","u","v","w"];
+    if(rcEhCirc(o)||o.t==="pol"||o.t==="polr"){for(let k=1;;k++){const n=base[0]+"_"+k;if(!us.has(n))return n}}
     for(let k=0;;k++){const n=base[k%base.length]+(k>=base.length?"_"+Math.floor(k/base.length):"");if(!us.has(n))return n}}
   const rcTxtRot=o=>o.nome||(o.t==="seg"?o.rot:"")||"";
   function rcAncora(o){const g=o.g;if(!g)return null;
     if(o.t==="pt")return {x:g.x,y:g.y,dx:8,dy:-10,al:"left"};
     if(rcEhLin(o)){const L=Math.hypot(g.dx,g.dy)||1,t=(g.t0===-Infinity&&o.t!=="reta")?55/L:.5,nx=-g.dy/L,ny=g.dx/L;return {x:g.px+t*g.dx,y:g.py+t*g.dy,dx:nx*16,dy:ny*16,al:"center"}}
     if(rcEhCirc(o)){const a=-Math.PI/4;return {x:g.cx+g.r*Math.cos(a),y:g.cy+g.r*Math.sin(a),dx:13,dy:-9,al:"left"}}
+    if(o.t==="polr"){const ps=o.g.vs;return {x:ps.reduce((s,p)=>s+p.x,0)/ps.length,y:ps.reduce((s,p)=>s+p.y,0)/ps.length,dx:0,dy:0,al:"center"}}
     if(o.t==="pol"){const ps=o.pts.map(rcPt).filter(Boolean);if(!ps.length)return null;return {x:ps.reduce((s,p)=>s+p.x,0)/ps.length,y:ps.reduce((s,p)=>s+p.y,0)/ps.length,dx:0,dy:0,al:"center"}}
     return null}
   function rcRotulos(c,exp){if(!exp)RC.rotBox=[];if(!RC.nomes)return;
@@ -2589,22 +2934,22 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
   function rcCopiar(){const ids=[...RC.selO];if(!ids.length){rcAviso("Selecione algo para copiar");return}const F=rcFecho(ids);RC.clip=JSON.parse(JSON.stringify(RC.objs.filter(o=>F.has(o.id)).map(o=>{const c={...o};delete c.g;return c})));RC.colou=0;rcAviso(`Copiado (${F.size} objeto${F.size>1?"s":""}) · Ctrl+V cola`)}
   function rcColar(){if(!RC.clip||!RC.clip.length){rcAviso("Nada copiado ainda");return}rcGuardar();RC.colou++;const off=28*RC.colou,mapa={},novos=[];
     RC.clip.forEach(o=>mapa[o.id]=++rcSeq);
-    RC.clip.forEach(o0=>{const o=JSON.parse(JSON.stringify(o0));o.id=mapa[o0.id];["a","b","c","d","at","p","l","on","v"].forEach(k=>{if(typeof o[k]==="number"&&mapa[o[k]])o[k]=mapa[o[k]]});if(o.r)o.r=o.r.map(i=>mapa[i]||i);if(o.pts)o.pts=o.pts.map(i=>mapa[i]||i);if(o.args)o.args=o.args.map(i=>mapa[i]||i);["q","src"].forEach(k=>{if(typeof o[k]==="number"&&mapa[o[k]])o[k]=mapa[o[k]]});if(o.tf&&o.tf.args)o.tf.args=o.tf.args.map(i=>mapa[i]||i);
+    RC.clip.forEach(o0=>{const o=JSON.parse(JSON.stringify(o0));o.id=mapa[o0.id];["a","b","c","d","at","p","l","on","v"].forEach(k=>{if(typeof o[k]==="number"&&mapa[o[k]])o[k]=mapa[o[k]]});if(o.r)o.r=o.r.map(i=>mapa[i]||i);if(o.pts)o.pts=o.pts.map(i=>mapa[i]||i);if(o.args)o.args=o.args.map(i=>mapa[i]||i);["q","src","kN","rvN"].forEach(k=>{if(typeof o[k]==="number"&&mapa[o[k]])o[k]=mapa[o[k]]});if(o.tf&&o.tf.args)o.tf.args=o.tf.args.map(i=>mapa[i]||i);if(o.tf&&mapa[o.tf.kN])o.tf.kN=mapa[o.tf.kN];if(o.t==="num"){o.x+=off;o.y+=off}
       if(o.t==="pt"&&o.kind==="livre"){o.x+=off;o.y+=off}if(o.regra&&o.regra.prev){o.regra.prev.x+=off;o.regra.prev.y+=off}delete o.base;o.passo=-1;novos.push(o)});
     novos.forEach(o=>{if(o.t==="pt"){o.nome=rcNomeLivre();RC.objs.push(o)}});rcCalc();novos.forEach(o=>{if(o.t!=="pt"){if(o.nome&&RC_ROTULAVEL.includes(o.t))o.nome=rcNomeObj(o);RC.objs.push(o)}});rcCalc();
     RC.selO=new Set(novos.filter(o=>!RC_MED.includes(o.t)).map(o=>o.id));if(RC.tool!=="sel")rcFerramenta("sel",true);rcDesenhar();rcAviso("Colado · arraste para posicionar")}
   // ---------- renomear ----------
   function rcRenomear(o){if(!o)return;rcMenuFecha();const a=rcAncora(o);if(!a)return;const lo=o.lo||{dx:a.dx,dy:a.dy},inp=document.createElement("input");inp.className="rcren";inp.value=rcTxtRot(o);inp.setAttribute("aria-label","Novo nome");
-    inp.style.left=Math.max(4,Math.min(RC.W-130,a.x+lo.dx-20))+"px";inp.style.top=Math.max(4,Math.min(RC.H-34,a.y+lo.dy-15))+"px";$("rcArea").appendChild(inp);inp.focus();inp.select();
+    {const q=rcTela({x:a.x+lo.dx,y:a.y+lo.dy});inp.style.left=Math.max(4,Math.min(RC.W-130,q.x-20))+"px";inp.style.top=Math.max(4,Math.min(RC.H-34,q.y-15))+"px"}$("rcArea").appendChild(inp);inp.focus();inp.select();
     let feito=false;const ok=salva=>{if(feito)return;feito=true;if(salva){const v=inp.value.trim();if(v&&v!==rcTxtRot(o)){rcGuardar();o.nome=v;if(o.t==="seg")delete o.rot;o.rotOculto=false}}inp.remove();rcDesenhar()};
     inp.addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter")ok(true);if(e.key==="Escape")ok(false)});inp.addEventListener("blur",()=>ok(true))}
   // ---------- menu do botão direito ----------
-  const RC_TIPO={med:"Mediatriz",bis:"Bissetriz",tgl:"Tangente",vet:"Vetor",trl:"Reta (imagem)",trc:"Circunferência (imagem)",arco:"Arco",loc:"Lugar geométrico",area:"Área",per:"Perímetro",pt:"Ponto",seg:"Segmento",reta:"Reta",semi:"Semirreta",par:"Paralela",perp:"Perpendicular",circ:"Circunferência",pol:"Polígono",dist:"Distância",angm:"Ângulo",reto:"Ângulo reto",arcang:"Ângulo",razao:"Razão"};
+  const RC_TIPO={num:"Controle deslizante",polr:"Polígono regular",med:"Mediatriz",bis:"Bissetriz",tgl:"Tangente",vet:"Vetor",trl:"Reta (imagem)",trc:"Circunferência (imagem)",arco:"Arco",loc:"Lugar geométrico",area:"Área",per:"Perímetro",pt:"Ponto",seg:"Segmento",reta:"Reta",semi:"Semirreta",par:"Paralela",perp:"Perpendicular",circ:"Circunferência",pol:"Polígono",dist:"Distância",angm:"Ângulo",reto:"Ângulo reto",arcang:"Ângulo",razao:"Razão"};
   const RC_CORES_M=["#16213a","#1971c2","#e03131","#2f9e44","#e8590c","#7048e8","#c2255c","#0c8599","#868e96"];
   function rcMenu(p,o){rcMenuFecha();const m=document.createElement("div");m.className="rcmenu";m.id="rcMenu";m.setAttribute("role","menu");const sel=[...RC.selO].map(i=>RC.map[i]).filter(Boolean),um=sel.length===1?sel[0]:null;
     if(sel.length){const temRot=sel.some(q=>q.t==="pt"||RC_ROTULAVEL.includes(q.t)),rotVis=sel.some(q=>!q.rotOculto);
       m.innerHTML=`<div class="rcmt">${um?`${RC_TIPO[um.t]||"Objeto"} ${um.nome?rcSub(um.nome):""}`:`${sel.length} objetos selecionados`}</div>
-        ${um&&temRot?`<button type="button" data-a="ren">✏️ Renomear <kbd>clique duplo</kbd></button>`:""}${temRot?`<button type="button" data-a="rot">🏷️ ${rotVis?"Esconder":"Mostrar"} rótulo</button>`:""}${sel.some(q=>RC_VAL.includes(q.t))?`<button type="button" data-a="val">🔢 ${sel.some(q=>RC_VAL.includes(q.t)&&!q.val)?"Mostrar":"Esconder"} a medida no rótulo</button>`:""}${um&&um.t==="pt"?`<button type="button" data-a="ras">👣 ${um.rastro?"Desligar":"Ligar"} o rastro</button>`:""}
+        ${um&&temRot?`<button type="button" data-a="ren">✏️ Renomear <kbd>clique duplo</kbd></button>`:""}${temRot?`<button type="button" data-a="rot">🏷️ ${rotVis?"Esconder":"Mostrar"} rótulo</button>`:""}${sel.some(q=>RC_VAL.includes(q.t))?`<button type="button" data-a="val">🔢 ${sel.some(q=>RC_VAL.includes(q.t)&&!q.val)?"Mostrar":"Esconder"} a medida no rótulo</button>`:""}${um&&um.t==="num"?`<button type="button" data-a="anim">${um.anim?"⏸ Parar a animação":"⏵ Animar (vai e volta sozinho)"}</button><button type="button" data-a="cfg">⚙️ Mínimo, máximo e incremento…</button>`:""}${um&&um.t==="pt"?`<button type="button" data-a="ras">👣 ${um.rastro?"Desligar":"Ligar"} o rastro</button>`:""}
         <div class="rcmr"><span>Cor</span>${RC_CORES_M.map(c=>`<button type="button" class="rcmc" data-cor="${c}" style="background:${c}" aria-label="cor ${c}"></button>`).join("")}</div>
         <div class="rcmr"><span>Linha</span><button type="button" data-tr="s" title="contínua">━━</button><button type="button" data-tr="d" title="tracejada">╍╍</button><button type="button" data-tr="p" title="pontilhada">┈┈</button></div>
         <div class="rcmr"><span>Espessura</span><button type="button" data-esp="1.5">fina</button><button type="button" data-esp="2.5">média</button><button type="button" data-esp="4.5">grossa</button></div>
@@ -2612,7 +2957,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
         <hr><button type="button" data-a="cop">📋 Copiar <kbd>Ctrl+C</kbd></button><button type="button" data-a="col">📥 Colar <kbd>Ctrl+V</kbd></button><button type="button" data-a="dup">⧉ Duplicar <kbd>Ctrl+D</kbd></button>
         <button type="button" data-a="esc">🙈 Esconder objeto</button><button type="button" data-a="del" class="perigo">🗑️ Excluir <kbd>Del</kbd></button>`}
     else m.innerHTML=`<div class="rcmt">Construção</div><button type="button" data-a="col">📥 Colar <kbd>Ctrl+V</kbd></button><button type="button" data-a="tudo">⬚ Selecionar tudo <kbd>Ctrl+A</kbd></button><button type="button" data-a="mos">👁️ Mostrar objetos escondidos</button>${Object.keys(RC.rastros).length?`<button type="button" data-a="lras">🧽 Apagar os rastros</button>`:""}`;
-    $("rcArea").appendChild(m);const w=m.offsetWidth,h=m.offsetHeight;m.style.left=Math.max(4,Math.min(RC.W-w-4,p.x+4))+"px";m.style.top=Math.max(4,Math.min(RC.H-h-4,p.y+4))+"px";
+    $("rcArea").appendChild(m);const w=m.offsetWidth,h=m.offsetHeight;{const q=rcTela(p);m.style.left=Math.max(4,Math.min(RC.W-w-4,q.x+4))+"px";m.style.top=Math.max(4,Math.min(RC.H-h-4,q.y+4))+"px"}
     const muda=f=>{rcGuardar();sel.forEach(f);rcDesenhar()};
     m.querySelectorAll("[data-cor]").forEach(b=>b.onclick=()=>muda(q=>{q.cor=b.dataset.cor;q.corUser=true}));
     m.querySelectorAll("[data-tr]").forEach(b=>b.onclick=()=>muda(q=>q.tr=b.dataset.tr));m.querySelectorAll("[data-esp]").forEach(b=>b.onclick=()=>muda(q=>q.esp=+b.dataset.esp));
@@ -2620,7 +2965,8 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     m.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const a=b.dataset.a;
       if(a==="ren"){rcRenomear(um);return}if(a==="val"){const v=sel.some(q=>RC_VAL.includes(q.t)&&!q.val);muda(q=>{if(RC_VAL.includes(q.t))q.val=v});rcMenuFecha();return}
       if(a==="ras"){rcGuardar();um.rastro=!um.rastro;if(!um.rastro)delete RC.rastros[um.id];else rcRastro();rcMenuFecha();rcDesenhar();rcAviso(um.rastro?"Rastro ligado: arraste os pontos e veja o caminho que ele faz":"Rastro desligado");return}
-      if(a==="lras"){RC.rastros={};rcMenuFecha();rcDesenhar();return}if(a==="rot"){const v=sel.some(q=>!q.rotOculto);muda(q=>q.rotOculto=v);rcMenuFecha();return}
+      if(a==="lras"){RC.rastros={};rcMenuFecha();rcDesenhar();return}
+      if(a==="anim"){rcMenuFecha();rcNumAnima(um);return}if(a==="cfg"){rcMenuFecha();rcNumConfig(um,{x:um.x,y:um.y});return}if(a==="rot"){const v=sel.some(q=>!q.rotOculto);muda(q=>q.rotOculto=v);rcMenuFecha();return}
       rcMenuFecha();if(a==="cop")rcCopiar();if(a==="col")rcColar();if(a==="dup"){rcCopiar();rcColar()}if(a==="del")rcExcluirSel();
       if(a==="esc"){rcGuardar();sel.forEach(q=>q.esc=true);RC.selO=new Set();rcDesenhar();rcAviso("Escondido · botão direito no vazio → Mostrar objetos escondidos")}
       if(a==="tudo"){RC.selO=new Set(RC.objs.filter(rcVis).map(q=>q.id));if(RC.tool!=="sel")rcFerramenta("sel",true);rcDesenhar()}
@@ -2634,7 +2980,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
       if(rcEhCirc(o))c.arc(g.cx,g.cy,g.r,0,7);else if(rcEhLin(o)){const s=rcClip(g,W,H);if(s){c.moveTo(s[0],s[1]);c.lineTo(s[2],s[3])}}
       else if(o.t==="pol"){o.pts.map(rcPt).forEach((p,i)=>p&&(i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y)));c.closePath()}else if(o.t==="pt")c.arc(g.x,g.y,10,0,7);
       else if(o.t==="dist"){const a=rcPt(o.a),b=rcPt(o.b);c.moveTo(a.x,a.y);c.lineTo(b.x,b.y)}
-      else if(o.t==="arco")c.arc(g.cx,g.cy,g.r,g.a1,g.a2,g.ccw);else if(o.t==="loc"){let u=null;g.pts.forEach(q=>{if(!q){u=null;return}u?c.lineTo(q.x,q.y):c.moveTo(q.x,q.y);u=q})}
+      else if(o.t==="arco")c.arc(g.cx,g.cy,g.r,g.a1,g.a2,g.ccw);else if(o.t==="polr"){g.vs.forEach((q,i)=>i?c.lineTo(q.x,q.y):c.moveTo(q.x,q.y));c.closePath()}else if(o.t==="num"){c.moveTo(o.x,o.y);c.lineTo(o.x+RC_NUMW,o.y)}else if(o.t==="loc"){let u=null;g.pts.forEach(q=>{if(!q){u=null;return}u?c.lineTo(q.x,q.y):c.moveTo(q.x,q.y);u=q})}
       else if(o.t==="area"||o.t==="per"){const b=(RC.medBox||[]).find(b=>b.id===o.id);if(b)c.rect(b.x,b.y,b.w,b.h)}c.stroke()});
     if(RC.caixa){const b=RC.caixa;c.strokeStyle="#1971c2";c.lineWidth=1.2;c.setLineDash([5,4]);c.fillStyle="rgba(25,113,194,.07)";c.fillRect(Math.min(b.x0,b.x1),Math.min(b.y0,b.y1),Math.abs(b.x1-b.x0),Math.abs(b.y1-b.y0));c.strokeRect(Math.min(b.x0,b.x1),Math.min(b.y0,b.y1),Math.abs(b.x1-b.x0),Math.abs(b.y1-b.y0));c.setLineDash([])}
     if(RC.drag&&RC.drag.gira){const d=RC.drag,k=d.c;c.strokeStyle="#e8590c";c.lineWidth=2;c.beginPath();c.moveTo(k.x-7,k.y);c.lineTo(k.x+7,k.y);c.moveTo(k.x,k.y-7);c.lineTo(k.x,k.y+7);c.stroke();
@@ -2643,12 +2989,19 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
   // ---------- mouse / caneta: mover, selecionar, girar ----------
   function rcLigarEventos(){const cv=$("rcCv");
     cv.addEventListener("contextmenu",e=>{e.preventDefault();const p=rcXY(e);const o=rcAchaRot(p)||rcAchaObj(p);if(o&&!RC.selO.has(o.id))RC.selO=new Set([o.id]);if(!o)RC.selO=new Set();RC.sel=[];rcDesenhar();rcMenu(p,o)});
-    cv.addEventListener("dblclick",e=>{if(!["mover","sel"].includes(RC.tool))return;const p=rcXY(e),o=rcAchaRot(p)||rcAchaObj(p);if(o&&(o.t==="pt"||RC_ROTULAVEL.includes(o.t)))rcRenomear(o)});
-    cv.addEventListener("pointerdown",e=>{if(e.button===2)return;e.preventDefault();rcMenuFecha();cv.setPointerCapture(e.pointerId);const p=rcXY(e);RC.mouse=p;const t=RC.tool;
+    cv.addEventListener("dblclick",e=>{if(!["mover","sel"].includes(RC.tool))return;const p=rcXY(e),nb=rcAchaNum(p);if(nb&&nb.parte==="rotulo"){rcNumConfig(nb.o,p);return}const o=rcAchaRot(p)||rcAchaObj(p);if(o&&(o.t==="pt"||RC_ROTULAVEL.includes(o.t)))rcRenomear(o)});
+    cv.addEventListener("pointerdown",e=>{if(e.button===2)return;e.preventDefault();rcMenuFecha();cv.setPointerCapture(e.pointerId);
+      if(e.pointerType==="touch"){RC.toq=RC.toq||{};RC.toq[e.pointerId]={x:e.clientX,y:e.clientY};const ks=Object.keys(RC.toq);if(ks.length===2){const [a,b]=ks.map(k=>RC.toq[k]);RC.drag={pinca:true,d0:Math.hypot(a.x-b.x,a.y-b.y),z0:RC.vz,m0:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},vx0:RC.vx,vy0:RC.vy};RC.sel=[];return}}
+      if(e.button===1||(e.button===0&&e.shiftKey&&RC.tool==="mover")){RC.drag={pan:true,sx:e.clientX,sy:e.clientY,vx0:RC.vx,vy0:RC.vy};cv.style.cursor="grabbing";return}
+      const p=rcXY(e);RC.mouse=p;const t=RC.tool;
+      {const nb=t!=="apagar"&&rcAchaNum(p);if(nb){const o=nb.o;if(nb.parte==="play"){rcNumAnima(o);return}
+        if(nb.parte==="trilho"){rcGuardar();RC.drag={num:o};rcNumSet(o,o.min+(o.max-o.min)*(p.x-o.x)/RC_NUMW);o.vc=o.v;rcCalc();rcDesenhar();return}
+        if(nb.parte==="rotulo"&&(t==="mover"||t==="sel")){rcGuardar();RC.drag={numMove:o,p0:p,x0:o.x,y0:o.y};return}}}
       if(t==="mover"){const r=rcAchaRot(p);if(r){rcGuardar();const a=rcAncora(r);RC.drag={rot:r,p0:p,lo0:r.lo||{dx:a.dx,dy:a.dy}};cv.style.cursor="grabbing";return}
         const o=rcAchaPonto(p.x,p.y,13);if(o&&(o.kind==="livre"||o.kind==="sobre")){rcGuardar();RC.drag=o;cv.style.cursor="grabbing";return}
         const f=o||rcAchaObj(p);if(f){const comp=rcComp([f.id]);if(!RC.objs.some(q=>comp.has(q.id)&&q.kind==="livre")){rcAviso("Essa figura só se move pelos objetos que a definem");return}
-          rcGuardar();RC.drag={grupo:comp,last:p};cv.style.cursor="grabbing"}return}
+          rcGuardar();RC.drag={grupo:comp,last:p};cv.style.cursor="grabbing";return}
+        RC.drag={pan:true,sx:e.clientX,sy:e.clientY,vx0:RC.vx,vy0:RC.vy};cv.style.cursor="grabbing";return}
       if(t==="sel"){const o=rcAchaRot(p)||rcAchaObj(p);
         if(o){if(e.shiftKey||e.ctrlKey){RC.selO.has(o.id)?RC.selO.delete(o.id):RC.selO.add(o.id)}else if(!RC.selO.has(o.id))RC.selO=new Set([o.id]);
           RC.drag={sel:true,comp:rcComp([...RC.selO]),last:p,p0:p,moveu:false}}
@@ -2657,8 +3010,14 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
         if(!RC.objs.some(q=>comp.has(q.id)&&q.kind==="livre")){rcAviso("Essa figura não tem pontos livres para girar");return}const c=rcCentro(comp);rcGuardar();
         RC.drag={gira:true,comp,c,a0:Math.atan2(p.y-c.y,p.x-c.x),tot:0};RC.selO=new Set([o.id]);rcDesenhar();return}
       rcClique(p.x,p.y)});
-    cv.addEventListener("pointermove",e=>{const p=rcXY(e);RC.mouse=p;const o=RC.drag;
-      if(o&&o.rot){o.rot.lo={dx:o.lo0.dx+p.x-o.p0.x,dy:o.lo0.dy+p.y-o.p0.y}}
+    cv.addEventListener("pointermove",e=>{if(RC.toq&&RC.toq[e.pointerId])RC.toq[e.pointerId]={x:e.clientX,y:e.clientY};
+      {const o=RC.drag;if(o&&o.pan){RC.vx=o.vx0+e.clientX-o.sx;RC.vy=o.vy0+e.clientY-o.sy;rcDesenhar();return}
+        if(o&&o.pinca){const ks=Object.keys(RC.toq||{});if(ks.length<2)return;const [a,b]=ks.map(k=>RC.toq[k]),r=cv.getBoundingClientRect(),d=Math.hypot(a.x-b.x,a.y-b.y),m={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+          const z=Math.max(.25,Math.min(6,o.z0*d/Math.max(1,o.d0))),wx=(o.m0.x-r.left-o.vx0)/o.z0,wy=(o.m0.y-r.top-o.vy0)/o.z0;RC.vz=z;RC.vx=m.x-r.left-wx*z;RC.vy=m.y-r.top-wy*z;rcZoomRot();rcDesenhar();return}}
+      const p=rcXY(e);RC.mouse=p;const o=RC.drag;
+      if(o&&o.num){rcNumSet(o.num,o.num.min+(o.num.max-o.num.min)*(p.x-o.num.x)/RC_NUMW);o.num.vc=o.num.v;rcCalc()}
+      else if(o&&o.numMove){o.numMove.x=o.x0+p.x-o.p0.x;o.numMove.y=o.y0+p.y-o.p0.y}
+      else if(o&&o.rot){o.rot.lo={dx:o.lo0.dx+p.x-o.p0.x,dy:o.lo0.dy+p.y-o.p0.y}}
       else if(o&&o.grupo){rcMove(o.grupo,p.x-o.last.x,p.y-o.last.y);o.last=p}
       else if(o&&o.sel){if(!o.moveu&&Math.hypot(p.x-o.p0.x,p.y-o.p0.y)>3){if(RC.objs.some(q=>o.comp.has(q.id)&&q.kind==="livre")){rcGuardar();o.moveu=true}}if(o.moveu){rcMove(o.comp,p.x-o.last.x,p.y-o.last.y);o.last=p}}
       else if(o&&o.gira){let a=Math.atan2(p.y-o.c.y,p.x-o.c.x)-o.a0;while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;if(e.shiftKey)a=Math.round(a/(Math.PI/12))*(Math.PI/12);const d=a-o.tot;if(Math.abs(d)>1e-9){rcGira(o.comp,o.c,d);o.tot=a}}
@@ -2669,12 +3028,16 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     const fim=()=>{const o=RC.drag;if(RC.caixa){rcSelCaixa(RC.caixa);RC.caixa=null}
       if(o){if(o.t==="pt"&&(RC.guia||RC.fr)&&o.base)RC.basePos[o.base]=o.kind==="livre"?{x:o.x,y:o.y}:{s:o.s};RC.drag=null}
       $("rcCv").style.cursor=RC.tool==="sel"?"default":RC.tool==="mover"?"grab":RC.tool==="girar"?"alias":"crosshair";rcDesenhar()};
-    cv.addEventListener("pointerup",fim);cv.addEventListener("pointercancel",fim);cv.addEventListener("pointerleave",()=>{if(!RC.drag&&!RC.caixa){RC.mouse=null;rcDesenhar()}});
+    const solta=e=>{if(RC.toq)delete RC.toq[e.pointerId];if(RC.drag&&(RC.drag.pinca||RC.drag.pan)){if(!RC.drag.pinca||!RC.toq||Object.keys(RC.toq).length<2)RC.drag=null;$("rcCv").style.cursor=RC.tool==="mover"?"grab":RC.tool==="sel"?"default":"crosshair";return}fim()};
+    cv.addEventListener("pointerup",solta);cv.addEventListener("pointercancel",solta);
+    cv.addEventListener("wheel",e=>{e.preventDefault();const r=cv.getBoundingClientRect();rcZoomEm(Math.pow(1.0016,-e.deltaY*(e.deltaMode===1?30:1)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+    $("rcZoom").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const z=b.dataset.z;if(z==="+")rcZoomEm(1.25);if(z==="-")rcZoomEm(1/1.25);if(z==="1"){rcVistaReset();rcDesenhar()}if(z==="fit")rcEnquadra()});cv.addEventListener("pointerleave",()=>{if(!RC.drag&&!RC.caixa){RC.mouse=null;rcDesenhar()}});
     document.addEventListener("pointerdown",e=>{const m=$("rcMenu");if(m&&!m.contains(e.target))rcMenuFecha()},true);
     document.addEventListener("keydown",e=>{if(!$("mRc").classList.contains("on"))return;if(e.target&&["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName))return;const k=e.key.toLowerCase(),ctl=e.ctrlKey||e.metaKey,para=()=>{e.preventDefault();e.stopImmediatePropagation()};
       if(k==="escape"&&$("rcMenu")){para();rcMenuFecha();return}
       if(ctl&&(k==="y"||(k==="z"&&e.shiftKey))){para();rcRefazer();return}if(ctl&&k==="z"){para();rcDesfazer();return}
       if(ctl&&k==="c"){para();rcCopiar();return}if(ctl&&k==="v"){para();rcColar();return}if(ctl&&k==="d"){para();if(RC.selO.size){rcCopiar();rcColar()}return}
+      if(!ctl&&!e.altKey&&["+","=","-","0"].includes(k)){para();if(k==="0"){rcVistaReset();rcDesenhar()}else rcZoomEm(k==="-"?1/1.25:1.25);return}
       if(ctl&&k==="a"){para();RC.selO=new Set(RC.objs.filter(rcVis).map(q=>q.id));if(RC.tool!=="sel")rcFerramenta("sel",true);rcDesenhar();return}
       if(k==="escape"&&$("rcAjuda").classList.contains("on")){para();rcAjuda(false);return}
       if(k==="escape"&&$("rcPerg"))return;if(k==="escape"&&(RC.sel.length||RC.selO.size||RC.trSrc||RC.tg||RC.estiloFonte)){para();RC.sel=[];RC.selO=new Set();RC.trSrc=null;RC.tg=null;RC.estiloFonte=null;rcDesenhar();return}
@@ -2686,7 +3049,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
       if(seta&&RC.selO.size&&!ctl){para();const comp=rcComp([...RC.selO]);if(!RC.objs.some(q=>comp.has(q.id)&&q.kind==="livre"))return;const f=e.shiftKey?10:1;rcGuardar();rcMove(comp,seta[0]*f,seta[1]*f);rcDesenhar();return}
       if(RC.protOn&&!RC.guia&&!RC.fr){const k0=rcPassoK();if(k==="arrowright"||k==="pagedown"){para();rcProtVai(k0+1);return}if(k==="arrowleft"||k==="pageup"){para();rcProtVai(k0-1);return}if(k==="home"){para();rcProtVai(0);return}if(k==="end"){para();rcProtVai(1e9);return}}},true)}
   function rcTamanho(){const a=$("rcArea"),cv=$("rcCv"),d=window.devicePixelRatio||1,W=Math.max(300,a.clientWidth),H=Math.max(240,a.clientHeight);
-    const dx=(W-RC.W)/2,dy=(H-RC.H)/2;if(RC.W&&(Math.abs(dx)>.5||Math.abs(dy)>.5)&&RC.objs.length){RC.objs.forEach(o=>{if(o.kind==="livre"){o.x+=dx;o.y+=dy}});Object.values(RC.basePos).forEach(b=>{if(b.x!==undefined){b.x+=dx;b.y+=dy}})}
+    const dx=(W-RC.W)/2,dy=(H-RC.H)/2;if(RC.W&&(Math.abs(dx)>.5||Math.abs(dy)>.5)&&RC.objs.length){RC.objs.forEach(o=>{if(o.kind==="livre"||o.t==="num"){o.x+=dx;o.y+=dy}});Object.values(RC.basePos).forEach(b=>{if(b.x!==undefined){b.x+=dx;b.y+=dy}})}
     RC.W=W;RC.H=H;cv.width=W*d;cv.height=H*d;cv.style.width=W+"px";cv.style.height=H+"px";rcCalc()}
   // ---------- roteiros guiados (método passo a passo) ----------
   const RCA="#1971c2",RCV="#2f9e44",RCR="#e03131";
@@ -2695,23 +3058,25 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     const novo=(o,n)=>{o.id=++rcSeq;o.passo=RC.passoAtual;RC.objs.push(o);if(n)N[n]=o.id;return n};
     const reg=r=>{const q={...r};if(q.lado)q.lado=q.lado.map(id);if(q.longe)q.longe=id(q.longe);if(q.perto)q.perto=id(q.perto);return q};
     const api={
-      P:(n,x,y,o={})=>{const b=RC.basePos[n];return novo({t:"pt",kind:"livre",x:b?b.x:cx+x*k,y:b?b.y:cy+y*k,nome:o.semNome?"":n,base:n,aux:!!o.aux,cor:"#1971c2"},n)},
+      P:(n,x,y,o={})=>{const b=RC.basePos[n];return novo({t:"pt",kind:"livre",x:b?b.x:cx+x*k,y:b?b.y:cy+y*k,nome:o.semNome?"":n,base:n,aux:!!o.aux,oculto:!!o.oculto,cor:"#1971c2"},n)},
       Ps:(n,on,s,o={})=>{const b=RC.basePos[n];return novo({t:"pt",kind:"sobre",on:id(on),s:b?b.s:s,nome:o.semNome?"":n,base:n,aux:!!o.aux,cor:"#1971c2"},n)},
       X:(a,b,n,r={},o={})=>novo({t:"pt",kind:"int",a:id(a),b:id(b),regra:reg(r),nome:o.semNome?"":n,aux:!!o.aux,cor:"#16213a"},n),
       L:(t,a,b,n,o={})=>novo({t,a:id(a),b:id(b),aux:o.aux===undefined?false:o.aux,cor:o.cor||"#16213a",rot:o.rot||""},n),
       C:(c,p,n,o={})=>novo({t:"circ",c:id(c),p:id(p),aux:o.aux===undefined?true:o.aux,cor:o.cor||"#16213a"},n),
       CT:(c,a,b,n,o={})=>novo({t:"circ",c:id(c),r:[id(a),id(b)],aux:o.aux===undefined?true:o.aux,cor:o.cor||"#16213a"},n),
       PAR:(p,l,n,o={})=>novo({t:"par",p:id(p),l:id(l),aux:o.aux===undefined?true:o.aux,cor:o.cor||"#16213a"},n),
-      PERP:(p,l,n,o={})=>novo({t:"perp",p:id(p),l:id(l),aux:o.aux===undefined?true:o.aux,cor:o.cor||"#16213a"},n),
+      PERP:(p,l,n,o={})=>novo({t:"perp",p:id(p),l:id(l),aux:o.aux===undefined?true:o.aux,oculto:!!o.oculto,cor:o.cor||"#16213a"},n),
       POL:(ps,o={})=>novo({t:"pol",pts:ps.map(id),cor:o.cor||RCA,fill:o.fill===undefined?.13:o.fill,aux:false}),
       RETO:(v,a,b)=>novo({t:"reto",v:id(v),a:id(a),b:id(b),cor:RCR,aux:false}),
       ANG:(a,v,b,txt,o={})=>novo({t:"arcang",a:id(a),v:id(v),b:id(b),txt,cor:o.cor||RCR,raio:o.raio||30,aux:false}),
-      MED:(a,v,b)=>novo({t:"angm",a:id(a),v:id(v),b:id(b),cor:"#7048e8",aux:false}),
+      MED:(a,v,b,o={})=>novo({t:"angm",a:id(a),v:id(v),b:id(b),cor:"#7048e8",aux:false,raio:o.raio}),
       DIST:(a,b)=>novo({t:"dist",a:id(a),b:id(b),cor:"#7048e8",aux:false}),
       RAZ:(a,b,c2,d,at,txt)=>novo({t:"razao",a:id(a),b:id(b),c:id(c2),d:id(d),at:id(at),txt,cor:"#7048e8",aux:false})};
     // ponto médio pela mediatriz (roteiro 1), com arcos auxiliares; devolve o nome do ponto médio; a mediatriz fica em n+"_m"
     api.MEIO=(a,b,n,o={})=>{const k=n+"_";api.C(a,b,k+"c1");api.C(b,a,k+"c2");api.X(k+"c1",k+"c2",k+"u",{k:0},{aux:true,semNome:1});api.X(k+"c1",k+"c2",k+"w",{k:1},{aux:true,semNome:1});
       api.L("reta",k+"u",k+"w",k+"m",{aux:true});let sg=o.seg;if(!sg){sg=k+"s";api.L("seg",a,b,sg,{aux:true})}api.X(k+"m",sg,n,{});return n};
+    api.ARCO=(modo,a,b,c,o={})=>{const q={t:"arco",modo,a:id(a),b:id(b),cor:o.cor||RCA,aux:false};if(c)q.c=id(c);return novo(q,o.n)};
+    api.MEDE=(t,on)=>novo({t,on:id(on),cor:"#7048e8",aux:false});
     return api}
   const RC_GUIAS=[
   {id:"mediatriz",n:"Mediatriz e ponto médio",ini:"Temos o segmento AB. Objetivo: achar o ponto médio M e a reta perpendicular a AB que passa por M (a mediatriz).",
@@ -2841,7 +3206,128 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
       {t:"Ponto médio M de AB",d:"Pela mediatriz (roteiro 1). Se AB = 2, então MB = 1.",f:g=>g.MEIO("A","B","M",{seg:"ab"})},
       {t:"Perpendicular em B e o ponto C",d:"Trace por B a perpendicular a AB e marque C com BC = BM (compasso com abertura BM). Se AB = 2, então BC = 1.",f:g=>{g.PERP("B","ab","pb");g.CT("B","B","M","k1");g.X("k1","pb","C",{lado:["A","B"],s:-1});g.L("seg","A","C","ac",{cor:"#16213a"});g.RETO("B","A","C")}},
       {t:"Ponta-seca em C, abertura CB",d:"A circunferência de centro C e raio CB corta AC em D. Por Pitágoras, AC = √5 (com AB = 2), então AD = √5 − 1.",f:g=>{g.C("C","B","k2");g.X("k2","ac","D",{perto:"A"})}},
-      {t:"Ponta-seca em A, abertura AD: o ponto áureo P",d:"Transporte AD para AB: AP = √5 − 1 ≈ 1,236 e PB = 3 − √5 ≈ 0,764. A razão AP ÷ PB = φ = (1 + √5) ÷ 2 ≈ 1,618. É a proporção do retângulo áureo (veja a seção recursiva).",f:g=>{g.C("A","D","k3");g.X("k3","ab","P",{perto:"B"});g.L("seg","A","P","ap",{cor:RCR});g.DIST("A","P");g.DIST("P","B");g.RAZ("A","P","P","B","P","AP ÷ PB")}}]}];
+      {t:"Ponta-seca em A, abertura AD: o ponto áureo P",d:"Transporte AD para AB: AP = √5 − 1 ≈ 1,236 e PB = 3 − √5 ≈ 0,764. A razão AP ÷ PB = φ = (1 + √5) ÷ 2 ≈ 1,618. É a proporção do retângulo áureo (veja a seção recursiva).",f:g=>{g.C("A","D","k3");g.X("k3","ab","P",{perto:"B"});g.L("seg","A","P","ap",{cor:RCR});g.DIST("A","P");g.DIST("P","B");g.RAZ("A","P","P","B","P","AP ÷ PB")}}]},
+  {id:"perp_ext",sec:"cederj",n:"Perpendicular na extremidade de um segmento",ini:"Temos o segmento AB. Objetivo: traçar a perpendicular a AB pela extremidade A sem prolongar o segmento (Aula 2, Problema 4).",
+    base:g=>{g.P("A",-200,90);g.P("B",230,90);g.L("seg","A","B","s");g.P("O",-60,-30)},
+    passos:[
+      {t:"Circunferência de centro O passando por A",d:"Escolha um ponto O qualquer fora de AB (arraste-o à vontade) e trace a circunferência de centro O e raio OA. Ela corta AB de novo num ponto E.",f:g=>{g.C("O","A","c1");g.X("c1","s","E",{longe:"A"})}},
+      {t:"Trace o diâmetro EE′",d:"A reta que liga E ao centro O corta a circunferência de novo em E′: EE′ é um diâmetro.",f:g=>{g.L("reta","E","O","d",{aux:true});g.X("d","c1","E'",{longe:"E"})}},
+      {t:"Ligue A a E′: é a perpendicular",d:"Por quê? O ângulo EAE′ está inscrito numa semicircunferência (EE′ é diâmetro), então mede a metade de 180°, isto é, 90°. Logo AE′ ⊥ AB em A.",f:g=>{g.L("reta","A","E'","p",{cor:RCA});g.RETO("A","B","E'")}}]},
+  {id:"simetrico",sec:"cederj",n:"Simétrico de um ponto em relação a uma reta",ini:"Temos a reta r e o ponto A fora dela. Objetivo: achar A′, o simétrico de A em relação a r (o reflexo de A num espelho sobre r), usando só dois arcos (Aula 3, Problema 2).",
+    base:g=>{g.P("r1",-320,60,{semNome:1});g.P("r2",320,60,{semNome:1});g.L("reta","r1","r2","r");g.P("A",-70,-110);g.Ps("B","r",.66)},
+    passos:[
+      {t:"Arco de centro B passando por A",d:"Com a ponta-seca num ponto B qualquer de r e abertura BA, trace o arco. Ele corta r num ponto C.",f:g=>{g.C("B","A","c1");g.X("c1","r","C",{perto:"A"})}},
+      {t:"Leve a abertura CA para o outro lado",d:"Com ponta-seca em C e abertura CA, trace outro arco. Ele cruza o primeiro em A′, do outro lado de r.",f:g=>{g.C("C","A","c2");g.X("c1","c2","A'",{longe:"A"})}},
+      {t:"A′ é o simétrico de A",d:"Por quê? BA = BA′ e CA = CA′, então B e C equidistam de A e de A′: r é a mediatriz de AA′. Assim AA′ ⊥ r e r corta AA′ ao meio (AM = MA′).",f:g=>{g.L("seg","A","A'","aa",{cor:RCA});g.X("aa","r","M",{});g.RETO("M","r2","A");g.DIST("A","M");g.DIST("M","A'")}}]},
+  {id:"quarta",sec:"cederj",n:"Quarta proporcional (a/b = c/x)",ini:"Temos os segmentos a, b e c. Objetivo: construir x tal que a/b = c/x — a quarta proporcional (Aula 4, Problema 4). Arraste as pontas de a, b, c para mudar as medidas.",
+    base:g=>{g.P("a1",-330,-200,{semNome:1});g.P("a2",-210,-200,{semNome:1});g.L("seg","a1","a2","a",{rot:"a",cor:RCR});
+      g.P("b1",-160,-200,{semNome:1});g.P("b2",-20,-200,{semNome:1});g.L("seg","b1","b2","b",{rot:"b",cor:RCV});
+      g.P("c1",30,-200,{semNome:1});g.P("c2",170,-200,{semNome:1});g.L("seg","c1","c2","c",{rot:"c",cor:RCA});
+      g.P("O",-280,130);g.P("X",330,130,{semNome:1});g.L("semi","O","X","ox",{aux:true});g.P("Y",250,-110,{semNome:1});g.L("semi","O","Y","oy",{aux:true})},
+    passos:[
+      {t:"Marque OA = a e OB = b",d:"Duas semirretas com a mesma origem O. Com o compasso, marque OA = a numa delas e OB = b na outra.",f:g=>{g.CT("O","a1","a2","k1");g.X("k1","ox","A",{perto:"X"});g.CT("O","b1","b2","k2");g.X("k2","oy","B",{perto:"Y"})}},
+      {t:"A partir de A, marque AC = c",d:"Na mesma semirreta de A, depois de A, marque AC = c.",f:g=>{g.CT("A","c1","c2","k3");g.X("k3","ox","C",{longe:"O"})}},
+      {t:"Ligue A a B",d:"Trace a reta AB.",f:g=>g.L("reta","A","B","r",{aux:true})},
+      {t:"Paralela a AB por C: BD = x",d:"Por C, trace a paralela a AB; ela corta a outra semirreta em D. Por quê? Pelo teorema de Tales (triângulos OAB e OCD semelhantes), a/b = (a + c)/(b + x), e daí a/b = c/x. Compare as duas razões na tela.",f:g=>{g.PAR("C","r","s",{aux:false,cor:RCA});g.X("s","oy","D",{});g.L("seg","B","D","x",{cor:RCR,rot:"x"});g.RAZ("O","A","O","B","A","a ÷ b");g.RAZ("A","C","B","D","C","c ÷ x")}}]},
+  {id:"mediageo",sec:"cederj",n:"Média geométrica: x = √(a·b)",ini:"Temos os segmentos a e b. Objetivo: construir x = √(a·b), a média geométrica (ou média proporcional) — 2º método da Aula 4.",
+    base:g=>{g.P("a1",-330,-200,{semNome:1});g.P("a2",-150,-200,{semNome:1});g.L("seg","a1","a2","a",{rot:"a",cor:RCR});
+      g.P("b1",-90,-200,{semNome:1});g.P("b2",20,-200,{semNome:1});g.L("seg","b1","b2","b",{rot:"b",cor:RCV});
+      g.P("B",-240,120);g.P("R",330,120,{semNome:1});g.L("semi","B","R","br",{aux:true})},
+    passos:[
+      {t:"Marque BD = a e, em seguida, DC = b",d:"Sobre a semirreta, um segmento depois do outro: BD = a e DC = b. Assim BC = a + b.",f:g=>{g.CT("B","a1","a2","k1");g.X("k1","br","D",{perto:"R"});g.CT("D","b1","b2","k2");g.X("k2","br","C",{longe:"B"})}},
+      {t:"Ponto médio M de BC",d:"Pela mediatriz de BC, ache o ponto médio M.",f:g=>g.MEIO("B","C","M")},
+      {t:"Semicircunferência de diâmetro BC",d:"Com centro M e raio MB, trace a semicircunferência.",f:g=>{g.C("M","B","sc",{aux:true});g.ARCO("semi","C","B",null,{cor:RCV})}},
+      {t:"Perpendicular por D: AD = x",d:"Por D, a perpendicular a BC corta a semicircunferência em A. Por quê? O triângulo BAC é retângulo em A (está numa semicircunferência) e AD é a altura: AD² = BD · DC = a · b, então AD = √(a·b). Confira: a ÷ x = x ÷ b.",f:g=>{g.PERP("D","br","p",{aux:true});g.X("p","sc","A",{lado:["B","R"],s:-1});g.L("seg","A","D","x",{cor:RCR,rot:"x"});g.RETO("D","R","A");g.RAZ("B","D","A","D","D","a ÷ x");g.RAZ("A","D","D","C","A","x ÷ b")}}]},
+  {id:"trisseccao",sec:"cederj",n:"Trissecção do ângulo reto",ini:"Temos o ângulo reto AVB. Objetivo: dividi-lo em três ângulos de 30°. Atenção: dividir um ângulo qualquer em três com régua e compasso é impossível — o reto é um dos poucos que dá (Aula 5).",
+    base:g=>{g.P("V",-170,130);g.P("A",270,130);g.L("semi","V","A","va");g.PERP("V","va","vp",{aux:true,oculto:true});g.Ps("B","vp",-.62);g.L("semi","V","B","vb");g.Ps("D","va",.5)},
+    passos:[
+      {t:"Arco de centro V",d:"Ponta-seca em V, abertura VD: o arco corta os lados em D e E.",f:g=>{g.C("V","D","c1");g.X("c1","vb","E",{perto:"B"})}},
+      {t:"Mesma abertura, centro D",d:"Sem mudar a abertura, ponta-seca em D: o arco corta o primeiro em F. O triângulo VDF é equilátero, então o ângulo DVF mede 60°.",f:g=>{g.C("D","V","c2");g.X("c1","c2","F",{lado:["V","A"],s:-1})}},
+      {t:"Mesma abertura, centro E",d:"Agora com ponta-seca em E: o arco corta o primeiro em G. O triângulo VEG é equilátero, então o ângulo EVG mede 60°.",f:g=>{g.C("E","V","c3");g.X("c1","c3","G",{lado:["V","B"],s:1})}},
+      {t:"Trace VG e VF: três ângulos de 30°",d:"Por quê? AVF = 60° deixa FVB = 90° − 60° = 30°; BVG = 60° deixa AVG = 30°; o que sobra no meio, GVF, também é 30°.",f:g=>{g.L("semi","V","G","vg",{cor:RCA});g.L("semi","V","F","vf",{cor:RCA});g.MED("A","V","G",{raio:70});g.MED("G","V","F",{raio:100});g.MED("F","V","B",{raio:130})}}]},
+  {id:"arcocapaz",sec:"cederj",n:"Arco capaz de um ângulo",ini:"Temos o segmento AB e o ângulo α (vértice Q). Objetivo: o arco de onde se vê AB sempre sob o ângulo α — o arco capaz (Aula 6, Problema 1).",
+    base:g=>{g.P("Q",-330,-120);g.P("Q1",-190,-120,{semNome:1});g.P("Q2",-240,-230,{semNome:1});g.L("semi","Q","Q1","qa");g.L("semi","Q","Q2","qb");g.Ps("D","qa",.6);g.ANG("Q1","Q","Q2","α",{raio:46});
+      g.P("A",-30,150);g.P("B",200,150);g.L("seg","A","B","s")},
+    passos:[
+      {t:"Mediatriz de AB",d:"O centro do arco equidista de A e de B, então está na mediatriz de AB.",f:g=>g.MEIO("A","B","M",{seg:"s"})},
+      {t:"Copie α em B, para baixo de AB",d:"Transporte o ângulo α para o vértice B, com um lado sobre BA e o outro lado para baixo de AB.",f:g=>{g.C("Q","D","k1");g.X("k1","qb","E",{perto:"Q2"});g.CT("B","Q","D","k2");g.X("k2","s","D'",{perto:"A"});g.CT("D'","D","E","k3");g.X("k3","k2","E'",{lado:["A","B"],s:1});g.L("semi","B","E'","be",{cor:RCR})}},
+      {t:"Perpendicular a BE′ por B: o centro O",d:"Por B, trace a perpendicular ao lado novo BE′. Ela corta a mediatriz no centro O.",f:g=>{g.PERP("B","be","pb",{aux:true});g.X("pb","M_m","O",{})}},
+      {t:"Arco de centro O por A e B",d:"Com centro O e raio OA, trace o arco do lado de cima de AB (o lado oposto ao ângulo copiado). Esse é o arco capaz de α sobre AB.",f:g=>{g.C("O","A","cap",{aux:true});g.ARCO("cab","B","A","O",{cor:RCA})}},
+      {t:"Confira com um ponto P do arco",d:"Arraste P sobre o arco: o ângulo APB não muda, é sempre α. Por quê? BE′ é tangente ao círculo em B (é perpendicular ao raio OB), e o ângulo entre a tangente e a corda BA é igual ao ângulo inscrito do outro lado da corda.",f:g=>{g.Ps("P","cap",-Math.PI/2);g.L("seg","P","A","pa",{aux:true});g.L("seg","P","B","pb2",{aux:true});g.MED("A","P","B");g.MED("Q1","Q","Q2")}}]},
+  {id:"centro",sec:"cederj",n:"Achar o centro de uma circunferência",ini:"Temos uma circunferência, mas o centro não foi marcado. Objetivo: encontrá-lo com régua e compasso (Aula 6).",
+    base:g=>{g.P("O0",0,10,{semNome:1,oculto:true});g.P("R0",170,10,{semNome:1,oculto:true});g.C("O0","R0","cc",{aux:false});g.Ps("A","cc",-2.5);g.Ps("C","cc",-.45)},
+    passos:[
+      {t:"Trace uma corda AC",d:"Escolha dois pontos quaisquer da circunferência e ligue-os: AC é uma corda.",f:g=>g.L("seg","A","C","ac")},
+      {t:"Mediatriz da corda",d:"Trace a mediatriz de AC. A mediatriz de qualquer corda passa pelo centro.",f:g=>g.MEIO("A","C","N",{seg:"ac"})},
+      {t:"EF é um diâmetro",d:"A mediatriz corta a circunferência em E e F. Como ela passa pelo centro, EF é um diâmetro.",f:g=>{g.X("N_m","cc","E",{k:0});g.X("N_m","cc","F",{k:1});g.L("seg","E","F","ef",{cor:RCV})}},
+      {t:"O ponto médio de EF é o centro O",d:"O centro é o ponto médio de qualquer diâmetro. Confira: OA = OC = OE.",f:g=>{g.MEIO("E","F","O",{seg:"ef"});g.DIST("O","A");g.DIST("O","C")}}]},
+  {id:"circ_raio",sec:"cederj",n:"Circunferência de raio dado por dois pontos",ini:"Temos os pontos A e B e o raio r. Objetivo: as circunferências de raio r que passam por A e por B. O problema tem duas soluções (Aula 6, Problema 2).",
+    base:g=>{g.P("r1",-330,-200,{semNome:1});g.P("r2",-170,-200,{semNome:1});g.L("seg","r1","r2","r",{rot:"r",cor:RCR});g.P("A",-90,60);g.P("B",110,30)},
+    passos:[
+      {t:"Mediatriz de AB",d:"O centro tem de estar à mesma distância de A e de B, então fica na mediatriz de AB.",f:g=>g.MEIO("A","B","M")},
+      {t:"Arco de raio r com centro em A",d:"O centro também tem de estar à distância r de A. O arco corta a mediatriz em C e D: os dois centros possíveis. (Se r for menor que a metade de AB, não há solução.)",f:g=>{g.CT("A","r1","r2","k1");g.X("k1","M_m","C",{k:0});g.X("k1","M_m","D",{k:1})}},
+      {t:"As duas circunferências",d:"Com centro em C e em D, raio r, trace as duas soluções. As duas passam por A e B.",f:g=>{g.C("C","A","s1",{aux:false,cor:RCA});g.C("D","A","s2",{aux:false,cor:RCV})}}]},
+  {id:"kochanski",sec:"cederj",n:"Retificação da circunferência (≈ πR)",ini:"Retificar é construir um segmento com o mesmo comprimento de uma curva. Com régua e compasso só dá de forma aproximada. Este processo (3º da Aula 7) dá a meia circunferência, πR, com erro menor que 0,0001·R.",
+    base:g=>{g.P("O",-120,-75);g.P("B",-20,-75);g.C("O","B","c",{aux:false});g.L("reta","O","B","d",{aux:true});g.X("d","c","A",{longe:"B"})},
+    passos:[
+      {t:"Perpendicular ao diâmetro AB por B",d:"Trace por B a reta perpendicular ao diâmetro AB.",f:g=>g.PERP("B","d","p",{aux:true})},
+      {t:"Arco de centro B e raio R",d:"Com ponta-seca em B e abertura BO (o raio), marque C na circunferência. O triângulo OBC é equilátero.",f:g=>{g.C("B","O","k1");g.X("k1","c","C",{lado:["A","B"],s:-1})}},
+      {t:"Mediatriz de BC até a perpendicular: D",d:"A mediatriz de BC corta a perpendicular em D. Como o ângulo DBC mede 30°, BD = R·√3/3.",f:g=>{g.MEIO("B","C","M");g.X("M_m","p","D",{})}},
+      {t:"Marque DE = 3R na perpendicular",d:"Com abertura R, marque três vezes a partir de D, passando por B: DE = 3R.",f:g=>{g.CT("D","O","B","k2");g.X("k2","p","E1",{perto:"B"},{aux:true,semNome:1});g.CT("E1","O","B","k3");g.X("k3","p","E2",{longe:"D"},{aux:true,semNome:1});g.CT("E2","O","B","k4");g.X("k4","p","E",{longe:"E1"})}},
+      {t:"AE ≈ πR (meia circunferência)",d:"Por Pitágoras no triângulo ABE: AE² = (2R)² + (3R − R√3/3)², o que dá AE ≈ 3,14153·R. Como π ≈ 3,14159, o erro é menor que um décimo de milésimo do raio.",f:g=>{g.L("seg","A","E","ae",{cor:RCR});g.RAZ("A","E","O","B","E","AE ÷ R")}}]},
+  {id:"arco_retif",sec:"cederj",n:"Retificação de um arco (até 90°)",ini:"Temos o arco AB, de no máximo 90°, na circunferência de centro O. Objetivo: um segmento com o comprimento aproximado do arco (Aula 7).",
+    base:g=>{g.P("O",30,30);g.P("A",-120,30);g.C("O","A","c",{aux:true});g.Ps("B","c",-2.2);g.ARCO("cab","B","A","O",{cor:RCA,n:"arco"})},
+    passos:[
+      {t:"Diâmetro AC",d:"Trace a reta AO; ela corta a circunferência de novo em C.",f:g=>{g.L("reta","A","O","d",{aux:true});g.X("d","c","C",{longe:"A"})}},
+      {t:"Ponto H no meio de OC e K no meio de HC",d:"Com duas mediatrizes: CH = R/2 e CK = R/4. Então OK = 3R/4.",f:g=>{g.MEIO("O","C","H");g.MEIO("H","C","K")}},
+      {t:"Depois de C, marque CD = 3/4 do raio",d:"Com abertura OK (= 3R/4) e ponta-seca em C, marque D depois de C, na reta AC.",f:g=>{g.CT("C","O","K","k1");g.X("k1","d","D",{longe:"O"})}},
+      {t:"Perpendicular a AC por A",d:"Trace por A a perpendicular ao diâmetro AC.",f:g=>g.PERP("A","d","p",{aux:true})},
+      {t:"Ligue D a B: AE ≈ arco AB",d:"A reta DB corta a perpendicular em E. O segmento AE tem quase o comprimento do arco AB: para 90° o erro é menor que 0,0007·R. Compare as duas medidas na tela.",f:g=>{g.L("reta","D","B","db",{aux:true});g.X("db","p","E",{});g.L("seg","A","E","ae",{cor:RCR});g.DIST("A","E");g.MEDE("per","arco")}}]},
+  {id:"octogono",sec:"cederj",n:"Circunferência em 8 partes (octógono)",ini:"Temos a circunferência de centro O. Objetivo: dividi-la em 8 partes iguais e obter o octógono regular inscrito (Aula 8, Problema 1).",
+    base:g=>{g.P("O",0,10);g.P("A",170,10);g.C("O","A","c",{aux:true})},
+    passos:[
+      {t:"Diâmetro AE",d:"Trace a reta AO: ela corta a circunferência de novo em E.",f:g=>{g.L("reta","A","O","d",{aux:true});g.X("d","c","E",{longe:"A"})}},
+      {t:"Diâmetro perpendicular CG",d:"Trace por O a perpendicular a AE: ela corta a circunferência em C e G. Já temos 4 partes (90° cada).",f:g=>{g.PERP("O","d","p",{aux:true});g.X("p","c","C",{lado:["A","E"],s:1});g.X("p","c","G",{lado:["A","E"],s:-1})}},
+      {t:"Bissetriz do ângulo AOC: B e F",d:"Arcos de raio AO com centros em A e em C se cruzam em Q; a reta OQ divide o ângulo reto ao meio e marca B e F.",f:g=>{g.C("A","O","k1");g.C("C","O","k2");g.X("k1","k2","Q",{longe:"O"},{aux:true,semNome:1});g.L("reta","O","Q","b1",{aux:true});g.X("b1","c","B",{perto:"Q"});g.X("b1","c","F",{longe:"Q"})}},
+      {t:"Bissetriz do ângulo COE: D e H",d:"Da mesma forma, com centros em C e em E: a reta OQ′ marca D e H.",f:g=>{g.C("E","O","k3");g.X("k2","k3","Q'",{longe:"O"},{aux:true,semNome:1});g.L("reta","O","Q'","b2",{aux:true});g.X("b2","c","D",{perto:"Q'"});g.X("b2","c","H",{longe:"Q'"})}},
+      {t:"Ligue os 8 pontos",d:"Cada arco mede 360° ÷ 8 = 45°. Ligando os pontos na ordem, temos o octógono regular.",f:g=>{g.POL(["A","B","C","D","E","F","G","H"]);g.MED("A","O","B")}}]},
+  {id:"dodecagono",sec:"cederj",n:"Circunferência em 12 partes (dodecágono)",ini:"Temos a circunferência de centro O e raio R. Objetivo: dividi-la em 12 partes iguais (Aula 8, Problema 2).",
+    base:g=>{g.P("O",0,10);g.P("A",170,10);g.C("O","A","c",{aux:true})},
+    passos:[
+      {t:"Dois diâmetros perpendiculares",d:"Diâmetro AG e, por O, o diâmetro perpendicular DJ.",f:g=>{g.L("reta","A","O","d",{aux:true});g.X("d","c","G",{longe:"A"});g.PERP("O","d","p",{aux:true});g.X("p","c","D",{lado:["A","G"],s:1});g.X("p","c","J",{lado:["A","G"],s:-1})}},
+      {t:"Arcos de raio R com centros em A e G",d:"Sem mudar a abertura (o raio), ponta-seca em A e depois em G: marcam C, K, E e I. O raio cabe 6 vezes na circunferência, então cada um desses arcos mede 60°.",f:g=>{g.C("A","O","kA");g.X("kA","c","C",{lado:["A","G"],s:1});g.X("kA","c","K",{lado:["A","G"],s:-1});g.C("G","O","kG");g.X("kG","c","E",{lado:["A","G"],s:1});g.X("kG","c","I",{lado:["A","G"],s:-1})}},
+      {t:"Arcos de raio R com centros em D e J",d:"Agora com ponta-seca em D e em J: marcam B, F, H e L.",f:g=>{g.C("D","O","kD");g.X("kD","c","B",{lado:["D","J"],s:-1});g.X("kD","c","F",{lado:["D","J"],s:1});g.C("J","O","kJ");g.X("kJ","c","H",{lado:["D","J"],s:1});g.X("kJ","c","L",{lado:["D","J"],s:-1})}},
+      {t:"Ligue os 12 pontos",d:"Cada arco mede 360° ÷ 12 = 30°. Ligando na ordem, temos o dodecágono regular.",f:g=>{g.POL(["A","B","C","D","E","F","G","H","I","J","K","L"]);g.MED("A","O","B")}}]},
+  {id:"tri_lal",sec:"cederj",n:"Triângulo: dois lados e o ângulo entre eles",ini:"Temos os segmentos L₁ e L₂ e o ângulo α. Objetivo: o triângulo com AB = L₁, AC = L₂ e o ângulo α em A (caso LAL, Aula 9, Problema 2).",
+    base:g=>{g.P("l1",-330,-210,{semNome:1});g.P("l2",-80,-210,{semNome:1});g.L("seg","l1","l2","L1",{rot:"L_1",cor:RCR});
+      g.P("m1",-30,-210,{semNome:1});g.P("m2",150,-210,{semNome:1});g.L("seg","m1","m2","L2",{rot:"L_2",cor:RCV});
+      g.P("Q",200,-140);g.P("Q1",340,-140,{semNome:1});g.P("Q2",270,-240,{semNome:1});g.L("semi","Q","Q1","qa");g.L("semi","Q","Q2","qb");g.Ps("D","qa",.55);g.ANG("Q1","Q","Q2","α",{raio:24});
+      g.P("A",-260,150);g.P("R",330,140,{semNome:1});g.L("semi","A","R","ar",{aux:true})},
+    passos:[
+      {t:"Marque AB = L₁",d:"Sobre a semirreta, com a abertura L₁ e ponta-seca em A, marque B.",f:g=>{g.CT("A","l1","l2","k1");g.X("k1","ar","B",{perto:"R"})}},
+      {t:"Copie o ângulo α em A",d:"Transporte o ângulo α para o vértice A, com um lado sobre AB.",f:g=>{g.C("Q","D","k2");g.X("k2","qb","E",{perto:"Q2"});g.CT("A","Q","D","k3");g.X("k3","ar","D'",{perto:"R"});g.CT("D'","D","E","k4");g.X("k4","k3","E'",{lado:["A","R"],s:-1});g.L("semi","A","E'","ae",{aux:true})}},
+      {t:"Marque AC = L₂ no lado novo",d:"Com a abertura L₂ e ponta-seca em A, marque C sobre o lado novo.",f:g=>{g.CT("A","m1","m2","k5");g.X("k5","ae","C",{perto:"E'"})}},
+      {t:"O triângulo ABC",d:"Ligue os três vértices. Pelo caso LAL, esse triângulo é único: qualquer outro com os mesmos dados é congruente a ele.",f:g=>{g.POL(["A","B","C"]);g.MED("B","A","C",{raio:44});g.DIST("A","B");g.DIST("A","C")}}]},
+  {id:"tri_ret",sec:"cederj",n:"Triângulo retângulo: hipotenusa e um cateto",ini:"Temos a hipotenusa a e o cateto b. Objetivo: o triângulo retângulo. A ideia: o vértice do ângulo reto está na semicircunferência cujo diâmetro é a hipotenusa (arco capaz de 90°).",
+    base:g=>{g.P("a1",-330,-200,{semNome:1});g.P("a2",-40,-200,{semNome:1});g.L("seg","a1","a2","a",{rot:"a",cor:RCR});
+      g.P("b1",20,-200,{semNome:1});g.P("b2",200,-200,{semNome:1});g.L("seg","b1","b2","b",{rot:"b",cor:RCV});
+      g.P("B",-170,130);g.P("R",330,130,{semNome:1});g.L("semi","B","R","br",{aux:true})},
+    passos:[
+      {t:"Hipotenusa BC = a",d:"Sobre a semirreta, marque BC = a.",f:g=>{g.CT("B","a1","a2","k1");g.X("k1","br","C",{perto:"R"})}},
+      {t:"Ponto médio M de BC",d:"Pela mediatriz, ache o ponto médio M da hipotenusa.",f:g=>g.MEIO("B","C","M")},
+      {t:"Semicircunferência de diâmetro BC",d:"Todo ponto dela vê BC sob 90°: é o arco capaz de 90° sobre BC.",f:g=>{g.C("M","B","sc",{aux:true});g.ARCO("semi","C","B",null,{cor:RCV})}},
+      {t:"Arco de raio b com centro em B: A",d:"O cateto BA mede b: o arco corta a semicircunferência em A.",f:g=>{g.CT("B","b1","b2","k2");g.X("k2","sc","A",{lado:["B","C"],s:-1})}},
+      {t:"O triângulo ABC é retângulo em A",d:"Por quê? A está na semicircunferência de diâmetro BC, então o ângulo BAC mede 90°. Confira também: AB = b e BC = a.",f:g=>{g.POL(["B","C","A"]);g.RETO("A","B","C");g.DIST("A","B");g.DIST("B","C")}}]},
+  {id:"tri_iso",sec:"cederj",n:"Triângulo isósceles: base e altura",ini:"Temos a base b e a altura h. Objetivo: o triângulo isósceles com essa base e essa altura (Aula 11, Problema 2).",
+    base:g=>{g.P("b1",-330,-200,{semNome:1});g.P("b2",-130,-200,{semNome:1});g.L("seg","b1","b2","b",{rot:"b",cor:RCR});
+      g.P("h1",-70,-200,{semNome:1});g.P("h2",80,-200,{semNome:1});g.L("seg","h1","h2","h",{rot:"h",cor:RCV});
+      g.P("A",-160,130);g.P("R",330,130,{semNome:1});g.L("semi","A","R","ar",{aux:true})},
+    passos:[
+      {t:"Base AB = b",d:"Sobre a semirreta, marque AB = b.",f:g=>{g.CT("A","b1","b2","k1");g.X("k1","ar","B",{perto:"R"})}},
+      {t:"Mediatriz de AB",d:"Trace a mediatriz de AB; ela passa pelo ponto médio M.",f:g=>g.MEIO("A","B","M")},
+      {t:"Altura MC = h sobre a mediatriz",d:"Com abertura h e ponta-seca em M, marque C na mediatriz.",f:g=>{g.CT("M","h1","h2","k2");g.X("k2","M_m","C",{lado:["A","B"],s:-1})}},
+      {t:"O triângulo ABC",d:"Por quê? C está na mediatriz, então CA = CB: o triângulo é isósceles. Num isósceles, a altura relativa à base coincide com a mediana e com a bissetriz.",f:g=>{g.POL(["A","B","C"]);g.RETO("M","B","C");g.DIST("A","C");g.DIST("B","C")}}]}];
+
   function rcMontarGuia(){RC.objs=[];rcSeq=0;RC.hist=[];RC.sel=[];const G=RC_GUIAS.find(x=>x.id===RC.guia);if(!G)return;const g=rcApi();
     try{RC.passoAtual=-1;G.base(g);for(let i=0;i<RC.passo;i++){RC.passoAtual=i;G.passos[i].f(g)}}catch(e){console.error(e)}RC.passoAtual=-1;rcCalc()}
   function rcPainel(){const G=RC_GUIAS.find(x=>x.id===RC.guia),el=$("rcPasso");document.querySelectorAll("#rcGuias button").forEach(b=>b.classList.toggle("on",!!((b.dataset.g&&b.dataset.g===RC.guia)||(b.dataset.f&&b.dataset.f===RC.fr))));
@@ -2855,7 +3341,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     $("rcRec").onclick=()=>{RC.passo=0;RC.basePos={};rcMontarGuia();rcPainel();rcDesenhar()};$("rcSair").onclick=()=>{RC.guia=null;RC.objs.forEach(o=>o.passo=-1);rcPainel();rcDesenhar()}}
   function rcPassoProx(){const G=RC_GUIAS.find(x=>x.id===RC.guia);if(!G||RC.passo>=G.passos.length)return;RC.passo++;rcMontarGuia();rcPainel();rcDesenhar()}
   function rcPassoAnt(){if(!RC.guia||RC.passo<=0)return;RC.passo--;rcMontarGuia();rcPainel();rcDesenhar()}
-  function rcAbrirGuia(id){if(RC.protOn)rcProtLiga(false);RC.verAte=null;if(RC.objs.length&&!RC.guia&&!RC.fr){RC.backup={objs:rcLimpo(),seq:rcSeq};rcAviso("Sua construção livre foi guardada: “✏️ Construção livre” volta para ela")}RC.fr=null;RC.guia=id;RC.passo=0;RC.basePos={};rcFerramenta("mover");rcMontarGuia();rcPainel();rcDesenhar()}
+  function rcAbrirGuia(id){rcVistaReset();if(RC.protOn)rcProtLiga(false);RC.verAte=null;if(RC.objs.length&&!RC.guia&&!RC.fr){RC.backup={objs:rcLimpo(),seq:rcSeq};rcAviso("Sua construção livre foi guardada: “✏️ Construção livre” volta para ela")}RC.fr=null;RC.guia=id;RC.passo=0;RC.basePos={};rcFerramenta("mover");rcMontarGuia();rcPainel();rcDesenhar()}
   
   // ---------- construções recursivas (fractais) ----------
   // Cada nível aplica a mesma regra de construção a cada peça do nível anterior (recursão).
@@ -2916,7 +3402,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     extra:"É o triângulo das pontas do pentagrama: o pentágono regular (roteiro 15) está cheio de φ."}];
   function rcFrDesenhar(c){const F=RC_FR.find(f=>f.id===RC.fr);if(!F)return;const por={};RC.objs.forEach(o=>{if(o.base&&o.g)por[o.base]=o.g});
     try{c.save();c.lineJoin="round";F.draw(c,n=>por[n],RC.nivel);c.restore()}catch(e){console.error(e);c.restore()}}
-  function rcAbrirFr(id){if(RC.protOn)rcProtLiga(false);RC.verAte=null;if(RC.objs.length&&!RC.guia&&!RC.fr){RC.backup={objs:rcLimpo(),seq:rcSeq};rcAviso("Sua construção livre foi guardada: “✏️ Construção livre” volta para ela")}
+  function rcAbrirFr(id){rcVistaReset();if(RC.protOn)rcProtLiga(false);RC.verAte=null;if(RC.objs.length&&!RC.guia&&!RC.fr){RC.backup={objs:rcLimpo(),seq:rcSeq};rcAviso("Sua construção livre foi guardada: “✏️ Construção livre” volta para ela")}
     const F=RC_FR.find(f=>f.id===id);RC.guia=null;RC.fr=id;RC.nivel=F.ini;RC.basePos={};RC.objs=[];rcSeq=0;RC.hist=[];RC.sel=[];const g=rcApi();RC.passoAtual=-1;F.base(g);rcCalc();rcFerramenta("mover");rcPainel();rcDesenhar()}
   function rcFrNivel(d){const F=RC_FR.find(f=>f.id===RC.fr);if(!F)return;RC.nivel=Math.max(0,Math.min(F.max,RC.nivel+d));rcFrAtualiza();rcDesenhar()}
   function rcFrAtualiza(){const F=RC_FR.find(f=>f.id===RC.fr);if(!F||!$("rcNv"))return;const n=RC.nivel;$("rcNv").value=n;$("rcNm").disabled=n===0;$("rcNp").disabled=n===F.max;
@@ -2947,6 +3433,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     ["setor","◔","Setor circular","Clique no centro, no início e num ponto que marca o fim (sentido anti-horário).","c"],
     ["semic","◠","Semicircunferência","Clique nas duas pontas do diâmetro.","c"],
     ["arco3","⌓","Arco por 3 pontos","Clique no início, num ponto do meio e no fim do arco.","c"],
+    ["num","🎚","Controle deslizante","Clique onde ele vai ficar e dê nome, mínimo, máximo e incremento. Depois digite o nome dele no lugar de um número (raio, lados, ângulo, razão).","c"],
     ["loc","〰","Lugar geométrico","Clique no ponto que desenha e depois no ponto que corre sobre a linha (◉).","c"],
     ["refR","⇋","Reflexão numa reta","Clique no objeto e depois na reta (o espelho).","t"],
     ["refP","⊛","Simetria central (reflexão num ponto)","Clique no objeto e depois no centro de simetria.","t"],
@@ -2959,7 +3446,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     ["rel","≟","Relação entre dois objetos","Clique em dois objetos: diz se são paralelos, perpendiculares, tangentes, se o ponto pertence, se são congruentes…","a"],
     ["estilo","🖌","Copiar estilo","Clique no objeto modelo e depois nos que vão receber a mesma cor, linha e espessura.","a"]];
   const RC_GRUPOS=[["c","📐","Construções"],["t","🪞","Transformações"],["a","🔍","Analisar"]];
-  const RC_TRF=["refR","refP","rotT","trans","hom","inv"],RC_VAL=["seg","vet","circ","trc","pol"];
+  const RC_TRF=["refR","refP","rotT","trans","hom","inv"],RC_VAL=["seg","vet","circ","trc","pol","polr"];
   const RC_PICK=["apagar","inter","perp","par","refR","refP","rotT","trans","hom","inv","area","per","rel","estilo","mediatriz","medio","tang"];
   const rcNovoP=o=>(RC.guia&&o.passo===RC.passo-1&&RC.passo>0)||(RC.verAte!==null&&RC.verAte>0&&o.id===RC.verAte);
   const rcSnap=p=>RC.ima?{x:Math.round(p.x/20)*20,y:Math.round(p.y/20)*20}:p;
@@ -2968,12 +3455,12 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
   function rcRefLin(p,g){const L=g.dx*g.dx+g.dy*g.dy,t=((p.x-g.px)*g.dx+(p.y-g.py)*g.dy)/L,fx=g.px+t*g.dx,fy=g.py+t*g.dy;return {x:2*fx-p.x,y:2*fy-p.y}}
   function rcCirc3(A,B,C){const d=2*(A.x*(B.y-C.y)+B.x*(C.y-A.y)+C.x*(A.y-B.y));if(Math.abs(d)<1e-7)return null;const a2=A.x*A.x+A.y*A.y,b2=B.x*B.x+B.y*B.y,c2=C.x*C.x+C.y*C.y;
     return {x:(a2*(B.y-C.y)+b2*(C.y-A.y)+c2*(A.y-B.y))/d,y:(a2*(C.x-B.x)+b2*(A.x-C.x)+c2*(B.x-A.x))/d}}
-  function rcTfMap(tf){const M=RC.map,P=rcPt;if(!tf)return null;
+  function rcTfMap(tf){const M=RC.map,P=rcPt;if(!tf)return null;const K=tf.kN!==undefined?rcNumV(tf.kN):tf.k;if((tf.f==="rot"||tf.f==="hom")&&!isFinite(K))return null;
     if(tf.f==="refR"){const l=M[tf.args[0]];if(!l||!l.g||!rcEhLin(l))return null;const g=l.g;return {f:p=>rcRefLin(p,g),s:1}}
     if(tf.f==="refP"){const C=P(tf.args[0]);if(!C)return null;return {f:p=>({x:2*C.x-p.x,y:2*C.y-p.y}),s:1}}
-    if(tf.f==="rot"){const C=P(tf.args[0]);if(!C)return null;return {f:p=>rcRotP(p,C,tf.k),s:1}}
+    if(tf.f==="rot"){const C=P(tf.args[0]);if(!C)return null;return {f:p=>rcRotP(p,C,K),s:1}}
     if(tf.f==="trans"){const A=P(tf.args[0]),B=P(tf.args[1]);if(!A||!B)return null;return {f:p=>({x:p.x+B.x-A.x,y:p.y+B.y-A.y}),s:1}}
-    if(tf.f==="hom"){const C=P(tf.args[0]);if(!C)return null;return {f:p=>({x:C.x+tf.k*(p.x-C.x),y:C.y+tf.k*(p.y-C.y)}),s:Math.abs(tf.k)}}
+    if(tf.f==="hom"){const C=P(tf.args[0]);if(!C)return null;return {f:p=>({x:C.x+K*(p.x-C.x),y:C.y+K*(p.y-C.y)}),s:Math.abs(K)}}
     if(tf.f==="inv"){const c=M[tf.args[0]];if(!c||!c.g||!rcEhCirc(c))return null;const g=c.g;return {f:p=>{const dx=p.x-g.cx,dy=p.y-g.cy,d2=dx*dx+dy*dy;if(d2<1e-9)return null;const k=g.r*g.r/d2;return {x:g.cx+k*dx,y:g.cy+k*dy}},s:null}}
     return null}
   function rcFnPt(o){
@@ -2984,7 +3471,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     if(o.f==="img"){const T=rcTfMap(o.tf);if(!T)return null;const q=T.f(a[0]);return q?{x:q.x,y:q.y}:null}
     if(o.f==="polreg"){if(rcD(a[0],a[1])<1e-9)return null;let P={x:a[1].x,y:a[1].y},v={x:a[1].x-a[0].x,y:a[1].y-a[0].y};for(let j=2;j<=o.i;j++){v=rcRotP(v,{x:0,y:0},360/o.k);P={x:P.x+v.x,y:P.y+v.y}}return P}
     return null}
-  function rcCalcX(o){const P=rcPt,INF=Infinity;
+  function rcCalcX(o){const P=rcPt,INF=Infinity;if(o.t==="num")return {v:o.v};if(o.t==="polr")return rcPolrVs(o);
     if(o.t==="med"){const A=P(o.a),B=P(o.b);if(!A||!B||rcD(A,B)<1e-9)return null;return {px:(A.x+B.x)/2,py:(A.y+B.y)/2,dx:-(B.y-A.y),dy:B.x-A.x,t0:-INF,t1:INF}}
     if(o.t==="bis"){const A=P(o.a),V=P(o.v),B=P(o.b);if(!A||!V||!B)return null;const la=rcD(A,V),lb=rcD(B,V);if(la<1e-9||lb<1e-9)return null;
       const ua={x:(A.x-V.x)/la,y:(A.y-V.y)/la},ub={x:(B.x-V.x)/lb,y:(B.y-V.y)/lb};let d={x:ua.x+ub.x,y:ua.y+ub.y};if(Math.hypot(d.x,d.y)<1e-9)d={x:-ua.y,y:ua.x};const k=60/Math.hypot(d.x,d.y);return {px:V.x,py:V.y,dx:d.x*k,dy:d.y*k,t0:-INF,t1:INF}}
@@ -3011,22 +3498,23 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     rcCalcBase();res.forEach(([o,pts])=>{o.g=pts?{pts}:null})}
   function rcRastro(){RC.objs.forEach(o=>{if(o.t!=="pt"||!o.rastro||!o.g)return;const L=RC.rastros[o.id]||(RC.rastros[o.id]=[]),u=L[L.length-1];if(!u||Math.hypot(u.x-o.g.x,u.y-o.g.y)>1.2){L.push({x:o.g.x,y:o.g.y});if(L.length>6000)L.shift()}})}
   // ---------- medidas ----------
-  function rcAreaPx(o){const ps=o.pts.map(rcPt);if(ps.some(q=>!q))return 0;let s=0;for(let i=0,j=ps.length-1;i<ps.length;j=i++)s+=(ps[j].x+ps[i].x)*(ps[j].y-ps[i].y);return Math.abs(s)/2}
-  function rcPerPx(o){const ps=o.pts.map(rcPt);if(ps.some(q=>!q))return 0;let s=0;for(let i=0,j=ps.length-1;i<ps.length;j=i++)s+=rcD(ps[i],ps[j]);return s}
-  function rcCentroPol(o){const ps=o.pts.map(rcPt).filter(Boolean);return {x:ps.reduce((s,p)=>s+p.x,0)/ps.length,y:ps.reduce((s,p)=>s+p.y,0)/ps.length}}
+  function rcAreaPx(o){const ps=rcVerts(o);if(ps.some(q=>!q))return 0;let s=0;for(let i=0,j=ps.length-1;i<ps.length;j=i++)s+=(ps[j].x+ps[i].x)*(ps[j].y-ps[i].y);return Math.abs(s)/2}
+  function rcPerPx(o){const ps=rcVerts(o);if(ps.some(q=>!q))return 0;let s=0;for(let i=0,j=ps.length-1;i<ps.length;j=i++)s+=rcD(ps[i],ps[j]);return s}
+  function rcCentroPol(o){const ps=rcVerts(o).filter(Boolean);return {x:ps.reduce((s,p)=>s+p.x,0)/ps.length,y:ps.reduce((s,p)=>s+p.y,0)/ps.length}}
   function rcMedTxt(o){const s=RC.map[o.on];if(!s||!s.g)return null;const nm=s.nome?"("+rcSub(s.nome)+")":"",U2=RCU*RCU,g=s.g;
     const meio=k=>{const am=g.ccw?g.a1-g.sw/2:g.a1+g.sw/2;return {x:g.cx+g.r*k*Math.cos(am),y:g.cy+g.r*k*Math.sin(am)}};
-    if(o.t==="area"){if(s.t==="pol")return [`Área${nm} = ${rcF(rcAreaPx(s)/U2)} u²`,(p=>({x:p.x,y:p.y+24}))(rcCentroPol(s))];if(rcEhCirc(s))return [`Área${nm} = π·r² = ${rcF(Math.PI*g.r*g.r/U2)} u²`,{x:g.cx,y:g.cy+18}];
+    if(o.t==="area"){if(s.t==="pol"||s.t==="polr")return [`Área${nm} = ${rcF(rcAreaPx(s)/U2)} u²`,(p=>({x:p.x,y:p.y+24}))(rcCentroPol(s))];if(rcEhCirc(s))return [`Área${nm} = π·r² = ${rcF(Math.PI*g.r*g.r/U2)} u²`,{x:g.cx,y:g.cy+18}];
       if(s.t==="arco")return [`Área do setor = ${rcF(g.r*g.r*g.sw/2/U2)} u²`,meio(.55)]}
-    if(o.t==="per"){if(s.t==="pol")return [`Perímetro${nm} = ${rcF(rcPerPx(s)/RCU)} u`,(p=>({x:p.x,y:p.y+50}))(rcCentroPol(s))];if(rcEhCirc(s))return [`Comprimento${nm} = 2π·r = ${rcF(2*Math.PI*g.r/RCU)} u`,{x:g.cx,y:g.cy+44}];
+    if(o.t==="per"){if(s.t==="pol"||s.t==="polr")return [`Perímetro${nm} = ${rcF(rcPerPx(s)/RCU)} u`,(p=>({x:p.x,y:p.y+50}))(rcCentroPol(s))];if(rcEhCirc(s))return [`Comprimento${nm} = 2π·r = ${rcF(2*Math.PI*g.r/RCU)} u`,{x:g.cx,y:g.cy+44}];
       if(s.t==="arco")return s.modo==="setor"?[`Perímetro do setor = ${rcF((g.r*g.sw+2*g.r)/RCU)} u`,meio(.55)]:[`Comprimento do arco = ${rcF(g.r*g.sw/RCU)} u`,meio(1.25)]}
     return null}
-  function rcValTxt(o){const g=o.g;if(!g)return "";if(o.t==="seg"||o.t==="vet")return " = "+rcF(Math.hypot(g.dx,g.dy)/RCU);if(rcEhCirc(o))return " (r = "+rcF(g.r/RCU)+")";if(o.t==="pol")return " (área "+rcF(rcAreaPx(o)/RCU/RCU)+")";return ""}
+  function rcValTxt(o){const g=o.g;if(!g)return "";if(o.t==="seg"||o.t==="vet")return " = "+rcF(Math.hypot(g.dx,g.dy)/RCU);if(rcEhCirc(o))return " (r = "+rcF(g.r/RCU)+")";if(o.t==="pol"||o.t==="polr")return " (área "+rcF(rcAreaPx(o)/RCU/RCU)+")";return ""}
   function rcDistArco(g,p){const d=Math.abs(Math.hypot(p.x-g.cx,p.y-g.cy)-g.r),a=Math.atan2(p.y-g.cy,p.x-g.cx),dl=g.ccw?rcMod(g.a1-a):rcMod(a-g.a1);if(dl<=g.sw+1e-9)return d;
     const e1={x:g.cx+g.r*Math.cos(g.a1),y:g.cy+g.r*Math.sin(g.a1)},e2={x:g.cx+g.r*Math.cos(g.a2),y:g.cy+g.r*Math.sin(g.a2)};return Math.min(rcD(p,e1),rcD(p,e2))}
   function rcAchaX(p){const V=RC.objs.filter(rcVis);const b=(RC.medBox||[]).slice().reverse().find(b=>p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y&&p.y<=b.y+b.h);if(b&&RC.map[b.id]&&rcVis(RC.map[b.id]))return RC.map[b.id];
     const a=V.slice().reverse().find(o=>o.t==="arco"&&rcDistArco(o.g,p)<8);if(a)return a;
-    return V.slice().reverse().find(o=>o.t==="loc"&&o.g.pts.some(q=>q&&Math.hypot(q.x-p.x,q.y-p.y)<7))||null}
+    const nb=rcAchaNum(p);if(nb)return nb.o;
+    return V.slice().reverse().find(o=>o.t==="loc"&&o.g.pts.some(q=>q&&Math.hypot(q.x-p.x,q.y-p.y)<7))||V.slice().reverse().find(o=>o.t==="polr"&&rcNoVs(o.g.vs,p.x,p.y))||null}
   // ---------- desenho das novidades ----------
   function rcRenderX(c,W,H,fase,exp){const V=RC.objs.filter(rcVis);
     if(fase===0){
@@ -3036,14 +3524,17 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
         o.g.pts.forEach(p=>{if(!p){u=null;return}if(!u||Math.hypot(p.x-u.x,p.y-u.y)>60)c.moveTo(p.x,p.y);else c.lineTo(p.x,p.y);u=p});c.stroke();c.restore()});
       V.filter(o=>o.t==="arco").forEach(o=>{const g=o.g,e=rcEstilo(o);c.save();c.strokeStyle=e.cor;c.lineWidth=e.lw;c.setLineDash(rcDash(o,o.aux?[6,5]:[]));c.beginPath();
         if(o.modo==="setor"){c.moveTo(g.cx,g.cy);c.arc(g.cx,g.cy,g.r,g.a1,g.a2,g.ccw);c.closePath();c.globalAlpha=o.fill===undefined?.15:o.fill;c.fillStyle=o.cor;c.fill();c.globalAlpha=1}else c.arc(g.cx,g.cy,g.r,g.a1,g.a2,g.ccw);
-        c.stroke();c.restore()});return}
+        c.stroke();c.restore()});
+      V.filter(o=>o.t==="polr").forEach(o=>{const vs=o.g.vs,e=rcEstilo(o);c.save();c.beginPath();vs.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));c.closePath();c.globalAlpha=o.fill===undefined?.13:o.fill;c.fillStyle=o.cor;c.fill();c.globalAlpha=1;
+        c.strokeStyle=e.cor;c.lineWidth=e.lw;c.setLineDash(rcDash(o,[]));c.stroke();c.setLineDash([]);c.fillStyle="#16213a";vs.slice(2).forEach(p=>{c.beginPath();c.arc(p.x,p.y,3.6,0,7);c.fill()});c.restore()});return}
     // vetores: ponta de flecha
     V.filter(o=>o.t==="vet").forEach(o=>{const g=o.g,L=Math.hypot(g.dx,g.dy),ux=g.dx/L,uy=g.dy/L,e=rcEstilo(o),k=Math.min(16,L*.45),x=g.px+g.dx,y=g.py+g.dy;c.fillStyle=e.cor;c.beginPath();c.moveTo(x,y);c.lineTo(x-ux*k-uy*k*.45,y-uy*k+ux*k*.45);c.lineTo(x-ux*k+uy*k*.45,y-uy*k-ux*k*.45);c.closePath();c.fill()});
     // área e perímetro
     if(!exp)RC.medBox=[];
     V.filter(o=>o.t==="area"||o.t==="per").forEach(o=>{const r=rcMedTxt(o);if(!r)return;const [t,p]=r,x=p.x+(o.lo?o.lo.dx:0),y=p.y+(o.lo?o.lo.dy:0);c.font=`bold 14px ${FGF}`;const w=c.measureText(t).width;
       c.fillStyle="rgba(255,248,225,.95)";c.strokeStyle="#f0c040";c.lineWidth=1;c.fillRect(x-w/2-6,y-11,w+12,22);c.strokeRect(x-w/2-6,y-11,w+12,22);c.fillStyle=o.cor;c.textAlign="center";c.textBaseline="middle";c.fillText(t,x,y);c.textAlign="left";c.textBaseline="alphabetic";
-      if(!exp)RC.medBox.push({id:o.id,x:x-w/2-6,y:y-11,w:w+12,h:22})})}
+      if(!exp)RC.medBox.push({id:o.id,x:x-w/2-6,y:y-11,w:w+12,h:22})});
+    rcRenderNum(c,exp)}
   // ---------- transformações ----------
   function rcPrime(n){const us=new Set(RC.objs.map(q=>q.nome).filter(Boolean));let m=n+"'";while(us.has(m))m+="'";return m}
   function rcAplicaTf(ids,tf){const memo={},cp=()=>JSON.parse(JSON.stringify(tf));let n=0,pul=0;
@@ -3055,19 +3546,14 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
       else if(o.t==="circ"&&o.p!==undefined)rcNovo({t:"circ",c:imP(o.c),p:imP(o.p),nome:nm,...est});
       else if(rcEhCirc(o))rcNovo({t:"trc",src:o.id,tf:cp(),nome:nm,...est});
       else if(o.t==="pol")rcNovo({t:"pol",pts:o.pts.map(imP),fill:o.fill,...est});
+      else if(o.t==="polr")rcNovo({t:"polr",a:imP(o.a),b:imP(o.b),k:o.k,kN:o.kN,flip:tf.f==="refR"?!o.flip:!!o.flip,fill:o.fill,...est});
       else if(o.t==="arco"){const q={t:"arco",modo:o.modo,a:imP(o.a),b:imP(o.b),flip:tf.f==="refR"?!o.flip:!!o.flip,fill:o.fill,...est};if(o.c!==undefined)q.c=imP(o.c);rcNovo(q)}
       else if(rcEhLin(o))rcNovo({t:"trl",src:o.id,tf:cp(),nome:nm,...est});
       else{pul++;return}n++});
     return {n,pul}}
   // ---------- perguntar um número ----------
   function rcNum(s){s=String(s).replace(/,/g,".").replace(/−/g,"-").trim();const m=s.match(/^(-?[\d.]+)\s*\/\s*(-?[\d.]+)$/);if(m)return parseFloat(m[1])/parseFloat(m[2]);return s===""?NaN:Number(s)}
-  function rcPergunta(p,txt,pad,cb){const old=$("rcPerg");if(old)old.remove();const d=document.createElement("div");d.className="rcperg";d.id="rcPerg";
-    d.innerHTML=`<label>${txt} <input type="text" inputmode="decimal" value="${pad}" aria-label="${txt}"></label><button type="button" class="pri">OK</button><button type="button" class="mini">Cancelar</button>`;
-    $("rcArea").appendChild(d);const w=d.offsetWidth,h=d.offsetHeight;d.style.left=Math.max(4,Math.min(RC.W-w-4,p.x+14))+"px";d.style.top=Math.max(4,Math.min(RC.H-h-4,p.y+14))+"px";
-    const inp=d.querySelector("input");setTimeout(()=>{inp.focus();inp.select()},0);let feito=false;
-    const fim=ok=>{if(feito)return;feito=true;d.remove();if(ok)cb(rcNum(inp.value));rcDesenhar()};
-    inp.addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter"){e.preventDefault();fim(true)}if(e.key==="Escape"){e.preventDefault();fim(false)}});
-    const [ok,ca]=d.querySelectorAll("button");ok.onclick=()=>fim(true);ca.onclick=()=>fim(false)}
+  function rcPergunta(p,txt,pad,cb){const ns=RC.objs.filter(o=>o.t==="num").map(o=>rcSub(o.nome));rcForm(p,[[txt+(ns.length?` <small>(ou ${ns.join(", ")})</small>`:""),pad]],r=>cb(rcNum(r[0]),r[0]))}
   function rcAvisoL(t,ms){rcAviso(t);clearTimeout(rcTT);rcTT=setTimeout(()=>$("rcMsg").classList.remove("on"),ms||6500)}
   // ---------- relação entre dois objetos ----------
   function rcRelacao(A,B){if(B.t==="pt"&&A.t!=="pt"){const x=A;A=B;B=x}if(rcEhCirc(A)&&rcEhLin(B)){const x=A;A=B;B=x}
@@ -3075,7 +3561,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     if(A.t==="pt"&&B.t==="pt"){const d=rcD(A.g,B.g);return d<E?`${n(A)} e ${n(B)} estão no mesmo lugar (coincidentes)`:`Distância entre ${n(A)} e ${n(B)} = ${u(d)}`}
     if(A.t==="pt"&&rcEhLin(B)){const d=rcDistLin(B.g,A.g.x,A.g.y);return d<E?`${n(A)} pertence a ${n(B)}`:`${n(A)} não pertence a ${n(B)} (fica a ${u(d)} dela)`}
     if(A.t==="pt"&&rcEhCirc(B)){const d=Math.hypot(A.g.x-B.g.cx,A.g.y-B.g.cy)-B.g.r;return Math.abs(d)<E?`${n(A)} pertence a ${n(B)}`:d<0?`${n(A)} é interior a ${n(B)} (está dentro)`:`${n(A)} é exterior a ${n(B)} (está fora)`}
-    if(A.t==="pt"&&B.t==="pol")return rcNoPol(B,A.g.x,A.g.y)?`${n(A)} está dentro do polígono ${n(B)}`:`${n(A)} está fora do polígono ${n(B)}`;
+    if(A.t==="pt"&&(B.t==="pol"||B.t==="polr"))return rcNoVs(rcVerts(B),A.g.x,A.g.y)?`${n(A)} está dentro do polígono ${n(B)}`:`${n(A)} está fora do polígono ${n(B)}`;
     if(rcEhLin(A)&&rcEhLin(B)){const a=A.g,b=B.g,La=Math.hypot(a.dx,a.dy),Lb=Math.hypot(b.dx,b.dy),cr=(a.dx*b.dy-a.dy*b.dx)/(La*Lb),dt=(a.dx*b.dx+a.dy*b.dy)/(La*Lb);let t;
       if(Math.abs(cr)<1e-7){const d=Math.abs((b.px-a.px)*a.dy-(b.py-a.py)*a.dx)/La;t=d<E?`${n(A)} e ${n(B)} estão sobre a mesma reta`:`${n(A)} ∥ ${n(B)}: são paralelas (distância ${u(d)})`}
       else if(Math.abs(dt)<1e-7)t=`${n(A)} ⊥ ${n(B)}: são perpendiculares (90°)`;
@@ -3087,7 +3573,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
       if(d<E)t=Math.abs(r1-r2)<E?"são a mesma circunferência":"são concêntricas (mesmo centro)";else if(Math.abs(d-r1-r2)<E)t="são tangentes exteriores";else if(Math.abs(d-Math.abs(r1-r2))<E)t="são tangentes interiores";
       else if(d>r1+r2)t="são exteriores (não se tocam)";else if(d<Math.abs(r1-r2))t="uma está dentro da outra (não se tocam)";else t="são secantes (cortam-se em 2 pontos)";
       if(Math.abs(r1-r2)<E&&d>=E)t+=" · mesmo raio: são congruentes";return `${n(A)} e ${n(B)} ${t}`}
-    if(A.t==="pol"&&B.t==="pol"){const a1=rcAreaPx(A),a2=rcAreaPx(B),p1=rcPerPx(A),p2=rcPerPx(B),U2=RCU*RCU;return `${n(A)}: área ${rcF(a1/U2)}, perímetro ${u(p1)} · ${n(B)}: área ${rcF(a2/U2)}, perímetro ${u(p2)}`+(Math.abs(a1-a2)<.5?" · mesma área (equivalentes)":"")+(Math.abs(a1-a2)>.5&&Math.abs(p1-p2)<E?" · mesmo perímetro":"")}
+    if(["pol","polr"].includes(A.t)&&["pol","polr"].includes(B.t)){const a1=rcAreaPx(A),a2=rcAreaPx(B),p1=rcPerPx(A),p2=rcPerPx(B),U2=RCU*RCU;return `${n(A)}: área ${rcF(a1/U2)}, perímetro ${u(p1)} · ${n(B)}: área ${rcF(a2/U2)}, perímetro ${u(p2)}`+(Math.abs(a1-a2)<.5?" · mesma área (equivalentes)":"")+(Math.abs(a1-a2)>.5&&Math.abs(p1-p2)<E?" · mesmo perímetro":"")}
     return `Não sei comparar ${n(A)} com ${n(B)}`}
   // ---------- cliques das ferramentas novas ----------
   function rcCliqueX(t,x,y){if(!RC_FX.some(f=>f[0]===t))return false;const p={x,y},S=RC.sel;
@@ -3095,17 +3581,20 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     const junta=(n,fim)=>{const id=pegaPt();if(S[S.length-1]===id)return true;S.push(id);if(S.length===n){const s=[...S];RC.sel=[];fim(s)}rcDesenhar();return true};
     const ptd=(f,args,extra)=>rcNovo(Object.assign({t:"pt",kind:"fn",f,args,nome:rcNomeLivre(),aux:false,cor:"#16213a"},extra||{}));
     const segSob=()=>!S.length&&!rcAchaPonto(x,y)?rcAchaCurvas(x,y,8)[0]:null;
+    if(t==="num"){rcForm(p,[["Nome",rcNumNomeLivre()],["Mínimo","0"],["Máximo","10"],["Incremento","1"]],r=>{const a=rcNum(r[1]),b=rcNum(r[2]),st=rcNum(r[3]);if(!(b>a)){rcAviso("O máximo precisa ser maior que o mínimo");return}
+        rcGuardar();const o={t:"num",nome:r[0].trim()||rcNumNomeLivre(),min:a,max:b,step:st>0?st:0,x:Math.min(RC.W-RC_NUMW-20,Math.max(40,x)),y:Math.max(44,y),aux:false,cor:"#1971c2"};rcNumSet(o,(a+b)/2);rcNovo(o);
+        rcAvisoL(`Controle ${rcSub(o.nome)} criado: arraste a bolinha ou clique em ▶. Use “${rcSub(o.nome)}” no lugar de um número (raio, lados, ângulo, razão).`)});return true}
     if(t==="medio"){const c=segSob();if(c&&(c.t==="seg"||c.t==="vet")){rcGuardar();ptd("med",[c.a,c.b]);rcDesenhar();return true}if(c&&rcEhCirc(c)){rcGuardar();ptd("centro",[c.id]);rcDesenhar();return true}return junta(2,s=>ptd("med",s))}
     if(t==="mediatriz"){const c=segSob();if(c&&(c.t==="seg"||c.t==="vet")){rcGuardar();rcNovo({t:"med",a:c.a,b:c.b});rcDesenhar();return true}return junta(2,s=>rcNovo({t:"med",a:s[0],b:s[1]}))}
     if(t==="bis")return junta(3,s=>rcNovo({t:"bis",a:s[0],v:s[1],b:s[2]}));
     if(t==="vet")return junta(2,s=>rcNovo({t:"vet",a:s[0],b:s[1]}));
     if(t==="circ3")return junta(3,s=>{if(!rcCirc3(rcPt(s[0]),rcPt(s[1]),rcPt(s[2]))){rcAviso("Os três pontos estão alinhados: não há circunferência");return}const c=ptd("cc",s,{oculto:true,aux:true,nome:""});rcNovo({t:"circ",c,p:s[0]})});
-    if(t==="circr"){rcGuardar();const c=rcPegaPonto(x,y);rcDesenhar();rcPergunta(p,"Raio (unidades):","2",v=>{if(!(v>0)){rcAviso("O raio precisa ser um número positivo");return}rcNovo({t:"circ",c,rv:v})});return true}
-    if(t==="segl"){rcGuardar();const a=rcPegaPonto(x,y);rcDesenhar();rcPergunta(p,"Comprimento (unidades):","3",v=>{if(!(v>0)){rcAviso("O comprimento precisa ser positivo");return}
-        const cc=rcNovo({t:"circ",c:a,rv:v,oculto:true,aux:true}),b=rcNovo({t:"pt",kind:"sobre",on:cc,s:0,nome:rcNomeLivre(),aux:false,cor:"#1971c2"});rcNovo({t:"seg",a,b})});return true}
-    if(t==="angf")return junta(2,s=>rcPergunta(p,"Ângulo (graus):","60",v=>{if(!isFinite(v)||v===0){rcAviso("Digite um ângulo (ex.: 45)");return}const A=RC.map[s[0]];
-        const C=ptd("img",[s[0]],{tf:{f:"rot",args:[s[1]],k:v},nome:A&&A.nome?rcPrime(A.nome):rcNomeLivre()});rcNovo({t:"angm",a:s[0],v:s[1],b:C,cor:"#7048e8",aux:false})}));
-    if(t==="polreg")return junta(2,s=>rcPergunta(p,"Número de lados:","5",v=>{const n=Math.round(v);if(!(n>=3&&n<=40)){rcAviso("Use de 3 a 40 lados");return}const ids=[s[0],s[1]];for(let i=2;i<n;i++)ids.push(ptd("polreg",[s[0],s[1]],{k:n,i}));rcNovo({t:"pol",pts:ids,fill:.13,aux:false})}));
+    if(t==="circr"){rcGuardar();const c=rcPegaPonto(x,y);rcDesenhar();rcPergunta(p,"Raio (unidades):","2",(v,raw)=>{const N=rcNumRef(raw);if(N){rcNovo({t:"circ",c,rvN:N.id});return}if(!(v>0)){rcAviso("O raio precisa ser um número positivo");return}rcNovo({t:"circ",c,rv:v})});return true}
+    if(t==="segl"){rcGuardar();const a=rcPegaPonto(x,y);rcDesenhar();rcPergunta(p,"Comprimento (unidades):","3",(v,raw)=>{const N=rcNumRef(raw);if(!N&&!(v>0)){rcAviso("O comprimento precisa ser positivo");return}
+        const cc=rcNovo(Object.assign({t:"circ",c:a,oculto:true,aux:true},N?{rvN:N.id}:{rv:v})),b=rcNovo({t:"pt",kind:"sobre",on:cc,s:0,nome:rcNomeLivre(),aux:false,cor:"#1971c2"});rcNovo({t:"seg",a,b})});return true}
+    if(t==="angf")return junta(2,s=>rcPergunta(p,"Ângulo (graus):","60",(v,raw)=>{const N=rcNumRef(raw);if(!N&&(!isFinite(v)||v===0)){rcAviso("Digite um ângulo (ex.: 45)");return}const A=RC.map[s[0]];
+        const C=ptd("img",[s[0]],{tf:Object.assign({f:"rot",args:[s[1]],k:N?N.v:v},N?{kN:N.id}:{}),nome:A&&A.nome?rcPrime(A.nome):rcNomeLivre()});rcNovo({t:"angm",a:s[0],v:s[1],b:C,cor:"#7048e8",aux:false})}));
+    if(t==="polreg")return junta(2,s=>rcPergunta(p,"Número de lados:","5",(v,raw)=>{const N=rcNumRef(raw);if(N){rcNovo({t:"polr",a:s[0],b:s[1],kN:N.id,fill:.13,aux:false});rcAviso(`Arraste o controle ${rcSub(N.nome)}: o número de lados muda`);return}const n=Math.round(v);if(!(n>=3&&n<=40)){rcAviso("Use de 3 a 40 lados");return}const ids=[s[0],s[1]];for(let i=2;i<n;i++)ids.push(ptd("polreg",[s[0],s[1]],{k:n,i}));rcNovo({t:"pol",pts:ids,fill:.13,aux:false})}));
     if(t==="tang"){const hp=rcAchaPonto(x,y),cc=!hp&&rcAchaCurvas(x,y,9).find(rcEhCirc);if(!RC.tg){RC.tg={};rcGuardar()}
       if(cc&&RC.tg.c===undefined)RC.tg.c=cc.id;else if(RC.tg.p===undefined){RC.tg.p=rcPegaPonto(x,y);RC.sel=[RC.tg.p]}else return true;
       if(RC.tg.c!==undefined&&RC.tg.p!==undefined){const P=rcPt(RC.tg.p),C=RC.map[RC.tg.c].g,d=Math.hypot(P.x-C.cx,P.y-C.cy);
@@ -3128,9 +3617,9 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
         if(!S.length)rcGuardar();const id=rcPegaPonto(x,y);if(S[0]===id)return true;S.push(id);if(S.length===2)aplica({f:"trans",args:[S[0],S[1]]},true);rcDesenhar();return true}
       rcGuardar();const c=rcPegaPonto(x,y);rcDesenhar();
       if(t==="refP"){aplica({f:"refP",args:[c]},true);return true}
-      if(t==="rotT"){rcPergunta(p,"Ângulo de rotação (graus):","90",v=>{if(!isFinite(v)){rcAviso("Digite um ângulo");return}aplica({f:"rot",args:[c],k:v},true)});return true}
-      if(t==="hom"){rcPergunta(p,"Razão k:","2",v=>{if(!isFinite(v)||v===0){rcAviso("A razão precisa ser um número diferente de zero");return}aplica({f:"hom",args:[c],k:v},true)});return true}}
-    if(t==="area"||t==="per"){const s=rcAchaCurvas(x,y,9).find(o=>rcEhCirc(o))||RC.objs.filter(rcVis).slice().reverse().find(o=>o.t==="arco"&&rcDistArco(o.g,p)<9)||RC.objs.filter(rcVis).slice().reverse().find(o=>o.t==="pol"&&rcNoPol(o,x,y));
+      if(t==="rotT"){rcPergunta(p,"Ângulo de rotação (graus):","90",(v,raw)=>{const N=rcNumRef(raw);if(!N&&!isFinite(v)){rcAviso("Digite um ângulo");return}aplica(Object.assign({f:"rot",args:[c],k:N?N.v:v},N?{kN:N.id}:{}),true)});return true}
+      if(t==="hom"){rcPergunta(p,"Razão k:","2",(v,raw)=>{const N=rcNumRef(raw);if(!N&&(!isFinite(v)||v===0)){rcAviso("A razão precisa ser um número diferente de zero");return}aplica(Object.assign({f:"hom",args:[c],k:N?N.v:v},N?{kN:N.id}:{}),true)});return true}}
+    if(t==="area"||t==="per"){const s=rcAchaCurvas(x,y,9).find(o=>rcEhCirc(o))||RC.objs.filter(rcVis).slice().reverse().find(o=>o.t==="arco"&&rcDistArco(o.g,p)<9)||RC.objs.filter(rcVis).slice().reverse().find(o=>(o.t==="pol"&&rcNoPol(o,x,y))||(o.t==="polr"&&rcNoVs(o.g.vs,x,y)));
       if(!s){rcAviso(t==="area"?"Clique dentro de um polígono, numa circunferência ou num setor":"Clique dentro de um polígono, numa circunferência ou num arco");return true}
       if(t==="area"&&s.t==="arco"&&s.modo!=="setor"){rcAviso("Área se mede em setor; para arco use Perímetro / comprimento");return true}
       if(RC.objs.some(o=>o.t===t&&o.on===s.id)){rcAviso("Esse já está medido");return true}rcGuardar();rcNovo({t,on:s.id,cor:"#7048e8",aux:false});rcDesenhar();return true}
@@ -3158,14 +3647,16 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
   function rcPassoK(){const L=rcPassos();if(RC.verAte===null)return L.length;if(RC.verAte===0)return 0;const i=L.indexOf(RC.verAte);return i<0?L.length:i+1}
   function rcProtVai(k){const L=rcPassos();k=Math.max(0,Math.min(L.length,k));RC.verAte=k>=L.length?null:k===0?0:L[k-1];RC.selO=new Set();RC.sel=[];rcDesenhar()}
   function rcDef(o){const N=i=>{const q=RC.map[i];return q?rcSub(q.nome||RC_TIPO[q.t]||"?"):"?"},ns=a=>a.map(N).join(", ");
-    const tfT=tf=>tf?({refR:`Reflexo em ${N(tf.args[0])}`,refP:`Simétrico em relação a ${N(tf.args[0])}`,rot:`Rotação de ${rcF(tf.k,1)}° em torno de ${N(tf.args[0])}`,trans:`Translação por ${N(tf.args[0])}${N(tf.args[1])}`,hom:`Homotetia de razão ${rcF(tf.k,2)} e centro ${N(tf.args[0])}`,inv:`Inverso em ${N(tf.args[0])}`}[tf.f]||"Transformação"):"";
+    const tfT=tf=>tf?({refR:`Reflexo em ${N(tf.args[0])}`,refP:`Simétrico em relação a ${N(tf.args[0])}`,rot:`Rotação de ${tf.kN!==undefined?N(tf.kN):rcF(tf.k,1)}° em torno de ${N(tf.args[0])}`,trans:`Translação por ${N(tf.args[0])}${N(tf.args[1])}`,hom:`Homotetia de razão ${tf.kN!==undefined?N(tf.kN):rcF(tf.k,2)} e centro ${N(tf.args[0])}`,inv:`Inverso em ${N(tf.args[0])}`}[tf.f]||"Transformação"):"";
     if(o.t==="pt"){if(o.kind==="livre")return "Ponto livre";if(o.kind==="sobre"){const b=RC.map[o.on];return b&&b.oculto&&b.rv!==undefined?`Ponto a ${rcF(b.rv)} de ${N(b.c)}`:`Ponto sobre ${N(o.on)}`}if(o.kind==="int")return `Interseção de ${N(o.a)} e ${N(o.b)}`;
       if(o.f==="med")return `Ponto médio de ${ns(o.args)}`;if(o.f==="centro")return `Centro de ${N(o.args[0])}`;if(o.f==="cc")return `Centro da circunferência por ${ns(o.args)}`;if(o.f==="polreg")return `Vértice do polígono regular de ${o.k} lados sobre ${N(o.args[0])}${N(o.args[1])}`;
       if(o.f==="img")return tfT(o.tf)+" de "+N(o.args[0])}
     const T={seg:`Segmento [${N(o.a)}${N(o.b)}]`,reta:`Reta por ${N(o.a)} e ${N(o.b)}`,semi:`Semirreta de origem ${N(o.a)} por ${N(o.b)}`,vet:`Vetor de ${N(o.a)} para ${N(o.b)}`,par:`Paralela a ${N(o.l)} por ${N(o.p)}`,perp:`Perpendicular a ${N(o.l)} por ${N(o.p)}`,
       med:`Mediatriz de ${N(o.a)}${N(o.b)}`,bis:`Bissetriz do ângulo ${N(o.a)}${N(o.v)}${N(o.b)}`,tgl:`Tangente a ${N(o.l)} por ${N(o.p)}`,pol:`Polígono ${(o.pts||[]).map(N).join("")}`,dist:`Distância ${N(o.a)}${N(o.b)}`,angm:`Ângulo ${N(o.a)}${N(o.v)}${N(o.b)}`,
       area:`Área de ${N(o.on)}`,per:`Perímetro de ${N(o.on)}`,loc:`Lugar geométrico de ${N(o.q)} quando ${N(o.p)} se move`,trl:tfT(o.tf)+" de "+N(o.src),trc:tfT(o.tf)+" de "+N(o.src)};
-    if(o.t==="circ"){const c=RC.map[o.c];if(c&&c.f==="cc")return `Circunferência por ${ns(c.args)}`;if(o.rv!==undefined)return `Circunferência de centro ${N(o.c)} e raio ${rcF(o.rv)}`;if(o.r)return `Circunferência de centro ${N(o.c)} com abertura ${N(o.r[0])}${N(o.r[1])} (compasso)`;return `Circunferência de centro ${N(o.c)} por ${N(o.p)}`}
+    if(o.t==="circ"){const c=RC.map[o.c];if(c&&c.f==="cc")return `Circunferência por ${ns(c.args)}`;if(o.rvN!==undefined)return `Circunferência de centro ${N(o.c)} e raio ${N(o.rvN)}`;if(o.rv!==undefined)return `Circunferência de centro ${N(o.c)} e raio ${rcF(o.rv)}`;if(o.r)return `Circunferência de centro ${N(o.c)} com abertura ${N(o.r[0])}${N(o.r[1])} (compasso)`;return `Circunferência de centro ${N(o.c)} por ${N(o.p)}`}
+    if(o.t==="num")return `Controle deslizante de ${rcF(o.min,rcDecs(o.step))} a ${rcF(o.max,rcDecs(o.step))}`;
+    if(o.t==="polr")return `Polígono regular sobre ${N(o.a)}${N(o.b)} com ${o.kN!==undefined?N(o.kN):o.k} lados`;
     if(o.t==="arco")return o.modo==="semi"?`Semicircunferência de diâmetro ${N(o.a)}${N(o.b)}`:o.modo==="3p"?`Arco por ${N(o.a)}, ${N(o.b)} e ${N(o.c)}`:`${o.modo==="setor"?"Setor":"Arco"} de centro ${N(o.c)} de ${N(o.a)} até ${N(o.b)}`;
     return T[o.t]||RC_TIPO[o.t]||o.t}
   let rcProtSig="";
@@ -3197,10 +3688,48 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     const el=$("rcTIma");el.checked=RC.ima;el.addEventListener("change",()=>{RC.ima=el.checked;if(RC.ima&&!RC.malha){RC.malha=true;$("rcTMalha").checked=true}rcDesenhar()});
     $("rcProt").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(!b)return;const a=b.dataset.p,k=rcPassoK();
       if(a==="ini")rcProtVai(0);if(a==="ant")rcProtVai(k-1);if(a==="prox")rcProtVai(k+1);if(a==="fim")rcProtVai(1e9);if(a==="play")rcProtPlay();if(a==="tab"){$("rcProtT").hidden=!$("rcProtT").hidden;rcProtSig="";rcProtAtualiza()}if(a==="x")rcProtLiga(false)})}
+  // ================= controle deslizante (número que se arrasta e anima) =================
+  const RC_NUMW=170,rcNumV=id=>{const o=RC.map[id];return o&&o.t==="num"?o.v:NaN};
+  const rcDecs=st=>st>=1||!(st>0)?0:Math.min(4,Math.max(0,-Math.floor(Math.log10(st)+1e-9)));
+  const rcNumTxt=o=>rcF(o.v,rcDecs(o.step));
+  function rcNumRef(raw){const t=String(raw||"").trim();if(!t||/^[-−\d.,\s/]+$/.test(t))return null;return RC.objs.find(o=>o.t==="num"&&(o.nome===t||rcSub(o.nome)===t))||null}
+  function rcNumNomeLivre(){const us=new Set(RC.objs.map(o=>o.nome).filter(Boolean));return ["a","b","c","k","m","n","α","β","θ","t"].find(n=>!us.has(n))||("k_"+RC.objs.length)}
+  function rcNumSet(o,v){if(!(o.max>o.min))return;v=Math.max(o.min,Math.min(o.max,v));if(o.step>0)v=o.min+Math.round((v-o.min)/o.step)*o.step;o.v=+Math.max(o.min,Math.min(o.max,v)).toFixed(10)}
+  function rcAchaNum(p){for(const o of RC.objs.slice().reverse()){if(o.t!=="num"||!rcVis(o))continue;
+      if(Math.hypot(p.x-(o.x-20),p.y-o.y)<11)return {o,parte:"play"};
+      if(p.x>=o.x-8&&p.x<=o.x+RC_NUMW+8&&Math.abs(p.y-o.y)<10)return {o,parte:"trilho"};
+      if(p.x>=o.x-30&&p.x<=o.x+RC_NUMW&&p.y>=o.y-30&&p.y<o.y-9)return {o,parte:"rotulo"}}return null}
+  function rcRenderNum(c,exp){RC.objs.filter(o=>o.t==="num"&&rcVis(o)).forEach(o=>{const x=o.x,y=o.y,f=(o.max>o.min)?(o.v-o.min)/(o.max-o.min):0,novo=rcNovoP(o);c.save();
+    c.font=`bold 15px ${FGF}`;c.fillStyle=novo?RC_NOVO:"#16213a";c.textBaseline="alphabetic";c.fillText(`${rcSub(o.nome||"?")} = ${rcNumTxt(o)}`,x,y-14);
+    c.lineCap="round";c.strokeStyle="#c9d4ea";c.lineWidth=5;c.beginPath();c.moveTo(x,y);c.lineTo(x+RC_NUMW,y);c.stroke();c.strokeStyle=o.corUser?o.cor:"#1971c2";c.beginPath();c.moveTo(x,y);c.lineTo(x+RC_NUMW*f,y);c.stroke();
+    c.fillStyle=o.corUser?o.cor:"#1971c2";c.strokeStyle="#fff";c.lineWidth=2;c.beginPath();c.arc(x+RC_NUMW*f,y,7.5,0,7);c.fill();c.stroke();
+    c.font=`11px ${FGF}`;c.fillStyle="#7a849c";c.textAlign="center";c.fillText(rcF(o.min,rcDecs(o.step)),x,y+18);c.fillText(rcF(o.max,rcDecs(o.step)),x+RC_NUMW,y+18);c.textAlign="left";
+    if(!exp){const px=x-20;c.fillStyle=o.anim?"#e8590c":"#eef4ff";c.strokeStyle=o.anim?"#e8590c":"#9fb6e0";c.lineWidth=1.2;c.beginPath();c.arc(px,y,9,0,7);c.fill();c.stroke();c.fillStyle=o.anim?"#fff":"#1971c2";
+      if(o.anim){c.fillRect(px-3.5,y-4,2.6,8);c.fillRect(px+.9,y-4,2.6,8)}else{c.beginPath();c.moveTo(px-3,y-4.5);c.lineTo(px+4.5,y);c.lineTo(px-3,y+4.5);c.closePath();c.fill()}}c.restore()})}
+  let rcAnimId=null,rcAnimT=0;
+  function rcAnimLoop(){if(rcAnimId)return;rcAnimT=performance.now();const f=t=>{const L=RC.objs.filter(o=>o.t==="num"&&o.anim);if(!L.length||!$("mRc").classList.contains("on")){rcAnimId=null;return}
+      const dt=Math.min(.1,(t-rcAnimT)/1000);rcAnimT=t;L.forEach(o=>{if(!(o.max>o.min))return;if(o.vc===undefined)o.vc=o.v;o.dir=o.dir||1;o.vc+=o.dir*(o.max-o.min)*dt/(8/(o.vel||1));
+        if(o.vc>o.max){o.vc=o.max;o.dir=-1}if(o.vc<o.min){o.vc=o.min;o.dir=1}const a=o.v;rcNumSet(o,o.vc);o.vc=o.vc});rcCalc();rcDesenhar();rcAnimId=requestAnimationFrame(f)};rcAnimId=requestAnimationFrame(f)}
+  function rcNumAnima(o,on){o.anim=on===undefined?!o.anim:on;o.vc=o.v;if(o.anim)rcAnimLoop();rcDesenhar()}
+  function rcNumConfig(o,p){rcForm(p,[["Nome",o.nome],["Mínimo",rcF(o.min,4).replace(/,?0+$/,"")],["Máximo",rcF(o.max,4).replace(/,?0+$/,"")],["Incremento",rcF(o.step,4).replace(/,?0+$/,"")]],r=>{const [nm,a,b,st]=[r[0].trim(),rcNum(r[1]),rcNum(r[2]),rcNum(r[3])];
+      if(!(b>a)){rcAviso("O máximo precisa ser maior que o mínimo");return}rcGuardar();if(nm)o.nome=nm;o.min=a;o.max=b;o.step=st>0?st:0;rcNumSet(o,o.v);rcCalc()})}
+  // polígono regular com o número de lados vindo de um controle deslizante
+  function rcPolrVs(o){const A=rcPt(o.a),B=rcPt(o.b);let n=o.kN!==undefined?rcNumV(o.kN):o.k;n=Math.round(n);if(!A||!B||!(n>=3)||rcD(A,B)<1e-9)return null;n=Math.min(n,60);
+    const vs=[{x:A.x,y:A.y},{x:B.x,y:B.y}];let P={x:B.x,y:B.y},v={x:B.x-A.x,y:B.y-A.y};for(let j=2;j<n;j++){v=rcRotP(v,{x:0,y:0},(o.flip?-1:1)*360/n);P={x:P.x+v.x,y:P.y+v.y};vs.push(P)}return {vs,n}}
+  const rcVerts=o=>o.t==="polr"?(o.g?o.g.vs:[]):(o.pts||[]).map(rcPt);
+  function rcNoVs(vs,x,y){let d=false;for(let i=0,j=vs.length-1;i<vs.length;j=i++){const a=vs[i],b=vs[j];if(a&&b&&(a.y>y)!==(b.y>y)&&x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x)d=!d}return d}
+  // formulário pequeno com vários campos
+  function rcForm(p,campos,cb){const old=$("rcPerg");if(old)old.remove();const d=document.createElement("div");d.className="rcperg";d.id="rcPerg";
+    d.innerHTML=campos.map(([t,v],i)=>`<label>${t} <input type="text" ${i?'inputmode="decimal"':""} value="${String(v).replace(/"/g,"&quot;")}" aria-label="${t.replace(/<[^>]+>/g,"")}" style="width:${i||campos.length===1?70:54}px"></label>`).join("")+`<button type="button" class="pri">OK</button><button type="button" class="mini">Cancelar</button>`;
+    $("rcArea").appendChild(d);const w=d.offsetWidth,h=d.offsetHeight;{const q=rcTela(p);d.style.left=Math.max(4,Math.min(RC.W-w-4,q.x+14))+"px";d.style.top=Math.max(4,Math.min(RC.H-h-4,q.y+14))+"px"}
+    const ins=[...d.querySelectorAll("input")];setTimeout(()=>{ins[0].focus();ins[0].select()},0);let feito=false;
+    const fim=ok=>{if(feito)return;feito=true;d.remove();if(ok)cb(ins.map(i=>i.value));rcDesenhar()};
+    ins.forEach((inp,i)=>inp.addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter"){e.preventDefault();if(i<ins.length-1&&campos.length>1&&e.target===ins[i]&&!e.ctrlKey&&i<ins.length-1){ins[i+1].focus();ins[i+1].select()}else fim(true)}if(e.key==="Escape"){e.preventDefault();fim(false)}}));
+    const [ok,ca]=d.querySelectorAll("button");ok.onclick=()=>fim(true);ca.onclick=()=>fim(false)}
   function rcMontarUI(){
     $("rcFerr").innerHTML=RC_FERR.map(f=>`<button type="button" data-t="${f[0]}" title="${f[2]}: ${f[3]}"><span>${f[1]}</span>${f[2]}</button>`).join("");
     $("rcFerr").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>rcFerramenta(b.dataset.t)));
-    $("rcGuias").innerHTML=`<button type="button" class="rclivre" data-g="">✏️ Construção livre</button><div class="mxg">Roteiros passo a passo</div>`+RC_GUIAS.map((g,i)=>`<button type="button" data-g="${g.id}"><em>${i+1}</em>${g.n}</button>`).join("")+`<div class="mxg">🔁 Construções recursivas</div>`+RC_FR.map(f=>`<button type="button" data-f="${f.id}"><em>∞</em>${f.n}</button>`).join("");
+    $("rcGuias").innerHTML=`<button type="button" class="rclivre" data-g="">✏️ Construção livre</button><div class="mxg">Roteiros passo a passo</div>`+RC_GUIAS.map((g,i)=>(g.sec&&(!i||RC_GUIAS[i-1].sec!==g.sec)?`<div class="mxg">📘 Construções Geométricas (Cederj)</div>`:"")+`<button type="button" data-g="${g.id}"><em>${i+1}</em>${g.n}</button>`).join("")+`<div class="mxg">🔁 Construções recursivas</div>`+RC_FR.map(f=>`<button type="button" data-f="${f.id}"><em>∞</em>${f.n}</button>`).join("");
     $("rcGuias").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.f)rcAbrirFr(b.dataset.f);else if(b.dataset.g)rcAbrirGuia(b.dataset.g);else rcLivre()}));
     $("rcCores").innerHTML=RC_CORES.map(c=>`<button type="button" class="rccor${c===RC.cor?" on":""}" data-c="${c}" style="background:${c}" title="Cor dos próximos objetos"></button>`).join("");
     $("rcCores").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{RC.cor=b.dataset.c;$("rcCores").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))}));
@@ -3219,9 +3748,11 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     <div class="rcajc"><h4>🧰 Ferramentas</h4><table class="rcajt">${RC_FERR.map(f=>`<tr><td>${f[1]} ${f[2]}</td><td>${f[3]}</td></tr>`).join("")}</table></div>
     ${RC_GRUPOS.map(([g,ic,nm])=>`<div class="rcajc"><h4>${ic} ${nm} <small>(menu ▾ na barra)</small></h4><table class="rcajt">${RC_FX.filter(f=>f[4]===g).map(f=>`<tr><td>${f[1]} ${f[2]}</td><td>${f[3]}</td></tr>`).join("")}</table></div>`).join("")}
     <div class="rcajc"><h4>🪞 Como funcionam as transformações</h4><ul><li>A imagem nasce com o nome do original e um apóstrofo: A → A′, a → a′.</li><li>A imagem é <b>dependente</b>: arraste o original (ou o espelho, o centro, o vetor) e ela acompanha. Ótimo para mostrar que a reflexão e a rotação conservam medidas.</li><li>Para transformar várias peças de uma vez: selecione com <b>➚ Selecionar</b> e só depois escolha a transformação.</li><li>Rotação: ângulo positivo gira no sentido <b>anti-horário</b>. Homotetia: k = 2 dobra, k = 1/2 reduz à metade, k negativo vira do outro lado do centro.</li></ul></div>
+    <div class="rcajc"><h4>🎚 Controle deslizante</h4><ul><li>Em <b>📐 Construções ▾ → Controle deslizante</b>, clique onde ele vai ficar e dê nome (a, b, k…), mínimo, máximo e incremento.</li><li>Nas ferramentas que pedem um número (raio, comprimento, ângulo, número de lados, rotação, homotetia), digite o <b>nome</b> do controle no lugar do número.</li><li>Arraste a bolinha e a figura muda na hora. <b>▶</b> anima (vai e volta sozinho); clique de novo para parar.</li><li>Exemplo do livro: <b>Polígono regular</b> com <b>a</b> de 3 a 10, incremento 1: o polígono troca o número de lados.</li><li>Clique duplo no nome (ou botão direito) muda mínimo, máximo e incremento; com ✋ Mover, arraste o nome para mudar o controle de lugar.</li></ul></div>
     <div class="rcajc"><h4>📜 Passos da construção</h4><ul><li><b>📜 Passos</b> abre uma barra: <b>⏮ ◀ ▶ ⏭</b> mostram a construção na ordem em que você fez (ou as setas <kbd>←</kbd> <kbd>→</kbd>, <kbd>Home</kbd>, <kbd>End</kbd>).</li><li>O que acabou de aparecer fica em <b style="color:#e8590c">laranja</b>.</li><li><b>⏵ Reproduzir</b> passa sozinho, na velocidade escolhida — bom para revisar com a turma.</li><li><b>📋 Protocolo</b>: tabela com o nome e a definição de cada objeto; clique numa linha para ir a esse passo; <b>Copiar</b> leva a tabela para um texto.</li></ul></div>
     <div class="rcajc"><h4>👣 Rastro e lugar geométrico</h4><ul><li>Botão direito num ponto → <b>Ligar o rastro</b>: ao arrastar a construção, o ponto deixa o caminho desenhado. Para apagar: botão direito no vazio → <b>Apagar os rastros</b>.</li><li><b>〰 Lugar geométrico</b> desenha a curva inteira de uma vez: clique no ponto que desenha e depois no ponto que corre sobre a linha (◉). Ex.: o ponto médio de AP, com P correndo numa circunferência, desenha outra circunferência.</li></ul></div>
     <div class="rcajc"><h4>🔢 Medidas</h4><ul><li><b>▦ Área</b> e <b>⬚ Perímetro</b>: clique dentro do polígono ou na circunferência; o valor se atualiza quando você arrasta.</li><li>Botão direito num segmento, circunferência ou polígono → <b>Mostrar a medida no rótulo</b> (ex.: a = 3,00).</li><li><b>≟ Relação</b>: clique em dois objetos e veja se são paralelos, perpendiculares, tangentes, congruentes, se o ponto pertence…</li><li>Unidade: 1 quadrado grande da malha. Com <b>Ímã na malha</b>, os pontos caem nos cruzamentos — bom para figuras com medidas exatas.</li></ul></div>
+    <div class="rcajc"><h4>🔍 Zoom e mover a folha</h4><ul><li>Os botões <b>− 100% +</b> no canto de cima da tela, a <b>rodinha do mouse</b> (aproxima onde está o cursor) ou as teclas <kbd>+</kbd> e <kbd>−</kbd>.</li><li><b>⤢ Enquadrar</b> ajusta o zoom para a construção inteira caber na tela, sem ficar atrás do painel do roteiro.</li><li>Para <b>arrastar a folha</b>: com <b>✋ Mover</b>, arraste num lugar vazio; ou use o botão do meio do mouse. Na tela de toque: dois dedos (pinça) aproximam e arrastam.</li><li><b>100%</b> (ou a tecla <kbd>0</kbd>) volta ao normal. O <b>➕ Inserir no quadro</b> leva o que está aparecendo na tela.</li></ul></div>
     <div class="rcajc"><h4>🏷️ Rótulos</h4><ul><li>Todo objeto nasce com nome: pontos A, B, C…; segmentos a, b, c…; retas r, s, t…; circunferências λ₁, λ₂…; polígonos pelos vértices (ABC).</li><li><b>Clique duplo</b> no rótulo (ou botão direito → Renomear) troca o nome. Escreva <code>r_1</code> para sair r₁.</li><li>Botão direito → <b>Esconder rótulo</b>; a caixa <b>Rótulos</b> liga e desliga todos.</li><li>Com <b>✋ Mover</b>, arraste o rótulo para tirá-lo de cima de uma linha.</li><li>Linhas feitas com <b>Traço auxiliar</b> ganham nome, mas o rótulo nasce escondido.</li></ul></div>
     <div class="rcajc"><h4>➚ Selecionar, ✋ Mover e ↻ Girar</h4><ul><li><b>✋ Mover</b>: ponto azul = só o ponto; linha, circunferência ou miolo do polígono = a figura inteira com os rótulos; rótulo = só o rótulo.</li><li><b>➚ Selecionar</b>: clique (Shift soma), ou arraste no vazio para pegar vários. Arrastar o que está selecionado move tudo junto.</li><li><b>Botão direito</b>: cor, linha (contínua, tracejada, pontilhada), espessura, girar 90°/180°, copiar, colar, duplicar, esconder, excluir.</li><li><b>↻ Girar</b>: clique na figura e arraste em volta; com <kbd>Shift</kbd>, de 15° em 15°.</li><li>Teclas: <kbd>Ctrl</kbd>+<kbd>C</kbd> copia, <kbd>Ctrl</kbd>+<kbd>V</kbd> cola, <kbd>Ctrl</kbd>+<kbd>D</kbd> duplica, <kbd>Ctrl</kbd>+<kbd>A</kbd> seleciona tudo, <kbd>Del</kbd> exclui.</li></ul></div>
     <div class="rcajc"><h4>🧭 Compasso de verdade</h4><ul><li><b>◯ Circunferência</b>: ponta-seca no centro e abertura até um ponto.</li><li><b>🧭 Compasso</b>: pega uma medida (dois pontos) e leva para outro centro — é o transporte de segmento de Euclides.</li><li>Com <b>Arcos de compasso</b> ligado, as circunferências auxiliares aparecem só como os arquinhos que o compasso deixaria no papel.</li></ul></div>
@@ -3236,15 +3767,15 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
   let rcPronto=false;
   function abrirRc(o){modo("quadro");$("mRc").classList.add("on");if(!rcPronto){rcMontarUI();rcPronto=true}RC.alvo=o||null;
     $("rcIns").textContent=o?"💾 Salvar no quadro":"➕ Inserir no quadro";
-    requestAnimationFrame(()=>{if(o&&o.rc){const s=JSON.parse(o.rc);RC.objs=s.objs;rcSeq=s.seq;RC.guia=s.guia;RC.passo=s.passo;RC.fr=s.fr||null;RC.nivel=s.nivel===undefined?1:s.nivel;RC.basePos=s.basePos||{};RC.W=s.W;RC.H=s.H;RC.hist=[]}
+    requestAnimationFrame(()=>{if(o&&o.rc){const s=JSON.parse(o.rc);RC.objs=s.objs;rcSeq=s.seq;RC.guia=s.guia;RC.passo=s.passo;RC.fr=s.fr||null;RC.nivel=s.nivel===undefined?1:s.nivel;RC.basePos=s.basePos||{};RC.W=s.W;RC.H=s.H;RC.hist=[];RC.vz=s.vz||1;RC.vx=s.vx||0;RC.vy=s.vy||0;rcZoomRot()}
       rcTamanho();if(RC.guia&&!(o&&o.rc))rcMontarGuia();rcCalc();rcPainel();rcFerramenta(RC.tool||"mover");
       if(!RC.objs.length&&!RC.guia)rcAviso("Escolha uma ferramenta acima ou um roteiro passo a passo à esquerda")})}
   function rcInserir(){const vis=RC.objs.filter(rcVis);if(!vis.length&&!RC.fr){rcAviso("A construção está vazia");return}
-    const pg=RC.passo;RC.passo=-99;const tc=document.createElement("canvas");tc.width=Math.ceil(RC.W);tc.height=Math.ceil(RC.H);const tx=tc.getContext("2d");rcRender(tx,RC.W,RC.H,true);
+    const pg=RC.passo;RC.passo=-99;const tc=document.createElement("canvas");tc.width=Math.ceil(RC.W);tc.height=Math.ceil(RC.H);const tx=tc.getContext("2d");tx.setTransform(RC.vz,0,0,RC.vz,RC.vx,RC.vy);rcRender(tx,RC.W,RC.H,true);
     const dd=tx.getImageData(0,0,tc.width,tc.height).data;let x0=1e9,y0=1e9,x1=-1,y1=-1;for(let y=0;y<tc.height;y+=2)for(let x=0;x<tc.width;x+=2){if(dd[(y*tc.width+x)*4+3]>8){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
     if(x1<0){RC.passo=pg;rcAviso("A construção está vazia");return}const M=14;x0=Math.max(0,x0-M);y0=Math.max(0,y0-M);x1=Math.min(RC.W,x1+M);y1=Math.min(RC.H,y1+M);const W=x1-x0,H=y1-y0;
-    const oc=document.createElement("canvas"),z=2;oc.width=W*z;oc.height=H*z;const c=oc.getContext("2d");c.scale(z,z);c.translate(-x0,-y0);rcRender(c,RC.W,RC.H,true);RC.passo=pg;
-    const estado=JSON.stringify({objs:rcLimpo(),seq:rcSeq,guia:RC.guia,passo:RC.passo,fr:RC.fr,nivel:RC.nivel,basePos:RC.basePos,W:RC.W,H:RC.H});
+    const oc=document.createElement("canvas"),z=2;oc.width=W*z;oc.height=H*z;const c=oc.getContext("2d");c.scale(z,z);c.translate(-x0,-y0);c.transform(RC.vz,0,0,RC.vz,RC.vx,RC.vy);rcRender(c,RC.W,RC.H,true);RC.passo=pg;
+    const estado=JSON.stringify({objs:rcLimpo(),seq:rcSeq,guia:RC.guia,passo:RC.passo,fr:RC.fr,nivel:RC.nivel,basePos:RC.basePos,W:RC.W,H:RC.H,vz:RC.vz,vx:RC.vx,vy:RC.vy});
     const img=new Image();img.onload=()=>{fecharModais();
       if(RC.alvo){const o=RC.alvo,antes={x:o.x,y:o.y,w:o.w,h:o.h};o.img=img;o.ratio=H/W;o.rc=estado;o.h=o.w*o.ratio;camada().undo.push({tipo:"mover",o,antes});sujo=true;aviso("Construção atualizada no quadro");return}
       const k=Math.min(1,700/W),p=centro(W*k,H*k);addObj({k:"img",img,ratio:H/W,rc:estado,x:p.x,y:p.y,w:W*k,h:H*k});aviso("Construção inserida · clique duplo nela para continuar editando")};img.src=oc.toDataURL("image/png")}
