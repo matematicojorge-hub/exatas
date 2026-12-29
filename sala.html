@@ -104,6 +104,16 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
 #rcCv{display:block;touch-action:none;cursor:grab}
 .rcdica{position:absolute;left:10px;top:8px;background:rgba(255,255,255,.92);border:1px solid #e3e8f2;border-radius:8px;padding:4px 10px;font-size:13px;color:#46506a;pointer-events:none;max-width:70%}
 .rcmsg{position:absolute;left:50%;top:44px;transform:translateX(-50%);background:#16213a;color:#fff;border-radius:8px;padding:6px 12px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none}.rcmsg.on{opacity:1}
+.rcmacb{border-style:dashed!important}.rcmacb em{font-style:normal}
+.rcpan{position:absolute;right:12px;top:12px;z-index:8;background:#fff;border:1px solid #d6dcea;border-radius:12px;box-shadow:0 14px 34px rgba(20,30,60,.25);padding:12px 14px;max-height:calc(100% - 24px);overflow:auto;font:14px system-ui,sans-serif;color:#16213a}
+.rcpan h4{margin:0 0 8px;font-size:15.5px}.rcpan label{display:block;margin:6px 0;font-weight:600;font-size:13.5px}.rcpan input[type=text]{display:block;width:100%;margin-top:3px;font:14px inherit;padding:5px 8px;border:1.5px solid #d6dcea;border-radius:8px}
+.rcpan label.rcpanc,.rcexf label.rcpanc{font-weight:400;display:flex;gap:7px;align-items:flex-start}.rcpanp{font-size:13px;color:#3c4660;margin:6px 0;line-height:1.4}.rcpanb{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.rcpanl details{border:1px solid #e3e8f1;border-radius:9px;padding:6px 9px;margin:6px 0}.rcpanl summary{cursor:pointer}.rcpanl ol{margin:6px 0;padding-left:20px;font-size:13px}
+.rcpopv{font-size:13px;color:#6b7590;margin:6px 8px}.rcpopa{display:flex;flex-wrap:wrap;gap:4px;border-top:1px solid #e3e8f1;margin-top:6px;padding-top:6px}.rcpopa button{flex:1 1 45%;border:1px solid #d6dcea;background:#f6f8fc;border-radius:8px;padding:6px;font:13px inherit;cursor:pointer;text-align:center}.rcpopa button:hover{background:#e7f1fc}
+.rcexr{margin-top:6px;padding:6px 10px;border-radius:8px;font-size:14px}.rcexr.ok{background:#ebfbee;color:#1e5e2b;border:1px solid #8ce99a}.rcexr.no{background:#fff4e6;color:#8a3c00;border:1px solid #ffc078}
+.rcexf label{display:block;font-weight:600;font-size:13.5px;margin:3px 0}.rcexf input[type=text],.rcexf textarea{display:block;width:100%;font:14px inherit;padding:5px 8px;border:1.5px solid #d6dcea;border-radius:8px;margin-top:2px;resize:vertical}
+#rcExBox .rcexa{font-size:13px;opacity:.9}
+.rcpasso .rcpd{white-space:normal;overflow:visible;text-overflow:clip;flex:none;padding:0;color:#16213a}.rcexr{white-space:normal}
 .rcpasso{position:absolute;left:10px;right:10px;bottom:10px;background:#fffdf5;border:1px solid #f0d48a;border-radius:10px;padding:8px 12px;box-shadow:0 4px 14px rgba(0,0,0,.08);display:none}.rcpasso.on{display:block}
 .rcpt{display:flex;justify-content:space-between;color:#b26a00;font-size:14px}.rcpt span{color:#7a8499;font-size:12.5px}
 .rcpd{font-size:14.5px;margin:4px 0 6px;line-height:1.4;color:#16213a}.rcpb{display:flex;gap:6px;flex-wrap:wrap}.rcpb button[disabled]{opacity:.45;cursor:default}
@@ -2769,7 +2779,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
   function rcDesfazer(){if(RC.guia&&!RC.hist.length){rcPassoAnt();return}const h=RC.hist.pop();if(!h){rcAviso("Nada para desfazer");return}RC.fut.push(JSON.stringify({objs:rcLimpo(),seq:rcSeq}));RC.verAte=null;const d=JSON.parse(h);RC.objs=d.objs;rcSeq=d.seq;RC.sel=[];rcCalc();if(RC.guia)RC.objs.forEach(o=>{if(o.base)RC.basePos[o.base]=o.kind==="livre"?{x:o.x,y:o.y}:{s:o.s}});rcDesenhar()}
   function rcNovo(o){o.id=++rcSeq;RC.verAte=null;if(o.passo===undefined)o.passo=RC.passoAtual;if(o.aux===undefined)o.aux=RC.aux;if(!o.cor)o.cor=RC.cor;
     if(!o.nome&&!o.oculto&&!RC.guia&&!RC.fr&&RC_ROTULAVEL.includes(o.t)){o.nome=rcNomeObj(o);if(o.aux)o.rotOculto=true}RC.objs.push(o);rcCalc();return o.id}
-  function rcApagar(id){const mata=new Set([id]);let mud=true;while(mud){mud=false;RC.objs.forEach(o=>{if(!mata.has(o.id)&&rcDeps(o).some(d=>mata.has(d))){mata.add(o.id);mud=true}})}
+  function rcApagar(id){if(RC.ex&&RC.map[id]&&RC.map[id].dado){rcAviso("Os dados do exercício não podem ser apagados (↺ Recomeçar devolve tudo)");return}const mata=new Set([id]);let mud=true;while(mud){mud=false;RC.objs.forEach(o=>{if(!mata.has(o.id)&&rcDeps(o).some(d=>mata.has(d))){mata.add(o.id);mud=true}})}
     RC.objs=RC.objs.filter(o=>!mata.has(o.id));rcCalc()}
   // ---------- busca sob o mouse ----------
   const rcVis=o=>!o.oculto&&!o.esc&&!(RC.semAux&&o.aux)&&o.g&&!(RC.verAte!==null&&o.id>RC.verAte);
@@ -2848,7 +2858,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     else if(!["mover","sel","girar"].includes(t)){const q=rcPegaPonto(m.x,m.y,false);if(q===null){const cs=rcAchaCurvas(m.x,m.y,14);for(let i=0;i<cs.length;i++)for(let j=i+1;j<cs.length;j++)rcInter(cs[i],cs[j]).forEach(p=>{if(Math.hypot(p.x-m.x,p.y-m.y)<13&&rcDentro(cs[i],p.ta)&&rcDentro(cs[j],p.tb)){c.strokeStyle=RC_NOVO;c.lineWidth=2;c.beginPath();c.arc(p.x,p.y,8,0,7);c.stroke()}})}}
     if(RC_PICK.includes(t)){const o=hp||rcAchaCurvas(m.x,m.y,8)[0];if(o&&o!==hp&&o.g){c.save();c.strokeStyle=t==="apagar"?"#e03131":"#1971c2";c.globalAlpha=.35;c.lineWidth=8;
       if(rcEhCirc(o)){c.beginPath();c.arc(o.g.cx,o.g.cy,o.g.r,0,7);c.stroke()}else{const s=rcClip(o.g,W,H);if(s){c.beginPath();c.moveTo(s[0],s[1]);c.lineTo(s[2],s[3]);c.stroke()}}c.restore()}}}
-  function rcDesenhar(){const cv=$("rcCv"),c=cv.getContext("2d"),d=window.devicePixelRatio||1;c.setTransform(d,0,0,d,0,0);c.fillStyle="#fff";c.fillRect(0,0,RC.W,RC.H);c.setTransform(d*RC.vz,0,0,d*RC.vz,d*RC.vx,d*RC.vy);rcRender(c,RC.W,RC.H,false);rcStatus()}
+  function rcDesenhar(){const cv=$("rcCv"),c=cv.getContext("2d"),d=window.devicePixelRatio||1;c.setTransform(d,0,0,d,0,0);c.fillStyle="#fff";c.fillRect(0,0,RC.W,RC.H);c.setTransform(d*RC.vz,0,0,d*RC.vz,d*RC.vx,d*RC.vy);rcRender(c,RC.W,RC.H,false);rcExDesOver();rcStatus()}
   // ---------- ferramentas ----------
   const RC_FERR=[["sel","➚","Selecionar","Clique para selecionar (Shift soma), arraste no vazio para selecionar em caixa. Botão direito: cor, linha, espessura, rótulo, copiar, colar, girar, excluir."],
     ["mover","✋","Mover","Arraste um ponto azul (a construção se ajusta), uma linha (a figura inteira vai junto, com os rótulos) ou um rótulo (só ele muda de lugar)."],["girar","↻","Girar","Clique na figura e arraste em volta dela para girar (Shift: de 15° em 15°)."],["ponto","•","Ponto","Clique para criar um ponto. Perto de um cruzamento, ele vira ponto de interseção; sobre uma linha, fica preso nela."],
@@ -2864,8 +2874,8 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     else if(n&&(RC.tool==="perp"||RC.tool==="par"))t="Agora clique no ponto por onde ela passa.";
     else if(n&&RC.tool==="inter")t="Clique na segunda linha.";
     $("rcDica").textContent=rcDicaX()||t;if(RC.protOn)rcProtAtualiza()}
-  function rcFerramenta(t,manter){RC.tool=t;RC.sel=[];RC.trSrc=null;RC.tg=null;RC.estiloFonte=null;if(!manter&&t!=="sel")RC.selO=new Set();rcMenuFecha();document.querySelectorAll("#rcFerr button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));$("rcCv").style.cursor=t==="sel"?"default":t==="mover"?"grab":t==="girar"?"alias":"crosshair";rcGrpAtualiza();rcDesenhar()}
-  function rcClique(x,y){const t=RC.tool,need={seg:2,reta:2,semi:2,circ:2,dist:2,comp:3,angm:3};if(rcCliqueX(t,x,y))return;
+  function rcFerramenta(t,manter){if(RC.ex&&RC.ex.so&&!RC_SO.includes(t)){rcAviso("Neste exercício só valem as ferramentas de régua e compasso (ponto, reta, segmento, circunferência, compasso, interseção…)");return}RC.tool=t;RC.sel=[];RC.trSrc=null;RC.tg=null;RC.estiloFonte=null;if(!manter&&t!=="sel")RC.selO=new Set();rcMenuFecha();document.querySelectorAll("#rcFerr button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));$("rcCv").style.cursor=t==="sel"?"default":t==="mover"?"grab":t==="girar"?"alias":"crosshair";rcGrpAtualiza();rcMacBtn();rcDesenhar()}
+  function rcClique(x,y){if(String(RC.tool).startsWith("mac:")){rcMacClique(x,y);return}const t=RC.tool,need={seg:2,reta:2,semi:2,circ:2,dist:2,comp:3,angm:3};if(rcCliqueX(t,x,y))return;
     if(t==="ponto"){rcGuardar();rcPegaPonto(x,y);rcDesenhar();return}
     if(t==="apagar"){const o=rcAchaObj({x,y});if(o){rcGuardar();rcApagar(o.id)}rcDesenhar();return}
     if(t==="inter"){const o=rcAchaCurvas(x,y,9)[0];if(!o)return;RC.sel.push(o.id);if(RC.sel.length===2){const a=RC.map[RC.sel[0]],b=RC.map[RC.sel[1]];const rs=rcInter(a,b);
@@ -3342,6 +3352,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     try{RC.passoAtual=-1;G.base(g);for(let i=0;i<RC.passo;i++){RC.passoAtual=i;G.passos[i].f(g)}}catch(e){console.error(e)}RC.passoAtual=-1;rcCalc()}
   function rcPainel(){const G=RC_GUIAS.find(x=>x.id===RC.guia),el=$("rcPasso");document.querySelectorAll("#rcGuias button").forEach(b=>b.classList.toggle("on",!!((b.dataset.g&&b.dataset.g===RC.guia)||(b.dataset.f&&b.dataset.f===RC.fr))));
     if(RC.fr){el.classList.add("on");rcPainelFr(el);return}
+    if(RC.exCria){el.classList.add("on");rcPainelExCria(el);rcExListaMarca();return}if(RC.ex){el.classList.add("on");rcPainelEx(el);rcExListaMarca();return}rcExListaMarca();
     if(!G){el.classList.remove("on");return}el.classList.add("on");const N=G.passos.length,p=RC.passo,s=p>0?G.passos[p-1]:null;
     el.innerHTML=`<div class="rcpt"><b>${G.n}</b><span>${p===0?"Ponto de partida":`Passo ${p} de ${N}`}</span></div>
       <div class="rcpd">${s?`<b>${p}. ${s.t}.</b> ${s.d}`:G.ini+" <i>Clique em “Próximo passo”. Você pode arrastar os pontos azuis a qualquer momento.</i>"}</div>
@@ -3351,7 +3362,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     $("rcRec").onclick=()=>{RC.passo=0;RC.basePos={};rcMontarGuia();rcPainel();rcDesenhar()};$("rcSair").onclick=()=>{RC.guia=null;RC.objs.forEach(o=>o.passo=-1);rcPainel();rcDesenhar()}}
   function rcPassoProx(){const G=RC_GUIAS.find(x=>x.id===RC.guia);if(!G||RC.passo>=G.passos.length)return;RC.passo++;rcMontarGuia();rcPainel();rcDesenhar()}
   function rcPassoAnt(){if(!RC.guia||RC.passo<=0)return;RC.passo--;rcMontarGuia();rcPainel();rcDesenhar()}
-  function rcAbrirGuia(id){rcVistaReset();if(RC.protOn)rcProtLiga(false);RC.verAte=null;if(RC.objs.length&&!RC.guia&&!RC.fr){RC.backup={objs:rcLimpo(),seq:rcSeq};rcAviso("Sua construção livre foi guardada: “✏️ Construção livre” volta para ela")}RC.fr=null;RC.guia=id;RC.passo=0;RC.basePos={};rcFerramenta("mover");rcMontarGuia();rcPainel();rcDesenhar()}
+  function rcAbrirGuia(id){rcExLimpaModo();rcVistaReset();if(RC.protOn)rcProtLiga(false);RC.verAte=null;if(RC.objs.length&&!RC.guia&&!RC.fr){RC.backup={objs:rcLimpo(),seq:rcSeq};rcAviso("Sua construção livre foi guardada: “✏️ Construção livre” volta para ela")}RC.fr=null;RC.guia=id;RC.passo=0;RC.basePos={};rcFerramenta("mover");rcMontarGuia();rcPainel();rcDesenhar()}
   
   // ---------- construções recursivas (fractais) ----------
   // Cada nível aplica a mesma regra de construção a cada peça do nível anterior (recursão).
@@ -3412,7 +3423,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     extra:"É o triângulo das pontas do pentagrama: o pentágono regular (roteiro 15) está cheio de φ."}];
   function rcFrDesenhar(c){const F=RC_FR.find(f=>f.id===RC.fr);if(!F)return;const por={};RC.objs.forEach(o=>{if(o.base&&o.g)por[o.base]=o.g});
     try{c.save();c.lineJoin="round";F.draw(c,n=>por[n],RC.nivel);c.restore()}catch(e){console.error(e);c.restore()}}
-  function rcAbrirFr(id){rcVistaReset();if(RC.protOn)rcProtLiga(false);RC.verAte=null;if(RC.objs.length&&!RC.guia&&!RC.fr){RC.backup={objs:rcLimpo(),seq:rcSeq};rcAviso("Sua construção livre foi guardada: “✏️ Construção livre” volta para ela")}
+  function rcAbrirFr(id){rcExLimpaModo();rcVistaReset();if(RC.protOn)rcProtLiga(false);RC.verAte=null;if(RC.objs.length&&!RC.guia&&!RC.fr){RC.backup={objs:rcLimpo(),seq:rcSeq};rcAviso("Sua construção livre foi guardada: “✏️ Construção livre” volta para ela")}
     const F=RC_FR.find(f=>f.id===id);RC.guia=null;RC.fr=id;RC.nivel=F.ini;RC.basePos={};RC.objs=[];rcSeq=0;RC.hist=[];RC.sel=[];const g=rcApi();RC.passoAtual=-1;F.base(g);rcCalc();rcFerramenta("mover");rcPainel();rcDesenhar()}
   function rcFrNivel(d){const F=RC_FR.find(f=>f.id===RC.fr);if(!F)return;RC.nivel=Math.max(0,Math.min(F.max,RC.nivel+d));rcFrAtualiza();rcDesenhar()}
   function rcFrAtualiza(){const F=RC_FR.find(f=>f.id===RC.fr);if(!F||!$("rcNv"))return;const n=RC.nivel;$("rcNv").value=n;$("rcNm").disabled=n===0;$("rcNp").disabled=n===F.max;
@@ -3637,7 +3648,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     if(t==="estilo"){const o=rcAchaObj(p);if(!o)return true;if(!RC.estiloFonte){RC.estiloFonte={cor:o.cor,tr:o.tr,esp:o.esp,aux:o.aux,fill:o.fill};RC.selO=new Set([o.id]);rcAviso("Modelo escolhido: agora clique nos objetos que vão copiar o estilo");rcDesenhar();return true}
       rcGuardar();const f=RC.estiloFonte;o.cor=f.cor;o.corUser=true;o.tr=f.tr;o.esp=f.esp;o.aux=f.aux;if(f.fill!==undefined&&(o.t==="pol"||o.t==="arco"))o.fill=f.fill;rcDesenhar();return true}
     return false}
-  function rcDicaX(){const t=RC.tool,n=RC.sel.length;
+  function rcDicaX(){if(String(RC.tool).startsWith("mac:"))return rcMacDica();const t=RC.tool,n=RC.sel.length;
     if(RC_TRF.includes(t)&&RC.trSrc){const q=RC.trSrc.length>1?`${RC.trSrc.length} objetos`:"Objeto escolhido";return q+": "+{refR:"agora clique na reta (o espelho).",refP:"agora clique no centro de simetria.",rotT:"agora clique no centro da rotação.",hom:"agora clique no centro da homotetia.",inv:"agora clique na circunferência de inversão.",trans:n?"agora clique no destino.":"agora clique num vetor, ou na origem e no destino."}[t]}
     if(t==="tang"&&RC.tg)return RC.tg.c!==undefined?"Agora clique no ponto por onde passam as tangentes.":"Agora clique na circunferência.";
     if(t==="estilo"&&RC.estiloFonte)return "Clique nos objetos que vão receber o estilo (Esc termina).";
@@ -3693,11 +3704,204 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
           if(RC_TRF.includes(x.dataset.t)&&pre.length){RC.trSrc=pre;RC.selO=new Set(pre);rcDesenhar()}})})});
     document.addEventListener("pointerdown",e=>{const p=$("rcPop");if(p&&!p.contains(e.target)&&!e.target.closest(".rcgrp"))rcPopFecha()},true);
     document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("rcPop")){e.preventDefault();e.stopImmediatePropagation();rcPopFecha()}},true)}
-  function rcMontarX(){rcMontarGrupos();
+  function rcMontarX(){rcMontarGrupos();rcMontarMac();
     $("rcRef").addEventListener("click",rcRefazer);$("rcProtB").addEventListener("click",()=>rcProtLiga());
     const el=$("rcTIma");el.checked=RC.ima;el.addEventListener("change",()=>{RC.ima=el.checked;if(RC.ima&&!RC.malha){RC.malha=true;$("rcTMalha").checked=true}rcDesenhar()});
     $("rcProt").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(!b)return;const a=b.dataset.p,k=rcPassoK();
       if(a==="ini")rcProtVai(0);if(a==="ant")rcProtVai(k-1);if(a==="prox")rcProtVai(k+1);if(a==="fim")rcProtVai(1e9);if(a==="play")rcProtPlay();if(a==="tab"){$("rcProtT").hidden=!$("rcProtT").hidden;rcProtSig="";rcProtAtualiza()}if(a==="x")rcProtLiga(false)})}
+  // ================= ferramentas próprias (macros), exercícios com correção e teste do arrasto =================
+  const RC_REFK=["a","b","c","d","at","p","l","on","v","q","src","kN","rvN"];
+  function rcRemap(o,mapa){const m=i=>(typeof i==="number"&&mapa[i]!==undefined)?mapa[i]:i;
+    RC_REFK.forEach(k=>{if(typeof o[k]==="number")o[k]=m(o[k])});["r","pts","args"].forEach(k=>{if(Array.isArray(o[k]))o[k]=o[k].map(m)});
+    if(o.tf){if(o.tf.args)o.tf.args=o.tf.args.map(m);if(typeof o.tf.kN==="number")o.tf.kN=m(o.tf.kN)}
+    if(o.regra){if(o.regra.lado)o.regra.lado=o.regra.lado.map(m);if(typeof o.regra.longe==="number")o.regra.longe=m(o.regra.longe);if(typeof o.regra.perto==="number")o.regra.perto=m(o.regra.perto)}return o}
+  const rcRaizes=F=>[...F].map(i=>RC.map[i]).filter(o=>o&&((o.t==="pt"&&o.kind==="livre")||o.t==="num")).sort((a,b)=>a.id-b.id);
+  // fixa a escolha de cada interseção pelo índice (vale em qualquer posição, sem depender de onde estava antes)
+  function rcFixaInter(c){if(c.t!=="pt"||c.kind!=="int")return;const o=RC.map[c.id];if(!o||!o.g)return;const r=c.regra||{};if(r.lado||r.longe!==undefined||r.perto!==undefined)return;
+    const a=RC.map[o.a],b=RC.map[o.b];if(!a||!b)return;const rs=rcInter(a,b);if(!rs.length)return;let k=0,md=1e18;rs.forEach((p,i)=>{const d=Math.hypot(p.x-o.g.x,p.y-o.g.y);if(d<md){md=d;k=i}});c.regra={k}}
+  const rcEsc=t=>String(t==null?"":t).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+  function rcLer(chave){try{return JSON.parse(localStorage.getItem(chave)||"[]")}catch(e){return []}}
+  function rcGrava(chave,v){try{localStorage.setItem(chave,JSON.stringify(v));return true}catch(e){rcAviso("Não consegui guardar neste navegador");return false}}
+  function rcBaixa(nome,obj){const b=new Blob([JSON.stringify(obj,null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+  function rcAbreArq(cb){const i=document.createElement("input");i.type="file";i.accept=".json,application/json";i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{cb(JSON.parse(r.result))}catch(e){rcAviso("Arquivo inválido")}};r.readAsText(f)};i.click()}
+  // painel flutuante simples dentro da área de desenho
+  function rcPan(html,larg){rcPanFecha();const d=document.createElement("div");d.className="rcpan";d.id="rcPan";if(larg)d.style.width=larg+"px";d.innerHTML=html;$("rcArea").appendChild(d);return d}
+  function rcPanFecha(){const p=$("rcPan");if(p)p.remove()}
+
+  // ---------- 🧩 ferramentas próprias ----------
+  const RC_MAC_K="rcFerramentas";let RC_MAC=rcLer(RC_MAC_K);
+  function rcMacCriar(){const ids=[...RC.selO];if(!ids.length){rcAviso("Primeiro selecione a construção com ➚ Selecionar (arraste uma caixa em volta dela) e depois clique em “Criar ferramenta”");rcFerramenta("sel");return}
+    rcCalc();const F=rcFecho(ids),raiz=rcRaizes(F),dados=raiz.filter(o=>o.t==="pt"),saidas=ids.map(i=>RC.map[i]).filter(o=>o&&!raiz.includes(o));
+    if(!dados.length){rcAviso("A construção precisa partir de pelo menos um ponto livre");return}if(!saidas.length){rcAviso("Selecione também o resultado (o que a ferramenta deve construir), não só os pontos de partida");return}
+    const nomesD=dados.map(o=>rcSub(o.nome||"?")).join(", ");
+    const d=rcPan(`<h4>🧩 Nova ferramenta</h4><label>Nome<input id="mcN" type="text" placeholder="ex.: Baricentro" maxlength="40"></label>
+      <label>O que ela faz (aparece na dica)<input id="mcD" type="text" placeholder="ex.: clique nos 3 vértices do triângulo" maxlength="120"></label>
+      <p class="rcpanp"><b>Dados de entrada:</b> ${dados.length} ponto${dados.length>1?"s":""} (${nomesD}), nesta ordem. Ao usar a ferramenta, você clica neles na mesma ordem.<br><b>Resultado:</b> ${saidas.length} objeto${saidas.length>1?"s":""}.${F.size-raiz.length-saidas.length>0?` As ${F.size-raiz.length-saidas.length} linhas de construção que você não selecionou ficam escondidas.`:""}</p>
+      <label class="rcpanc"><input id="mcK" type="checkbox"> Manter os nomes dos pontos do resultado (ex.: G para o baricentro)</label>
+      <div class="rcpanb"><button type="button" class="pri" id="mcOk">💾 Salvar ferramenta</button><button type="button" class="mini" id="mcCa">Cancelar</button></div>`,380);
+    setTimeout(()=>$("mcN").focus(),0);$("mcCa").onclick=rcPanFecha;
+    $("mcOk").onclick=()=>{const nome=$("mcN").value.trim();if(!nome){$("mcN").focus();rcAviso("Dê um nome para a ferramenta");return}
+      const sel=new Set(ids),lista=RC.objs.filter(o=>F.has(o.id)),passos=lista.filter(o=>!raiz.includes(o)).map(o=>rcSub(o.nome?o.nome+": ":"")+rcDef(o));
+      const objs=lista.map(o=>{const c={...o};delete c.g;delete c.base;delete c.rastro;c.passo=-1;if(c.regra)c.regra=JSON.parse(JSON.stringify(c.regra));rcFixaInter(c);if(!raiz.includes(o)&&!sel.has(o.id))c.oculto=true;return c});
+      RC_MAC.push({id:"m"+Date.now().toString(36),nome,desc:$("mcD").value.trim(),dados:dados.map(o=>o.id),dn:dados.map(o=>o.nome||"?"),manter:$("mcK").checked,objs,passos});
+      if(rcGrava(RC_MAC_K,RC_MAC)){rcPanFecha();rcMacBtn();rcAviso(`Ferramenta “${nome}” criada: ela está no botão 🧩 Minhas ferramentas`)}}}
+  function rcMacUsar(id){const M=RC_MAC.find(m=>m.id===id);if(!M)return;if(RC.ex&&RC.ex.so){rcAviso("Neste exercício só valem as ferramentas de régua e compasso");return}rcFerramenta("mac:"+id)}
+  function rcMacDica(){const M=RC_MAC.find(m=>"mac:"+m.id===RC.tool);if(!M)return "";const n=RC.sel.length;return `🧩 ${M.nome}: clique no ${n+1}º ponto (${rcSub(M.dn[n]||"?")}) — ${n} de ${M.dados.length}`+(M.desc?` · ${M.desc}`:"")}
+  function rcMacClique(x,y){const M=RC_MAC.find(m=>"mac:"+m.id===RC.tool);if(!M)return;if(!RC.sel.length)rcGuardar();const id=rcPegaPonto(x,y);if(RC.sel.includes(id))return;RC.sel.push(id);
+    if(RC.sel.length<M.dados.length){rcDesenhar();return}
+    const mapa={};M.dados.forEach((d,i)=>mapa[d]=RC.sel[i]);RC.sel=[];const novos=[];
+    M.objs.forEach(o=>{if(mapa[o.id]===undefined)mapa[o.id]=++rcSeq});
+    M.objs.forEach(o0=>{if(M.dados.includes(o0.id))return;const o=rcRemap(JSON.parse(JSON.stringify(o0)),mapa);o.id=mapa[o0.id];o.passo=-1;novos.push(o)});
+    novos.forEach(o=>{if(o.t==="pt"){if(!(M.manter&&o.nome&&!RC.objs.some(q=>q.nome===o.nome)))o.nome=o.oculto?"":rcNomeLivre()}RC.objs.push(o);rcCalc()});
+    novos.forEach(o=>{if(o.oculto&&o.t!=="pt"){o.nome="";return}if(o.t!=="pt"&&o.nome&&RC_ROTULAVEL.includes(o.t)){const n0=o.nome;o.nome="";o.nome=rcNomeObj(o)||n0}});rcCalc();rcDesenhar();rcAviso(`🧩 ${M.nome} pronto · clique em novos pontos para usar de novo`)}
+  function rcMacBtn(){const b=$("rcMacB");if(!b)return;const on=String(RC.tool).startsWith("mac:"),M=on&&RC_MAC.find(m=>"mac:"+m.id===RC.tool);b.classList.toggle("on",!!M);b.querySelector("em").textContent=M?M.nome:"Minhas ferramentas"}
+  function rcMacPop(btn){rcPopFecha();const p=document.createElement("div");p.className="rcpop";p.id="rcPop";p.dataset.gr="mac";p.setAttribute("role","menu");
+    p.innerHTML=`<div class="rcpopt">🧩 Minhas ferramentas</div>`+(RC_MAC.length?RC_MAC.map(m=>`<button type="button" role="menuitem" data-m="${m.id}" class="${"mac:"+m.id===RC.tool?"on":""}"><span>🧩</span><div><b>${rcEsc(m.nome)}</b><small>${rcEsc(m.desc||`clique em ${m.dados.length} ponto${m.dados.length>1?"s":""}: ${m.dn.join(", ")}`)}</small></div></button>`).join(""):`<p class="rcpopv">Você ainda não criou nenhuma. Monte uma construção, selecione tudo com ➚ e clique em “Criar ferramenta”.</p>`)+
+      `<div class="rcpopa"><button type="button" data-a="criar">➕ Criar ferramenta da seleção</button><button type="button" data-a="ger">✏️ Ver e apagar</button><button type="button" data-a="exp">📤 Exportar</button><button type="button" data-a="imp">📥 Importar</button></div>`;
+    document.body.appendChild(p);const r=btn.getBoundingClientRect();p.style.left=Math.max(6,Math.min(innerWidth-p.offsetWidth-6,r.left))+"px";p.style.top=Math.min(innerHeight-p.offsetHeight-6,r.bottom+4)+"px";
+    p.querySelectorAll("button[data-m]").forEach(x=>x.onclick=()=>{rcPopFecha();rcMacUsar(x.dataset.m)});
+    p.querySelectorAll("button[data-a]").forEach(x=>x.onclick=()=>{const a=x.dataset.a;rcPopFecha();
+      if(a==="criar")rcMacCriar();if(a==="ger")rcMacGerencia();
+      if(a==="exp"){if(!RC_MAC.length){rcAviso("Não há ferramentas para exportar");return}rcBaixa("minhas-ferramentas.json",{tipo:"rc-ferramentas",v:1,ferramentas:RC_MAC})}
+      if(a==="imp")rcAbreArq(d=>{const L=d&&d.tipo==="rc-ferramentas"?d.ferramentas:null;if(!Array.isArray(L)){rcAviso("Este arquivo não tem ferramentas do Régua e compasso");return}let n=0;L.forEach(m=>{if(m&&m.objs&&m.dados&&!RC_MAC.some(q=>q.id===m.id)){RC_MAC.push(m);n++}});rcGrava(RC_MAC_K,RC_MAC);rcAviso(`${n} ferramenta${n===1?"":"s"} importada${n===1?"":"s"}`)})})}
+  function rcMacGerencia(){if(!RC_MAC.length){rcAviso("Você ainda não criou nenhuma ferramenta");return}
+    const d=rcPan(`<h4>🧩 Minhas ferramentas</h4><div class="rcpanl">${RC_MAC.map(m=>`<details><summary><b>${rcEsc(m.nome)}</b> · ${m.dados.length} dado${m.dados.length>1?"s":""} (${rcEsc(m.dn.join(", "))})</summary><ol>${(m.passos||[]).map(t=>`<li>${t}</li>`).join("")}</ol>
+      <div class="rcpanb"><button type="button" class="mini" data-u="${m.id}">Usar</button><button type="button" class="mini" data-r="${m.id}">Renomear</button><button type="button" class="mini" data-x="${m.id}">🗑 Apagar</button></div></details>`).join("")}</div><div class="rcpanb"><button type="button" class="pri" id="mgF">Fechar</button></div>`,430);
+    $("mgF").onclick=rcPanFecha;d.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{rcPanFecha();rcMacUsar(b.dataset.u)});
+    d.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const m=RC_MAC.find(q=>q.id===b.dataset.r),n=prompt("Novo nome da ferramenta:",m.nome);if(n&&n.trim()){m.nome=n.trim();rcGrava(RC_MAC_K,RC_MAC);rcMacGerencia();rcMacBtn()}});
+    d.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{const m=RC_MAC.find(q=>q.id===b.dataset.x);if(!confirm(`Apagar a ferramenta “${m.nome}”? O que já foi construído com ela continua na tela.`))return;RC_MAC=RC_MAC.filter(q=>q!==m);rcGrava(RC_MAC_K,RC_MAC);if(RC.tool==="mac:"+m.id)rcFerramenta("mover");if(RC_MAC.length)rcMacGerencia();else rcPanFecha();rcMacBtn()})}
+
+  // ---------- 🧪 teste do arrasto ----------
+  let rcArrId=null;
+  function rcArrasto(){if(rcArrId){cancelAnimationFrame(rcArrId);rcArrId=null;rcArrFim&&rcArrFim();return}
+    const L=RC.objs.filter(o=>o.t==="pt"&&o.kind==="livre"&&!o.oculto&&o.g);if(!L.length){rcAviso("Não há pontos livres para arrastar");return}
+    const base=L.map(o=>({o,x:o.x,y:o.y,a:Math.random()*6.3,b:Math.random()*6.3,f:.7+Math.random()*.9,g:.7+Math.random()*.9})),xs=L.map(o=>o.x),ys=L.map(o=>o.y),S=Math.max(80,Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys)),A=.16*S,t0=performance.now(),dur=4200;
+    const btn=$("rcArrB");if(btn)btn.textContent="⏹ Parar o teste";rcAviso("🧪 Teste do arrasto: os pontos livres passeiam sozinhos. Se a figura continua sendo o que deveria (quadrado, mediatriz…), a construção está certa");
+    rcArrFim=()=>{base.forEach(b=>{b.o.x=b.x;b.o.y=b.y});rcCalc();rcDesenhar();if(btn)btn.textContent="🧪 Teste do arrasto";rcArrFim=null};
+    const f=t=>{const u=Math.min(1,(t-t0)/dur),env=Math.sin(Math.PI*u),w=(t-t0)/1000*2.2;base.forEach(b=>{b.o.x=b.x+A*env*Math.sin(w*b.f+b.a);b.o.y=b.y+A*env*Math.cos(w*b.g+b.b)});rcCalc();rcDesenhar();
+      if(u<1)rcArrId=requestAnimationFrame(f);else{rcArrId=null;rcArrFim()}};rcArrId=requestAnimationFrame(f)}
+  let rcArrFim=null;
+
+  // ---------- 🎯 exercícios com correção automática ----------
+  const RC_EX_K="rcExercicios";let RC_EXS=rcLer(RC_EX_K);
+  const RC_SO=["sel","mover","girar","ponto","seg","reta","semi","circ","comp","inter","pol","dist","angm","apagar"];
+  const rcFam=o=>o.t==="pt"?"pt":rcEhCirc(o)?"circ":(o.t==="seg"||o.t==="vet")?"seg":o.t==="semi"?"semi":(o.t==="pol"||o.t==="polr")?"pol":rcEhLin(o)?"lin":null;
+  const RC_FAMN={pt:"um ponto",circ:"uma circunferência",seg:"um segmento",semi:"uma semirreta",pol:"um polígono",lin:"uma reta"};
+  function rcVertsG(o,M){if(o.t==="pol"){const L=(o.pts||[]).map(i=>M[i]&&M[i].g);return L.every(Boolean)?L.map(g=>({x:g.x,y:g.y})):[]}if(o.t==="polr"&&o.g&&o.g.vs)return o.g.vs.map(p=>({x:p.x,y:p.y}));return []}
+  // geometria "congelada" de um objeto (para comparar sem depender do RC.map)
+  function rcFoto(o,M){M=M||RC.map;const f=rcFam(o),g=o.g;if(!f||!g)return null;if(f==="pt")return {f,x:g.x,y:g.y};if(f==="circ")return {f,cx:g.cx,cy:g.cy,r:g.r};if(f==="pol"){const vs=rcVertsG(o,M);return vs.length>=3?{f,vs}:null}
+    return {f,px:g.px,py:g.py,dx:g.dx,dy:g.dy,t0:g.t0,t1:g.t1}}
+  function rcIgual(T,S,tol){if(!T||!S)return false;const d=(a,b,c,e)=>Math.hypot(a-c,b-e);
+    if(T.f==="pt")return S.f==="pt"&&d(T.x,T.y,S.x,S.y)<tol;
+    if(T.f==="circ")return S.f==="circ"&&d(T.cx,T.cy,S.cx,S.cy)<tol&&Math.abs(T.r-S.r)<tol;
+    if(T.f==="seg"){if(S.f!=="seg")return false;const a1={x:T.px,y:T.py},b1={x:T.px+T.dx,y:T.py+T.dy},a2={x:S.px,y:S.py},b2={x:S.px+S.dx,y:S.py+S.dy};return (rcD(a1,a2)<tol&&rcD(b1,b2)<tol)||(rcD(a1,b2)<tol&&rcD(b1,a2)<tol)}
+    if(T.f==="semi"){if(S.f!=="semi")return false;const n1=Math.hypot(T.dx,T.dy),n2=Math.hypot(S.dx,S.dy);return d(T.px,T.py,S.px,S.py)<tol&&Math.abs(T.dx/n1-S.dx/n2)+Math.abs(T.dy/n1-S.dy/n2)<1e-3}
+    if(T.f==="lin"){if(!["lin","seg","semi"].includes(S.f))return false;const n1=Math.hypot(T.dx,T.dy),n2=Math.hypot(S.dx,S.dy);if(n1<1e-9||n2<1e-9)return false;const cr=Math.abs(T.dx*S.dy-T.dy*S.dx)/(n1*n2);if(cr>1e-3)return false;
+      const dist=Math.abs((S.px-T.px)*T.dy-(S.py-T.py)*T.dx)/n1;return dist<tol}
+    if(T.f==="pol"){if(S.f!=="pol"||S.vs.length!==T.vs.length)return false;return T.vs.every(p=>S.vs.some(q=>rcD(p,q)<tol))}
+    return false}
+  // calcula uma lista de objetos (cópias) sem mexer na construção da tela
+  function rcCalcOutra(objs){const so=RC.objs,sm=RC.map;RC.objs=objs;try{rcCalcBase();return RC.map}finally{RC.objs=so;RC.map=sm}}
+  function rcExAbrir(ex,aluno){if(RC.protOn)rcProtLiga(false);rcPanFecha();RC.verAte=null;
+    if(RC.ex){RC.ex=null;RC.exOver=null}else if(RC.objs.length&&!RC.guia&&!RC.fr){RC.backup={objs:rcLimpo(),seq:rcSeq};rcAviso("Sua construção livre foi guardada: “✏️ Construção livre” volta para ela")}
+    RC.guia=null;RC.fr=null;RC.exCria=null;RC.ex=Object.assign(JSON.parse(JSON.stringify(ex)),{aluno:!!aluno,res:null});
+    const mostra=new Set(ex.mostra);RC.objs=ex.objs.filter(o=>mostra.has(o.id)).map(o=>{const c=JSON.parse(JSON.stringify(o));c.passo=-1;c.dado=true;return c});
+    rcSeq=Math.max(0,...ex.objs.map(o=>o.id));RC.hist=[];RC.sel=[];RC.selO=new Set();rcCalc();rcVistaReset();{const ps=RC.objs.filter(o=>o.t==="pt"&&o.g).map(o=>o.g);if(ps.length){const xs=ps.map(p=>p.x),ys=ps.map(p=>p.y),cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;RC.vx=RC.W/2-cx;RC.vy=(RC.H-150)/2-cy}}rcFerramenta(ex.so?"ponto":"ponto");rcPainel();rcDesenhar();rcExListaMarca()}
+  function rcExSair(){if(!RC.ex&&!RC.exCria)return;RC.ex=null;RC.exCria=null;RC.exOver=null;rcPanFecha();
+    if(RC.backup){RC.objs=RC.backup.objs;rcSeq=RC.backup.seq;RC.backup=null;RC.hist=[]}rcCalc();rcPainel();rcFerramenta("mover");rcExListaMarca()}
+  function rcPainelEx(el){const E=RC.ex,r=E.res;
+    el.innerHTML=`<div class="rcpt"><b>🎯 ${rcEsc(E.titulo)}</b><span>${E.so?"Só régua e compasso":"Todas as ferramentas"}</span></div>
+      <div class="rcpd">${rcEsc(E.enun).replace(/\n/g,"<br>")}${r?`<div class="rcexr ${r.ok?"ok":"no"}">${r.msg}</div>`:`<i> Construa com as ferramentas de cima. Você pode arrastar os dados. Quando terminar, clique em “Conferir”.</i>`}</div>
+      <div class="rcpb"><button type="button" class="pri" id="exC">✔ Conferir</button>${RC.exBase?`<button type="button" class="mini" id="exV">↩ Voltar os dados à posição anterior</button>`:""}<button type="button" class="mini" id="exR" title="Apaga a sua construção e começa de novo">↺ Recomeçar</button>
+      ${E.aluno?"":`<button type="button" class="mini" id="exG" title="Mostra a resposta do professor (só aparece para quem criou o exercício)">👁 Gabarito</button><button type="button" class="mini" id="exL" title="Copia um link que abre este exercício direto na sala">🔗 Link para o aluno</button><button type="button" class="mini" id="exB">📤 Baixar</button>`}<button type="button" class="mini" id="exS">Sair</button></div>`;
+    $("exC").onclick=rcExConferir;$("exS").onclick=rcExSair;$("exR").onclick=()=>{if(!confirm("Apagar a sua construção e começar de novo?"))return;const E0=RC_EXS.find(x=>x.id===E.id)||E;RC.exBase=null;rcExAbrir(E0,E.aluno)};
+    if($("exV"))$("exV").onclick=rcExVolta;
+    if(!E.aluno){$("exG").onclick=()=>{const T=rcExTeste(true);if(T){RC.exOver={fotos:T,pos:rcExPos()};rcAviso("Gabarito em verde tracejado (só para você)");rcDesenhar()}};$("exL").onclick=()=>rcExLink(E);$("exB").onclick=()=>rcBaixa(rcExArq(E),{tipo:"rc-exercicio",v:1,exercicio:rcExLimpo(E)})}}
+  const rcExLimpo=E=>({id:E.id,titulo:E.titulo,enun:E.enun,so:E.so,objs:E.objs,mostra:E.mostra,livres:E.livres,resp:E.resp});
+  const rcExArq=E=>"exercicio-"+(E.titulo||"rc").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"").toLowerCase().slice(0,40)+".json";
+  function rcExLink(E){const j=JSON.stringify(rcExLimpo(E)),b64=btoa(unescape(encodeURIComponent(j))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+    const base=/^https?:/.test(location.protocol)?location.origin+location.pathname:"https://matematicojorge-hub.github.io/exatas/sala.html",url=base+"#rcex="+b64;
+    const ok=()=>rcAvisoL("🔗 Link copiado: cole no WhatsApp ou no Classroom. O aluno abre a sala direto no exercício (sem o gabarito)",7000);
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(ok,()=>prompt("Copie o link:",url));else prompt("Copie o link:",url)}
+  const rcExPos=()=>{const P={};(RC.ex?RC.ex.livres:[]).forEach(i=>{const o=RC.map[i];if(o)P[i]={x:o.x,y:o.y}});return P};
+  function rcExVolta(){if(!RC.exBase)return;rcExCaminho(RC.objs,RC.exBase,null,true);RC.exBase=null;RC.exOver=null;RC.ex.res=null;rcPainel();rcDesenhar()}
+  // leva os pontos livres até as posições P em pequenos passos (as interseções acompanham sem trocar de lado)
+  function rcExCaminho(objs,P,calc,tela){const by={};objs.forEach(o=>by[o.id]=o);const ini={};Object.keys(P).forEach(i=>{const o=by[i];if(o)ini[i]={x:o.x,y:o.y}});const N=12;
+    for(let k=1;k<=N;k++){Object.keys(P).forEach(i=>{const o=by[i];if(!o)return;o.x=ini[i].x+(P[i].x-ini[i].x)*k/N;o.y=ini[i].y+(P[i].y-ini[i].y)*k/N});if(tela)rcCalc();else calc(objs)}}
+  // devolve as fotos do gabarito na posição atual dos dados
+  function rcExTeste(){const E=RC.ex;const P=rcExPos(),T=JSON.parse(JSON.stringify(E.objs));rcExCaminho(T,P,rcCalcOutra,false);const M=rcCalcOutra(T);return E.resp.map(i=>M[i]?rcFoto(M[i],M):null)}
+  function rcExConferir(){const E=RC.ex;if(!E)return;rcCalc();RC.exOver=null;
+    const P0=rcExPos(),pts=Object.values(P0),xs=pts.map(p=>p.x),ys=pts.map(p=>p.y),S=Math.max(RCU*2,Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys)),tol=Math.max(.02,S*.0025);
+    const prof=()=>JSON.parse(JSON.stringify(E.objs)),alu=()=>RC.objs.map(o=>{const c={...o};delete c.g;return JSON.parse(JSON.stringify(c))});
+    const fotosAlu=M=>{const r=[];Object.values(M).forEach(o=>{if(o.dado)return;const f=rcFoto(o,M);if(f)r.push([o.id,f])});return r};
+    // 1) na posição atual
+    const T0=rcExTeste(),A0=fotosAlu(RC.map);
+    if(T0.some(t=>!t)){E.res={ok:false,msg:"Com os dados nesta posição a resposta do professor não existe. Arraste os dados para uma posição comum e confira de novo."};rcPainel();return}
+    const cand=T0.map(t=>A0.filter(([id,f])=>rcIgual(t,f,tol)).map(([id])=>id));
+    const falta=cand.findIndex(c=>!c.length);
+    if(falta>=0){const t=T0[falta],ob=E.objs.find(o=>o.id===E.resp[falta]),nm=ob?RC_TIPO[ob.t]||"":"";
+      E.res={ok:false,msg:`Ainda não encontrei a resposta: falta construir <b>${RC_FAMN[t.f]}</b>${nm&&!RC_FAMN[t.f].endsWith(nm.toLowerCase())&&t.f!=="pt"?` (${nm.toLowerCase()})`:""}${E.resp.length>1?` (resposta ${falta+1} de ${E.resp.length})`:""} exatamente no lugar certo. Use interseções e as ferramentas, não o olho: um ponto “quase lá” não vale.`};rcPainel();return}
+    // 2) em várias outras posições dos dados
+    let testes=0,tent=0,contra=null;const rnd=()=>{const P={};Object.keys(P0).forEach(i=>{const a=Math.random()*6.283,r=S*(.15+.4*Math.random());P[i]={x:P0[i].x+r*Math.cos(a),y:P0[i].y+r*Math.sin(a)}});return P};
+    while(testes<14&&tent<60){tent++;const P=rnd(),q=Object.values(P);let ok=true;for(let i=0;i<q.length;i++)for(let j=i+1;j<q.length;j++)if(rcD(q[i],q[j])<.18*S)ok=false;if(!ok)continue;
+      const T=prof();rcExCaminho(T,P,rcCalcOutra,false);const MT=rcCalcOutra(T),Tf=E.resp.map(i=>MT[i]?rcFoto(MT[i],MT):null);if(Tf.some(t=>!t))continue;
+      const A=alu();rcExCaminho(A,P,rcCalcOutra,false);const MA=rcCalcOutra(A);testes++;
+      for(let k=0;k<cand.length;k++){const vivos=cand[k].filter(id=>MA[id]&&rcIgual(Tf[k],rcFoto(MA[id],MA),tol));if(!vivos.length){contra={P,Tf,k};break}cand[k]=vivos}if(contra)break}
+    rcCalc();
+    if(contra){RC.exBase=P0;rcExCaminho(RC.objs,contra.P,null,true);RC.exOver={fotos:contra.Tf,pos:rcExPos()};
+      E.res={ok:false,msg:`✘ Quase! Na posição em que você deixou, deu certo, mas <b>mexendo nos dados</b> a sua construção deixa de dar a resposta. Veja o contraexemplo na tela: a linha <b style="color:#2b8a3e">verde tracejada</b> é onde a resposta deveria estar. Isso acontece quando algum ponto foi posto “no olho” em vez de ser construído.`};rcPainel();rcDesenhar();return}
+    if(testes<6){E.res={ok:false,msg:"Não consegui testar posições suficientes dos dados. Afaste um pouco os dados e confira de novo."};rcPainel();return}
+    E.res={ok:true,msg:`✔ <b>Correto!</b> A sua construção deu a resposta certa na posição atual e em mais ${testes} posições diferentes dos dados (é o teste do arrasto feito pela lousa).`};rcPainel();rcDesenhar()}
+  // desenho do gabarito / contraexemplo (verde tracejado)
+  function rcExDesOver(){const O=RC.exOver;if(!O||!$("mRc").classList.contains("on"))return;const P=rcExPos();if(Object.keys(O.pos).some(i=>!P[i]||rcD(P[i],O.pos[i])>1)){RC.exOver=null;return}
+    const cv=$("rcCv"),c=cv.getContext("2d"),d=window.devicePixelRatio||1;c.save();c.setTransform(d*RC.vz,0,0,d*RC.vz,d*RC.vx,d*RC.vy);c.strokeStyle="#2b8a3e";c.fillStyle="#2b8a3e";c.lineWidth=3/RC.vz;c.setLineDash([9/RC.vz,6/RC.vz]);
+    O.fotos.forEach(f=>{if(!f)return;c.beginPath();if(f.f==="pt"){c.setLineDash([]);c.arc(f.x,f.y,7/RC.vz,0,6.284);c.stroke();c.setLineDash([9/RC.vz,6/RC.vz])}else if(f.f==="circ"){c.arc(f.cx,f.cy,f.r,0,6.284);c.stroke()}
+      else if(f.f==="pol"){f.vs.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));c.closePath();c.stroke()}
+      else{const n=Math.hypot(f.dx,f.dy)||1,big=8000/n,t0=isFinite(f.t0)?f.t0:-big,t1=isFinite(f.t1)?f.t1:big;c.moveTo(f.px+t0*f.dx,f.py+t0*f.dy);c.lineTo(f.px+t1*f.dx,f.py+t1*f.dy);c.stroke()}});c.restore()}
+  // criar exercício (3 etapas)
+  function rcExCriar(){if(RC.guia||RC.fr){rcAviso("Abra “✏️ Construção livre”, monte a construção-gabarito e depois crie o exercício");return}if(RC.ex)rcExSair();
+    if(!RC.objs.length){rcAviso("Primeiro monte a construção-gabarito (os dados e a resposta) na construção livre");return}
+    RC.exCria={fase:1,resp:[],dados:[]};rcFerramenta("sel");RC.selO=new Set();rcPainel();rcDesenhar()}
+  function rcPainelExCria(el){const C=RC.exCria;
+    if(C.fase===1)el.innerHTML=`<div class="rcpt"><b>🎯 Novo exercício</b><span>Etapa 1 de 3</span></div><div class="rcpd"><b>Marque a RESPOSTA.</b> Com ➚ Selecionar, clique no que o aluno deve construir (a mediatriz, o ponto médio, o quadrado…). Shift+clique soma mais de um objeto.</div>
+      <div class="rcpb"><button type="button" class="pri" id="ec1">Esta é a resposta ▶</button><button type="button" class="mini" id="ecX">Cancelar</button></div>`;
+    if(C.fase===2)el.innerHTML=`<div class="rcpt"><b>🎯 Novo exercício</b><span>Etapa 2 de 3</span></div><div class="rcpd"><b>Marque os DADOS:</b> o que o aluno recebe pronto. Já deixei selecionados os pontos de que a resposta depende; se quiser, acrescente retas ou circunferências com Shift+clique.</div>
+      <div class="rcpb"><button type="button" class="mini" id="ecV">◀ Voltar</button><button type="button" class="pri" id="ec2">Estes são os dados ▶</button><button type="button" class="mini" id="ecX">Cancelar</button></div>`;
+    if(C.fase===3)el.innerHTML=`<div class="rcpt"><b>🎯 Novo exercício</b><span>Etapa 3 de 3</span></div><div class="rcpd rcexf"><label>Título <input id="ecT" type="text" maxlength="60" placeholder="ex.: Mediatriz de AB"></label>
+      <label>Enunciado para o aluno <textarea id="ecE" rows="2" maxlength="600" placeholder="ex.: Construa a mediatriz do segmento AB usando só régua e compasso."></textarea></label>
+      <label class="rcpanc"><input type="checkbox" id="ecS" checked> Só régua e compasso (sem ponto médio, mediatriz, perpendicular, paralela e as outras ferramentas prontas)</label></div>
+      <div class="rcpb"><button type="button" class="mini" id="ecV">◀ Voltar</button><button type="button" class="pri" id="ec3">💾 Salvar exercício</button><button type="button" class="mini" id="ecX">Cancelar</button></div>`;
+    $("ecX").onclick=()=>{RC.exCria=null;RC.selO=new Set();rcPainel();rcDesenhar()};if($("ecV"))$("ecV").onclick=()=>{C.fase--;RC.selO=new Set(C.fase===1?C.resp:C.dados);rcPainel();rcDesenhar()};
+    if(C.fase===1)$("ec1").onclick=()=>{const ids=[...RC.selO].filter(i=>{const o=RC.map[i];return o&&rcFam(o)});if(!ids.length){rcAviso("Selecione a resposta (ponto, reta, segmento, circunferência ou polígono)");return}
+      C.resp=ids;const F=rcFecho(ids),raiz=rcRaizes(F).filter(o=>o.t==="pt");if(raiz.some(o=>ids.includes(o.id))){rcAviso("A resposta não pode ser um ponto livre: ela precisa ser construída a partir dos dados");return}
+      C.fase=2;RC.selO=new Set(C.dados.length?C.dados:raiz.map(o=>o.id));rcPainel();rcDesenhar()};
+    if(C.fase===2)$("ec2").onclick=()=>{const ids=[...RC.selO];if(!ids.length){rcAviso("Selecione os dados");return}const FD=rcFecho(ids),FR=rcFecho(C.resp);
+      if(C.resp.some(i=>FD.has(i))){rcAviso("A resposta não pode estar entre os dados (nem depender só deles diretamente como dado)");return}
+      const soltos=rcRaizes(FR).filter(o=>o.t==="pt"&&!FD.has(o.id));if(soltos.length){rcAviso(`A resposta depende de ${soltos.map(o=>rcSub(o.nome||"?")).join(", ")}, que não está entre os dados. Selecione também`);return}
+      C.dados=ids;C.fase=3;RC.selO=new Set();rcPainel();rcDesenhar();setTimeout(()=>$("ecT")&&$("ecT").focus(),0)};
+    if(C.fase===3)$("ec3").onclick=()=>{const tit=$("ecT").value.trim(),en=$("ecE").value.trim();if(!tit){$("ecT").focus();rcAviso("Dê um título ao exercício");return}
+      const FD=rcFecho(C.dados),FR=rcFecho(C.resp),tudo=new Set([...FD,...FR]),mostra=[...FD];
+      const objs=RC.objs.filter(o=>tudo.has(o.id)).map(o=>{const c={...o};delete c.g;delete c.base;delete c.rastro;c.passo=-1;if(c.regra)c.regra=JSON.parse(JSON.stringify(c.regra));return c});
+      const ex={id:"e"+Date.now().toString(36),titulo:tit,enun:en||"Faça a construção pedida.",so:$("ecS").checked,objs,mostra,livres:[...FD].filter(i=>{const o=RC.map[i];return o&&o.t==="pt"&&o.kind==="livre"}),resp:C.resp};
+      RC_EXS.push(ex);if(!rcGrava(RC_EX_K,RC_EXS))return;RC.exCria=null;RC.selO=new Set();rcExLista();rcPainel();rcDesenhar();rcAvisoL(`Exercício “${tit}” salvo na lista 🎯 à esquerda. Abra-o para testar como aluno, copiar o link ou baixar o arquivo`,7000)}}
+  function rcExLista(){const box=$("rcExBox");if(!box)return;
+    box.innerHTML=`<div class="mxg">🎯 Exercícios com correção</div>`+RC_EXS.map(e=>`<button type="button" data-ex="${e.id}" title="${rcEsc(e.enun)}"><em>🎯</em>${rcEsc(e.titulo)}</button>`).join("")+
+      `<button type="button" class="rcexa" data-xa="novo">➕ Criar exercício</button><button type="button" class="rcexa" data-xa="abrir">📥 Abrir arquivo</button>${RC_EXS.length?`<button type="button" class="rcexa" data-xa="ger">🗑 Apagar exercícios</button>`:""}`;
+    box.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{const e=RC_EXS.find(x=>x.id===b.dataset.ex);if(e){RC.exBase=null;rcExAbrir(e,false)}});
+    box.querySelectorAll("[data-xa]").forEach(b=>b.onclick=()=>{const a=b.dataset.xa;if(a==="novo")rcExCriar();
+      if(a==="abrir")rcAbreArq(d=>{const e=d&&d.tipo==="rc-exercicio"?d.exercicio:null;if(!e||!e.objs||!e.resp){rcAviso("Este arquivo não é um exercício do Régua e compasso");return}if(!RC_EXS.some(x=>x.id===e.id)){RC_EXS.push(e);rcGrava(RC_EX_K,RC_EXS);rcExLista()}RC.exBase=null;rcExAbrir(e,false)});
+      if(a==="ger"){const d=rcPan(`<h4>🗑 Apagar exercícios</h4><div class="rcpanl">${RC_EXS.map(e=>`<label class="rcpanc"><input type="checkbox" value="${e.id}"> ${rcEsc(e.titulo)}</label>`).join("")}</div><div class="rcpanb"><button type="button" class="pri" id="exAp">Apagar os marcados</button><button type="button" class="mini" id="exAc">Cancelar</button></div>`,340);
+        $("exAc").onclick=rcPanFecha;$("exAp").onclick=()=>{const m=new Set([...d.querySelectorAll("input:checked")].map(i=>i.value));if(!m.size)return;RC_EXS=RC_EXS.filter(e=>!m.has(e.id));rcGrava(RC_EX_K,RC_EXS);if(RC.ex&&m.has(RC.ex.id))rcExSair();rcPanFecha();rcExLista()}}});rcExListaMarca()}
+  function rcExListaMarca(){document.querySelectorAll("#rcExBox [data-ex]").forEach(b=>b.classList.toggle("on",!!(RC.ex&&RC.ex.id===b.dataset.ex)))}
+  // abre um exercício que veio no link (#rcex=...)
+  function rcExDoLink(){const m=/#rcex=([A-Za-z0-9_-]+)/.exec(location.hash||"");if(!m)return;try{let b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";const e=JSON.parse(decodeURIComponent(escape(atob(b))));if(!e||!e.objs||!e.resp)throw 0;
+      abrirRc();setTimeout(()=>{RC.exBase=null;rcExAbrir(e,true);rcAvisoL("🎯 Exercício: "+e.titulo+". Leia o enunciado embaixo e construa",6000);history.replaceState(null,"",location.pathname+location.search)},120)}catch(err){console.error(err);setTimeout(()=>aviso("O link do exercício está incompleto ou danificado"),300)}}
+  function rcMontarMac(){const box=$("rcFerr"),b=document.createElement("button");b.type="button";b.id="rcMacB";b.className="rcmacb";b.title="Minhas ferramentas: transforme uma construção em ferramenta nova";b.innerHTML=`<span>🧩</span><em>Minhas ferramentas</em> ▾`;box.appendChild(b);
+    b.addEventListener("click",e=>{e.stopPropagation();const ab=$("rcPop");if(ab&&ab.dataset.gr==="mac"){rcPopFecha();return}rcMacPop(b)});
+    const sp=document.querySelector("#mRc .rcsp");if(sp){const t=document.createElement("button");t.type="button";t.className="mini";t.id="rcArrB";t.title="Teste do arrasto: os pontos livres passeiam sozinhos para ver se a construção se mantém";t.textContent="🧪 Teste do arrasto";t.onclick=rcArrasto;sp.after(t)}
+    rcExLista()}
+  function rcExLimpaModo(){if(RC.ex){RC.ex=null;if(RC.backup){RC.objs=RC.backup.objs;rcSeq=RC.backup.seq;RC.backup=null}}RC.exCria=null;RC.exOver=null;RC.exBase=null;rcPanFecha()}
+  window.addEventListener("load",()=>setTimeout(rcExDoLink,250));
   // ================= controle deslizante (número que se arrasta e anima) =================
   const RC_NUMW=170,rcNumV=id=>{const o=RC.map[id];return o&&o.t==="num"?o.v:NaN};
   const rcDecs=st=>st>=1||!(st>0)?0:Math.min(4,Math.max(0,-Math.floor(Math.log10(st)+1e-9)));
@@ -3739,7 +3943,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
   function rcMontarUI(){
     $("rcFerr").innerHTML=RC_FERR.map(f=>`<button type="button" data-t="${f[0]}" title="${f[2]}: ${f[3]}"><span>${f[1]}</span>${f[2]}</button>`).join("");
     $("rcFerr").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>rcFerramenta(b.dataset.t)));
-    $("rcGuias").innerHTML=`<button type="button" class="rclivre" data-g="">✏️ Construção livre</button><div class="mxg">Roteiros passo a passo</div>`+RC_GUIAS.map((g,i)=>(g.sec&&(!i||RC_GUIAS[i-1].sec!==g.sec)?`<div class="mxg">📘 Construções Geométricas (Cederj)</div>`:"")+`<button type="button" data-g="${g.id}"><em>${i+1}</em>${g.n}</button>`).join("")+`<div class="mxg">🔁 Construções recursivas</div>`+RC_FR.map(f=>`<button type="button" data-f="${f.id}"><em>∞</em>${f.n}</button>`).join("");
+    $("rcGuias").innerHTML=`<button type="button" class="rclivre" data-g="">✏️ Construção livre</button><div class="mxg">Roteiros passo a passo</div>`+RC_GUIAS.map((g,i)=>(g.sec&&(!i||RC_GUIAS[i-1].sec!==g.sec)?`<div class="mxg">📘 Construções Geométricas (Cederj)</div>`:"")+`<button type="button" data-g="${g.id}"><em>${i+1}</em>${g.n}</button>`).join("")+`<div class="mxg">🔁 Construções recursivas</div>`+RC_FR.map(f=>`<button type="button" data-f="${f.id}"><em>∞</em>${f.n}</button>`).join("")+`<div id="rcExBox"></div>`;
     $("rcGuias").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.f)rcAbrirFr(b.dataset.f);else if(b.dataset.g)rcAbrirGuia(b.dataset.g);else rcLivre()}));
     $("rcCores").innerHTML=RC_CORES.map(c=>`<button type="button" class="rccor${c===RC.cor?" on":""}" data-c="${c}" style="background:${c}" title="Cor dos próximos objetos"></button>`).join("");
     $("rcCores").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{RC.cor=b.dataset.c;$("rcCores").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))}));
@@ -3749,7 +3953,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     $("rcLimpar").addEventListener("click",()=>{if(!RC.objs.length)return;rcGuardar();RC.objs=[];RC.guia=null;RC.fr=null;RC.sel=[];RC.selO=new Set();rcCalc();rcPainel();rcDesenhar();rcAviso("Tela limpa · Ctrl+Z desfaz")});
     $("rcFechar").addEventListener("click",fecharModais);$("rcIns").addEventListener("click",rcInserir);
     rcMontarX();rcLigarEventos();window.addEventListener("resize",()=>{if($("mRc").classList.contains("on")){rcTamanho();rcDesenhar()}})}
-  function rcLivre(){if(RC.guia||RC.fr){RC.guia=null;RC.fr=null;if(RC.backup){RC.objs=RC.backup.objs;rcSeq=RC.backup.seq;RC.backup=null}else{RC.objs=[];rcSeq=0}RC.hist=[]}
+  function rcLivre(){rcExLimpaModo();if(RC.guia||RC.fr){RC.guia=null;RC.fr=null;if(RC.backup){RC.objs=RC.backup.objs;rcSeq=RC.backup.seq;RC.backup=null}else{RC.objs=[];rcSeq=0}RC.hist=[]}
     RC.objs.forEach(o=>o.passo=-1);rcCalc();rcPainel();rcFerramenta("ponto");rcAviso("Construção livre: escolha uma ferramenta na barra de cima")}
   const RC_AJUDA=()=>`<h3>❓ Como usar o Régua e compasso <button type="button" class="pri" id="rcAjF">✕ Voltar à construção</button></h3>
     <div class="rcajgrid">
@@ -3772,7 +3976,9 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,Segoe UI,
     <div class="rcajc"><h4>🖼️ Levar para o quadro</h4><ul><li><b>➕ Inserir no quadro</b>: a construção vira uma imagem que se move, muda de tamanho e aceita escrita por cima.</li><li><b>Clique duplo</b> nela no quadro: reabre do jeito que estava (inclusive no passo ou no nível) e o botão vira <b>💾 Salvar no quadro</b>.</li></ul></div>
     <div class="rcajc"><h4>⌨️ Atalhos</h4><table class="rcajt"><tr><td><kbd>J</kbd></td><td>abre o Régua e compasso (no quadro)</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>desfaz</td></tr><tr><td><kbd>Esc</kbd></td><td>cancela a ferramenta; de novo, fecha a janela</td></tr><tr><td><kbd>→</kbd> <kbd>←</kbd></td><td>passo ou nível seguinte e anterior</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>refaz</td></tr><tr><td>setas com algo selecionado</td><td>move 1 pixel (com <kbd>Shift</kbd>, 10)</td></tr></table></div>
     <div class="rcajc"><h4>💡 Dica de aula</h4><ul><li>Construa ao vivo com a turma, um passo por vez; depois <b>esconda os auxiliares</b> e mostre só o resultado.</li><li>Peça para o aluno <b>arrastar</b> e responder: “o que não muda?” — é ali que mora a propriedade (geometria dinâmica).</li><li>Desafio: refazer no modo livre uma construção do roteiro, sem olhar.</li></ul></div>
-    </div>`;
+    <div class="rcajc"><h4>🧩 Minhas ferramentas</h4><ol><li>Monte a construção (ex.: o baricentro de um triângulo).</li><li>Com <b>➚ Selecionar</b>, arraste uma caixa em volta de tudo.</li><li>Clique em <b>🧩 Minhas ferramentas ▸ Criar ferramenta da seleção</b>, dê um nome e salve.</li><li>Para usar, escolha a ferramenta e clique nos pontos de partida, na mesma ordem (a dica diz qual é o próximo). As linhas que você não selecionou ficam escondidas.</li><li><b>Ver e apagar</b> mostra o passo a passo de cada ferramenta. <b>Exportar/Importar</b> levam as ferramentas para outro computador.</li></ol></div>
+    <div class="rcajc"><h4>🎯 Exercícios com correção</h4><ol><li>Na construção livre, faça a construção-gabarito (ex.: A, B e a mediatriz feita com régua e compasso).</li><li>Clique em <b>🎯 Criar exercício</b> (à esquerda) e siga as 3 etapas: marque a <b>resposta</b>, marque os <b>dados</b> e escreva o enunciado.</li><li>O aluno recebe só os dados e constrói do jeito dele. Em <b>✔ Conferir</b>, a lousa move os dados para várias posições e vê se a construção dele continua dando a resposta: aceita qualquer caminho certo e recusa o que foi feito “no olho”, mostrando o contraexemplo em verde tracejado.</li><li><b>🔗 Link para o aluno</b> copia um endereço que abre a sala direto no exercício, sem o gabarito. <b>📤 Baixar</b> gera um arquivo para abrir em <b>📥 Abrir arquivo</b>.</li></ol></div>
+    <div class="rcajc"><h4>🧪 Teste do arrasto</h4><ul><li>O botão faz os pontos livres passearem sozinhos por alguns segundos.</li><li>Se a figura continua sendo o que deveria (um quadrado continua quadrado), a construção está certa; se ela se desmancha, algo foi feito no olho.</li></ul></div></div>`;
   function rcAjuda(on){const el=$("rcAjuda");if(on===undefined)on=!el.classList.contains("on");if(on){el.innerHTML=RC_AJUDA();$("rcAjF").onclick=()=>rcAjuda(false)}el.classList.toggle("on",on)}
   let rcPronto=false;
   function abrirRc(o){modo("quadro");$("mRc").classList.add("on");if(!rcPronto){rcMontarUI();rcPronto=true}RC.alvo=o||null;
