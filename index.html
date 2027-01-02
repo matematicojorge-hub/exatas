@@ -192,6 +192,23 @@ nav a.it:hover{color:var(--ink)}
 .c{border:1px solid color-mix(in srgb,var(--bandink) 25%,transparent);border-radius:12px;padding:22px;text-decoration:none;display:block}
 .c small{display:block;opacity:.7;font-size:14px}
 .c strong{font-size:19px;overflow-wrap:anywhere}
+/* caixa de mensagem */
+.cxm{margin-top:28px;border:1px solid color-mix(in srgb,var(--bandink) 25%,transparent);border-radius:12px;padding:22px}
+.cxm h3{margin:0 0 6px}.cxm .cxm-sub{margin:0 0 16px;opacity:.8}
+.cxm-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cxm label{display:block;font-size:14px;opacity:.75;margin:0 0 5px}
+.cxm input,.cxm select,.cxm textarea{width:100%;background:color-mix(in srgb,var(--bandink) 7%,transparent);border:1px solid color-mix(in srgb,var(--bandink) 30%,transparent);border-radius:10px;color:inherit;padding:10px 12px;font:16px Archivo,system-ui,sans-serif;min-height:46px}
+.cxm select option{color:#16213a;background:#fff}
+.cxm textarea{min-height:120px;resize:vertical}
+.cxm input:focus,.cxm select:focus,.cxm textarea:focus{outline:2px solid var(--mat);border-color:transparent}
+.cxm-m{margin-top:14px}
+.cxm-bts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.cxm .btn{border-color:var(--bandink);background:var(--bandink);color:var(--band)}
+.cxm .btn.zap{background:#25d366;border-color:#25d366;color:#0b3b1e}
+.cxm .btn:disabled{opacity:.6;cursor:wait}
+.cxm-st{font-size:15px;min-height:22px}.cxm-st.ok{color:#8ce99a}.cxm-st.er{color:#ffa8a8}
+.cxm-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:860px){.cxm-g{grid-template-columns:1fr}}
 footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);text-align:center}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.steps,.disc,.cgrid{grid-template-columns:1fr}}
 @media(max-width:600px){nav a.it{font-size:15px}.board{aspect-ratio:auto;height:300px}}
@@ -434,6 +451,23 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
       <a class="c" id="cMail" href="#"><small>E-mail</small><strong id="tMail"></strong></a>
       <a class="c" id="cMeet" href="#" target="_blank" rel="noopener"><small>Sala da aula ao vivo</small><strong>Google Meet</strong></a>
     </div>
+    <!-- caixa de mensagem: envia por e-mail (FormSubmit) ou abre o WhatsApp com o texto pronto -->
+    <form class="cxm" id="cxmForm" novalidate>
+      <h3>✉️ Deixe sua mensagem</h3>
+      <p class="cxm-sub">Escreva aqui e escolha como enviar: por e-mail (chega direto na caixa do professor) ou pelo WhatsApp.</p>
+      <div class="cxm-g">
+        <div><label for="cxmNome">Seu nome</label><input id="cxmNome" name="nome" type="text" autocomplete="name" required></div>
+        <div><label for="cxmResp">Seu WhatsApp ou e-mail (para a resposta)</label><input id="cxmResp" name="contato" type="text" required></div>
+        <div><label for="cxmAss">Assunto</label><select id="cxmAss" name="assunto"><option>Aulas particulares</option><option>Horários e valores</option><option>Material e banco de aulas</option><option>Concursos</option><option>Outro assunto</option></select></div>
+      </div>
+      <div class="cxm-m"><label for="cxmMsg">Mensagem</label><textarea id="cxmMsg" name="mensagem" required placeholder="Ex.: Olá, professor! Gostaria de aulas de matemática para o ENEM…"></textarea></div>
+      <input class="cxm-hp" type="text" name="_honey" id="cxmHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="cxm-bts">
+        <button type="submit" class="btn" id="cxmMail">✉️ Enviar por e-mail</button>
+        <button type="button" class="btn zap" id="cxmZap">💬 Enviar pelo WhatsApp</button>
+        <span class="cxm-st" id="cxmSt" role="status" aria-live="polite"></span>
+      </div>
+    </form>
   </div>
 </section>
 </main>
@@ -457,6 +491,22 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
   $("#hZap").href=$("#cWhats").href;$("#hZap").textContent=cfg.whatsappTexto||"";
   $("#cMail").href="mailto:"+(cfg.email||"");$("#tMail").textContent=cfg.email||"";
   $("#ano").textContent=new Date().getFullYear();
+
+  // caixa de mensagem (e-mail pelo FormSubmit; WhatsApp pelo wa.me) — usa o e-mail e o número do aulas.js
+  {
+    const EMAIL=cfg.email||"matematicojorge@gmail.com",ZAP=cfg.whatsapp||"5561985427780";
+    const v=id=>$("#"+id).value.trim(),st=$("#cxmSt"),bm=$("#cxmMail");
+    const msg=(t,ok)=>{st.textContent=t;st.className="cxm-st "+(ok?"ok":"er")};
+    const confere=()=>{if(!v("cxmNome")||!v("cxmResp")||!v("cxmMsg")){msg("Preencha nome, contato e mensagem.",false);return false}return true};
+    $("#cxmForm").addEventListener("submit",e=>{e.preventDefault();if(!confere()||$("#cxmHp").value)return;bm.disabled=true;msg("Enviando…",true);
+      fetch("https://formsubmit.co/ajax/"+EMAIL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+        body:JSON.stringify({Nome:v("cxmNome"),Contato:v("cxmResp"),Assunto:v("cxmAss"),Mensagem:v("cxmMsg"),_subject:"Site Exatas Particulares: "+v("cxmAss")+" — "+v("cxmNome"),_template:"table",_captcha:"false"})})
+      .then(r=>r.json()).then(d=>{if(d&&(d.success===true||d.success==="true")){msg("Mensagem enviada! O professor vai responder em breve. Obrigado.",true);$("#cxmForm").reset()}else msg("Não consegui enviar agora. Tente pelo WhatsApp.",false)})
+      .catch(()=>msg("Não consegui enviar agora. Tente pelo WhatsApp.",false)).finally(()=>{bm.disabled=false})});
+    $("#cxmZap").addEventListener("click",()=>{if(!confere())return;
+      const t=`Olá, professor Jorge! Vim pelo site.\n\n*Nome:* ${v("cxmNome")}\n*Contato:* ${v("cxmResp")}\n*Assunto:* ${v("cxmAss")}\n\n${v("cxmMsg")}`;
+      window.open("https://wa.me/"+ZAP+"?text="+encodeURIComponent(t),"_blank","noopener")});
+  }
 
   // botões de cada disciplina
   document.querySelectorAll(".d .row").forEach(r=>{
